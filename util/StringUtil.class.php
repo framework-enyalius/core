@@ -7,8 +7,22 @@
  * @version 1.0
  * @package 
  */
-class StringUtil
+abstract class StringUtil
 {
+    
+    protected static $charMap = array(
+        'À' => 'A', 'Á' => 'A', 'Â' => 'A', 'Ã' => 'A', 'Ç' => 'C',
+        'É' => 'E', 'Ê' => 'E', 'Ì' => 'I', 'Í' => 'I',  
+        'Ó' => 'O', 'Ô' => 'O', 'Õ' => 'O', 'Ő' => 'O',
+        'Ú' => 'U', 'Û' => 'U', 'Ü' => 'U', 
+        'à' => 'a', 'á' => 'a', 'â' => 'a', 'ã' => 'a', 'ç' => 'c',
+        'é' => 'e', 'ê' => 'e', 
+        'í' => 'i', 'ñ' => 'n', 
+        'ó' => 'o', 'ô' => 'o', 'õ' => 'o', 
+        'ú' => 'u', 'û' => 'u', 'ü' => 'u', 'ű' => 'u'
+
+     
+    );
 
     public static function toUnderscore($input)
     {
@@ -43,6 +57,26 @@ class StringUtil
             $aux = str_replace($str, $strSub, $aux);
         }
         return $aux;
+    }
+    
+    /**
+     * Função que remove acentuação das palavras exemplo.
+     * função => funcao
+     * 
+     * @param String $string
+     * @return String
+     */
+    public static function removeAcentuacao($string){
+        return strtr($string, self::$charMap);
+    }
+    
+    public static function extractLenght($stringCompleta, $textoSearch, $end = 1)
+    {
+        $pos = stripos($stringCompleta, $textoSearch);
+        $str = substr($stringCompleta, $pos, strlen($textoSearch)+$end);
+        $strRemove = str_replace($textoSearch, '', $str);
+        $unit = trim($strRemove); // remove whitespaces
+        return $unit;
     }
 
 }

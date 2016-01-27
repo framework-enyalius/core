@@ -86,11 +86,11 @@ max-width: none;
 }
 
 .iconeMais{
-    background-image: url("../imagens/mais.png");
+    background-image: url("/media/imagens/mais.png");
 }
 
 .iconeMenos{
-    background-image: url("../imagens/menos.png");
+    background-image: url("/media/imagens/menos.png");
 }
 
 .iconeMais ul{

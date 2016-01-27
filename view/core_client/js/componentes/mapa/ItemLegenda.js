@@ -6,7 +6,7 @@
  */
 function ItemLegenda(nome, id) {
     this.nome = nome;
-    this.icone = '/core_client/media/mapas/linha.png';
+    this.icone = '/media/mapas/linha.png';
     this.nomeIcone = 'suino.png';
     this.geradorIcone = false;
     this.cluster = false;
