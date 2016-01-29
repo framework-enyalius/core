@@ -16,9 +16,9 @@ trait DTOTrait
      * Método responsável por retornar um array com o formato 
      *     "campo_tabela" => "valor" 
      * 
-     * para inserir ou atualizar no banco
+     * para inserir no banco
      * 
-     * @return Array - Array de dados para inserir ou atualizar
+     * @return Array - Array de dados para inserir 
      */
     public function getArrayDados()
     {
@@ -31,6 +31,26 @@ trait DTOTrait
 
         return $campos;
     }
+    
+    /**
+     * Método responsável por retornar um array com o formato 
+     *     "campo_tabela" => "valor" 
+     * 
+     * para atualizar tupla em uma tabela no banco
+     * 
+     * @return Array - Array de dados para atualizar 
+     *
+    public function getArrayAtualizar()
+    {
+        $campos = array();
+        foreach ($this as $chave => $valor) {
+            if ((strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table') && $valor != null ) {
+                $campos[\StringUtil::toUnderscore($chave)] = $valor;
+            }
+        }
+
+        return $campos;
+    }*/
 
     /**
      * Método responsável por popular o objeto recebendo um array no formato
