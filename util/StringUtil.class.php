@@ -24,31 +24,39 @@ abstract class StringUtil
      
     );
 
+    /**
+     * Convert strings with underscores into CamelCase
+     *
+     * @param    string    $input    The string to convert
+     * @return    string    The converted string
+     */
     public static function toUnderscore($input)
     {
-        preg_match_all('!([A-Z][A-Z0-9]*(?=$|[A-Z][a-z0-9])|[A-Za-z][a-z0-9]+)!', $input, $matches);
-        $ret = $matches[0];
-        foreach ($ret as &$match) {
-            $match = $match == strtoupper($match) ? strtolower($match) : lcfirst($match);
-        }
-        return implode('_', $ret);
+        $str = preg_replace('/(?!^)[[:upper:]][[:lower:]]/', '$0', preg_replace('/(?!^)[[:upper:]]+/', '_' . '$0', $input));
+        return strtolower($str);
+    }
+    
+    public static function underscoreNumber($input)
+    {
+        $text = self::toUnderscore($input);
+        $s = preg_replace('/[0-9]/', '_$0_', $text);
+        return str_replace('__', '_', $s);
     }
 
     /**
      * Convert strings with underscores into CamelCase
      *
-     * @param    string    $string    The string to convert
+     * @param    string    $input    The string to convert
      * @param    bool    $first_char_caps    camelCase or CamelCase
      * @return    string    The converted string
-     *
      */
-    public static function toCamelCase($string, $first_char_caps = false)
+    public static function toCamelCase($input, $first_char_caps = false)
     {
         if ($first_char_caps == true) {
-            $string[0] = strtoupper($string[0]);
+            $input[0] = strtoupper($input[0]);
         }
         $func = create_function('$c', 'return strtoupper($c[1]);');
-        return preg_replace_callback('/_([a-z])/', $func, $string);
+        return preg_replace_callback('/_([a-z])/', $func, $input);
     }
     
     public static function replaceByDictionary($string, $dicionario){
