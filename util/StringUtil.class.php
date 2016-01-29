@@ -39,7 +39,7 @@ abstract class StringUtil
     public static function underscoreNumber($input)
     {
         $text = self::toUnderscore($input);
-        $s = preg_replace('/[0-9]/', '_$0_', $text);
+        $s = preg_replace('/[0-9]+/', '_$0_', $text);
         return str_replace('__', '_', $s);
     }
 
@@ -56,7 +56,7 @@ abstract class StringUtil
             $input[0] = strtoupper($input[0]);
         }
         $func = create_function('$c', 'return strtoupper($c[1]);');
-        return preg_replace_callback('/_([a-z])/', $func, $input);
+        return preg_replace_callback('/_([a-z0-9])/', $func, $input);
     }
     
     public static function replaceByDictionary($string, $dicionario){
