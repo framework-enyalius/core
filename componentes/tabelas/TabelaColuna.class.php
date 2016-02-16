@@ -24,7 +24,7 @@ class TabelaColuna {
      * @param String $label - nome da coluna
      * @param String $id - identificador da coluna
      */
-    public function TabelaColuna($label, $id) {
+    public function __construct($label, $id) {
         $this->label = $label;
         $this->id = $id;
         $this->largura = '60';
