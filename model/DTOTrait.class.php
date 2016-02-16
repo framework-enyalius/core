@@ -25,10 +25,9 @@ trait DTOTrait
         $campos = array();
         foreach ($this as $chave => $valor) {
             if ((strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table')) {
-                $campos[\StringUtil::toUnderscore($chave)] = $valor;
+                $campos[\StringUtil::underscoreNumber($chave)] = $valor;
             }
         }
-
         return $campos;
     }
     
@@ -39,7 +38,7 @@ trait DTOTrait
      * para atualizar tupla em uma tabela no banco
      * 
      * @return Array - Array de dados para atualizar 
-     *
+     */
     public function getArrayAtualizar()
     {
         $campos = array();
@@ -48,9 +47,8 @@ trait DTOTrait
                 $campos[\StringUtil::toUnderscore($chave)] = $valor;
             }
         }
-
         return $campos;
-    }*/
+    }
 
     /**
      * Método responsável por popular o objeto recebendo um array no formato

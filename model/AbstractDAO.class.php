@@ -57,7 +57,8 @@ abstract class AbstractDAO extends AbstractModel
 
     public function update(DTOInterface $object)
     {
-        return $this->db->update($object->getTable(), $object->getArrayDados(), $object->getCondition());
+        $this->DB()->debugOn();
+        return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
     }
 
     public function delete(DTOInterface $object)

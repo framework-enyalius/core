@@ -39,8 +39,9 @@ abstract class StringUtil
     public static function underscoreNumber($input)
     {
         $text = self::toUnderscore($input);
-        $s = preg_replace('/[0-9]+/', '_$0_', $text);
-        return str_replace('__', '_', $s);
+        $text = preg_replace('/[0-9]+/', '_$0_', $text);
+        $text = str_replace('__', '_', $text);
+        return trim ($text, '_');
     }
 
     /**
