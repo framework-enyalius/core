@@ -16,7 +16,7 @@ class TabelaManterDados extends Tabela
     private $adicionar;
     private $editar;
 
-    public function TabelaManterDados()
+    public function __construct()
     {
         parent::__construct('tabelaManterDados');
         $this->adicionar = false;

@@ -22,7 +22,7 @@ class TabelaCampoPesquisa
      * @param String $label
      * @param Boolean $padrao
      */
-    public function TabelaCampoPesquisa($label, $nome, $padrao = false)
+    public function __construct($label, $nome, $padrao = false)
     {
         $this->nome = $nome;
         $this->label = $label;
