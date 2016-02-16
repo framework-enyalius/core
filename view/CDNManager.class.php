@@ -12,10 +12,13 @@ class CDNManager
     private $js = array();
     private $json = false;
     private $singleton = array();
+    private $offline = false;
 
     public function __construct()
     {
-       
+       if(defined('OFFLINE')){
+           $this->offline = OFFLINE;
+       }
     }
 
     public function build($file = null)
@@ -79,17 +82,17 @@ class CDNManager
         if (DEBUG && isset($this->json[$type][$libName]['debug'])) {
             return $this->cdnDebug($libName, $type);
         }
-        if (isset($this->json[$type][$libName])) {
+        if (isset($this->json[$type][$libName]) && !$this->offline) {
             return new cdn\CDNNode($this->json[$type][$libName]);
         } else {
-            return  'http://' . $_SERVER['SERVER_NAME'] .  '/' . $type . '/dist/' . $libName;
+            return new cdn\CDNNode('http://' . $_SERVER['SERVER_NAME'] .  '/' . $type . '/dist/' . $libName . '/' .  $libName. '.' . $type);
         }
     }
 
     private function cdnDebug($libName, $type = 'js')
     {
-        $debug = $type == 'js'? '/debug': '';
-        return new cdn\CDNNode('http://' . $_SERVER['SERVER_NAME'] .'/'. $type . $debug . '/' .  $libName .'/' .  $libName. '.' . $type);
+        $debug = $type == 'js'  ? '/debug': '/';
+        return new cdn\CDNNode('http://' . $_SERVER['SERVER_NAME'] .'/'. $type . $debug . '/' .  $libName . '/' .  $libName. '.' . $type);
     }
 
 }

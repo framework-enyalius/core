@@ -17,8 +17,10 @@
   "css":{
         "openlayers" : {    "cdn": "https://cdnjs.cloudflare.com/ajax/libs/ol3/3.11.2/ol.min.css",
                             "version":"3.11.2",
-                            "alternative": "openlayers/ol.css"},
-        "bootstrap" : {     "cdn":"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" },
+                            "alternative": "openlayers/ol.css",
+                            "debug": true},
+        "bootstrap" : {     "cdn":"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css",
+                            "debug":true},
         "summernote" : {     "cdn":"http://cdnjs.cloudflare.com/ajax/libs/summernote/0.7.3/summernote.css" }
     }
 }

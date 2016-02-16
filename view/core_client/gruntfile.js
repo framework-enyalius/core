@@ -95,7 +95,7 @@ module.exports = function(grunt) {
                         'js/**/*',
                         'css/**/*'
                 ],
-                tasks : [ 'concat']
+                tasks : [ 'concat', 'sass']
             }
         } // watch
     });
