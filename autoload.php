@@ -33,6 +33,7 @@ $loader->addClass('Redimensionador', CORE . 'libs/imagem/Redimensionador');
 
 //interfaces
 $loader->addClass('DTOInterface', CORE . 'model/DTOInterface');
+$loader->addClass('ObjetoInsercao', CORE . 'model/io/ObjetoInsercao');
 
 //Componente
 $loader->addClass('Componente', CORE . 'componentes/Componente');

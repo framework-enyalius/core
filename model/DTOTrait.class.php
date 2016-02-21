@@ -43,7 +43,7 @@ trait DTOTrait
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ((strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table') && $valor != null ) {
+            if ((strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table') && $valor !== null ) {
                 $campos[\StringUtil::toUnderscore($chave)] = $valor;
             }
         }
