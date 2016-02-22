@@ -16,7 +16,8 @@ class Mapa extends Componente{
     private $proj4JS;
     private $idMapa;
     private static $adicionado = false;
-    private $visualizador;
+    private static $i = 0;
+    private $iniciado = false;
     
     
     /**
@@ -67,10 +68,19 @@ class Mapa extends Componente{
      */
     public function iniciarMapa(){
         if(self::$adicionado){
-            $this->visualizador->addScriptInterno('var mapa = new Mapa(idMapa);', true);
-            $this->visualizador->addScriptInterno('mapa.iniciaMapa()', true);
+            self::$i++;
+            $this->view->addSelfScript('var mapa' + self::$i + ' = new Mapa(idMapa);', true);
+            $this->view->addSelfScript('mapa.iniciaMapa()', true);            
         }else{
             throw new ProgramacaoErro('É necessário adicionar o componente antes de iniciar o mapa');
+        }
+    }
+    
+    public function addCamada(core\components\mapa\layers\Layer $layer){
+        if($this->iniciado){
+            $this->view->addSelfScript($layer);
+        }else{
+            $this->iniciarMapa();
         }
     }
 
