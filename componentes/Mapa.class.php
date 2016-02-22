@@ -37,11 +37,11 @@ class Mapa extends Componente{
     /**
      * 
      * @param \Visualizador $visualizador
-     * @throws ProgramacaoErro
+     * @throws ProgramacaoException
      */
     public function adicionaComponente(\AbstractView $visualizador) {
         if(self::$adicionado){
-            throw new ProgramacaoErro("Atualmente não é permitido adicionar mais de"
+            throw new ProgramacaoException("Atualmente não é permitido adicionar mais de"
                     . " um mapa por página.");
         }
         self::$adicionado = true;
@@ -63,14 +63,14 @@ class Mapa extends Componente{
     
     /**
      * 
-     * @throws ProgramacaoErro();
+     * @throws ProgramacaoException();
      */
     public function iniciarMapa(){
         if(self::$adicionado){
             $this->visualizador->addScriptInterno('var mapa = new Mapa(idMapa);', true);
             $this->visualizador->addScriptInterno('mapa.iniciaMapa()', true);
         }else{
-            throw new ProgramacaoErro('É necessário adicionar o componente antes de iniciar o mapa');
+            throw new ProgramacaoException('É necessário adicionar o componente antes de iniciar o mapa');
         }
     }
 
