@@ -21,7 +21,7 @@ class ItemLegenda {
                                             'pink', 'black' );
     private static $i = 0;
 
-    public function ItemLegenda($label, $cluster = true){
+    public function __construct($label, $cluster = true){
         $this->cluster = $cluster;
         $this->label = $label;
         $this->dimensoes = $this->dimensoesVariavel =  'dimensoes';

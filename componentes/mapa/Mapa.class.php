@@ -16,7 +16,8 @@ class Mapa extends Componente{
     private $proj4JS;
     private $idMapa;
     private static $adicionado = false;
-    private $visualizador;
+    private static $i = 0;
+    private $iniciado = false;
     
     
     /**
@@ -37,11 +38,11 @@ class Mapa extends Componente{
     /**
      * 
      * @param \Visualizador $visualizador
-     * @throws ProgramacaoException
+     * @throws ProgramacaoErro
      */
     public function adicionaComponente(\AbstractView $visualizador) {
         if(self::$adicionado){
-            throw new ProgramacaoException("Atualmente não é permitido adicionar mais de"
+            throw new ProgramacaoErro("Atualmente não é permitido adicionar mais de"
                     . " um mapa por página.");
         }
         self::$adicionado = true;
@@ -63,14 +64,23 @@ class Mapa extends Componente{
     
     /**
      * 
-     * @throws ProgramacaoException();
+     * @throws ProgramacaoErro();
      */
     public function iniciarMapa(){
         if(self::$adicionado){
-            $this->visualizador->addScriptInterno('var mapa = new Mapa(idMapa);', true);
-            $this->visualizador->addScriptInterno('mapa.iniciaMapa()', true);
+            self::$i++;
+            $this->view->addSelfScript('var mapa' + self::$i + ' = new Mapa(idMapa);', true);
+            $this->view->addSelfScript('mapa.iniciaMapa()', true);            
         }else{
-            throw new ProgramacaoException('É necessário adicionar o componente antes de iniciar o mapa');
+            throw new ProgramacaoErro('É necessário adicionar o componente antes de iniciar o mapa');
+        }
+    }
+    
+    public function addCamada(core\components\mapa\layers\Layer $layer){
+        if($this->iniciado){
+            $this->view->addSelfScript($layer);
+        }else{
+            $this->iniciarMapa();
         }
     }
 
