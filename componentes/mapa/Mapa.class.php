@@ -8,8 +8,8 @@
  * o Visualizador.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @package controlador.componentes
- * @version 10/11/2013
+ * @package componentes.mapa
+ * @version 1.0.0 - 10/11/2013
  */
 class Mapa extends Componente{
     
@@ -17,7 +17,7 @@ class Mapa extends Componente{
     private $idMapa;
     private static $adicionado = false;
     private static $i = 0;
-    private $iniciado = false;
+    private $iniciado = 0;
     
     
     /**
@@ -28,6 +28,7 @@ class Mapa extends Componente{
     public function __construct($idMapa, $proj4JS = false){
         $this->proj4JS = $proj4JS;
         $this->idMapa = $idMapa;
+        $this->requires();
     }
     
     public function add()
@@ -69,19 +70,45 @@ class Mapa extends Componente{
     public function iniciarMapa(){
         if(self::$adicionado){
             self::$i++;
-            $this->view->addSelfScript('var mapa' + self::$i + ' = new Mapa(idMapa);', true);
-            $this->view->addSelfScript('mapa.iniciaMapa()', true);            
+            $this->view->addSelfScript('var mapa' . self::$i . ' = new Mapa(idMapa);', true);
+            $this->view->addSelfScript('mapa' . self::$i . '.setBaseUrl("/mapServer");', true);
+            $this->view->addSelfScript('mapa' . self::$i . '.x = -5700840;', true);
+            $this->view->addSelfScript('mapa' . self::$i . '.y = -3512988;', true);
+
+            $this->view->addSelfScript('mapa' . self::$i . '.zoom = 11;', true);
+
+            $this->view->addSelfScript('mapa' . self::$i . '.iniciaMapa();', true);            
+            $this->iniciado = self::$i;
         }else{
             throw new ProgramacaoException('É necessário adicionar o componente antes de iniciar o mapa');
         }
     }
     
-    public function addCamada(core\components\mapa\layers\Layer $layer){
+    public function addCamada(core\componentes\mapa\layers\Layer $layer){
         if($this->iniciado){
-            $this->view->addSelfScript($layer);
+            $this->view->addSelfScript($layer, true);
         }else{
             $this->iniciarMapa();
         }
+    }
+    
+    private function requires()
+    {
+        spl_autoload_register(function($classe)
+        {
+            $arquivo = __DIR__ . '/layers/' . $classe . '.class.php';
+            if (file_exists($arquivo)) {
+                require $arquivo;
+                return ;
+            }
+            $arquivo = __DIR__ . '/legenda/' . $classe . '.class.php';
+            if (file_exists($arquivo)) {
+                require $arquivo;
+                return ;
+            }
+        });
+        
+
     }
 
 }

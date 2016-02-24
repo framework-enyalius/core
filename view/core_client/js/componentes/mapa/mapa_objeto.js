@@ -34,109 +34,7 @@ function tamanhoMapa() {
     $("#principal").css('height', altura);
 }
 
-function estiloCluster(icone) {
-    var colors = {
-        low: "rgb(181, 226, 140)",
-        middle: "rgb(241, 211, 87)",
-        high: "rgb(253, 156, 115)"
-    };
 
-    var unique = new OpenLayers.Rule({
-        filter: new OpenLayers.Filter.Comparison({
-            type: OpenLayers.Filter.Comparison.EQUAL_TO,
-            property: "count",
-            value: 1
-        }),
-        symbolizer: {
-            externalGraphic: icone[0],
-            fillColor: colors.low,
-            fillOpacity: 0.9,
-            strokeColor: colors.low,
-            strokeOpacity: 0.5,
-            strokeWidth: 12,
-            pointRadius: 10,
-            label: "${count}",
-            labelOutlineWidth: 1,
-            fontColor: "#000000",
-            fontSize: "9px",
-            fontWeight: 'bold'
-        }
-    });
-    var lowRule = new OpenLayers.Rule({
-        filter: new OpenLayers.Filter.Comparison({
-            type: OpenLayers.Filter.Comparison.BETWEEN,
-            property: "count",
-            lowerBoundary: 2,
-            upperBoundary: 16
-        }),
-        symbolizer: {
-            externalGraphic: icone[1],
-            fillColor: colors.low,
-            fillOpacity: 0.9,
-            strokeColor: colors.low,
-            strokeOpacity: 0.5,
-            strokeWidth: 12,
-            pointRadius: 10,
-            label: "${count}",
-            labelOutlineWidth: 1,
-            fontColor: "#000000",
-            fontSize: "9px",
-            fontWeight: 'bold'
-
-        }
-    });
-    var middleRule = new OpenLayers.Rule({
-        filter: new OpenLayers.Filter.Comparison({
-            type: OpenLayers.Filter.Comparison.BETWEEN,
-            property: "count",
-            lowerBoundary: 15,
-            upperBoundary: 50
-        }),
-        symbolizer: {
-            externalGraphic: icone[2],
-            fillColor: colors.middle,
-            fillOpacity: 0.9,
-            strokeColor: colors.middle,
-            strokeOpacity: 0.5,
-            strokeWidth: 12,
-            pointRadius: 15,
-            label: "${count}",
-            labelOutlineWidth: 1,
-            fontColor: "#000000",
-            fontWeight: 'bold',
-            fontSize: "9px"
-        }
-    });
-    var highRule = new OpenLayers.Rule({
-        filter: new OpenLayers.Filter.Comparison({
-            type: OpenLayers.Filter.Comparison.GREATER_THAN,
-            property: "count",
-            value: 50
-        }),
-        symbolizer: {
-            externalGraphic: icone[3],
-            fillColor: colors.high,
-            fillOpacity: 0.9,
-            strokeColor: colors.high,
-            strokeOpacity: 0.5,
-            strokeWidth: 12,
-            pointRadius: 20,
-            label: "${count}",
-            labelOutlineWidth: 1,
-            fontColor: "#000000",
-            fontSize: "9px",
-            fontWeight: 'bold'
-
-        }
-    });
-
-    // Create a Style that uses the three previous rules
-    var style = new OpenLayers.Style(null, {
-        rules: [unique, lowRule, middleRule, highRule]
-    });
-
-    return style;
-}
 
 function camada(tipo) {
     /**
@@ -295,7 +193,11 @@ function Mapa(mapa) {
         html += itemLegenda.nome + " </label>";
 
         if (itemLegenda.cluster) {
-            html = ClusterFactory.geraLegenda(this, html);
+            html += ClusterFactory.geraLegenda(this, html);
+        }
+        
+        if(itemLegenda.info){
+            html += HeatLayerLegend(itemLegenda.info);
         }
 
         html += '</div></li>';

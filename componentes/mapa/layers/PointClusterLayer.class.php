@@ -7,13 +7,19 @@
  * @version 1.0
  * @package 
  */
-class PointClusterLayer extends core\components\mapa\layers
+class PointClusterLayer extends core\componentes\mapa\layers\Layer
 {
+    private $dimensoes;
+    
+    public function __construct($label, $icone)
+    {
+        $this->label = $label;
+        $this->icone = $icone;
+    }
+    
     public function __toString() {
         $codigo = '';
-        if(is_array($this->dimensoes)){
-            
-        }
+    
         $gerador = 'geradorIcone.php?icon='. $this->getIcone() . '&tom=' . $this->getTom()
                    . '&tam';
         $codigo .= " var pontosTmp = map.adicionaCamadaPontoJson(

@@ -10,6 +10,12 @@
 abstract class AbstractDAO extends AbstractModel
 {
 
+    public function __construct()
+    {
+        parent::__construct();
+        
+    }
+    
     public function save(DTOInterface $object)
     {
         $id = $object->getID();
@@ -46,6 +52,10 @@ abstract class AbstractDAO extends AbstractModel
      * @param Misc $condicao
      */
     public abstract function getLista($condicao);
+    
+    public function getMapa($coluna, DTOInterface $object){
+        return $this->getMapaSimplesDados($this->queryTable($object->getTable()), $object->getID(), $coluna);
+    }
     
    /**
      * @return Array  Objetos 

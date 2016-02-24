@@ -20,6 +20,7 @@ function ItemLegenda(nome, id) {
     this.fonteDeDados = '';
     this.cor = '';   
     this.grupo = false;
+    this.info = false;
   
     this.setCor = function (cor){
         this.cor = 'background-color:' + cor + ';';

@@ -1,6 +1,6 @@
 <?php
 
-namespace core\components\mapa\layers;
+namespace core\componentes\mapa\layers;
 
 /**
  * Description of Layer
@@ -14,6 +14,19 @@ abstract class Layer
 
     protected static $i = 0;
     protected $label;
+    protected $icone;
+    protected $varMapa = 'mapa1';
+    /**
+     *
+     * @var Legenda 
+     */
+    protected $legenda = null;
+
+
+    public function setLegenda(\Legenda $l){
+        $this->legenda = $l;
+    }
+    
 
     /**
      * Método que retorna o valor da variável label
@@ -34,6 +47,28 @@ abstract class Layer
     {
         $label = trim($label);
         $this->label = $label;
+        return true;
+    }
+
+    /**
+     * Método que retorna o valor da variável icone
+     *
+     * @return String - Valor da variável icone
+     */
+    public function getIcone()
+    {
+        return $this->icone;
+    }
+
+    /**
+     * Método que seta o valor da variável icone
+     *
+     * @param String $icone - Valor da variável icone
+     */
+    public function setIcone($icone)
+    {
+        $icone = trim($icone);
+        $this->icone = $icone;
         return true;
     }
 
