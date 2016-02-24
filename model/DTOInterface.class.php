@@ -10,7 +10,6 @@
  */
 interface DTOInterface
 {
-
     public function getID();
     
     public function getTable();
@@ -18,6 +17,8 @@ interface DTOInterface
     public function getCondition();
     
     public function getArrayJson();
+    
+    
     
     
 }

@@ -14,23 +14,33 @@ class AutoComplete implements Componente{
     private static $adicionado = false;
     private static $cont = 0;
     private $id;
+    private $lista = array();
 
     public function __construct($id){
         $this->id = $id;
     }
     
-    public function adicionaComponente(Visualizador $visualizador) {
+    public function setLista($lista){
+        if(is_array($lista)){
+            
+        }else{
+            throw new \ProgramacaoException('O argumento $lista deve ser uma lista');
+        }
+    }
+    
+    
+    public function add() {
         if(!self::$adicionado){
-            $visualizador->addJquery();
-            $visualizador->addLibJavaScript('componentes/autoComplete/typeahead');
-            $visualizador->addLibJavaScript('componentes/autoComplete/autocomplete');
-            $visualizador->addLibCss('componentes/autoComplete/typeahead');
+            $this->view->addJquery();
+            $this->view->addLibJavaScript('componentes/autoComplete/typeahead');
+            $this->view->addLibJavaScript('componentes/autoComplete/autocomplete');
+            $this->view->addLibCss('componentes/autoComplete/typeahead');
             self::$adicionado = true;
-            $visualizador->addScriptInterno('var autoComplete = new Array();');
+            $this->view->selfScript('var autoComplete = new Array();');
         }
         
-        $visualizador->addScriptInterno('autoComplete['.self::$cont.'] = new Object();');
-        $visualizador->addScriptInterno('autoComplete['.self::$cont.'].idCampo = "'.$this->id.'";');
+        $this->view->selfScript('autoComplete['.self::$cont.'] = new Object();');
+        $this->view->selfScript('autoComplete['.self::$cont.'].idCampo = "'.$this->id.'";');
         self::$cont++;
     }
 }

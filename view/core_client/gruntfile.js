@@ -13,15 +13,10 @@ function libJS(lib){
     return ret;
 }
 
-
-
 var mapa = new PackJS('componentes/mapa');
-    mapa.origens = [ 'js/componentes/mapa/mapa_objeto.js',
-                'js/componentes/mapa/ItemLegenda.js',
-                'js/componentes/mapa/ClusterBuilder.js'
-        ]
+    mapa.origens = [ 'js/componentes/mapa/*'];
 var enyalius = new PackJS('enyalius');
-    enyalius.origens = [ 'js/enyalius/verificaNulo.js'];
+    enyalius.origens = [ 'js/enyalius/*'];
     
 var tabelaManterDados =   new PackJS('componentes/tabela');
    tabelaManterDados.origens = ['js/componentes/tabela/tabela_manter_dados.js'];
@@ -95,7 +90,7 @@ module.exports = function(grunt) {
                         'js/**/*',
                         'css/**/*'
                 ],
-                tasks : [ 'concat']
+                tasks : [ 'concat', 'sass']
             }
         } // watch
     });

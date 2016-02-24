@@ -3,13 +3,14 @@
 /**
  * Description of AbstractView
  *
- * V 
- * 1.0 - Features fundamentais
- * 2.0 - 
+ * Changelog
+ * 1.0.0 - Features fundamentais
+ * 2.0.0 - 
  *   -Movimentação do core client para o servidor enviando apenas os arquivos compactados para a pasta do cliente
- *
+ * 2.1.0 - Movimentado o templateEngine para a pasta view.
+ * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 2.0
+ * @version 2.1.0
  * @package core.view
  */
 abstract class AbstractView
@@ -49,7 +50,7 @@ abstract class AbstractView
     {
         $this->templates = array();
         $this->selfScript = '';
-        $this->renderEngine = new core\libs\templateEngine\TemplateEngine();
+        $this->renderEngine = new core\view\templateEngine\TemplateEngine();
         $this->CDN = new core\view\CDNManager();
         $this->mensagemSystem();
         $this->CDN->build();

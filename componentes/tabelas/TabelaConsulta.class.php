@@ -15,7 +15,7 @@ class TabelaConsulta {
     private $restricaoExtra;
     private $realizarPesquisa;
 
-    public function TabelaConsulta($ordenarCampo, $ordem = 'ASC') {
+    public function __construct($ordenarCampo, $ordem = 'ASC') {
 
         $this->setOrdem($ordem);
         $this->setOrdenarCampo($ordenarCampo);

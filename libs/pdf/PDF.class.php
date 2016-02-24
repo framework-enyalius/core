@@ -15,8 +15,11 @@
  */
 class PDF
 {
+
     public function __construct()
-    {        
-        define('_MPDF_TTFONTPATH', CACHE . '/ttfonts/'); 		
+    {
+        define('_MPDF_TTFONTPATH', CACHE . '/ttfonts/');
         define('_MPDF_TTFONTDATAPATH', CACHE . '/templates_c/');
-    }}
+    }
+
+}
