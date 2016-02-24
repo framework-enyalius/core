@@ -74,7 +74,7 @@ class BDHelper
     {
         $sql = 'SELECT ' . $fields . ' FROM ' . $table;
 
-        if (isset($condition)) {
+        if (isset($condition) && $condition) {
             $sql .= ' WHERE ' . $condition;
         }
 
