@@ -10,6 +10,7 @@
  */
 abstract class AbstractController {
     
+    use \core\controller\ToolsTrait;
     /**
      *
      * @var AbstractView  
@@ -27,49 +28,7 @@ abstract class AbstractController {
     }
     
     
-    /**
-     * Método que executa a tool gerador de CRUD.
-     * 
-     * Vale lembrar que o submodulo tools não for clonado esse método não tem serventia.[
-     */
-    public function geradorDeCrud() {
-        if (DEBUG) {
-            $this->view->setRenderizado();
-            include(CORE . '../tools/geradorDeCrud.php');
-        } else {
-            $this->paginaNaoEncontrada();
-        }
-    }
     
-       /**
-     * Método que executa a tool gerador de relatório
-     * 
-     * Vale lembrar que o submodulo tools não for clonado esse método não tem serventia.
-     */
-    public function geradorDeRelatorio() {
-        if (DEBUG) {
-            $this->view->setRenderizado();
-            include(CORE . '../tools/GeradorDeRelatorio.php');
-            new GeradorDeRelatorio();
-        } else {
-            $this->paginaNaoEncontrada();
-        }
-    }
-    
-         /**
-     * Método que executa a tool gerador de relatório
-     * 
-     * Vale lembrar que o submodulo tools não for clonado esse método não tem serventia.
-     */
-    public function viewUpdater() {
-        if (DEBUG) {
-            $this->view->setRenderizado();
-            include(CORE . '../tools/ViewUpdater.class.php');
-            new ViewUpdater();
-        } else {
-            $this->paginaNaoEncontrada();
-        }
-    }
     
     /**
      * Método que recebe um array e trata os dados o método é recursivo caso receba um 
