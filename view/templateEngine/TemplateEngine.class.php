@@ -45,6 +45,9 @@ class TemplateEngine extends \Smarty
             }
             $name = str_replace('.php', '', $arquivo);
             $func = 'smarty_function_' . $name;
+            if(function_exists($func)){
+                continue;
+            }
             require $path .  $arquivo;
             $this->registerPlugin('function', $name, $func);
         }

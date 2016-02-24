@@ -46,18 +46,30 @@ function smarty_function_html_form_component($params, $template)
     $type = 'text';
     $options = null;
     
-    
-    foreach ($params as $_key => $_val) {
-        $$_key = $_val;        
-    }
+    extract($params);
 
     if($type == 'text'){
         return _geraInput($label, $name, $value);
     }
+    
+    if($type == 'textarea'){
+        return _geraTextarea($label, $name, $value);
+    }
+
+    
 }
 
-function _geraInput($label, $name, $value ){
+function _geraTextArea($label, $name, $value ){
     return '<div class="form-group">
+        <label class="control-label col-sm-2" for="'  . $name . '">'. $label. '</label>
+        <div class="col-sm-8">
+            <textarea id="' . $name . '" name="' . $name . '" class="form-control">' . $value . '</textarea>
+        </div>
+    </div>';
+}
+
+function _geraInput($label, $name, $value){
+        return '<div class="form-group">
         <label class="control-label col-sm-2" for="'  . $name . '">'. $label. '</label>
         <div class="col-sm-8">
             <input type="text" id="' . $name . '" name="' . $name . '" value="' . $value . '" class="form-control" />

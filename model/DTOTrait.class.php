@@ -24,7 +24,9 @@ trait DTOTrait
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ((strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table')) {
+            if ((   strcasecmp($chave, 'id' . __CLASS__) != 0) 
+                    && ($chave != 'isValid') 
+                    && ($chave != 'table')) {
                 $campos[\StringUtil::underscoreNumber($chave)] = $valor;
             }
         }
@@ -43,7 +45,7 @@ trait DTOTrait
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ((strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table') && $valor !== null ) {
+            if ($this->verificaCampo($chave) && $valor !== null ) {
                 $campos[\StringUtil::toUnderscore($chave)] = $valor;
             }
         }
@@ -69,6 +71,12 @@ trait DTOTrait
         }
         return $erros;
     }
+    
+    public function load($tabela, $id){
+        $daoName = \StringUtil::toCamelCase($tabela,1).'DAO';
+        $dao = new $daoName();
+        return $dao->getById($id);
+    }
 
     /**
      * Método que recebe os valores através de variável e caso necessário
@@ -82,5 +90,14 @@ trait DTOTrait
             return new \Point($valor);
         }
         return $valor;
+    }
+    
+    private function verificaCampo($chave){
+        return ((   strcasecmp($chave, 'id' . __CLASS__) != 0) 
+                    && ($chave != 'isValid')
+                    && ($chave != 'table')
+                    && ($chave[0] != '_'));
+            
+        
     }
 }
