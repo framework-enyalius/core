@@ -2,6 +2,7 @@
 
 /**
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 1.0.0
  */
 class BDHelper
 {
@@ -9,8 +10,7 @@ class BDHelper
     private $database;
     private $debug;
 
-    public function __construct(    $dbName, $databaseType, $dbServer,
-                                    $user, $password)
+    public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
         $this->debug = false;
         $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
@@ -39,11 +39,11 @@ class BDHelper
     {
         return $this->database->rollBack();
     }
-    
-    public function commit(){
+
+    public function commit()
+    {
         return $this->database->commit();
     }
-    
 
     public function queryAsArray($sql)
     {
@@ -56,15 +56,14 @@ class BDHelper
 
         return $data;
     }
-    
+
     public function query($sql)
-    {   
-                if ($this->debug) {
-                DebugUtil::show($sql);
-            }
+    {
+        if ($this->debug) {
+            DebugUtil::show($sql);
+        }
         try {
-            $result = $this->database->query($sql);
-            return $result;
+            return $this->database->query($sql);
         } catch (PDOException $exception) {
             throw new SQLException($exception, $sql);
         }
