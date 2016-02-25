@@ -10,7 +10,7 @@
  */
 abstract class AbstractController {
     
-    //use \core\controller\ToolsTrait;
+    use \core\controller\ToolsTrait;
     /**
      *
      * @var AbstractView  

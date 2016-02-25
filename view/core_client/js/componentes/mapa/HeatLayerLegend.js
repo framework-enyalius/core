@@ -3,29 +3,26 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-function HeatLayerLegend(item) {
-    return '<div>Legenda layer:</div>';
-}
-
-function heatLayerFormater(feature, resolution) {
-
-    var data = feature.getProperties();
-    if (isNull(data.dados) || isNull(data.legenda) || isNull(data.codGeo)) {
-        alert("Para Usar o HeatLayer você deve possuir as seguintes propriedades em seu GEOJSON")
+function HeatLayerLegend(legenda) {
+    var item;
+    var html = '<a href="#" id="btnInfo'+legenda.idCamada+'">[show]</a><div id="info'+legenda.idCamada+'">Legenda layer:';
+    html += '<ul class="legendaInterna">';
+    for(var i in legenda.info){
+        item = legenda.info[i];
+        html +='<li><span class="icone" style="background-color:' + item.cor + '"></span>' + item.nome + '</li>';
     }
-
-    var dataGlobal = eval(data.dados);
-    var legenda = eval(data.legenda);
-
-    var valor = dataGlobal[data.codGeo];
-    var cor = getCor(valor, legenda);
-
-    return [new ol.style.Style({
-            fill: new ol.style.Fill({
-                color: cor
-            })
-        })];
+    html += '</ul></div>';
+    return html;
 }
+
+function HeatLayerActions(legenda) {
+    $("#info" + legenda.idCamada).hide();
+    $("#btnInfo" + legenda.idCamada).click(function(){
+        $("#info" + legenda.idCamada).toggle();
+    });
+}
+
+
 
 
 function getCor(value, legenda) {
