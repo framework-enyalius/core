@@ -11,6 +11,8 @@ class ProgramacaoException extends Exception{
         parent::__construct($mensagem, $codigoErro);
         $this->message = $mensagem;
         $this->code = $codigoErro;
+        if(DEBUG)#easter egg se tiver em debug.
+            echo '<script>alert("toiinn")</script>';
     }
 
 }

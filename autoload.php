@@ -16,6 +16,7 @@ $loader->addClass('AbstractView', CORE . 'view/AbstractView');
 
 //Model
 $loader->addClass('AbstractModel', CORE . 'model/AbstractModel');
+$loader->addClass('Model', CORE . 'model/Model');
 $loader->addClass('AbstractDAO', CORE . 'model/AbstractDAO');
 
 //Util

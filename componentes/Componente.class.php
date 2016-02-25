@@ -9,12 +9,13 @@
  */
 abstract class Componente
 {
-
+    
     /**
      * @var \AbstractView
      */
     protected $view;
     private static $components = array();
+    private static $i = 1;
 
     /**
      * Método que adiciona o componente na tela.
@@ -45,11 +46,20 @@ abstract class Componente
 
     public static function carregaComponente($componente)
     {
-        if (null === self::$components[$componente]) {
-            throw new Exception("Componente requisitado não registrado!", 1);
+        if (!isset(self::$components[$componente])) {
+            self::registraComponente($componente);
+            //throw new Exception("Componente requisitado não registrado!", 1);
         }
         $loader = $GLOBALS['loader'];
         $loader->addClass($componente, self::$components[$componente]);
+    }
+    
+    protected function addTemplate($template){
+        $this->view->addTemplate(CORE . 'view/templates/componentes/' . $template, true);
+    }
+    
+    protected function generateId(){
+        return self::$i++;
     }
 
 }
