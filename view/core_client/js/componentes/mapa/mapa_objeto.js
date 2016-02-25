@@ -197,7 +197,7 @@ function Mapa(mapa) {
         }
         
         if(itemLegenda.info){
-            html += HeatLayerLegend(itemLegenda.info);
+            html += HeatLayerLegend(itemLegenda);
         }
 
         html += '</div></li>';
@@ -220,9 +220,9 @@ function Mapa(mapa) {
 
         if (itemLegenda.cluster) {
             ClusterFactory().geraAcoes(this);//Somente executado depois de inserir o html na página
-
-
-
+        }
+        if(itemLegenda.info){
+            HeatLayerActions(itemLegenda);
         }
     };
 

@@ -25,12 +25,14 @@ class PoligonHeatLayer extends core\componentes\mapa\layers\Layer
         $this->cor = $corInicial;
     }    
     
+  
 
     public function __toString()
     {  
         $codigo = $this->legenda .'                  
         heatLayer = ' . $this->varMapa . '.adicionaCamadaGeoJson("getLimitesUBS", "", '.$this->legenda->getFormatter().');
-        item = new ItemLegenda("' . $this->getLabel() . '",  heatLayer);';
+        item = new ItemLegenda("' . $this->getLabel() . '",  heatLayer);'
+                . 'item.info = ' .$this->legenda->getVariavel().    ';';
   
         $codigo .= $this->varMapa . '.adicionaItemLegenda(item);';
 
