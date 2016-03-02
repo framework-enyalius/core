@@ -21,4 +21,10 @@ function postToIframe(data, url, target){
 $(document).ready(function(){
    $('h2').hide('slow');
    postToIframe(_Frame.data, _Frame.url, _Frame.target); 
+   
+   var altura = $("body").height() - 51;//Menu padrão bootstrap
+    $("#"+_Frame.target).height(altura);
+    console.log(altura);
+    console.log("#"+_Frame.target);
+    
 });

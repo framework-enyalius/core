@@ -23,6 +23,9 @@ class TemplateEngine extends \Smarty
         $this->setConfigDir(CACHE . 'configs/');
         $this->setCacheDir(CACHE . 'cache/');
         $this->caching = $cache;
+        if(!defined('TEMPLATES_CORE')){
+            define('TEMPLATES_CORE', CORE . '/view/templates/');
+        }
     }
 
     public function deploy()

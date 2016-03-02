@@ -9,5 +9,38 @@
  */
 class Menu
 {
-    //put your code here
+
+    private $menuPrincipal = array();
+    private $menuAuxiliar = array();
+    private $logo;
+
+    public function readerJson($file)
+    {
+        $root = json_decode($file);
+        if (isset($root->menuPrincipal)) {
+            $this->menuPrincipal = $root->menuPrincipal;
+        }
+    }
+
+
+
+    public function setLogo(MenuItem $logo)
+    {
+        $this->logo = $logo;
+    }
+
+    public function getLogo()
+    {
+        if ($this->logo) {
+            return $this->logo;
+        } else {
+            return new MenuItem('', '');
+        }
+    }
+
+    public function getMenuPrincipal()
+    {
+        return $this->menuPrincipal;
+    }
+
 }
