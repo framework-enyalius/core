@@ -19,6 +19,7 @@ class CDNManager
        if(defined('OFFLINE')){
            $this->offline = OFFLINE;
        }
+       
     }
 
     public function build($file = null)
@@ -85,7 +86,8 @@ class CDNManager
         if (isset($this->json[$type][$libName]) && !$this->offline) {
             return new cdn\CDNNode($this->json[$type][$libName]);
         } else {
-            return new cdn\CDNNode('http://' . $_SERVER['SERVER_NAME'] .  '/' . $type . '/dist/' . $libName . '/' .  $libName. '.' . $type);
+            $pt = $_SERVER['SERVER_PORT']  == 443? 'https' : 'http';
+            return new cdn\CDNNode( $pt .'://' . $_SERVER['SERVER_NAME'] .  '/' . $type . '/dist/' . $libName . '/' .  $libName. '.' . $type);
         }
     }
 

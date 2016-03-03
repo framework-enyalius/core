@@ -110,7 +110,7 @@ abstract class AbstractView
 
     public function addLibJS($js)
     {
-        $path = DEBUG ? '/js/debug/' : '/js/';
+        $path = DEBUG ? '/js/debug/' : '/js/dist/';
         $this->libJS[$js] = $path . $js;
     }
 
@@ -122,7 +122,7 @@ abstract class AbstractView
 
     public function addJS($js)
     {
-        $path = DEBUG ? '' : 'build/';
+        $path = DEBUG ? '' : 'dist/';
         $this->filesJS[$js] = $path . $js;
     }
 
