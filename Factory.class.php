@@ -23,12 +23,11 @@ class Factory
     private $path = 'control';
     private $protocolo = 'http';
 
-    public function __construct($protocolo = 'http')
+    public function __construct()
     {
         $url = filter_var($_SERVER['REQUEST_URI']);//Manter assim bug apache se usar filter_input
         $this->url = preg_replace('[^aA-zZ/0-9çãõéíóáúêô?&]', '', urldecode($url));
-        //$this->url = str_replace('/index.php/', '/', $this->url);
-
+        $protocolo = $_SERVER['SERVER_PORT']  == 443? 'https' : 'http';
         $this->protocolo = $protocolo;
         require_once(CORE . 'autoload.php');
         $this->baseUrl();
@@ -49,7 +48,7 @@ class Factory
 
     public function geraAcao()
     {
-        $url = $this->removeArgs($this->url);        
+        $url = $this->removeArgs($this->url); 
         if ($this->searchControl($url)) {
             require_once $this->path. '/'. $this->control . '.class.php';
             $c = $this->control;

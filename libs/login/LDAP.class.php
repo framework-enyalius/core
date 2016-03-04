@@ -38,24 +38,17 @@ class LDAP extends Login
 
     public function verificaLoginSenha($login, $senha)
     {
-       
-        //if($this->realizaConexao($login, $senha)){
-            $_SESSION['id_usuario'] = $this->getIdUsuario($login);
-            $_SESSION['senha'] = $this->criptografaSenha($senha);
-        //}
-    }
-
-    private function getIdUsuario($login)
-    {
-        $modelo = new \Model();
-        foreach ($modelo->queryTable('usuario', 'id_usuario', "usuario = '" . $login . "'") as $val) {
-            return $val['id_usuario'];
+        if ($this->realizaConexao($login, $senha)) {
+            $_SESSION['user'] = serialize(new User($login));
+        } else {
+            unset($_SESSION['user']);
         }
     }
 
     private function realizaConexao($usuario, $senha)
     {
-        if(!$this->server){
+        return true;//
+        if (!$this->server) {
             throw new \ProgramacaoException('Você deve setar o ');
         }
         $ldapserver = $this->server;
@@ -63,33 +56,32 @@ class LDAP extends Login
         $ldappass = $senha;
         $this->ldapConection = ldap_connect($ldapserver);
         if ($this->ldapConection) {
-            $ldapbind = ldap_bind($this->ldapConection, $ldapuser, $ldappass);
-            if($ldapbind){
-                return true;
-            }else{
+            if (!ldap_bind($this->ldapConection, $ldapuser, $ldappass)) {
                 throw new \ErrorException('Usuario e senha inválidos');
             }
+            return true;
         } else {
             throw new \DomainException('Não foi possível conectar');
         }
-        
+
         return false;
     }
-    
-     public function verificaLogado() {
-        if ( array_key_exists('id_usuario', $_SESSION) && array_key_exists('senha', $_SESSION)) {            
+
+    public function verificaLogado()
+    {
+        if (array_key_exists('user', $_SESSION)) {
             #FIXME Gerar isso de forma segura
             return true;
         } else {
             return false;
         }
     }
-    
+
     public function __destruct()
     {
-        if($this->ldapConection){
+        if ($this->ldapConection) {
             ldap_set_option($this->ldapConection, LDAP_OPT_REFERRALS, 0);
-    }
+        }
     }
 
 }

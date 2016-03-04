@@ -53,7 +53,7 @@ foreach($menu->getMenuPrincipal() as $key => $item){
     $html .= '<ul class="nav navbar-nav">';
     if(is_object($item) || is_array($item)){
         $html .= '<li class="dropdown">  
-        <a href="#" data-target="#" class="dropdown-toggle" data-toggle="dropdown">' .$key. ' <b class="caret"></b></a>
+        <a href="#" data-target="#" class="dropdown-toggle" data-toggle="dropdown">' . $key. ' <b class="caret"></b></a>
         <ul class="dropdown-menu">';
         foreach($item as $label =>$acao){       
              $html .= printItem(new MenuItem($label, $acao));
@@ -103,24 +103,38 @@ foreach($menu->getMenuPrincipal() as $key => $item){
 <input class = "form-control col-lg-8" placeholder = "Acesso rápido" type = "text">
 </form>';
     }
-
-    
-$html .='<ul class = "nav navbar-nav navbar-right">
-<li><a href = "javascript:void(0)">Ajuda</a></li>
-<li class = "dropdown">
-<a href = "bootstrap-elements.html" data-target = "#" class = "dropdown-toggle" data-toggle = "dropdown">{$usuario} <b class = "caret"></b></a>
-<ul class = "dropdown-menu">
-<li><a href = "javascript:void(0)">Action</a></li>
-<li><a href = "javascript:void(0)">Another action</a></li>
-<li><a href = "javascript:void(0)">Something else here</a></li>
-<li class = "divider"></li>
-<li><a href = "javascript:void(0)">Separated link</a></li>
-</ul>
-</li>
-</ul>
-</div>
-</nav>
-</header>';
+$html .= '<ul class="nav navbar-nav navbar-right">';
+    foreach ($menu->getMenuAuxiliar() as $key => $item) {
+        
+        if (is_object($item) || is_array($item)) {
+            $html .= '<li class="dropdown">  
+        <a href="#" data-target="#" class="dropdown-toggle" data-toggle="dropdown">' . $key . ' <b class="caret"></b></a>
+        <ul class="dropdown-menu">';
+            foreach ($item as $label => $acao) {
+                $html .= printItem(new MenuItem($label, $acao));
+            }
+            $html .= '</ul> </li>';
+        } else {
+            $html .=printItem(new MenuItem($key, $item));
+        }
+        
+    }
+     $html .='</ul>';
+//$html .='<ul class = "nav navbar-nav navbar-right">
+//<li><a href = "/ajuda">Ajuda</a></li>
+//<li class = "dropdown">
+//<a href="" data-target="#" class="dropdown-toggle" 
+//                            data-toggle="dropdown">{$usuario} <b class = "caret"></b></a>
+//<ul class = "dropdown-menu">
+//<li><a href = "javascript:void(0)">Action</a></li>
+//<li><a href = "javascript:void(0)">Another action</a></li>
+//<li><a href = "javascript:void(0)">Something else here</a></li>
+//<li class = "divider"></li>
+//<li><a href="/login/logout">Sair do sistema</a></li>
+//</ul>
+//</li>
+//</ul>
+    $html .='</div></nav></header>';
     
     return $html;
 }

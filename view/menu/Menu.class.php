@@ -20,6 +20,9 @@ class Menu
         if (isset($root->menuPrincipal)) {
             $this->menuPrincipal = $root->menuPrincipal;
         }
+        if (isset($root->menuAuxiliar)) {
+            $this->menuAuxiliar = $root->menuAuxiliar;
+        }
     }
 
 
@@ -42,5 +45,12 @@ class Menu
     {
         return $this->menuPrincipal;
     }
+    
+    public function getMenuAuxiliar()
+    {
+        return $this->menuAuxiliar;
+    }
+
+
 
 }

@@ -15,14 +15,23 @@ namespace core\libs\login;
  */
 class User
 {
-    private $id;
-    private $user;
-    private $pass;
+    private $id = null;
+    private $login = null;
+    private $pass = null;
     private $access = 1000;
+    private $extras = array();
     
     public function __construct($login)
     {
         $this->login = $login;
+    }
+    
+    public function addExtra($key, $value){
+        $this->extras[$key] = $value;
+    }
+    
+    public function getExtra($key){
+        return $this->extras[$key];
     }
     
     public function getId()
@@ -30,9 +39,9 @@ class User
         return $this->id;
     }
 
-    public function getUser()
+    public function getLogin()
     {
-        return $this->user;
+        return $this->login;
     }
 
     public function getPass()
@@ -51,9 +60,9 @@ class User
         return $this;
     }
 
-    public function setUser($user)
+    public function setLogin($login)
     {
-        $this->user = $user;
+        $this->login = $login;
         return $this;
     }
 
