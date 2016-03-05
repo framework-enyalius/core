@@ -10,19 +10,24 @@
 class MenuItem
 {
     private $label;
-    private $caminho;
-    private $tipo = 'html';
-    private $funcao;
+    private $action;
+    private $type = 'html';
+    private $function;
     
+    public function __construct($label, $action)
+    {
+        $this->setLabel($label);
+        $this->setAction($action);
+    }
     
     public function getLabel()
     {
         return $this->label;
     }
 
-    public function getCaminho()
+    public function getAction()
     {
-        return $this->caminho;
+        return $this->action;
     }
 
     public function setLabel($label)
@@ -31,9 +36,9 @@ class MenuItem
         return $this;
     }
 
-    public function setCaminho($caminho)
+    public function setAction($action)
     {
-        $this->caminho = $caminho;
+        $this->action = $action;
         return $this;
     }
 

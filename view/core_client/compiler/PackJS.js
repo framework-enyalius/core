@@ -1,8 +1,9 @@
 //Sources para o concat e o uglify
 exports.PackJS = function(local){
+    
     this.rootJS = '../../../www/js/';
     this.destino = local;
-    this.origens = new Array();
+    this.origens = null === arguments[1] ? new Array() : arguments[1];
     this.mainFile = 'main';
     
     this.addOrigem = function(){

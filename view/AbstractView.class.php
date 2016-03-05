@@ -110,7 +110,7 @@ abstract class AbstractView
 
     public function addLibJS($js)
     {
-        $path = DEBUG ? '/js/debug/' : '/js/';
+        $path = DEBUG ? '/js/debug/' : '/js/dist/';
         $this->libJS[$js] = $path . $js;
     }
 
@@ -122,7 +122,7 @@ abstract class AbstractView
 
     public function addJS($js)
     {
-        $path = DEBUG ? '' : 'build/';
+        $path = DEBUG ? '' : 'dist/';
         $this->filesJS[$js] = $path . $js;
     }
 
@@ -193,6 +193,21 @@ abstract class AbstractView
             $erro->logarExcecao($e);
         }
         return;
+    }
+    
+        /**
+     * Método que retorna uma string com o resultado dos templates processados.
+     * 
+     * @return String página com as variáveis processadas
+     */
+    public function resultAsString(){
+        $strResult = '';
+        if (sizeof($this->templates) > 0) {
+            foreach ($this->templates as $template) {
+                $strResult .= $this->renderEngine->fetch($template);
+            }
+        }
+        return $strResult;
     }
 
     public function startForm($action)
@@ -308,5 +323,7 @@ abstract class AbstractView
         $this->CDN()->add('jquery');
         $this->addLibJS('enyalius/main');
     }
+    
+    
 
 }

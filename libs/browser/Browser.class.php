@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Classe que permite navegar em outros sistemas.
  * 

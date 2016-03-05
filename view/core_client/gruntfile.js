@@ -1,4 +1,6 @@
 GLOBAL.PackJS = require('./compiler/PackJS.js').PackJS;
+GLOBAL.ListConcat = require('./compiler/ListConcat.js').ListConcat;
+
 
 function libJS(lib){
 
@@ -13,11 +15,16 @@ function libJS(lib){
     return ret;
 }
 
-var mapa = new PackJS('componentes/mapa');
-    mapa.origens = [ 'js/componentes/mapa/*'];
-var enyalius = new PackJS('enyalius');
-    enyalius.origens = [ 'js/enyalius/*'];
+var concatLibs = new ListConcat();
+
+var mapa = new PackJS('componentes/mapa', [ 'js/componentes/mapa/*']);
+concatLibs.add(mapa);
     
+var enyalius = new PackJS('enyalius', [ 'js/enyalius/*']);
+
+var framePost = new PackJS('componentes/framePost', [ 'js/componentes/frame_post/*']);
+concatLibs.add(framePost);
+
 var tabelaManterDados =   new PackJS('componentes/tabela');
    tabelaManterDados.origens = ['js/componentes/tabela/tabela_manter_dados.js'];
    tabelaManterDados.mainFile  = 'tabela_manter_dados';
@@ -28,7 +35,8 @@ var tabelaRelatorio =   new PackJS('componentes/tabela');
    
 var jqgrid = new PackJS('jqgrid');
     jqgrid.origens = ['js/jqgrid/jqgrid.js', 'js/jqgrid/i18n/grid.locale-pt-br.js' ];
-    
+ 
+
 //Inicio do módulo do grunt
 module.exports = function(grunt) {
     grunt.initConfig({
@@ -39,7 +47,8 @@ module.exports = function(grunt) {
             
             target : {
                 files: [mapa.getCompile(), enyalius.getCompile(), 
-                        tabelaManterDados.getCompile(), tabelaRelatorio.getCompile()]
+                        tabelaManterDados.getCompile(), tabelaRelatorio.getCompile(),
+                        framePost.getCompile()]
             },
     
             install : {
@@ -53,12 +62,18 @@ module.exports = function(grunt) {
             }
         }, // uglify
 
+//        concat: {
+//            enyaliusbase: enyalius.getDebug(),
+//            mapa_lib: mapa.getDebug(),
+//            tabela_manter_dados: tabelaManterDados.getDebug(),
+//            tabela_relatorio: tabelaRelatorio.getDebug()
+//        }, //concat
+
         concat: {
-            enyaliusbase: enyalius.getDebug(),
-            mapa_lib: mapa.getDebug(),
-            tabela_manter_dados: tabelaManterDados.getDebug(),
-            tabela_relatorio: tabelaRelatorio.getDebug()
-        }, //concat
+            basic_and_extras: {
+              files: concatLibs.getList()
+            }
+          },
         
         copy: {
             main: {
@@ -94,7 +109,7 @@ module.exports = function(grunt) {
             }
         } // watch
     });
-
+    console.log(concatLibs.getList());
     // Plugins do Grunt
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-contrib-concat');

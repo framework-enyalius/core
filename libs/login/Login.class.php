@@ -3,9 +3,9 @@ namespace core\libs\login;
 #TODO implementar classe.
 abstract class Login{
 
-    private $login;
-    private $senha;
-    private $chave;
+    protected $login;
+    protected $senha;
+    protected $chave;
     
     private $nivel;
     private $usuario;
@@ -43,7 +43,7 @@ abstract class Login{
         }
     }
 
-    private function criptografaSenha($senha) {
+    protected function criptografaSenha($senha) {
         return sha1(md5($this->chave . sha1($senha) . $this->chave));
     }
 

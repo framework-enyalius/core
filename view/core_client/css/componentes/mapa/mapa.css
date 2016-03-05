@@ -134,6 +134,23 @@ max-width: none;
     background-size:22px;
 }
 
+.iconeMin{
+    width: 12px;
+    height: 12px;
+    display: block;
+    float: left;
+}
+
+.legendaInterna{
+    display: block;
+    padding-left: 0px;
+}
+
+div ul.legendaInterna li{
+    margin: 0px;
+    clear: both;
+}
+
 #legendaMapa label{
     height: 22px;
     width: auto;

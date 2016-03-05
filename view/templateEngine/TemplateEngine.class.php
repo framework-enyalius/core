@@ -23,6 +23,9 @@ class TemplateEngine extends \Smarty
         $this->setConfigDir(CACHE . 'configs/');
         $this->setCacheDir(CACHE . 'cache/');
         $this->caching = $cache;
+        if(!defined('TEMPLATES_CORE')){
+            define('TEMPLATES_CORE', CORE . '/view/templates/');
+        }
     }
 
     public function deploy()
@@ -45,6 +48,9 @@ class TemplateEngine extends \Smarty
             }
             $name = str_replace('.php', '', $arquivo);
             $func = 'smarty_function_' . $name;
+            if(function_exists($func)){
+                continue;
+            }
             require $path .  $arquivo;
             $this->registerPlugin('function', $name, $func);
         }

@@ -1,11 +1,5 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 /**
  * Description of PDF
  *
@@ -13,13 +7,14 @@
  * @version 1.0
  * @package 
  */
-class PDF
+class PDF extends mPDF
 {
 
     public function __construct()
     {
-        define('_MPDF_TTFONTPATH', CACHE . '/ttfonts/');
-        define('_MPDF_TTFONTDATAPATH', CACHE . '/templates_c/');
+        parent::__construct();
+        //define('_MPDF_TTFONTPATH', CACHE . '/ttfonts/');
+        //define('_MPDF_TTFONTDATAPATH', CACHE . '/templates_c/');
     }
 
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace core\components;
+namespace core\componentes;
 
 /**
  * A classe AutoCoplete permite que seja adicionado o componente de autocompletar em

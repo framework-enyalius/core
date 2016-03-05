@@ -10,6 +10,12 @@
 abstract class AbstractDAO extends AbstractModel
 {
 
+    public function __construct()
+    {
+        parent::__construct();
+        
+    }
+    
     public function save(DTOInterface $object)
     {
         $id = $object->getID();
@@ -35,6 +41,7 @@ abstract class AbstractDAO extends AbstractModel
         return $this->getByID($object->getID());
     }
     
+ 
     /**
      * 
      * @param Misc $id
@@ -47,6 +54,10 @@ abstract class AbstractDAO extends AbstractModel
      */
     public abstract function getLista($condicao);
     
+    public function getMapa($coluna, DTOInterface $object){
+        return $this->getMapaSimplesDados($this->queryTable($object->getTable()), $object->getID(), $coluna);
+    }
+    
    /**
      * @return Array  Objetos 
      */
@@ -57,15 +68,23 @@ abstract class AbstractDAO extends AbstractModel
 
     public function update(DTOInterface $object)
     {
-        $this->DB()->debugOn();
         return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
     }
 
+    /**
+     * Remove o objeto do banco de dados
+     * 
+     * @param DTOInterface $object
+     * @return boolean
+     */
     public function delete(DTOInterface $object)
     {
         return $this->db->delete($object->getTable(), $object->getCondition());
     }
 
+    /**
+     * 
+     */
     private function isValid()
     {
         
