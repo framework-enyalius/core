@@ -1,28 +1,5 @@
 
 /**
- * 
- * @returns {Caminho}
- */ 
-function Caminho() {
-    //Atualiza a variavel caminho das imagens
-    this.imagens = "imagens/";
-    // Caminho do local onde estão os arquivos kml
-    this.KML = '/dados_geograficos/';
-    //caminho servidor
-    this.base = '';
-    //executor
-    this.executor = false;
-
-    this.getExecutor = function() {
-        return this.base + this.executor;
-    };
-
-    this.getImagem = function() {
-        return this.base + this.imagens;
-    };
-}
-
-/**
  * Metodo que identifica o tamanho da janela e modifica o mapa para que se ajusta
  * na altura da janela
  * 
@@ -96,7 +73,9 @@ function Mapa(mapa) {
 
     this.setMapa = function(mapa) {
         this.map = mapa;
-    }
+    };
+    
+    
 
     this.baseUrl = '';
 
@@ -150,6 +129,10 @@ function Mapa(mapa) {
 
         //olMapDiv.parentNode.removeChild(olMapDiv);
         gmap.controls[google.maps.ControlPosition.TOP_LEFT].push(olMapDiv);
+    };
+    
+    this.getDivMapa = function(){
+        return '#' +this.idMapa + '_ol';
     };
     
     /**

@@ -18,90 +18,106 @@
 function PopUp(id) {
     this.id = id;
     this.elemento = null;
-    
-    /**
-     * Elements that make up the popup.
-     */
-    this.container = document.getElementById(id);
-    this.content = document.getElementById( id +'-content');
-    this.closer = document.getElementById( id + '-closer');
-    
-    
-    this.disparador = function (elemento) {
-        this.elemento = elemento;
+    this.mapa = null;
+    that = this;
 
+    this.make = function () {
+        if (isNull(this.mapa)) {
+            console.log('[anta] - definir o mapa antes');
+        }
+        $(this.mapa.getDivMapa()).append(generatePopUpHtml(this.id));
+        /**
+         * Elements that make up the popup.
+         */
+        this.container = document.getElementById(this.id);
+        this.content = document.getElementById(this.id + '-content');
+        this.closer = document.getElementById(this.id + '-closer');
+
+        /**
+         * Create an overlay to anchor the popup to the map.
+         */
+        this.overlay = new ol.Overlay({
+            element: this.container
+        });
+
+
+
+        /**
+         * Add a click handler to hide the popup.
+         * @return {boolean} Don't follow the href.
+         */
+        this.closer.onclick = function () {
+            that.overlay.setPosition(undefined);
+             that.closer.blur();
+            return false;
+        };
+
+        this.mapa.map.addOverlay(this.overlay)
+
+    };
+
+
+
+    this.setConteudo = function (conteudo) {
+        $("#" + id + "-content").html(conteudo);
+    };
+
+
+    this.addEvento = function (elemento) {
+        
+        map = this.mapa.map;
         /**
          * Add a click handler to the map to render the popup.
          */
-        elemento.on('click', function (evt) {
+        this.mapa.map.on('click', function (evt) {
             var coordinate = evt.coordinate;
-            var hdms = ol.coordinate.toStringHDMS(ol.proj.transform(
-                    coordinate, 'EPSG:3857', 'EPSG:4326'));
-
-            content.innerHTML = '<p>You clicked here:</p><code>' + hdms +
-                    '</code>';
-            overlay.setPosition(coordinate);
+            that.displayFeatureInfo(evt.pixel, coordinate, elemento);
+            that.overlay.setPosition(coordinate);
         });
 
     };
-    
+
     /**
      * 
      * @returns {String}
      */
-    function generatePopUpHtml() {
-        var html = 
-                '    <div id="' + this.id + '" class="ol-popup">' +
-                '        <a href="#" id="' + this.id + '-closer" class="ol-popup-closer"></a>' +
-                '        <div id="' + this.id + '-content"></div>' +
+    function generatePopUpHtml(id) {
+        var html =
+                '    <div id="' + id + '" class="ol-popup">' +
+                '        <a href="#" id="' + id + '-closer" class="ol-popup-closer"></a>' +
+                '        <div id="' + id + '-content"></div>' +
                 '    </div>';
         return html;
     }
 
 
 
-    /**
-     * Add a click handler to hide the popup.
-     * @return {boolean} Don't follow the href.
-     */
-    closer.onclick = function () {
-        overlay.setPosition(undefined);
-        closer.blur();
-        return false;
+
+    this.setMap = function (map) {
+        this.mapa = map;
     };
 
 
-    /**
-     * Create an overlay to anchor the popup to the map.
-     */
-    var overlay = new ol.Overlay({
-        element: container
-    });
+    this.displayFeatureInfo = function (pixel, coordinate, getInformation) {
+        var features = [];
+        map.forEachFeatureAtPixel(pixel, function (feature, layer) {
+            features.push(feature);
+        });
+        if (features.length > 0) {//Verificar se é para mostrar ou não ????
+            var info = [];
+            for (var i = 0; i < features.length; ++i) {
+                
+                info.push(getInformation(features[i]));
+            }
+            that.setConteudo( info.join(' <hr> ') || '(unknown)');
+        } else {
+            that.setConteudo( 'no Info');
+        }
+    };
 
 
-    /**
-     * Create the map.
-     */
-    var map = new ol.Map({
-        layers: [
-            new ol.layer.Tile({
-                source: new ol.source.TileJSON({
-                    url: 'http://api.tiles.mapbox.com/v3/' +
-                            'mapbox.natural-earth-hypso-bathy.jsonp',
-                    crossOrigin: 'anonymous'
-                })
-            })
-        ],
-        renderer: exampleNS.getRendererFromQueryString(),
-        overlays: [overlay],
-        target: 'map',
-        view: new ol.View({
-            center: [0, 0],
-            zoom: 2
-        })
-    });
 
 
- 
+
 
 }
