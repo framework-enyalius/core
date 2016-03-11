@@ -29,9 +29,11 @@ class LegendaHeat extends Legenda
     private $itens;
     private $gid;
     private $vetorDados;
-    
+    private $paleta;
+ 
     public function __construct($vetorDados, $gid = 'codGeo')
     {
+        $this->paleta = new Paleta();
         $this->vetorDados = $vetorDados;
         $this->id = self::$i++;
         $this->gid = $gid;
@@ -60,10 +62,34 @@ class LegendaHeat extends Legenda
         . '}' .PHP_EOL;
     }
     
+    public function geraQuartil($min, $max){
+        $steps = ($max -$min)/4;
+        $atual = $min;
+        $j = 0;
+        for($i = 0; $i < 4; $i ++){
+            $atual = $min+$steps;
+            $this->addItem(new ItemLegendaHeat($min, $atual, '#'.$this->paleta->getCor($j) ));
+            $min = $atual;
+            $j += 2;
+        }
+        
+       
+    }
+    
+    public function setCor($cor){
+        $this->paleta = new Paleta($cor);
+        
+    }
+    
+
+    
     public function __toString()
     {
         return 'var legenda'.$this->id . ' = ' . json_encode($this->itens)
                 . ';' . PHP_EOL;
     }
+    
+    
+ 
 
 }
