@@ -109,7 +109,7 @@ function PopUp(id) {
                 
                 info.push(getInformation(features[i]));
             }
-            that.setConteudo( info);
+            that.setConteudo( info.join('<hr> ') || '(unknown)');
         } else {
             that.setConteudo( 'no Info');
         }

@@ -30,6 +30,8 @@ function deletarDado() {
 
 $(document).ready(function()
 {
+    var alturaAjuste = isNull(tabelaManterDados.alturaAjuste)?0: tabelaManterDados.alturaAjuste;
+    alert(alturaPagina() - alturaAjuste)
     largura = parseInt($('#conteudo').css('width'));
     tabelaPaginacao = "#tabelaPaginacaoManterDados";
     objeto = {
@@ -48,14 +50,17 @@ $(document).ready(function()
         rowList: [40, 80, 120],
         editUrl: tabelaManterDados.dados,
         width: largura,
-        height: 250
+        height: alturaPagina() - alturaAjuste,
+        ondblClickRow: function(rowId) {
+            editarDado();
+        }
     };
     $("#tabelaDadosManterDados").jqGrid(objeto);
     $("#tabelaDadosManterDados").jqGrid('gridResize', {
         minWidth: 500,
         maxWidth: largura,
         minHeight: 80,
-        maxHeight: 800
+        maxHeight: 1200
     });
 
 
