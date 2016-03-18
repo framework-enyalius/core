@@ -17,7 +17,12 @@
 
 
 function alturaPagina(tab){
-    var cabecalho = $("#cabecalho").length ? parseInt($('#cabecalho').css('height')): 0;
-    alert( parseInt($(document).innerHeight()) - cabecalho -125  )
-    return  parseInt($(document).innerHeight()) - cabecalho -125   ;
+    var cabecalho = $("#cabecalho").length ? parseInt($('#cabecalho').height()): 0;
+    var altura = parseInt($(document).innerHeight()) - cabecalho - 34
+//    $('body').append('<div id="oi">Content</div>');
+//    $('#oi').css('border', '1px solid red');
+//    $('#oi').height(altura);
+//    $('#oi').css('position', 'absolute');
+//    $('#oi').css('top', cabecalho);
+    return  altura  ;
 }

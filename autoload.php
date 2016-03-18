@@ -31,6 +31,8 @@ $loader->addClass('ArquivoUpload', CORE . 'libs/arquivo/ArquivoUpload');
 $loader->addClass('Redimensionador', CORE . 'libs/imagem/Redimensionador');
 $loader->addClass('Browser', CORE . 'libs/browser/Browser');
 $loader->addClass('PDF', CORE . 'libs/pdf/PDF');
+$loader->addClass('Aes', CORE . 'libs/crypto/Aes');
+
 
 //View
 $loader->addClass('Menu', CORE .'view/menu/Menu');

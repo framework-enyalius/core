@@ -37,7 +37,7 @@ $search = true;
 extract($params);
 $html = '<header id="cabecalho">
     <nav class=" navbar navbar-default
-                .navbar-collapse
+                navbar-collapse navbar-fixed-top
                 ">
       <div class="navbar-header">
 <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-responsive-collapse">

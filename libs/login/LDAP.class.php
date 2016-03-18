@@ -39,7 +39,9 @@ class LDAP extends Login
     public function verificaLoginSenha($login, $senha)
     {
         if ($this->realizaConexao($login, $senha)) {
-            $_SESSION['user'] = serialize(new User($login));
+            $user = new User($login);
+            $user->setPass($senha);
+            $_SESSION['user'] = serialize($user);
         } else {
             unset($_SESSION['user']);
         }

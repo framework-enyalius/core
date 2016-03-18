@@ -17,28 +17,27 @@ namespace core\view;
 class MensagemSistema
 {
 
-    private $mensagem = '';
-    private $erro = false;
+    private $ativa = false;
     private $lista = array();
-    private $tipoMensagem;
+    private $tipoMensagem = 'alert-info';
+    private $mensagem = '';
 
     public function __construct()
     {
-        $this->tipoMensagem = false;
-        $this->erro = false;
-        $this->lista = array();
+       
     }
 
     public function addErro($erro)
     {
-        $this->erro = true;
+        $this->ativa = true;
         $this->lista[] = $erro;
     }
 
     public function addListaErro($lista)
     {
+        $this->addErro('Multiplos erros');
         if (count($lista) > 0) {
-            $this->erro = true;
+            $this->ativa = true;
             if (count($this->lista) > 0) {
                 $this->lista = array_merge($this->lista, $lista);
             } else {
@@ -55,9 +54,6 @@ class MensagemSistema
 
     public function getMensagem()
     {
-        if (empty($mensagem)) {
-            return 'Erro desconhecido';
-        }
         return $this->mensagem;
     }
 
@@ -71,9 +67,9 @@ class MensagemSistema
         return $this->listaAlertas;
     }
 
-    public function isErro()
+    public function isAtiva()
     {
-        return $this->erro;
+        return $this->ativa;
     }
     
     public function getContent(){
@@ -105,9 +101,6 @@ class MensagemSistema
 
     public function getTipoMensagem()
     {
-        if ($this->tipoMensagem == false) {
-            return 'mensagemSistemaIndefinido';
-        }
         return $this->tipoMensagem;
     }
 
@@ -117,7 +110,7 @@ class MensagemSistema
      */
     public function isValida()
     {
-        if ($this->mensagem != false || $this->erro == true) {
+        if ($this->mensagem != false || $this->ativa == true) {
             return true;
         } else {
             return false;

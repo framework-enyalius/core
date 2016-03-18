@@ -29,7 +29,7 @@ class Browser
         }
 
         $headers = array("Content-Type:multipart/form-data",
-            "Location:https://sia.ifrs.edu.br/aplicacoes/frame/index.php"); // cURL headers for file uploading
+                        ); // cURL headers for file uploading
 
         $agent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:43.0) Gecko/20100101 Firefox/43.0';
 
@@ -63,7 +63,7 @@ class Browser
         }
         $headerSize = curl_getinfo($this->ch, CURLINFO_HEADER_SIZE);
         $this->header = substr($result, 0, $headerSize);
-        echo $headerSize, '  = ', strlen($result);
+        //echo $result;
         $this->result = substr($result, $headerSize, strlen($result) - $headerSize - 1);
     }
 
@@ -83,12 +83,7 @@ class Browser
 
     public function getBodyCode()
     {
-        
-    }
-
-    public function getBodyResult()
-    {
-        
+        return htmlspecialchars($this->result, ENT_QUOTES | ENT_SUBSTITUTE, 'utf-8');
     }
 
     public function getHeader()
