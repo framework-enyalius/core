@@ -16,6 +16,7 @@ abstract class Layer
     protected $label;
     protected $icone;
     protected $varMapa = 'mapa1';
+    protected $visivel = false;
     /**
      *
      * @var Legenda 
@@ -70,6 +71,11 @@ abstract class Layer
         $icone = trim($icone);
         $this->icone = $icone;
         return true;
+    }
+    
+    public function geraVisibilidade(){
+        $visibilidade = $this->visivel ? 'true;' : 'false;';
+        return 'item.checked = ' . $visibilidade;
     }
 
 }

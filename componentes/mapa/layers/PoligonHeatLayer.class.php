@@ -32,9 +32,11 @@ class PoligonHeatLayer extends core\componentes\mapa\layers\Layer
         $codigo = $this->legenda .'                  
         heatLayer = ' . $this->varMapa . '.adicionaCamadaGeoJson("getLimitesUBS", "", '.$this->legenda->getFormatter().');
         item = new ItemLegenda("' . $this->getLabel() . '",  heatLayer);'
-                . 'item.info = ' .$this->legenda->getVariavel().    ';';
+                . $this->geraVisibilidade() 
+                . 'item.info = ' .$this->legenda->getVariavel().    ';' . PHP_EOL;
+                
   
-        $codigo .= $this->varMapa . '.adicionaItemLegenda(item);';
+        $codigo .= $this->varMapa . '.adicionaItemLegenda(item);' . PHP_EOL;
 
         self::$i++;
         return $codigo;

@@ -16,10 +16,9 @@ class CDNManager
 
     public function __construct()
     {
-       if(defined('OFFLINE')){
-           $this->offline = OFFLINE;
-       }
-       
+        if (defined('OFFLINE')) {
+            $this->offline = OFFLINE;
+        }
     }
 
     public function build($file = null)
@@ -39,13 +38,21 @@ class CDNManager
     {
         return $this->js;
     }
+    
+    public function addExtra($extra, $type = 'js'){
+        if($type == 'js'){
+            $this->js[] = new cdn\CDNNode($extra);
+        }else{
+            $this->css[] = new cdn\CDNNode($extra);
+        }
+    }
 
     public function add($lib)
     {
-      if ($this->isAdd($lib)) {
-        return ;
-        #TODO verificar o quanto prejudica a performance e se é necessário logar iiso
-      }
+        if ($this->isAdd($lib)) {
+            return;
+            #TODO verificar o quanto prejudica a performance e se é necessário logar iiso
+        }
         $this->singleton[strtolower($lib)] = 1;
         $cdnFind = 0;
         if (isset($this->json['js'][$lib])) {
@@ -59,15 +66,16 @@ class CDNManager
         return $cdnFind;
     }
 
-    public function isAdd($lib){
-      if(isset($this->singleton[strtolower($lib)])){
-        return true;
-      }
+    public function isAdd($lib)
+    {
+        if (isset($this->singleton[strtolower($lib)])) {
+            return true;
+        }
     }
 
     private function defineCaminho()
     {
-        return CORE .'view/core_client/cdn.json';
+        return CORE . 'view/core_client/cdn.json';
     }
 
     /**
@@ -86,15 +94,15 @@ class CDNManager
         if (isset($this->json[$type][$libName]) && !$this->offline) {
             return new cdn\CDNNode($this->json[$type][$libName]);
         } else {
-            $pt = $_SERVER['SERVER_PORT']  == 443? 'https' : 'http';
-            return new cdn\CDNNode( $pt .'://' . $_SERVER['SERVER_NAME'] .  '/' . $type . '/dist/' . $libName . '/' .  $libName. '.' . $type);
+            $pt = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
+            return new cdn\CDNNode($pt . '://' . $_SERVER['SERVER_NAME'] . '/' . $type . '/dist/' . $libName . '/' . $libName . '.' . $type);
         }
     }
 
     private function cdnDebug($libName, $type = 'js')
     {
-        $debug = $type == 'js'  ? '/debug': '/';
-        return new cdn\CDNNode('http://' . $_SERVER['SERVER_NAME'] .'/'. $type . $debug . '/' .  $libName . '/' .  $libName. '.' . $type);
+        $debug = $type == 'js' ? '/debug' : '/';
+        return new cdn\CDNNode('http://' . $_SERVER['SERVER_NAME'] . '/' . $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
     }
 
 }

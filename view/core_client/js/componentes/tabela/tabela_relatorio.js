@@ -128,14 +128,15 @@ function deletar(a) {
     }
 }
 
+
 function capturaAltura(tab){
-    var altura = parseInt($('body').css('height')) - parseInt($('#cabecalho').css('height')) -125   ;
-    if(tabela.length == 1){       
-        return altura;
+   if(tabela.length == 1){       
+        return alturaPagina();
     }else{
         tabela[tab].altura;
     }
 }
+  
 
 function calculaLarguras(tab) {
     var colModel = tabela[tab].colunas;
@@ -155,9 +156,7 @@ function calculaLarguras(tab) {
     var larguraFinal = parseInt(larguraDisponivel / cols.length)-10;
     for (var a in cols) {
         cols[a].width = larguraFinal;
-
     }
-
 }
 
 $(document).ready(function()

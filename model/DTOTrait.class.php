@@ -24,7 +24,7 @@ trait DTOTrait
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ((   strcasecmp($chave, 'id' . __CLASS__) != 0) 
+            if ((  $this->verificaCampo($chave)) 
                     && ($chave != 'isValid') 
                     && ($chave != 'table')) {
                 $campos[\StringUtil::underscoreNumber($chave)] = $valor;

@@ -9,6 +9,7 @@ class BDHelper
 
     private $database;
     private $debug;
+    private $lastQuery = '';
 
     public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
@@ -57,8 +58,15 @@ class BDHelper
         return $data;
     }
 
+    /**
+     * 
+     * @param type $sql
+     * @return PDOStatement
+     * @throws SQLException
+     */
     public function query($sql)
     {
+        $this->lastQuery = $sql;
         if ($this->debug) {
             DebugUtil::show($sql);
         }
@@ -74,6 +82,9 @@ class BDHelper
         $sql = 'SELECT ' . $fields . ' FROM ' . $table;
 
         if (isset($condition) && $condition) {
+            if(is_array($condition)){
+                //ver de montar o prepared
+            }
             $sql .= ' WHERE ' . $condition;
         }
 
@@ -84,6 +95,7 @@ class BDHelper
         if (isset($limit)) {
             $sql .= ' LIMIT ' . $limit;
         }
+        
 
         return $this->query($sql);
     }
@@ -155,6 +167,7 @@ class BDHelper
         if ($isArray) {
             return $this->execute($sql, $data);
         }
+        $this->lastQuery = $sql;
         return $this->exec($sql);
     }
 
@@ -182,6 +195,7 @@ class BDHelper
                 DebugUtil::show($sql);
             }
             $stmt = $this->database->prepare($sql);
+            $this->lastQuery = $sql;
             return $stmt->execute(array_values($data));
         } catch (PDOException $exception) {
             throw new SQLException($exception, $sql, array_values($data));
