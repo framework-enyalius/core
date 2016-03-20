@@ -14,5 +14,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+ 
 
-
+function calculaLarguras(tab) {
+    var _tabela;
+    if(typeof tabela == 'undefined' ){
+        _tabela = tab;
+    }else{
+        _tabela = tabela[tab];
+    }
+    var colModel = _tabela.colunas;
+    var larguraDisponivel = getLargura();
+    var cols = new Array();
+    var i = 0;
+    for (var a in colModel) {
+        if (colModel[a].width == 40) { //padrão para números
+            larguraDisponivel -= 40;
+        } else {
+            cols[i++] = colModel[a];
+        }
+    }
+    if(cols.length == 0){
+        return true;
+    }
+    var larguraFinal = parseInt(larguraDisponivel / cols.length)-10;
+    for (var a in cols) {
+        cols[a].width = larguraFinal;
+    }
+}

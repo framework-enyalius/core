@@ -26,3 +26,7 @@ function alturaPagina(tab){
 //    $('#oi').css('top', cabecalho);
     return  altura  ;
 }
+
+function getLargura(){
+    return parseInt($('body').css('width'))-5;
+}
