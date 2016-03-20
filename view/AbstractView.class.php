@@ -165,7 +165,6 @@ abstract class AbstractView
     public function renderAjax()
     {
         self::$render = true;
-        array_pad($this->templates);
         $this->mostrarTemplatesNaTela();
     }
 
@@ -210,7 +209,7 @@ abstract class AbstractView
         return $strResult;
     }
 
-    public function startForm($action)
+    public function startForm($action, $id='formPrincipal')
     {
         $this->addTemplate(CORE . 'view/templates/generic/start_form');
         $this->addLibCSS('componentes/forms');

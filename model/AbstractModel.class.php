@@ -62,18 +62,31 @@ abstract class AbstractModel
      * @param type $condition
      * @param type $order
      * @param type $limit
-     * @return PDORow
+     * @return PDOStatement
      */
     public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null)
     {
         return $this->db->queryTable($table, $fields, $condition, $order, $limit);
     }
 
-    public function resultAssoc($result)
+    /**
+     * Método retrocompativel com resultadoAssoc depreciado usar
+     * 
+     * foreach($consulta as $linha)
+     * 
+     * @deprecated since version 1.0
+     * @param type $result
+     * @return type
+     */
+    public function resultAssoc(PDOStatement $result)
     {
         return $result->fetch();
     }
     
+    
+    public function rowCount(PDOStatement $consulta){
+        return count($consulta->fetchAll());
+    }
      
     /**
      * Método que cria um mapa de dados simples para se utilizar em campos de

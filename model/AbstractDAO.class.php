@@ -41,14 +41,28 @@ abstract class AbstractDAO extends AbstractModel
         return $this->getByID($object->getID());
     }
     
- 
+    /**
+     * 
+     * @param type $condicao
+     * @return DTOInterface
+     */
+    public function getOneByCondition($condicao){
+        $lista = $this->getLista($condicao);
+        if($lista){
+            #TODO issue #17 - Verificar a performance de logar se caso retornou mais de um resultado.
+            return $lista[0];
+        }
+        return false;
+    }
+
+
     /**
      * 
      * @param Misc $id
      */
     public abstract function getByID($id);
     
-        /**
+    /**
      * 
      * @param Misc $condicao
      */

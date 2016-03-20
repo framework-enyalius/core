@@ -13,6 +13,7 @@ class LDAP extends Login
 
     private $server = null;
     private $ldapConection = null;
+    private $prefixo = 'CAMPUSCANOAS\\' ;
 
     /**
      * Método que retorna o valor da variável server
@@ -39,9 +40,7 @@ class LDAP extends Login
     public function verificaLoginSenha($login, $senha)
     {
         if ($this->realizaConexao($login, $senha)) {
-            $user = new User($login);
-            $user->setPass($senha);
-            $_SESSION['user'] = serialize($user);
+            $this->geraObjSessao($login, $senha);
         } else {
             unset($_SESSION['user']);
         }
@@ -51,10 +50,10 @@ class LDAP extends Login
     {
         return true;//
         if (!$this->server) {
-            throw new \ProgramacaoException('Você deve setar o ');
+            throw new \ProgramacaoException('Você deve setar o servidor de LDAP');
         }
         $ldapserver = $this->server;
-        $ldapuser = "CAMPUSCANOAS" . '\\' . $usuario;
+        $ldapuser = $this->prefixo . $usuario;
         $ldappass = $senha;
         $this->ldapConection = ldap_connect($ldapserver);
         if ($this->ldapConection) {
