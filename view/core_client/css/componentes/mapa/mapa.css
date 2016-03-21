@@ -64,10 +64,15 @@ max-width: none;
     display: block;
     margin-left: -10px;
     text-align: left;
-    min-height: 21px;
-    background-position: 16px 0px;
-   
-    padding-top: 5px;
+    min-height: 16px;
+    background-position: 16px 0px;   
+    padding-top: 3px;
+}
+
+#legendaMapa ul li ul li span{
+    margin-right: 3px;
+    border: 1px solid #000;
+    margin-top: -3px;
 }
 
 #legendaMapa input{
@@ -76,8 +81,24 @@ max-width: none;
     margin-top: 3px;
 }
 
-.balaoMapa{
-    padding-left: 30px;
+#rosaDosVentos{
+    position: absolute;
+    top:10px;
+    width: 70px;
+    height: 72px;
+    right:40px;
+    background-image: url(/media/mapas/rosa_ventos.png);
+    background-size: 100%;
+}
+
+.ol-scale-line {
+  background: #fff;
+}
+
+.ol-scale-line-inner{
+    
+  color: #000 !important;
+    border-color: #000 !important;
 }
 
 #opcoesMapa{
@@ -197,7 +218,7 @@ div ul.legendaInterna li{
         -webkit-filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
         filter: drop-shadow(0 1px 4px rgba(0,0,0,0.2));
         padding: 15px;
-        border-radius: 10px;
+        border-radius: 9px;
         border: 1px solid #cccccc;
         bottom: 12px;
         left: -50px;
