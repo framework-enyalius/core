@@ -15,6 +15,7 @@ abstract class AbstractModel
      * @var BDHelper
      */
     protected $db;
+    protected $erro = 'Erro não identificado';
 
     /**
      * 
@@ -35,6 +36,10 @@ abstract class AbstractModel
         } else {
             $this->db = new BDHelper($dbName, DB_TYPE, $server, $user, $pass);
         }
+    }
+    
+    public function  getErro(){
+        return $this->erro;
     }
 
     /**

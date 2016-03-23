@@ -178,7 +178,7 @@ class BDHelper
         } else {
             $sql = 'DELETE FROM ' . $table . ' WHERE ' . $condition;
         }
-        $this->exec($sql);
+        return $this->exec($sql);
     }
 
     /**
