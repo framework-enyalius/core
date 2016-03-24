@@ -213,6 +213,10 @@ class BDHelper
             throw new SQLException($exception, $sql);
         }
     }
+    
+    public function lastInsertId($name){
+        return $this->database->lastInsertId($name);
+    }
 
     public function __destruct()
     {
