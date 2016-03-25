@@ -193,6 +193,7 @@ class BDHelper
         try {
             if ($this->debug) {
                 DebugUtil::show($sql);
+                DebugUtil::show($data);;
             }
             $stmt = $this->database->prepare($sql);
             $this->lastQuery = $sql;
