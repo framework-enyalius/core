@@ -138,31 +138,10 @@ function capturaAltura(tab){
 }
   
 
-function calculaLarguras(tab) {
-    var colModel = tabela[tab].colunas;
-    var larguraDisponivel = largura;
-    var cols = new Array();
-    var i = 0;
-    for (var a in colModel) {
-        if (colModel[a].width == 80) { //padrão para números
-            larguraDisponivel -= 80;
-        } else {
-            cols[i++] = colModel[a];
-        }
-    }
-    if(cols.length == 0){
-        return true;
-    }
-    var larguraFinal = parseInt(larguraDisponivel / cols.length)-10;
-    for (var a in cols) {
-        cols[a].width = larguraFinal;
-    }
-}
-
 $(document).ready(function()
 {
 
-    largura = parseInt($('#conteudo').css('width'))-5;
+    largura = parseInt($('body').css('width'))-5;
 
     for (tab in tabela) {
         tabelaPaginacao = "#tabelaPaginacao" + tabela[tab].idTabela;
@@ -198,7 +177,7 @@ $(document).ready(function()
         $(idTabela).jqGrid('gridResize', {
             minWidth: 500,
             maxWidth: largura,
-            minHeight: 200,
+            minHeight: 200
             //maxHeight: 800
         });
 

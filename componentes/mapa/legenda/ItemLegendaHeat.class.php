@@ -42,7 +42,7 @@ class ItemLegendaHeat implements \JsonSerializable
         $this->minimo = $minimo;
         $this->maximo = $maximo;
         $this->cor = $cor;
-        $this->nome = $minimo . '-' . $maximo; 
+        $this->nome = $minimo . ' - ' . $maximo; 
     }
 
     /**

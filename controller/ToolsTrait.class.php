@@ -26,32 +26,21 @@ trait ToolsTrait
             $this->paginaNaoEncontrada();
         }
     }
-
-    /**
-     * Método que executa a tool gerador de relatório
-     * 
-     * Vale lembrar que o submodulo tools não for clonado esse método não tem serventia.
-     */
-    public function geradorDeRelatorio()
-    {
-        $this->carregaTool('GeradorDeRelatorio');
-    }
-
-    /**
-     * Método que executa a tool gerador de relatório
-     * 
-     * Vale lembrar que o submodulo tools não for clonado esse método não tem serventia.
-     */
-    public function viewUpdater()
-    {
-        $this->carregaTool('GeradorDeRelatorio');
+    
+    public function tool(){
+        if(isset($GLOBALS['ARGS']['0']) && !empty($GLOBALS['ARGS']['0'])){
+            $this->carregaTool($GLOBALS['ARGS']['0']);
+        }else{
+            $this->view->setRenderizado();
+            echo 'tool Inexistente';            
+        }
     }
 
     private function carregaTool($class)
     {
         if (DEBUG) {
             $this->view->setRenderizado();
-            include(CORE . '../tools/' . $class . '.class.php');
+            require_once(CORE . '../tools/' . $class . '.class.php');
             new $class();
         } else {
             $this->paginaNaoEncontrada();

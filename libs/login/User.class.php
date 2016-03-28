@@ -31,6 +31,9 @@ class User
     }
     
     public function getExtra($key){
+        if(!isset($this->extras[$key])){
+            return '';
+        }
         return $this->extras[$key];
     }
     

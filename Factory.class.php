@@ -49,6 +49,7 @@ class Factory
     public function geraAcao()
     {
         $url = $this->removeArgs($this->url); 
+        $GLOBALS['URL'] = $url;
         if ($this->searchControl($url)) {
             require_once $this->path. '/'. $this->control . '.class.php';
             $c = $this->control;

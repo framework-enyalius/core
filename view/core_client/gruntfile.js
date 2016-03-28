@@ -28,13 +28,15 @@ concatLibs.add(framePost);
 
 var tabelaManterDados =   new PackJS('componentes/tabela');
     tabelaManterDados.prefix = 'js/componentes/tabela/';
-   tabelaManterDados.setOrigem(['tabela', 'tabela_manter_dados.js']);
+   tabelaManterDados.setOrigem(['tabela.js', 'tabela_manter_dados.js']);
    tabelaManterDados.mainFile  = 'tabela_manter_dados';
    concatLibs.add(tabelaManterDados);
    
 var tabelaRelatorio =   new PackJS('componentes/tabela');
-   tabelaRelatorio.origens = ['js/componentes/tabela/tabela_relatorio.js'];
+    tabelaRelatorio.prefix = 'js/componentes/tabela/';
+   tabelaRelatorio.setOrigem(['tabela.js', 'tabela_relatorio.js']);   
    tabelaRelatorio.mainFile  = 'tabela_relatorio';
+    concatLibs.add(tabelaRelatorio);
    
 var jqgrid = new PackJS('jqgrid');
     jqgrid.origens = ['js/jqgrid/jqgrid.js', 'js/jqgrid/i18n/grid.locale-pt-br.js' ];
