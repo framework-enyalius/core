@@ -18,5 +18,6 @@ class Geo
         $loader = $GLOBALS['loader'];
         $loader->addClass('GeoType', CORE . 'libs/geo/GeoType');
         $loader->addClass('Point', CORE . 'libs/geo/Point');
+        $loader->addClass('MultiPolygon', CORE . 'libs/geo/MultiPolygon');
 }
 }
