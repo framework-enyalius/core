@@ -15,4 +15,9 @@ exports.ListConcat = function(){
         return a;
     };   
     
+    this.addComponente = function(componente){
+        var tmpComp = new PackJS('componentes/'+componente, [ 'js/componentes/'+componente+'/*']);
+        this.add(tmpComp);
+    };
+    
 };
