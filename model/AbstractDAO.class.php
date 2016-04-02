@@ -20,9 +20,9 @@ abstract class AbstractDAO extends AbstractModel
     {
         $id = $object->getID();
         if(empty($id)){
-            $this->create($object);
+            return $this->create($object);
         }else{
-            $this->update($object);
+            return $this->update($object);
         }
     }
 
