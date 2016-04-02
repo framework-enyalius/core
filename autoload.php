@@ -39,6 +39,8 @@ $loader->addClass('MenuItem', CORE .'view/menu/MenuItem');
 //interfaces
 $loader->addClass('DTOInterface', CORE . 'model/DTOInterface');
 $loader->addClass('ObjetoInsercao', CORE . 'model/io/ObjetoInsercao');
+$loader->addClass('FileTupleTrait', CORE . 'model/io/FileTupleTrait');
+
 
 //Componente
 $loader->addClass('Componente', CORE . 'componentes/Componente');
