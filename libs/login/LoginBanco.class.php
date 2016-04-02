@@ -4,7 +4,6 @@ namespace core\libs\login;
 class LoginBanco extends Login{
 
     private $tabelaLogin;
-    private $idUsuario;
     /**
      * Modelo de conexão ao banco de dados
      * @var \AbstractModel 
@@ -85,6 +84,9 @@ class LoginBanco extends Login{
             $senhaCriptografada = $resultado[0]['senha'];
             if ($this->verificaSenha($senha, $senhaCriptografada)) {
                 $this->geraObjSessao($login, $senha);
+                $this->userObject->addExtra('id', $resultado[0][$this->campoIdUsuario]);
+                $this->nivel = $resultado[0]['id_nivel'];                   
+                $_SESSION['user'] = serialize($this->userObject);
                 return true; //Autenticação OK
             }
         } else if ($resultQtd > 1) {

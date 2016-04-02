@@ -16,6 +16,8 @@ abstract class Componente
     protected $view;
     private static $components = array();
     private static $i = 1;
+    protected static $adicionado = false;
+
 
     /**
      * Método que adiciona o componente na tela.
