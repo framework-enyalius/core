@@ -17,19 +17,29 @@ class Browser
     private $result;
     private $body;
     private $cookieFile;
+    private $cookies = array();
     private $url = false;
+    private $debug = true;
 
-    public function __construct()
+    /**
+     * 
+     * @param EnderecoCookieFile $cookieFile
+     * @throws Exception
+     */
+    public function __construct($cookieFile = false)
     {
-        $this->cookieFile = $this->geraArquivoCookie();
+        $this->cookieFile = $cookieFile ? $cookieFile :$this->geraArquivoCookie();
+        
         $this->ch = curl_init();
+        DebugUtil::show($this->cookieFile);
 
         if (FALSE === $this->ch) {
             throw new Exception('failed to initialize');
         }
 
         $headers = array("Content-Type:multipart/form-data",
-            "Location:https://sia.ifrs.edu.br/aplicacoes/frame/index.php"); // cURL headers for file uploading
+            'Connection: keep-alive'
+                        ); // cURL headers for file uploading
 
         $agent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:43.0) Gecko/20100101 Firefox/43.0';
 
@@ -52,18 +62,21 @@ class Browser
 
     public function requisita($url = false)
     {
+        
         if (!empty($url)) {
             $this->setUrl($url);
         }
-
+        $this->enviaCookies();
         curl_setopt_array($this->ch, $this->options);
         $result = curl_exec($this->ch);
         if (FALSE === $result) {
             throw new Exception(curl_error($this->ch), curl_errno($this->ch));
         }
+        
+        DebugUtil::show(curl_getinfo($this->ch));
         $headerSize = curl_getinfo($this->ch, CURLINFO_HEADER_SIZE);
         $this->header = substr($result, 0, $headerSize);
-        echo $headerSize, '  = ', strlen($result);
+        //echo $result;
         $this->result = substr($result, $headerSize, strlen($result) - $headerSize - 1);
     }
 
@@ -83,12 +96,7 @@ class Browser
 
     public function getBodyCode()
     {
-        
-    }
-
-    public function getBodyResult()
-    {
-        
+        return htmlspecialchars($this->result, ENT_QUOTES | ENT_SUBSTITUTE, 'utf-8');
     }
 
     public function getHeader()
@@ -127,6 +135,25 @@ class Browser
         }
         echo $result;
     }
+    
+    public function enviaCookies(){
+        if(count($this->cookies)){
+            curl_setopt($this->ch, CURLOPT_COOKIE, implode('; ', $this->cookies));
+        }
+    }
+
+    public function getCookieFile() {
+        return $this->cookieFile;
+    }
+
+    public function setCookieFile($cookieFile) {
+        $this->cookieFile = $cookieFile;
+    }
+
+    
+    public function setCookie($chave, $valor){
+        $this->cookies[] =  $chave.'='. $valor;
+    }
 
     private function geraArquivoCookie()
     {
@@ -135,7 +162,7 @@ class Browser
 
     public function __destruct()
     {
-        curl_close($this->ch);
+        //curl_close($this->ch);
     }
 
 }

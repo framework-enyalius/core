@@ -4,7 +4,7 @@
  * @returns {Boolean}
  */
 function isNull(variavel) {
-    if (typeof (variavel) !== 'undefined' && variavel !== null) {
+    if (typeof (variavel) !== 'undefined' && variavel != null) {
         return false;
     } else {
         return true;

@@ -21,7 +21,7 @@ function deletarDado() {
     var id = $("#tabelaDadosManterDados").jqGrid('getGridParam', 'selrow');
     if (id) {
         if (window.confirm("Tem certeza que deseja apagar este dado? \n Essa ação é irreversível.")) {
-            location.href = tabelaManterDados.acaoDeletarDado + '?id=' + id;
+            location.href = tabelaManterDados.acaoDeletarDado + '/' + id;
         }
     } else {
         alert("Por favor selecione um dado!");
@@ -30,8 +30,12 @@ function deletarDado() {
 
 $(document).ready(function()
 {
+    
+    var alturaAjuste = isNull(tabelaManterDados.altura)?0: tabelaManterDados.altura;
+    
     largura = parseInt($('#conteudo').css('width'));
-    tabelaPaginacao = "#tabelaPaginacaoManterDados";
+    var tabelaPaginacao = "#tabelaPaginacaoManterDados";
+    calculaLarguras(tabelaManterDados);
     objeto = {
         url: tabelaManterDados.dados,
         datatype: 'json',
@@ -48,14 +52,18 @@ $(document).ready(function()
         rowList: [40, 80, 120],
         editUrl: tabelaManterDados.dados,
         width: largura,
-        height: 250
+        //height: 'auto',
+        height: alturaPagina() - alturaAjuste - 200,
+        ondblClickRow: function(rowId) {
+            editarDado();
+        }
     };
     $("#tabelaDadosManterDados").jqGrid(objeto);
     $("#tabelaDadosManterDados").jqGrid('gridResize', {
         minWidth: 500,
         maxWidth: largura,
         minHeight: 80,
-        maxHeight: 800
+        maxHeight: 1200
     });
 
 

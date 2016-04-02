@@ -1,15 +1,22 @@
 <?php
+
 namespace core\libs\login;
+
 #TODO implementar classe.
-abstract class Login{
+
+abstract class Login
+{
 
     protected $login;
     protected $senha;
     protected $chave;
-    
-    private $nivel;
-    private $usuario;
-    
+    protected $nivel;
+    /**
+     *
+     * @var User 
+     */
+    protected $userObject = null;
+
     /**
      * Construtor que determina qual vai ser a chave criptográfica
      * e qual vai ser a tabela para verificar login e senha
@@ -17,42 +24,63 @@ abstract class Login{
      * @param String $chave - Chave criptográfica para salgar algoritmo
      * @param String $tabelaLogin
      */
-    public function __construct($chave) {
+    public function __construct($chave)
+    {
         $this->chave = $chave;
         $this->nivel = 0;
     }
 
     public abstract function verificaLoginSenha($login, $senha);
 
-
-    public function getNivelUsuario() {
+    public function getNivelUsuario()
+    {
         return $this->nivel;
     }
-
+    
+    public function addValue($key, $value){
+        $this->userObject->addExtra($key, $value);
+    }
+    
+    public function getValue($key){
+        return  $this->userObject->getExtra($key);
+    }
+    
     /**
      * Método que verifica se existe um usuário logado.
      * 
      * 
      * @return boolean
      */
-    public function verificaLogado() {
-        if (true == (isset($_SESSION['usuario_id']) && isset($_SESSION['senha']))) {            
-            return $this->verificaIdSenha($_SESSION['usuario_id'], $_SESSION['senha']);
+    public function verificaLogado()
+    {
+        if (array_key_exists('user', $_SESSION)) {
+            $this->userObject = unserialize($_SESSION['user']);
+            return $this->verificaLoginSenha($this->userObject ->getLogin(), $this->userObject ->getPass());            
+        } else {
+            return false;
+        }  
+    }
+
+    /**
+     * 
+     * @param type $senhaUsuario
+     * @param type $senhaBanco
+     * @return boolean
+     */
+    protected function verificaSenha($senhaUsuario, $senhaBanco)
+    {
+        if (strcmp($this->criptografaSenha($senhaUsuario), $senhaBanco) === 0) {
+            return true;
         } else {
             return false;
         }
     }
 
-    protected function criptografaSenha($senha) {
-        return sha1(md5($this->chave . sha1($senha) . $this->chave));
-    }
-
-    private function verificaSenha($senhaUsuario, $senhaBanco) {   
-        if(strcmp($this->criptografaSenha($senhaUsuario), $senhaBanco) === 0){
-            return true;
-        }else{
-            return false;
-        }
+    protected function geraObjSessao($login, $senha)
+    {
+        $this->userObject = new User($login);
+        $this->userObject->setPass($senha);
+        $_SESSION['user'] = serialize($this->userObject);
     }
 
     /**
@@ -62,13 +90,32 @@ abstract class Login{
      *
      * @return array
      */
-    public function __sleep() {
+    public function __sleep()
+    {
         return array('idLogin', 'senha');
     }
+
+    public function logout()
+    {
+        unset($_SESSION['user']);
+        $this->userObject = null;
+    }
     
-    public function logout(){
-        unset($_SESSION['usuario_id']);
-        unset($_SESSION['usario_senha']);
+        /**
+     * 
+     * @param String $senha
+     * @return String
+     */
+    private function criptografaSenha($senha)
+    {
+        return sha1(md5($this->chave . sha1($senha) . $this->chave));
+    }
+    
+    public function __destruct()
+    {
+        if ($this->userObject !== null) {
+            $_SESSION['user'] = serialize($this->userObject);
+        }
     }
 
 }

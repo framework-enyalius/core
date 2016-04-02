@@ -168,7 +168,7 @@ class TabelaConsulta {
 
         $limite = ' LIMIT ' . $this->rePaginar . ' OFFSET ' . $inicio;
 
-        $consulta = '';
+        $consulta = ' ';
         if ($this->realizarPesquisa) {
             $consulta .= ' WHERE ';
             if(isset($_POST['filters'])){
@@ -224,7 +224,7 @@ class TabelaConsulta {
             }
         } else {
             if (!empty($this->restricaoExtra)) {
-                $consulta = 'WHERE (' . $this->restricaoExtra . ')';
+                $consulta = ' WHERE (' . $this->restricaoExtra . ')';
             }
         }
         

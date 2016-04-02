@@ -31,7 +31,7 @@ abstract class Tabela extends Componente {
         $this->labelColunas = $this->variavel . '.labelsColunas = new Array(); ';
         $this->camposPesquisa = $this->variavel . '.camposPesquisa = new Array(); ';
         $this->ordenavel = $this->variavel . '.ordenavel = true;';
-        $this->altura = 250;
+        $this->altura = 50;
     }
 
     public function setSelecaoSimples($selecao) {

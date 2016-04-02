@@ -1,28 +1,5 @@
 
 /**
- * 
- * @returns {Caminho}
- */ 
-function Caminho() {
-    //Atualiza a variavel caminho das imagens
-    this.imagens = "imagens/";
-    // Caminho do local onde estão os arquivos kml
-    this.KML = '/dados_geograficos/';
-    //caminho servidor
-    this.base = '';
-    //executor
-    this.executor = false;
-
-    this.getExecutor = function() {
-        return this.base + this.executor;
-    };
-
-    this.getImagem = function() {
-        return this.base + this.imagens;
-    };
-}
-
-/**
  * Metodo que identifica o tamanho da janela e modifica o mapa para que se ajusta
  * na altura da janela
  * 
@@ -96,13 +73,13 @@ function Mapa(mapa) {
 
     this.setMapa = function(mapa) {
         this.map = mapa;
-    }
+    };
+    
+    
 
     this.baseUrl = '';
 
-    this.iniciaMapa = function () {
-        
-        tamanhoMapa();
+    this.googleMap = function(view, olMapDiv ){
         var gmap = new google.maps.Map(document.getElementById(this.idMapa +'_gmap'), {
             disableDefaultUI: true,
             keyboardShortcuts: false,
@@ -113,43 +90,57 @@ function Mapa(mapa) {
              mapTypeId: google.maps.MapTypeId.SATELLITE
         });
         
-         
-
-        var view = new ol.View({
-            // make sure the view doesn't go beyond the 22 zoom levels of Google Maps
-            maxZoom: 21,
-            projection: ol.proj.get('EPSG:3857'),
-        });
         view.on('change:center', function () {
             var center = ol.proj.transform(view.getCenter(), 'EPSG:3857', 'EPSG:4326');
             gmap.setCenter(new google.maps.LatLng(center[1], center[0]));
         });
         view.on('change:resolution', function () {
             gmap.setZoom(view.getZoom());
+        });   
+        
+        olMapDiv.parentNode.removeChild(olMapDiv);
+        gmap.controls[google.maps.ControlPosition.TOP_LEFT].push(olMapDiv);
+    };
+
+    this.iniciaMapa = function () {
+        
+        tamanhoMapa();
+
+        var view = new ol.View({
+            // make sure the view doesn't go beyond the 22 zoom levels of Google Maps
+            maxZoom: 21,
+            projection: ol.proj.get('EPSG:3857'),
         });
-   
+ 
        var olMapDiv = document.getElementById(this.idMapa + '_ol');
-        this.map =  new ol.Map({
+        this.map = new ol.Map({
             interactions: ol.interaction.defaults({
-            altShiftDragRotate: false,
-            dragPan: false,
-            rotate: false,
-            controls: ol.control.defaults().extend([
-                new ol.control.FullScreen()
-            ]),
-        }).extend([new ol.interaction.DragPan({kinetic: null})]),
+                altShiftDragRotate: false,
+                dragPan: false,
+                rotate: false,
+             
+            }).extend([new ol.interaction.DragPan({kinetic: null})]),
+            controls: ol.control.defaults({
+                    attributionOptions: /** @type {olx.control.AttributionOptions} */ ({
+                        collapsible: false
+                    })
+                }).extend([
+                   new ol.control.FullScreen(),
+                   new ol.control.ScaleLine()
+                ]),
             target: olMapDiv,
             view: view
         });
-
-       
-       // map.addLayer(ol.layer.Tile(ol.source.OSM()));
         
+        //this.googleMap(view, olMapDiv);
+        $('#' +this.idMapa + '_gmap').hide();
+              
         view.setCenter([ this.x, this.y]);
-        view.setZoom(this.zoom);
-
-        //olMapDiv.parentNode.removeChild(olMapDiv);
-        gmap.controls[google.maps.ControlPosition.TOP_LEFT].push(olMapDiv);
+        view.setZoom(this.zoom);       
+    };
+    
+    this.getDivMapa = function(){
+        return '#' +this.idMapa + '_ol';
     };
     
     /**
@@ -233,45 +224,6 @@ function Mapa(mapa) {
      */
     this.changeLayer = function(layer, id) {
     };
-
-    this.adicionaEventoClick = function(camada) {
-        this.select = new ol.Control.SelectFeature(camada);
-        //Isso aqui agente tem la no catadores.
-        camada.events.on({
-            "featureselected": this.onFeatureSelect,
-            "featureunselected": this.onFeatureUnselect
-        });
-
-        this.map.addControl(this.select);
-        this.select.activate();
-    };
-
-    this.onPopupClose = function(evt) {
-        alert('teste')
-        this.select.unselectAll();
-    };
-
-    this.onFeatureSelect = function(event) {
-        var feature = event.feature;
-        var info = feature.attributes.dados;
-
-        var popup = new ol.Popup.FramedCloud("chicken",
-                feature.geometry.getBounds().getCenterLonLat(),
-                new ol.Size(100, 100),
-                info,
-                null, true, this.onPopupClose, true);
-        feature.popup = popup;
-        this.map.addPopup(popup);
-    };
-
-    this.onFeatureUnselect = function(event) {
-        var feature = event.feature;
-        if (feature.popup) {
-            this.map.removePopup(feature.popup);
-            feature.popup.destroy();
-            delete feature.popup;
-        }
-    }
 
     this.geraCamadaPontoJson = function(url, icone) {
         var vector = new ol.Layer.Vector("Features", {

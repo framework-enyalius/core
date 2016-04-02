@@ -43,7 +43,7 @@ class Coordenadas {
     }
 
     public function setCoordenadas() {
-         $consulta = $this->modelo->consultaUnica(
+         $consulta = $this->modelo->queryTable(
                         $this->tabela,
                         "ST_AsText(ST_Transform(coordenadas,4618)) as decimal,
                  ST_AsText(coordenadas) as utm,
