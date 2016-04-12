@@ -52,7 +52,6 @@ $(document).ready(function()
         rowList: [40, 80, 120],
         editUrl: tabelaManterDados.dados,
         width: largura,
-        //height: 'auto',
         height: alturaPagina() - alturaAjuste - 200,
         ondblClickRow: function(rowId) {
             editarDado();
