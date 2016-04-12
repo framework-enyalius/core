@@ -1,5 +1,5 @@
 <?php
-require_once SYSTEM . '/libs/geo/GeoType.class.php';
+
 
 /**
  * Classe que modela um Multipoligono geográfico.
