@@ -21,7 +21,7 @@ class Redimensionador {
      * @param int $largura - Largura máxima que a imagem poderá obter - Se for 0 a largura será ignorada.
      * @param int $altura - Altura máxima que a imagem poderá obter - Se for 0 a altura será ignorada.
      */
-    public function Redimensionador($endAtual, $endNovo, $largura, $altura = 0) {
+    public function __construct($endAtual, $endNovo, $largura, $altura = 0) {
         $this->status = true;
         if ($altura == 0) {
             if (!$this->redimencionarLargura($endAtual, $endNovo, $largura)) {

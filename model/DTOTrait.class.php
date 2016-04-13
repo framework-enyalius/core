@@ -64,7 +64,7 @@ trait DTOTrait
         $erros = 0;
         foreach ($array as $campo => $valor) {
             $metodo = 'set' . ucfirst($campo);
-            if (!$this->{$metodo}($this->trataValor($valor))) {
+            if (method_exists($this, $metodo) && !$this->{$metodo}($this->trataValor($valor))) {
                 $erros ++;
                 $this->isValid = false;
             }
@@ -76,6 +76,12 @@ trait DTOTrait
         $daoName = \StringUtil::toCamelCase($tabela,1).'DAO';
         $dao = new $daoName();
         return $dao->getById($id);
+    }
+    
+    public function loadList($tabela, $condicao){
+        $daoName = \StringUtil::toCamelCase($tabela,1).'DAO';
+        $dao = new $daoName();
+        return $dao->getLista($condicao);
     }
 
     /**

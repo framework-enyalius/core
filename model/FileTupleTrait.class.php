@@ -1,4 +1,5 @@
 <?php
+namespace core\model;
 
 /**
  * Description of FileTupleTrait
@@ -9,5 +10,7 @@
  */
 trait  FileTupleTrait
 {
-    //put your code here
+    public function geraNome(){
+        return  md5(uniqid(rand(), true));
+    }
 }
