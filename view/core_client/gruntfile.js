@@ -1,6 +1,25 @@
+var fs = require('fs');
+
+
 GLOBAL.PackJS = require('./compiler/PackJS.js').PackJS;
 GLOBAL.ListConcat = require('./compiler/ListConcat.js').ListConcat;
 
+if(fileExists('../../../app/view/gruntLocal.js')){
+    GLOBAL.AppendTasks = require('../../../app/view/gruntLocal.js').ListConcat;
+}
+
+
+function fileExists(filePath)
+{
+    try
+    {
+        return fs.statSync(filePath).isFile();
+    }
+    catch (err)
+    {
+        return false;
+    }
+}
 
 function libJS(lib){
 
@@ -22,12 +41,12 @@ concatLibs.add(mapa);
 
 concatLibs.addComponente('date_picker');
 concatLibs.addComponente('color_picker');
+concatLibs.addComponente('frame_post');
+
     
 var enyalius = new PackJS('enyalius', [ 'js/enyalius/*']);
 concatLibs.add(enyalius);
 
-var framePost = new PackJS('componentes/framePost', [ 'js/componentes/frame_post/*']);
-concatLibs.add(framePost);
 
 var tabelaManterDados =   new PackJS('componentes/tabela');
     tabelaManterDados.prefix = 'js/componentes/tabela/';
@@ -44,19 +63,16 @@ var tabelaRelatorio =   new PackJS('componentes/tabela');
 var jqgrid = new PackJS('jqgrid');
     jqgrid.origens = ['js/jqgrid/jqgrid.js', 'js/jqgrid/i18n/grid.locale-pt-br.js' ];
  
-
-//Inicio do módulo do grunt
-module.exports = function(grunt) {
-    grunt.initConfig({
+ 
+var tasks =
+        {
         uglify : {
             options : {
                 // mangle : false
             },
             
             target : {
-                files: [mapa.getCompile(), enyalius.getCompile(), 
-                        tabelaManterDados.getCompile(), tabelaRelatorio.getCompile(),
-                        framePost.getCompile()]
+                files: concatLibs.getDistList()
             },
     
             install : {
@@ -71,7 +87,7 @@ module.exports = function(grunt) {
         }, // uglify
         concat: {
             basic_and_extras: {
-              files: concatLibs.getList()
+              files: concatLibs.getDebugList()
             }
           },
         
@@ -108,8 +124,11 @@ module.exports = function(grunt) {
                 tasks : [ 'concat', 'sass']
             }
         } // watch
-    });
-    console.log(concatLibs.getList());
+    };
+
+//Inicio do módulo do grunt
+module.exports = function(grunt) {
+    grunt.initConfig(tasks);
     // Plugins do Grunt
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-contrib-concat');

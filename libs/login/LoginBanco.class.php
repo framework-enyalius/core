@@ -74,7 +74,6 @@ class LoginBanco extends Login{
     
 
     public function verificaLoginSenha($login, $senha) {
-
         $consulta = $this->modelo->queryTable($this->tabelaLogin,
                         'senha, '. $this->campoIdUsuario . ', id_nivel',
                         $this->montaCondicao($login));

@@ -106,7 +106,7 @@ abstract class Login
      * @param String $senha
      * @return String
      */
-    private function criptografaSenha($senha)
+    public function criptografaSenha($senha)
     {
         return sha1(md5($this->chave . sha1($senha) . $this->chave));
     }
