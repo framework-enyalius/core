@@ -4,8 +4,8 @@
  * A classe FramePost cria um iframe que permite realizar requisições do tipo POST.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @package sistema.controlador.componentes
- * @version 1.0.0 21/11/2015
+ * @package core.componentes
+ * @version 1.0.0 21/02/2016
  */
 class FramePost extends Componente Implements JsonSerializable
 {
