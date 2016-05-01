@@ -15,7 +15,6 @@
     $('.phoneDDD').mask('(00)0000-0000');
     $('.percent').mask('##0,00%', {reverse: true});
     $('.validaFloat').keypress(function (event) {
-        console.log(event)
         if ((   event.which != 44 || //virgula             
                 $(this).val().indexOf(',') != -1) 
                 && (event.which < 48 || event.which > 57)
@@ -24,7 +23,17 @@
             
             event.preventDefault();            
         }
-    });}
+    });
+    
+    $('.validaInteiro').keypress(function (event) {
+        if (  (event.which < 48 || event.which > 57)
+                &&   ignoreKeys.indexOf(event.which) === -1//Tabs setas e bakspace
+            ) {            
+            event.preventDefault();            
+        }
+    });
+
+}
 $(document).ready(function () {
     formsInput();
   

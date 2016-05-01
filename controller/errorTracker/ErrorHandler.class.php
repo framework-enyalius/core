@@ -24,14 +24,14 @@ class ErrorHandler {
      * 
      * @param Exception $e
      */
-    public function logarExcecao(Exception $e) {
+    public function logarExcecao($e) {
         list($severidade, $sair) = ErrorHandler::nivelErro($e);
         $this->errorLog = $this->geraString($e, $severidade);
         
         if (DEBUG == true) {
             $this->errosSistema = $this->geraHtml($e, $severidade);
         } else {
-            $this->mandarEmail($erro, $e);
+            $this->mandarEmail($e->getMessage(), $e->getTraceAsString());
         }
         if($sair && DEBUG){                     
             exit();
@@ -43,16 +43,12 @@ class ErrorHandler {
     public static function mandarEmail($erro, $e) {
         if (isset($GLOBALS['EMAILS_PROGRAMADORES'])) {
             $emails = $GLOBALS['EMAILS_PROGRAMADORES'];
-            require_once(CORE . 'controller/logger/Log.class.php');
-            $controlador = new Log();
-            $controlador->mandarEmail($GLOBALS['MAIL_CONFIG']['FROM'], $emails, '[SYSTEM] - ' . $erro, $e);
-            include(ROOT . 'erro.php');
+            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], $emails, '[SYSTEM] - ' . $erro, $e);            
         } else {
-            
+            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], 'marcio.bigolinn@gmail.com', '[UNCONFIGURED-SYSTEM] - ' . $erro, $e);
         }
-    }
-
-  
+        include(ROOT . 'erro.php');
+    }  
     
     public function getOcultarNotices() {
         return $this->ocultarNotices;
@@ -62,13 +58,13 @@ class ErrorHandler {
         $this->ocultarNotices = $ocultarNotices;
     }
     
-    private function geraString(Exception $e, $severidade){
+    private function geraString($e, $severidade){
         $string  =  '[' . $severidade. '][MENSAGEM] =' . $e->getMessage() . PHP_EOL;
         $string .=  '                    [ONDE] = ' .$e->getFile(). ', linha' . $e->getLine() . PHP_EOL. PHP_EOL;
         return $string;
     }
     
-    private function geraHtml(Exception $e, $severidade) {
+    private function geraHtml($e, $severidade) {
         $html = '<div style="text-align: center;">';
         $html .= '  <h2 style="color: rgb(190, 50, 50);">Erro não tratado:</h2>';
         $html .= '  <table style="width: 800px; display: inline-block;">';
