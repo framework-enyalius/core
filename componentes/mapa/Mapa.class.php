@@ -15,10 +15,7 @@ class Mapa extends Componente{
     
     private $proj4JS;
     private $idMapa;
-    private static $adicionado = false;
-    private static $i = 0;
-    private $iniciado = 0;
-    
+    private $iniciado = 0;    
     
     /**
      * 

@@ -1,4 +1,4 @@
-/* 
+ /* 
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
@@ -21,9 +21,6 @@ function HeatLayerActions(legenda) {
         $("#info" + legenda.idCamada).toggle();
     });
 }
-
-
-
 
 function getCor(value, legenda) {
     for (var a in legenda) {
