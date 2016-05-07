@@ -33,7 +33,7 @@ $(document).ready(function()
     
     var alturaAjuste = isNull(tabelaManterDados.altura)?0: tabelaManterDados.altura;
     
-    largura = parseInt($('#conteudo').css('width'));
+    largura = parseInt($('#conteudo').css('widt;h'));
     var tabelaPaginacao = "#tabelaPaginacaoManterDados";
     calculaLarguras(tabelaManterDados);
     objeto = {

@@ -1,3 +1,4 @@
+//TODO tranformar em legenda
 /**
  * 
  * @param {type} nome
@@ -21,6 +22,7 @@ function ItemLegenda(nome, id) {
     this.cor = '';   
     this.grupo = false;
     this.info = false;
+    this.vetorDataName = ''; 
   
     this.setCor = function (cor){
         this.cor = 'background-color:' + cor + ';';

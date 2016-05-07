@@ -14,8 +14,8 @@ abstract class Componente
      * @var \AbstractView
      */
     protected $view;
-    private static $components = array();
-    private static $i = 1;
+    protected static $components = array();
+    protected static $i = 1;
     protected static $adicionado = false;
 
 

@@ -12,8 +12,11 @@
 abstract class Legenda
 {
     protected static $i = 1;
-    
-    
+    protected $layerID;
+
+
+
+
 
     public abstract function getFormatter();
     

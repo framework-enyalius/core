@@ -23,9 +23,7 @@ class PoligonHeatLayer extends core\componentes\mapa\layers\Layer
     {
         $this->label = $label;
         $this->cor = $corInicial;
-    }    
-    
-  
+    } 
 
     public function __toString()
     {  
