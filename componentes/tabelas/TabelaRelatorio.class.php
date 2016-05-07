@@ -24,7 +24,6 @@ class TabelaRelatorio extends Tabela
     private $editar;
     private $deletar;
     private $filtrar;
-    private static $adicionado = false;
 
     public function __construct($id = 0, $idTabela = "consulta")
     {
