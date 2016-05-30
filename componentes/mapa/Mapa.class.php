@@ -15,10 +15,7 @@ class Mapa extends Componente{
     
     private $proj4JS;
     private $idMapa;
-    private static $adicionado = false;
-    private static $i = 0;
-    private $iniciado = 0;
-    
+    private $iniciado = 0;    
     
     /**
      * 
@@ -28,6 +25,7 @@ class Mapa extends Componente{
     public function __construct($idMapa, $proj4JS = false){
         $this->proj4JS = $proj4JS;
         $this->idMapa = $idMapa;
+        self::$i = 0;
         $this->requires();
     }
     
@@ -71,6 +69,7 @@ class Mapa extends Componente{
         if(self::$adicionado){
             self::$i++;
             $this->view->addSelfScript('var mapa' . self::$i . ' = new Mapa(idMapa);', true);
+            $this->view->addSelfScript('var estatistica = new Object();', true);
             $this->view->addSelfScript('mapa' . self::$i . '.setBaseUrl("/mapServer");', true);
             $this->view->addSelfScript('mapa' . self::$i . '.x = -5700840;', true);
             $this->view->addSelfScript('mapa' . self::$i . '.y = -3512988;', true);

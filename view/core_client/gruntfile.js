@@ -62,27 +62,16 @@ var tabelaRelatorio =   new PackJS('componentes/tabela');
    
 var jqgrid = new PackJS('jqgrid');
     jqgrid.origens = ['js/jqgrid/jqgrid.js', 'js/jqgrid/i18n/grid.locale-pt-br.js' ];
- 
+  concatLibs.add(jqgrid);
  
 var tasks =
         {
         uglify : {
             options : {
                 // mangle : false
-            },
-            
+            },            
             target : {
                 files: concatLibs.getDistList()
-            },
-    
-            install : {
-                files: [
-                    libJS('bootstrap'),
-                    libJS('jquery'),
-                    libJS('openlayers'),
-                    jqgrid.getCompile(),
-                    jqgrid.getDebug()
-                ]
             }
         }, // uglify
         concat: {

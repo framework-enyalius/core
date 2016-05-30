@@ -4,26 +4,35 @@
  * and open the template in the editor.
  */
 function HeatLayerLegend(legenda) {
-    var item;
-    var html = '<a href="#" id="btnInfo'+legenda.idCamada+'">[show]</a><div id="info'+legenda.idCamada+'">Legenda layer:';
+    var item, advancedData;
+    var html = '<a href="#" id="btnInfo' + legenda.idCamada + '">[show]</a><div id="info' + legenda.idCamada + '">Legenda layer:';
     html += '<ul class="legendaInterna">';
-    for(var i in legenda.info){
+    for (var i in legenda.info) {
         item = legenda.info[i];
-        html +='<li><span class="icone" style="background-color:' + item.cor + '"></span>' + item.nome + '</li>';
+        advancedData = '<span class="advancedData"></span>';
+        html += '<li><span class="icone" style="background-color:' + item.cor + '"></span>' + item.nome + btMaisInfo(legenda, i) + '</li>';
     }
     html += '</ul></div>';
     return html;
 }
 
+
+
 function HeatLayerActions(legenda) {
     $("#info" + legenda.idCamada).hide();
-    $("#btnInfo" + legenda.idCamada).click(function(){
+    $("#btnInfo" + legenda.idCamada).click(function () {
         $("#info" + legenda.idCamada).toggle();
     });
+
+    $(".subItemData").click(function (i) {
+        var cor = $(i.currentTarget).data('id');
+        console.log(estatistica)
+        for (var a in legenda3) {
+            console.log(legenda3[a].nome + ' = ' + estatistica.esfOuUBS[legenda3[a].cor]);
+        }
+
+    });
 }
-
-
-
 
 function getCor(value, legenda) {
     for (var a in legenda) {
@@ -32,4 +41,23 @@ function getCor(value, legenda) {
         }
     }
     return '#666';
+}
+
+function armazenaEstatistica(dataSet, dataItem) {
+    if (!estatistica[dataSet]) {
+        estatistica[dataSet] = new Object();
+    }
+    if (estatistica[dataSet][dataItem]) {
+        estatistica[dataSet][dataItem]++;
+    } else {
+        estatistica[dataSet][dataItem] = 1;
+    }
+}
+
+function btMaisInfo(legenda, i) {
+    var html = '<a href="#id=" data-id="' + legenda.info[i].cor +
+            '" data-layer-data="' + legenda.vetorDataName +
+            '" class="subItemData" title="Mais informações">[+]</a>';
+
+    return html;
 }

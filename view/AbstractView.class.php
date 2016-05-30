@@ -91,10 +91,11 @@ abstract class AbstractView
 
     public function addSelfScript($script, $posLibs = false)
     {
+        $nl = DEBUG ? PHP_EOL: '';
         if ($posLibs) {
-            $this->selfScriptPos .= $script; 
+            $this->selfScriptPos .= $script . $nl; 
         } else {
-            $this->selfScript .= $script;
+            $this->selfScript .= $script . $nl;
         }
     }
 

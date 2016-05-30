@@ -25,12 +25,13 @@
  */
 class LegendaHeat extends Legenda
 {
+
     private $id;
     private $itens;
     private $gid;
     private $vetorDados;
     private $paleta;
- 
+
     public function __construct($vetorDados, $gid = 'codGeo')
     {
         $this->paleta = new Paleta();
@@ -39,57 +40,58 @@ class LegendaHeat extends Legenda
         $this->gid = $gid;
     }
     
-    public function addItem(ItemLegendaHeat $item){
+    public function getVetorDados(){
+        
+    }
+
+    public function addItem(ItemLegendaHeat $item)
+    {
         $this->itens[] = $item;
     }
-   
-        public function getVariavel(){
-        return 'legenda'.$this->id ;
+
+    public function getVariavel()
+    {
+        return 'legenda' . $this->id;
     }
+
     public function getFormatter()
     {
-        return 'function(feature, resolution){' .PHP_EOL
-        . '  var data = feature.getProperties();
-             var valor = ' . $this->vetorDados . '[data.' . $this->gid. '];
-            var cor = getCor(valor, legenda'.$this->id.');
+        return 'function(feature, resolution){' . PHP_EOL
+                . ' var data = feature.getProperties();
+            var valor = ' . $this->vetorDados . '[data.' . $this->gid . '];
+            var cor = getCor(valor, legenda' . $this->id . ');
+            armazenaEstatistica("' . $this->vetorDados . '", cor);
 
-    return [new ol.style.Style({
-            fill: new ol.style.Fill({
+            return [new ol.style.Style({
+                fill: new ol.style.Fill({
                 color: cor
             })
         })];'
-        
-        . '}' .PHP_EOL;
+                . '}' . PHP_EOL;
     }
-    
-    public function geraQuartil($min, $max){
-        $steps = ($max -$min)/4;
+
+    public function geraQuartil($min, $max)
+    {
+        $steps = ($max - $min) / 4;
         $atual = $min;
         $j = 0;
-        for($i = 0; $i < 4; $i ++){
-            $atual = $min+$steps;
-            $this->addItem(new ItemLegendaHeat($min, $atual, '#'.$this->paleta->getCor($j) ));
+        for ($i = 0; $i < 4; $i ++) {
+            $atual = $min + $steps;
+            $this->addItem(new ItemLegendaHeat($min, $atual, '#' . $this->paleta->getCor($j)));
             $min = $atual;
             $j += 2;
         }
-        
-       
     }
-    
-    public function setCor($cor){
-        $this->paleta = new Paleta($cor);
-        
-    }
-    
 
-    
+    public function setCor($cor)
+    {
+        $this->paleta = new Paleta($cor);
+    }
+
     public function __toString()
     {
-        return 'var legenda'.$this->id . ' = ' . json_encode($this->itens)
+        return 'var legenda' . $this->id . ' = ' . json_encode($this->itens)
                 . ';' . PHP_EOL;
     }
-    
-    
- 
 
 }

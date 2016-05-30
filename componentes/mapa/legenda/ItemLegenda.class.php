@@ -26,8 +26,7 @@ class ItemLegenda {
         $this->label = $label;
         $this->dimensoes = $this->dimensoesVariavel =  'dimensoes';
         $this->qtdTam = 4;
-        $this->tom = 'red';
-        
+        $this->tom = 'red';        
     }
     
     public function getTom() {
@@ -108,7 +107,6 @@ class ItemLegenda {
     public function setDimensoes($dimensoes) {
         $this->dimensoes = $dimensoes;
     }
-
         
     public function __toString() {
         $codigo = '';
