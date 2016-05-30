@@ -36,7 +36,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
      * 
      * @return boolean 
      */
-    public function isOk()
+    public function isValid()
     {
         if ($this->erro == UPLOAD_ERR_OK) {
             return true;
