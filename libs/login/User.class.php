@@ -1,17 +1,12 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 namespace core\libs\login;
 
 /**
- * Description of User
+ * Classe responsável por ser um DTO padronizado para manter o enyalius logado em todas
+ * as páginas
  *
- * @author marcio
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
 class User
 {
@@ -19,11 +14,18 @@ class User
     private $login = null;
     private $pass = null;
     private $access = 1000;
+    /**
+     * Pack no padrão chave=>valor para adicionar propriedades no objeto de login
+     * 
+     * @var array 
+     */
     private $extras = array();
+    private $aes; 
     
     public function __construct($login)
     {
         $this->login = $login;
+        $this->aes = new \Aes();
     }
     
     public function addExtra($key, $value){
@@ -49,7 +51,7 @@ class User
 
     public function getPass()
     {
-        return $this->pass;
+        return $this->aes->decrypt($this->pass);
     }
 
     public function getAccess()
@@ -71,7 +73,7 @@ class User
 
     public function setPass($pass)
     {
-        $this->pass = $pass;
+        $this->pass = $this->aes->crypt($pass);
         return $this;
     }
 
@@ -82,4 +84,7 @@ class User
     }
 
 
+    public function __sleep() {
+        return array('id', 'login', 'access', 'extras');
+    }
 }

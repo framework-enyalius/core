@@ -13,7 +13,7 @@ class Aes
 
     public function __construct($key = LOGIN_CHAVE)
     {
-        $this->key = pack('H*', sha1($key));
+        $this->key = pack('H*', md5($key));
     }
     
     private function getIV(){
