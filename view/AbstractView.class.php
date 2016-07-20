@@ -250,6 +250,10 @@ abstract class AbstractView
         $this->mensagemSistema->setMensagem($mensagem);
     }
 
+    /**
+     * 
+     * @param unknown $erro
+     */
     public function addErro($erro)
     {
         $this->mensagemSistema->addErro($erro);

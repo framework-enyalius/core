@@ -32,6 +32,21 @@ class LDAP extends Login {
         $this->server = $server;
         return true;
     }
+    
+    /**
+     * ESSE MÉTODO pode gera problemas de segurança
+     * 
+     * TODO fazer testes do impacto.
+     * 
+     * @param String $login
+     * @param String $senha
+     */
+    public function fakeLogin($login, $senha){
+    	if(!DEBUG){
+    		throw new \ProgramacaoException('Você não pode executar o método FakeLogin em ambiente de produção');
+    	}
+    	$this->geraObjSessao($login, $senha);        
+    }
 
     public function verificaLoginSenha($login, $senha) {
 

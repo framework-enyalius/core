@@ -27,6 +27,10 @@ class MensagemSistema
        
     }
 
+    /**
+     * 
+     * @param String $erro Mensagem de erro
+     */
     public function addErro($erro)
     {
         $this->ativa = true;
