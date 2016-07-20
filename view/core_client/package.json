@@ -2,7 +2,10 @@
   "name": "core_client",
   "version": "1.0.0",
   "title": "Core Cliente do Enyalius",
-  "homepage": "http://gitlab.com/enyalius/core_client",
+  "homepage": "http://gitlab.com/enyalius/core",
+  "license": "FREE-BSD",
+  "author":{"name":"Marcio Bigolin","email":"marcio.bigolinn@gmail.com"},
+  "repository":{"type":"git","url":"https://gitlab.com/enyalius/core/tree/master/view/core_client"},
   "devDependencies": {
     "grunt": "^0.4.5",
     "grunt-contrib-concat": "^0.5.1",
