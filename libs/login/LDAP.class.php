@@ -58,37 +58,29 @@ class LDAP extends Login {
     }
 
     private function realizaConexao($usuario, $senha) {
-        if (!$this->server) {
-            throw new \ProgramacaoException('Você deve setar o servidor de LDAP');
-        }
         if (empty($usuario) || empty($senha)) {
             throw new \ErrorException('Usuario e senha inválidos');
         }
-        $ldapserver = $this->server;
+        $this->makeConection();
         $ldapuser = $this->prefixo . $usuario;
         $ldappass = $senha;
-        $this->ldapConection = ldap_connect($ldapserver);
         if ($this->ldapConection) {
-            echo ldap_bind($this->ldapConection, $ldapuser, $ldappass);
             if (!ldap_bind($this->ldapConection, $ldapuser, $ldappass)) {
                 throw new \ErrorException('Usuario e senha inválidos');
             }
-            echo 'conectou';
             return true;
         }
         throw new \DomainException('Não foi possível conectar');
     }
 
     public function recuperaDados($username) {
-        if ($this->ldapConection) {
-            $ou_dn = "DC=canoas,DC=ifrs,DC=edu,DC=br";
-            $filter = "(&(objectCategory=user)(sAMAccountName=$username))";
-            $search = ldap_search($this->ldapConection, $ou_dn, $filter);
-            $info = ldap_get_entries($this->ldapConection, $search);
-            return $info[0];
-        } else {
-            $this->ldapConection = ldap_connect($this->server);
-        }
+        $this->makeConection();
+        $ou_dn = "DC=canoas,DC=ifrs,DC=edu,DC=br";
+        $filter = "(&(objectCategory=user)(sAMAccountName=$username))";
+        $search = ldap_search($this->ldapConection, $ou_dn, $filter);
+        $info = ldap_get_entries($this->ldapConection, $search);
+
+        return $info[0];
     }
 
     public function verificaLogado() {
@@ -103,6 +95,15 @@ class LDAP extends Login {
     public function __destruct() {
         if ($this->ldapConection) {
             ldap_set_option($this->ldapConection, LDAP_OPT_REFERRALS, 0);
+        }
+    }
+
+    private function makeConection() {
+        if (!$this->server) {
+            throw new \ProgramacaoException('Você deve setar o servidor de LDAP');
+        }
+        if (!$this->ldapConection) {
+            $this->ldapConection = ldap_connect($this->server);
         }
     }
 
