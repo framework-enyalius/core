@@ -15,17 +15,13 @@ class BDHelper
     {
         $this->debug = false;
         $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
-        try {
-            $this->database = new PDO($str, $user, $password);
-        } catch (PDOException $e) {
-            // if ($this->debug)
-            echo "Ocorreu um erro de conexão: " . $e->getMessage();
-        }
+        $this->database = new PDO($str, $user, $password);
     }
 
     public function debugOn($status = true)
     {
         $this->debug = $status;
+        
         if ($this->debug) {
             $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
         }
@@ -77,10 +73,19 @@ class BDHelper
         }
     }
 
+    /**
+     * 
+     * @param type $table
+     * @param type $fields
+     * @param misc $condition Se String aplica a condição caso, for um array usa Prepared
+     * @param type $order
+     * @param type $limit
+     * @return SQLPointer
+     */
     public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null)
     {
         $sql = 'SELECT ' . $fields . ' FROM ' . $table;
-
+    
         if (isset($condition) && $condition) {
             if(is_array($condition)){
                 //ver de montar o prepared
@@ -95,8 +100,6 @@ class BDHelper
         if (isset($limit)) {
             $sql .= ' LIMIT ' . $limit;
         }
-        
-
         return $this->query($sql);
     }
 
@@ -141,7 +144,6 @@ class BDHelper
         $isArray = false;
         //Verifica se é objeto ou array para percorrer com foreach
         if (is_array($data)) {
-
             //Percorre os campos e os valores
             foreach ($data as $name => $value) {
                 if (is_object($value)) {
@@ -150,7 +152,6 @@ class BDHelper
                 } else {
                     $valor = '?';
                 }
-
                 $sql .= $name . '= ' . $valor . ' ,';
             }
 
@@ -215,6 +216,11 @@ class BDHelper
         }
     }
     
+    /**
+     * 
+     * @param String $name sequence_name ou tabela
+     * @return type
+     */
     public function lastInsertId($name){
         return $this->database->lastInsertId($name);
     }
