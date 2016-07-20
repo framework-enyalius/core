@@ -7,9 +7,14 @@
 class BDHelper
 {
 
-    private $database;
+    /**
+     *
+     * @var PDO 
+     */
+    protected $database;
     private $debug;
     private $lastQuery = '';
+    private $inTrasaction = false;
 
     public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
@@ -29,17 +34,33 @@ class BDHelper
 
     public function begin()
     {
+        $this->inTrasaction = true;
         return $this->database->beginTransaction();
     }
 
     public function rollback()
     {
+        $this->inTrasaction = false;
         return $this->database->rollBack();
     }
 
     public function commit()
     {
+        $this->inTrasaction = false;
         return $this->database->commit();
+    }
+    
+    public function inTransaction(){
+        return $this->inTrasaction;
+    }
+    
+    
+    public function saveFile($table, $colunm, $file, $extras = array()){
+        
+    }
+    
+    public function readFile($table, $colunm, $file, $extras = array()){
+        
     }
 
     public function queryAsArray($sql)
@@ -227,6 +248,9 @@ class BDHelper
 
     public function __destruct()
     {
+        if($this->inTrasaction){            
+            $this->commit();//FIXME ver se não é melhor lançar uma exceção
+        }
         $this->database = null;
     }
 

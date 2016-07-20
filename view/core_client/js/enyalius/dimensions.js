@@ -18,7 +18,7 @@
 
 function alturaPagina(tab){
     var cabecalho = $("#cabecalho").length ? parseInt($('#cabecalho').height()): 0;
-    var altura = parseInt($(document).innerHeight()) - cabecalho - 34
+    var altura = parseInt($(document).innerHeight()) - cabecalho;
 //    $('body').append('<div id="oi">Content</div>');
 //    $('#oi').css('border', '1px solid red');
 //    $('#oi').height(altura);

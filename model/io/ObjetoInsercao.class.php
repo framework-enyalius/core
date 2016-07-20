@@ -1,8 +1,10 @@
 <?php
 namespace core\model\io;
 /**
- * Interface que determina os métodos necessários para a inserção de objetos no 
+ * Interface que determina os métodos necessários para a manipulação de objetos no 
  * banco de dados.
+ * 
+ * FIXME - transformar em um objeto manipulavel 
  * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.1.0

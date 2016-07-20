@@ -31,7 +31,7 @@ abstract class AbstractModel
                                     $pass = DB_PASSWORD)
     {
         $this->registerRequires();
-        if (DB_TYPE == 'pg') {
+        if (DB_TYPE == 'pgsql') {
             $this->db = new PGHelper($dbName, $server, $user, $pass);
         } else {
             $this->db = new BDHelper($dbName, DB_TYPE, $server, $user, $pass);

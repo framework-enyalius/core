@@ -35,5 +35,29 @@ class PGHelper extends BDHelper
         }
         return false;
     }
+    
+    public function saveFile($table, $colunm, $file, $extras = array())
+    {
+        if(isset($extras['type']) &&  $extras['type'] == 'bytea'){
+            //FIXME gerar código para  inserir como bytea
+        }else{//oid
+                       
+        }
+    }
+    
+    public function geraOid($file){
+        if (!$this->inTransaction()) {
+            throw new SQLException("Voce deve estar em uma transação");
+        }
+        DebugUtil::show($file);
+        $oid = $this->database->pgsqlLOBCreate();
+        $stream = $this->database->pgsqlLOBOpen($oid, 'w');
+        $local = fopen($file, 'rb');
+        DebugUtil::show($oid);
+        stream_copy_to_stream($local, $stream);
+        $local = null;
+        $stream = null;
+        return $oid;
+    }
 
 }
