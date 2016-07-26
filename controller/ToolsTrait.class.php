@@ -17,17 +17,7 @@ trait ToolsTrait
      * 
      * Vale lembrar que o submodulo tools não for clonado esse método não tem serventia.[
      */
-    public function geradorDeCrud()
-    {
-        if (DEBUG) {
-            $this->view->setRenderizado();
-            include(CORE . '../tools/geradorDeCrud.php');
-        } else {
-            $this->paginaNaoEncontrada();
-        }
-    }
-    
-    public function tool(){
+     public function tool(){
         if(isset($GLOBALS['ARGS']['0']) && !empty($GLOBALS['ARGS']['0'])){
             $this->carregaTool($GLOBALS['ARGS']['0']);
         }else{

@@ -11,6 +11,8 @@ abstract class Login
     protected $senha;
     protected $chave;
     protected $nivel;
+    protected $redirect = false;
+
     /**
      *
      * @var User 
@@ -22,12 +24,14 @@ abstract class Login
      * e qual vai ser a tabela para verificar login e senha
      * 
      * @param String $chave - Chave criptográfica para salgar algoritmo
-     * @param String $tabelaLogin
      */
     public function __construct($chave)
     {
         $this->chave = $chave;
         $this->nivel = 0;
+        if (isset($_SESSION['LOGIN_REDIRECTION'])) {
+            $this->redirect = $_SESSION['LOGIN_REDIRECTION'];
+        }
     }
 
     public abstract function verificaLoginSenha($login, $senha);
@@ -36,15 +40,17 @@ abstract class Login
     {
         return $this->nivel;
     }
-    
-    public function addValue($key, $value){
+
+    public function addValue($key, $value)
+    {
         $this->userObject->addExtra($key, $value);
     }
-    
-    public function getValue($key){
-        return  $this->userObject->getExtra($key);
+
+    public function getValue($key)
+    {
+        return $this->userObject->getExtra($key);
     }
-    
+
     /**
      * Método que verifica se existe um usuário logado.
      * 
@@ -55,10 +61,10 @@ abstract class Login
     {
         if (array_key_exists('user', $_SESSION)) {
             $this->userObject = unserialize($_SESSION['user']);
-            return $this->verificaLoginSenha($this->userObject ->getLogin(), $this->userObject ->getPass());            
+            return $this->verificaLoginSenha($this->userObject->getLogin(), $this->userObject->getPass());
         } else {
             return false;
-        }  
+        }
     }
 
     /**
@@ -100,8 +106,8 @@ abstract class Login
         unset($_SESSION['user']);
         $this->userObject = null;
     }
-    
-        /**
+
+    /**
      * 
      * @param String $senha
      * @return String
@@ -110,7 +116,29 @@ abstract class Login
     {
         return sha1(md5($this->chave . sha1($senha) . $this->chave));
     }
-    
+
+    public function saveRedirect()
+    {
+        $_SESSION['LOGIN_REDIRECTION'] = filter_var($_SERVER['REQUEST_URI']);
+    }
+
+    /**
+     * Método que verifica se foi enviado um link anteriormente para fazer o 
+     * redirect automatico
+     * 
+     * @param \AbstractController $c
+     * @param type $redirect
+     */
+    public function redirect(\AbstractController $c, $redirect)
+    {
+        if (isset($_SESSION['LOGIN_REDIRECTION'])){
+            unset($_SESSION['LOGIN_REDIRECTION']);
+            $c->redirect($this->redirect);
+        } else {
+            $c->redirect($redirect);
+        }
+    }
+
     public function __destruct()
     {
         if ($this->userObject !== null) {

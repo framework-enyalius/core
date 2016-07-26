@@ -12,6 +12,11 @@ class LDAP extends Login {
     private $server = null;
     private $ldapConection = null;
     private $prefixo = 'CAMPUSCANOAS\\';
+    
+    public function __construct($chave)
+    {
+        parent::__construct($chave);
+    }
 
     /**
      * Método que retorna o valor da variável server

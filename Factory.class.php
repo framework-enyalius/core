@@ -8,6 +8,7 @@
  * #TODO - Implementar um debug
  * #TODO - implementar um diagrama de atividades para essa classe issue #5
  * #TODO - Verificar a performance desse carrinha
+ * #TODO - Redirect via session #22
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.1
@@ -56,6 +57,7 @@ class Factory
             $controlador = new $c();            
         } 
         if(!isset($controlador)){
+            require_once ROOT . 'control/ControladorGeral.class.php';
             $controlador = new ControladorGeral();
         }
         if (method_exists($controlador, $this->acao)) {
