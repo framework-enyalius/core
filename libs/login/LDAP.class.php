@@ -86,6 +86,7 @@ class LDAP extends Login {
     public function verificaLogado() {
         if (array_key_exists('user', $_SESSION)) {
             #FIXME Gerar isso de forma segura
+            //validar usuario
             return true;
         } else {
             return false;
