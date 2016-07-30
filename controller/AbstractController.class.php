@@ -26,8 +26,13 @@ abstract class AbstractController {
         #TODO Testa se foi enviado alguma coisa senão redireciona.
         header('Location: '. $url);
     }
-     
     
+    
+    protected function getArg($pos, $tipo = FILTER_SANITIZE_STRING){
+        return filter_var($GLOBALS['ARGS'][$pos], $tipo);
+    }
+
+
     /**
      * Método que recebe um array e trata os dados o método é recursivo caso receba um 
      * array.
