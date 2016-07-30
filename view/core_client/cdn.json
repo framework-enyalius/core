@@ -1,8 +1,8 @@
 { "js":{
         "jquery" : {  "cdn": "https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js",
                       "version":"2.1.4"},
-        "openlayers" : {  "cdn": "https://cdnjs.cloudflare.com/ajax/libs/ol3/3.11.2/ol.min.js",
-                          "version":"3.11.2",
+        "openlayers" : {  "cdn": "https://cdnjs.cloudflare.com/ajax/libs/ol3/3.17.1/ol.js",
+                          "version":"3.17.1",
                           "debug":true},
         "googlemaps" : {  "cdn": "http://maps.google.com/maps/api/js?v=3&sensor=false",
                           "version":"3.10.1",
@@ -15,8 +15,8 @@
         "summernote" : {     "cdn":"http://cdnjs.cloudflare.com/ajax/libs/summernote/0.7.3/summernote.js" }
     },
   "css":{
-        "openlayers" : {    "cdn": "https://cdnjs.cloudflare.com/ajax/libs/ol3/3.11.2/ol.min.css",
-                            "version":"3.11.2",
+        "openlayers" : {    "cdn": "https://cdnjs.cloudflare.com/ajax/libs/ol3/3.17.1/ol.css",
+                            "version":"3.17.1",
                             "alternative": "openlayers/ol.css",
                             "debug": true},
         "bootstrap" : {     "cdn":"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css",

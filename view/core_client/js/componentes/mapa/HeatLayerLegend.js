@@ -10,13 +10,21 @@ function HeatLayerLegend(legenda) {
     for (var i in legenda.info) {
         item = legenda.info[i];
         advancedData = '<span class="advancedData"></span>';
-        html += '<li><span class="icone" style="background-color:' + item.cor + '"></span>' + item.nome + btMaisInfo(legenda, i) + '</li>';
+    //        html += '<li><span class="icone" ><canvas class="canvasLegenda" data-id-camada="'+legenda.idCamada +'" data-camada-pattern="' + item.pattern +'"></canvas></span>' + item.nome + btMaisInfo(legenda, i) + '</li>';
+    // normal 
+           html += '<li><span class="icone" style="background-color:' + item.cor + '"></span>' + item.nome + btMaisInfo(legenda, i) + '</li>';
     }
     html += '</ul></div>';
     return html;
 }
 
-
+function executeCanvas(){
+    $('.canvasLegenda').each(function(e, el){
+        var pattern = $(el).data('data-camada-pattern');
+        console.log(pattern);
+        makePattern('#66666', pattern, el);
+    });
+}
 
 function HeatLayerActions(legenda) {
     $("#info" + legenda.idCamada).hide();

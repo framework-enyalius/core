@@ -189,11 +189,13 @@ function Mapa(mapa) {
         
         if(itemLegenda.info){
             html += HeatLayerLegend(itemLegenda);
+           
         }
 
         html += '</div></li>';
 
         $("#legendaMapa .raiz").prepend(html);
+         executeCanvas();
         $('#layer' + id).click(
                 function () {
                     if ($('#layer' + id).is(":checked")) {

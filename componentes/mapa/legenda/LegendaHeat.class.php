@@ -31,6 +31,7 @@ class LegendaHeat extends Legenda
     private $gid;
     private $vetorDados;
     private $paleta;
+    private $pattern = false;
 
     public function __construct($vetorDados, $gid = 'codGeo')
     {
@@ -53,15 +54,29 @@ class LegendaHeat extends Legenda
     {
         return 'legenda' . $this->id;
     }
+    
+    /**
+     * Método que permite adicionar algum pattern pré-definido na camada
+     */
+    public function doPattern(){
+        $this->pattern = true;
+        return $this;
+    }
+    
+    private function getFillColor(){
+        if($this->pattern){
+            return 'makeAutoPattern(valor, legenda' . $this->id .  ');';
+        }
+        return 'getCor(valor, legenda' . $this->id . ');';
+    }
 
     public function getFormatter()
     {
         return 'function(feature, resolution){' . PHP_EOL
                 . ' var data = feature.getProperties();
             var valor = ' . $this->vetorDados . '[data.' . $this->gid . '];
-            var cor = getCor(valor, legenda' . $this->id . ');
-            armazenaEstatistica("' . $this->vetorDados . '", cor);
-
+            var cor = ' . $this->getFillColor() . ';            
+            armazenaEstatistica("' . $this->vetorDados . '", cor);         
             return [new ol.style.Style({
                 fill: new ol.style.Fill({
                 color: cor
