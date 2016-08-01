@@ -2,6 +2,7 @@
 
 require_once CORE . 'controller/AutoLoader.class.php';
 require_once CORE . '../vendor/autoload.php';
+require_once CORE . 'util/HELPER.php';
 
 use core\controller;
 

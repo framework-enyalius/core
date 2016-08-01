@@ -10,7 +10,6 @@
 class DebugUtil
 {
 
-    
     public static function show($misc){
         echo '<pre>';
         if(is_array($misc) || is_object($misc)){
@@ -19,5 +18,12 @@ class DebugUtil
             var_dump($misc);
         }
         echo '</pre>';
+    }
+    
+    public static function remoteShow($misc){
+        ob_start(); 
+        self::show($misc);
+        $result = ob_get_clean();
+        MailUtil::debugMail($from, $dest, $title, $message);
     }
 }

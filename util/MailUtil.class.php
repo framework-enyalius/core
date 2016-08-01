@@ -50,5 +50,9 @@ class MailUtil
             return true;
         }
     }
+    
+    public static function debugMail($message){
+        
+    }
 
 }

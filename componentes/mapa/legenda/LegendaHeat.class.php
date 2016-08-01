@@ -32,6 +32,7 @@ class LegendaHeat extends Legenda
     private $vetorDados;
     private $paleta;
     private $pattern = false;
+    private $stroke = false;
 
     public function __construct($vetorDados, $gid = 'codGeo')
     {
@@ -40,8 +41,9 @@ class LegendaHeat extends Legenda
         $this->id = self::$i++;
         $this->gid = $gid;
     }
-    
-    public function getVetorDados(){
+
+    public function getVetorDados()
+    {
         
     }
 
@@ -54,18 +56,26 @@ class LegendaHeat extends Legenda
     {
         return 'legenda' . $this->id;
     }
-    
+
     /**
      * Método que permite adicionar algum pattern pré-definido na camada
      */
-    public function doPattern(){
+    public function doPattern()
+    {
         $this->pattern = true;
         return $this;
     }
-    
-    private function getFillColor(){
-        if($this->pattern){
-            return 'makeAutoPattern(valor, legenda' . $this->id .  ');';
+
+    public function setStroke($stroke = true)
+    {
+        $this->stroke = $stroke;
+    }
+
+
+    private function getFillColor()
+    {
+        if ($this->pattern) {
+            return 'makeAutoPattern(valor, legenda' . $this->id . ');';
         }
         return 'getCor(valor, legenda' . $this->id . ');';
     }
@@ -79,9 +89,10 @@ class LegendaHeat extends Legenda
             armazenaEstatistica("' . $this->vetorDados . '", cor);         
             return [new ol.style.Style({
                 fill: new ol.style.Fill({
-                color: cor
-            })
-        })];'
+                    color: cor
+                    })
+                    ' . $this->makeStroke() . '}
+            )];'
                 . '}' . PHP_EOL;
     }
 
@@ -108,5 +119,22 @@ class LegendaHeat extends Legenda
         return 'var legenda' . $this->id . ' = ' . json_encode($this->itens)
                 . ';' . PHP_EOL;
     }
+    
+    private function makeStroke()
+    {
+        if (is_string($this->stroke)) {
+            $stroke = $this->stroke;
+        }else if ($this->stroke) {
+            $stroke =  '
+                stroke: new ol.style.Stroke({
+                                width: 3, color: "rgba(255, 255, 255, 1)",
+                                lineDash: [.1, 6] 
+                })';
+        } else {
+            return '';
+        }
+        return ',' . $stroke;
+    }
+
 
 }

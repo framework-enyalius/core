@@ -48,7 +48,7 @@ function getCor(value, legenda) {
             return legenda[a].cor;
         }
     }
-    return '#666';
+    return makePattern('#666', 'linear');
 }
 
 function armazenaEstatistica(dataSet, dataItem) {

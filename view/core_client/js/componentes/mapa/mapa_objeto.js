@@ -11,34 +11,6 @@ function tamanhoMapa() {
     $("#principal").css('height', altura);
 }
 
-
-
-function camada(tipo) {
-    /**
-     * 1 = VectorLayer
-     * 2 = MapServer
-     *
-     * @var Integer 
-     */
-    this.tipo = tipo;
-    this.alteraCorBorda = function() {
-        if (this.tipo == 1) {
-
-        }
-    };
-    this.alteraCorPreenchimento = function() {
-    };
-    this.alteraTransparencia = function() {
-    };
-}
-
-
-function itemSelect(value, label) {
-    this.value = value;
-    this.label = label;
-    this.subArvore = new Array();
-}
-
 //Objeto Mapa
 function Mapa(mapa) {
     this.legenda = new Array();
@@ -63,7 +35,7 @@ function Mapa(mapa) {
     this.idMapa = mapa;
     
     
-    this.zoom = 10;
+    this.zoom = 12;
     this.x = -5804847.164511;
     this.y = -3541988.011926;
 

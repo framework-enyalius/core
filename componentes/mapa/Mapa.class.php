@@ -16,6 +16,7 @@ class Mapa extends Componente{
     private $proj4JS;
     private $idMapa;
     private $iniciado = 0;    
+    private $zoom = 11;
     
     /**
      * 
@@ -74,7 +75,7 @@ class Mapa extends Componente{
             $this->view->addSelfScript('mapa' . self::$i . '.x = -5700840;', true);
             $this->view->addSelfScript('mapa' . self::$i . '.y = -3512988;', true);
 
-            $this->view->addSelfScript('mapa' . self::$i . '.zoom = 11;', true);
+            $this->view->addSelfScript('mapa' . self::$i . '.zoom = ' . $this->zoom . ';', true);
 
             $this->view->addSelfScript('mapa' . self::$i . '.iniciaMapa();', true);            
             $this->iniciado = self::$i;
@@ -91,6 +92,18 @@ class Mapa extends Componente{
         }
     }
     
+    public function getZoom()
+    {
+        return $this->zoom;
+    }
+
+    public function setZoom($zoom)
+    {
+        $this->zoom = $zoom;
+        return $this;
+    }
+
+        
     private function requires()
     {
         spl_autoload_register(function($classe)
@@ -109,6 +122,8 @@ class Mapa extends Componente{
         
 
     }
+    
+    
 
 }
 
