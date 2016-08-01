@@ -12,6 +12,11 @@ class LDAP extends Login {
     private $server = null;
     private $ldapConection = null;
     private $prefixo = 'CAMPUSCANOAS\\';
+    
+    public function __construct($chave)
+    {
+        parent::__construct($chave);
+    }
 
     /**
      * Método que retorna o valor da variável server
@@ -86,6 +91,7 @@ class LDAP extends Login {
     public function verificaLogado() {
         if (array_key_exists('user', $_SESSION)) {
             #FIXME Gerar isso de forma segura
+            //validar usuario
             return true;
         } else {
             return false;

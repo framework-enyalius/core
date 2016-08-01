@@ -8,7 +8,7 @@ namespace core\libs\login;
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
-class User
+class User implements \JsonSerializable
 {
     private $id = null;
     private $login = null;
@@ -87,4 +87,12 @@ class User
     public function __sleep() {
         return array('id', 'login', 'access', 'extras');
     }
+
+    public function jsonSerialize()
+    {
+        return array(   'id' => $this->id,
+                        'login' => $this->login, 
+                        'data' => json_encode ($this->extras));
+    }
+
 }
