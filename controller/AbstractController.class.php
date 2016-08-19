@@ -9,7 +9,7 @@
  * @package core.controller 
  */
 abstract class AbstractController {
-    
+    use \core\controller\StorageTrait;
     use \core\controller\ToolsTrait;
     /**
      *
