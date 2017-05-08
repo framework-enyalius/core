@@ -33,7 +33,6 @@ class Browser
         $this->cookieFile = $cookieFile ? $cookieFile : $this->geraArquivoCookie();
 
         $this->ch = curl_init();
-        DebugUtil::show($this->cookieFile);
 
         if (FALSE === $this->ch) {
             throw new Exception('failed to initialize');

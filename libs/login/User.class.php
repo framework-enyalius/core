@@ -20,7 +20,7 @@ class User implements \JsonSerializable
      * @var array 
      */
     private $extras = array();
-    private $aes; 
+    private $aes ; 
     
     public function __construct($login)
     {
@@ -51,6 +51,9 @@ class User implements \JsonSerializable
 
     public function getPass()
     {
+        if(empty($this->aes)){
+            $this->aes = new \Aes();
+        }
         return $this->aes->decrypt($this->pass);
     }
 
@@ -85,7 +88,7 @@ class User implements \JsonSerializable
 
 
     public function __sleep() {
-        return array('id', 'login', 'access', 'extras');
+        return array('id', 'login', 'access', 'extras', 'pass');
     }
 
     public function jsonSerialize()

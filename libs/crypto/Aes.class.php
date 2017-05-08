@@ -4,7 +4,7 @@
  * A implementação da classe AES é baseada na documentação oficial disponibilizada em 
  * http://php.net/manual/pt_BR/function.mcrypt-encrypt.php
  *
- * @author Marcio Bigolin
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
 class Aes
 {
@@ -24,6 +24,11 @@ class Aes
         return mcrypt_get_iv_size(MCRYPT_RIJNDAEL_128, MCRYPT_MODE_CBC);
     }
 
+    /**
+     * 
+     * @param type $valor
+     * @return type
+     */
     public function crypt($valor)
     {
         $iv = $this->getIV();

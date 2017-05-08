@@ -3,7 +3,10 @@
 namespace core\libs\login;
 
 #TODO implementar classe.
-
+/**
+ * 
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ */
 abstract class Login
 {
 
@@ -60,7 +63,7 @@ abstract class Login
     public function verificaLogado()
     {
         if (array_key_exists('user', $_SESSION)) {
-            $this->userObject = unserialize($_SESSION['user']);
+            $this->userObject = unserialize($_SESSION['user']);   
             return $this->verificaLoginSenha($this->userObject->getLogin(), $this->userObject->getPass());
         } else {
             return false;
@@ -140,6 +143,9 @@ abstract class Login
         }
     }
 
+    /**
+     * Método destrutor se o objeto de usuario não estiver vazio salva as alterações.
+     */
     public function __destruct()
     {
         if ($this->userObject !== null) {
