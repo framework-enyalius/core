@@ -17,6 +17,10 @@ class Menu
     public function readerJson($file)
     {
         $root = json_decode($file);
+        if(empty($root)){
+            echo($file);
+            throw new ProgramacaoException("Problema ao fazer parser de JSON verifique o arquivo");
+        }
         if (isset($root->menuPrincipal)) {
             $this->menuPrincipal = $root->menuPrincipal;
         }

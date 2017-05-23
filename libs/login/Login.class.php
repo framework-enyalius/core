@@ -90,6 +90,7 @@ abstract class Login
         $this->userObject = new User($login);
         $this->userObject->setPass($senha);
         $_SESSION['user'] = serialize($this->userObject);
+        return $this->userObject;
     }
 
     /**

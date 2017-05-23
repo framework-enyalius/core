@@ -59,6 +59,8 @@ class AutoLoader
      */
     protected $prefixes = array();
     private $classes = array();
+    private $dirs = array();
+    
 
     /**
      * Register loader with SPL autoloader stack.

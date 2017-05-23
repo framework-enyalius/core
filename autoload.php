@@ -4,13 +4,14 @@ require_once CORE . 'controller/AutoLoader.class.php';
 require_once CORE . '../vendor/autoload.php';
 require_once CORE . 'util/HELPER.php';
 
-use core\controller;
+use core\controller\AutoLoader;
 
-$loader = new controller\AutoLoader();
+$loader = new AutoLoader();
 
 $loader->register();
 
 $loader->addNamespace('core', CORE );
+
 
 $loader->addClass('AbstractController', CORE . 'controller/AbstractController');
 $loader->addClass('AbstractView', CORE . 'view/AbstractView');
@@ -26,6 +27,7 @@ $loader->addClass('DebugUtil', CORE . 'util/DebugUtil');
 $loader->addClass('ValidatorUtil', CORE . 'util/ValidatorUtil');
 $loader->addClass('DateUtil', CORE . 'util/DateUtil');
 $loader->addClass('MailUtil', CORE . 'util/MailUtil');
+$loader->addClass('MoodleUtil', CORE . 'util/MoodleUtil');
 
 //add Libs common
 $loader->addClass('ArquivoUpload', CORE . 'libs/arquivo/ArquivoUpload');

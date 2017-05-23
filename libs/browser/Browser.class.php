@@ -1,27 +1,27 @@
 <?php
-
+namespace core\libs\browser;
 /**
  * Classe que permite navegar em outros sistemas.
  * 
  * @autor Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0.0
  */
-class Browser
+abstract class Browser
 {
 
     /**
      * @var CurlResourse
      */
-    private $ch;
-    private $options;
+    protected $ch;
+    protected $options;
     private $requestArgs;
     private $header;
     private $result;
     private $body;
     private $cookieFile;
     private $cookies = array();
-    private $url = false;
-    private $debug = true;
+    protected $url = false;
+    private $debug = false;
 
     /**
      * 
@@ -40,9 +40,13 @@ class Browser
         $this->options();
     }
 
+    /**
+     * Método que realiza a requisição propiamente dita. Caso tenha sido setada 
+     * @param type $url
+     * @throws Exception
+     */
     public function requisita($url = false)
     {
-
         if (!empty($url)) {
             $this->setUrl($url);
         }
@@ -55,7 +59,7 @@ class Browser
 
         $headerSize = curl_getinfo($this->ch, CURLINFO_HEADER_SIZE);
         $this->header = substr($result, 0, $headerSize);
-        $this->result = substr($result, $headerSize+1, strlen($result) - $headerSize - 1);
+        $this->result = substr($result, $headerSize, strlen($result) - $headerSize);
     }
 
     /**
@@ -70,9 +74,9 @@ class Browser
 
     public function setUrl($url)
     {
-        /* if(filter_var($url, FILTER_SANITIZE_URL)){
-          throw new Exception("URL Inválida", 1);
-          } */
+        if (!($url == filter_var($url, FILTER_SANITIZE_URL))) {
+            throw new \ProgramacaoException("URL Inválida" . $url, 1);
+        }
         $this->url = $url;
         $this->options[CURLOPT_URL] = $url;
     }
@@ -88,7 +92,7 @@ class Browser
     }
 
     /**
-     * 
+     * Método que retorna uma string com 
      * @return String
      */
     public function getResult()
@@ -150,14 +154,13 @@ class Browser
         return '/tmp/cookie' . md5(uniqid()) . '.txt';
     }
 
-    private function options()
+    protected function options()
     {
         $headers = array("Content-Type:multipart/form-data",
             'Connection: keep-alive'
         ); // cURL headers for file uploading
 
-        $agent = isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:43.0) Gecko/20100101 Firefox/43.0';
-
+      
         $this->options = array(
             CURLOPT_HEADER => true,
             CURLINFO_HEADER_OUT => 1,
@@ -168,11 +171,15 @@ class Browser
             CURLOPT_COOKIEJAR => $this->cookieFile,
             CURLOPT_COOKIESESSION => 1,
             CURLOPT_RETURNTRANSFER => 1,
-            CURLOPT_USERAGENT => $agent,
+            CURLOPT_USERAGENT => $this->getUserAgent(),
             CURLOPT_SSL_VERIFYPEER => 0,
             CURLOPT_FOLLOWLOCATION => 1,
             CURLOPT_UNRESTRICTED_AUTH => 1
         );
+    }
+    
+    protected final function getUserAgent(){
+        return  isset($_SERVER['HTTP_USER_AGENT']) ? $_SERVER['HTTP_USER_AGENT'] : 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:43.0) Gecko/20100101 Firefox/43.0';
     }
 
     public function __destruct()

@@ -93,5 +93,5 @@ function smarty_function_html_header_menu($params, $template)
 
 function printItem(MenuItem $item)
 {
-    return '    <li><a href="' . $item->getAction() . '">' . $item->getLabel() . '</a></li>' . PHP_EOL;
+    return '    <li><a href="' . $item->getAction() . '" >' . $item->getLabel() . '</a></li>' . PHP_EOL;
 }

@@ -1,6 +1,7 @@
 <?php
 namespace core\libs\login;
 
+use core\libs\browser\BrowserPOST;
 /**
  * Description of LoginService
  *
@@ -8,8 +9,9 @@ namespace core\libs\login;
  */
 class LoginService extends Login
 {
-    private $service = null;
-    private $retorno;
+    
+    protected $service = null;
+    protected $retorno;
     
     /**
      * 
@@ -22,14 +24,20 @@ class LoginService extends Login
         $this->service = $service;
     }
     
+    /**
+     * 
+     * @param type $login
+     * @param type $senha
+     * @return User
+     */
     public function geraSessao($login, $senha){
-        $this->geraObjSessao($login, $senha);
+        return $this->geraObjSessao($login, $senha);
     }
     
     public function verificaLoginSenha($login, $senha, $revalidate = false)
     {
         if($revalidate){
-            $webService = new \Browser();
+            $webService = new BrowserPOST();
             $webService->setUrl($this->service);
             $webService->setRequestArray(array('user' => $login, 'password' => $senha));
             $webService->requisita();
