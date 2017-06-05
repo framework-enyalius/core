@@ -36,7 +36,7 @@ function libJS(lib){
 
 var concatLibs = new ListConcat();
 
-var mapa = new PackJS('componentes/mapa', [ 'js/componentes/mapa/**']);
+var mapa = new PackJS('componentes/mapa', [ 'js/componentes/mapa/**/*.js']);
 concatLibs.add(mapa);
 
 concatLibs.addComponente('date_picker');
@@ -44,7 +44,7 @@ concatLibs.addComponente('color_picker');
 concatLibs.addComponente('frame_post');
 
     
-var enyalius = new PackJS('enyalius', [ 'js/enyalius/*']);
+var enyalius = new PackJS('enyalius', [ 'js/enyalius/**/*.js']);
 concatLibs.add(enyalius);
 
 
