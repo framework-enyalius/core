@@ -36,7 +36,7 @@ function libJS(lib){
 
 var concatLibs = new ListConcat();
 
-var mapa = new PackJS('componentes/mapa', [ 'js/componentes/mapa/**']);
+var mapa = new PackJS('componentes/mapa', [ 'js/componentes/mapa/**/*.js']);
 concatLibs.add(mapa);
 
 concatLibs.addComponente('date_picker');
