@@ -44,6 +44,7 @@ abstract class Login
         return $this->nivel;
     }
 
+    //TODO Isso não devi estar aqui ta 
     public function addValue($key, $value)
     {
         $this->userObject->addExtra($key, $value);

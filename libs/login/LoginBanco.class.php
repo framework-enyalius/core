@@ -9,9 +9,10 @@ class LoginBanco extends Login{
      * @var \AbstractModel 
      */
     private $modelo;
-    private $email;
     private $campoIdUsuario;
     private $camposAceitosLogin = array('email');
+    private $camposAdicionais = array();
+   
 
     /**
      * Construtor que determina qual vai ser a chave criptográfica
@@ -24,8 +25,17 @@ class LoginBanco extends Login{
         $this->tabelaLogin = $tabelaLogin;
         $this->chave = $chave;
         $this->modelo = $model;
-        $this->nivel = 0;
         $this->campoIdUsuario = 'id_usuario';
+    }
+    
+    /**
+     * Método que recebe um objeto do tipo usuario para montar a query de forma 
+     * adequada.
+     *  
+     * @param \DTOInterface $usuario
+     */
+    public function setUsuarioModel(\DTOInterface $usuario){
+        $this->tabelaLogin = $usuario->getTable();
     }
     
     public function ativaDebug(){
@@ -53,7 +63,6 @@ class LoginBanco extends Login{
      }
     
 
-    
     public function getUsuario(){
         return $this->usuario;
         
@@ -75,7 +84,7 @@ class LoginBanco extends Login{
 
     public function verificaLoginSenha($login, $senha) {
         $consulta = $this->modelo->queryTable($this->tabelaLogin,
-                        'senha, '. $this->campoIdUsuario . ', id_nivel',
+                        'senha, '. $this->campoIdUsuario . $this->getCamposAdicionais(),
                         $this->montaCondicao($login));
         $resultado = $consulta->fetchAll(\PDO::FETCH_ASSOC);
         $resultQtd =  count($resultado);
@@ -84,12 +93,12 @@ class LoginBanco extends Login{
             if ($this->verificaSenha($senha, $senhaCriptografada)) {
                 $this->geraObjSessao($login, $senha);
                 $this->userObject->addExtra('id', $resultado[0][$this->campoIdUsuario]);
-                $this->nivel = $resultado[0]['id_nivel'];                   
+                ///$this->nivel = $resultado[0]['id_nivel'];                   
                 $_SESSION['user'] = serialize($this->userObject);
                 return true; //Autenticação OK
             }
         } else if ($resultQtd > 1) {
-            throw new \SQLException();
+            throw new \SQLException("Query montada errada ou modelagem inconssistente");
         }
         return false;
     }
@@ -99,7 +108,7 @@ class LoginBanco extends Login{
     }
 
 
-    public function recuperaUsuario($usuario, Modelo $modelo) {
+    public function recuperaUsuario($usuario, \AbstractModel $modelo) {
         $consulta = $modelo->queryTable($this->tabelaLogin, 'usuario',
                         'id_usuario = ' . $this->idUsuario);
     } 
@@ -108,6 +117,9 @@ class LoginBanco extends Login{
         $this->modelo = $modelo;
     }
     
+    /**
+     * Método que prepara a tabela de l
+     */
     public function gravarLogin(){
         $this->modelo->conecta(BANCO, USUARIO_BANCO, SENHA_BANCO);
            
@@ -115,6 +127,12 @@ class LoginBanco extends Login{
                                     'sys_ultimo_login = now()',
                                     $this->campoIdUsuario . ' = ' . $this->idUsuario );
         $this->modelo->desconecta();
+    }
+    
+    private function getCamposAdicionais(){
+        if(sizeof($this->camposAdicionais)){
+            return ', ' . implode(',', $this->camposAdicionais);
+        }
     }
 
 
