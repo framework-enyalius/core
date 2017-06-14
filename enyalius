@@ -5,11 +5,12 @@
 # Marcio Bigolin, Setembro de 2014
 #
 MENSAGEM_USO="
-Uso: $(basename "$0") [-h | -V | -i ]
+Uso: $(basename "$0") [-h | -V | -i | -g ]
 
 
   -h		Mostra esta tela de ajuda e sai.
   -i		Instala um projeto recem clonado.
+  -g		Inicia o grunt
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
 "
 function init(){
@@ -26,6 +27,11 @@ function init(){
 
 #function make_tools(){
 #}
+
+function inicia_grunt(){
+  cd view/core_client/
+  grunt w
+}
 
 # Tratamento das opções de linha de comando
 while test -n "$1"
@@ -45,6 +51,11 @@ case "$1" in
 
 	-i | -I | --install)
                 init
+    		exit 0
+	;;
+
+	-g | -G | --grunt)
+                inicia_grunt
     		exit 0
 	;;
 

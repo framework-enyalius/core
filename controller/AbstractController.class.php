@@ -29,7 +29,10 @@ abstract class AbstractController {
     
     
     protected function getArg($pos, $tipo = FILTER_SANITIZE_STRING){
-        return filter_var($GLOBALS['ARGS'][$pos], $tipo);
+        if(isset($GLOBALS['ARGS'][$pos])){
+            return filter_var($GLOBALS['ARGS'][$pos], $tipo);
+        }
+        return '';
     }
 
 
