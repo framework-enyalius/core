@@ -1,5 +1,5 @@
 <?php
-
+use core\view\MensagemSistema;
 /**
  * Description of AbstractView
  *
@@ -316,11 +316,15 @@ abstract class AbstractView
         $this->attValue('CDN', $this->CDN);
     }
 
-    private function mensagemSystem()
+    public function mensagemSystem(MensagemSistema $m = null)
     {
-        $this->mensagemSistema = new core\view\MensagemSistema();
+        $this->mensagemSistema = $m == null ? new MensagemSistema() : $m;
         $this->attValue('MSG', $this->mensagemSistema);
-        $this->attValue('MSG_FILE', CORE . 'view/templates/generic/message.tpl'); //Variável para dar include do template
+        $this->attValue('MSG_FILE', $this->mensagemSistema->getTemplate() .'.tpl'); //Variável para dar include do template
+    }
+    
+    public function getMensagemSystem(){
+        return $this->mensagemSistema;
     }
     
     private function baseJs(){
