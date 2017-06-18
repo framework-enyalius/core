@@ -6,6 +6,7 @@ namespace core\libs\login;
 /**
  * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 1.2
  */
 abstract class Login
 {
@@ -64,7 +65,7 @@ abstract class Login
     public function verificaLogado()
     {
         if (array_key_exists('user', $_SESSION)) {
-            $this->userObject = unserialize($_SESSION['user']);   
+            $this->userObject = unserialize($_SESSION['user']); 
             return $this->verificaLoginSenha($this->userObject->getLogin(), $this->userObject->getPass());
         } else {
             return false;
@@ -116,10 +117,12 @@ abstract class Login
      * 
      * @param String $senha
      * @return String
+     * @deprecated since version 1.2
      */
     public function criptografaSenha($senha)
     {
-        return sha1(md5($this->chave . sha1($senha) . $this->chave));
+        //@deprecated
+        return User::geraHashSenha($senha);
     }
 
     public function saveRedirect()

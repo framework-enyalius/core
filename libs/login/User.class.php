@@ -28,6 +28,16 @@ class User implements \JsonSerializable
         $this->aes = new \Aes();
     }
     
+    /**
+     * 
+     * @param type $senha
+     * @return type
+     */
+    public static function geraHashSenha($senha){
+        return sha1(md5(LOGIN_CHAVE . sha1($senha) . LOGIN_CHAVE));
+        
+    }
+    
     public function addExtra($key, $value){
         $this->extras[$key] = $value;
     }
@@ -54,7 +64,7 @@ class User implements \JsonSerializable
         if(empty($this->aes)){
             $this->aes = new \Aes();
         }
-        return $this->aes->decrypt($this->pass);
+        return trim($this->aes->decrypt($this->pass));
     }
 
     public function getAccess()

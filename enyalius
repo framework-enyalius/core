@@ -23,7 +23,7 @@ function init(){
     chmod 777 z_data
     composer update
     
-}
+}s
 
 #function make_tools(){
 #}

@@ -72,6 +72,13 @@ abstract class AbstractController {
     protected function trataString($value){
         return filter_var($value, FILTER_SANITIZE_STRING); 
     }
+    
+    protected function error400($message){
+        $this->view->setRenderizado(); 
+        http_response_code(400);
+        echo $message;
+        exit();
+    }
 
     public function __destruct() {
         if(isset($this->view) && !$this->view->isRender()){

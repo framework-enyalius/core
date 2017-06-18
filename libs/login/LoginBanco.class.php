@@ -93,6 +93,7 @@ class LoginBanco extends Login{
             if ($this->verificaSenha($senha, $senhaCriptografada)) {
                 $this->geraObjSessao($login, $senha);
                 $this->userObject->addExtra('id', $resultado[0][$this->campoIdUsuario]);
+                $this->userObject->setId($resultado[0][$this->campoIdUsuario]);
                 ///$this->nivel = $resultado[0]['id_nivel'];                   
                 $_SESSION['user'] = serialize($this->userObject);
                 return true; //Autenticação OK
