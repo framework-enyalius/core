@@ -21,12 +21,24 @@ class MensagemSistema
     private $lista = array();
     private $tipoMensagem = 'alert-info';
     private $mensagem = '';
+    private $template = CORE . 'view/templates/generic/message';
 
     public function __construct()
     {
        
     }
 
+    public function getTemplate()
+    {
+        return $this->template;
+    }
+
+    public function setTemplate($template)
+    {
+        $this->template = $template;
+    }
+
+        
     /**
      * 
      * @param String $erro Mensagem de erro

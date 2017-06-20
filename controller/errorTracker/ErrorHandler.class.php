@@ -59,23 +59,25 @@ class ErrorHandler {
     }
     
     private function geraString($e, $severidade){
-        $string  =  '[' . $severidade. '][MENSAGEM] =' . $e->getMessage() . PHP_EOL;
-        $string .=  '                    [ONDE] = ' .$e->getFile(). ', linha' . $e->getLine() . PHP_EOL. PHP_EOL;
+        $string  =  '>ENY[' . $severidade. ']\n';
+        $string .=  '    [MENSAGEM] = ' . $e->getMessage() .'\n';
+        $string .=  '    [ONDE]     = ' .$e->getFile(). ', \n';
+        $string .=  '    [LINHA]    = ' . $e->getLine();
         return $string;
     }
     
     private function geraHtml($e, $severidade) {
         $html = '<div style="text-align: center;">';
         $html .= '  <h2 style="color: rgb(190, 50, 50);">Erro não tratado:</h2>';
-        $html .= '  <table style="width: 800px; display: inline-block;">';
-        $html .= "<tr style='background-color:rgb(230,230,230);'><th style='width: 80px;'>Capturado por</th><td>" . get_class($e) . "</td></tr>";
-        $html .= "<tr style='background-color:rgb(230,230,230);'><th style='width: 80px;'>Tipo </th><td>" . $severidade . "</td></tr>";
-        $html .= "<tr style='background-color:rgb(240,240,240);'><th>Mensagem</th><td>{$e->getMessage()}</td></tr>";
-        $html .= "<tr style='background-color:rgb(230,230,230);'><th>Arquivo</th><td>{$e->getFile()}</td></tr>";
-        $html .= "<tr style='background-color:rgb(240,240,240);'><th>Linha</th><td>{$e->getLine()}</td></tr>";
-        $html .= '<tr style="background-color:rgb(240,240,240);"><th>Pilha</th><td><pre style="text-align: left;">' . $e->getTraceAsString() . '</pre></td></tr>';
+        $html .= '  <table style="width: 800px; display: inline-block; border: 2px solid black;">';
+        $html .= '<tr style="background-color:rgb(230,230,230); color: black !important;"><th style="width: 80px;">Capturado por</th><td>' . get_class($e) . "</td></tr>";
+        $html .= "<tr style='background-color:rgb(230,230,230); color: black !important;'><th style='width: 80px;'>Tipo </th><td>" . $severidade . "</td></tr>";
+        $html .= "<tr style='background-color:rgb(240,240,240); color: black !important;'><th>Mensagem</th><td>{$e->getMessage()}</td></tr>";
+        $html .= "<tr style='background-color:rgb(230,230,230); color: black !important;'><th>Arquivo</th><td>{$e->getFile()}</td></tr>";
+        $html .= "<tr style='background-color:rgb(240,240,240); color: black !important;'><th>Linha</th><td>{$e->getLine()}</td></tr>";
+        $html .= '<tr style="background-color:rgb(240,240,240); color: black !important;"><th>Pilha</th><td><pre style="text-align: left;">' . $e->getTraceAsString() . '</pre></td></tr>';
         if (get_class($e) == 'SQLException') {
-            $html .= '<tr style="background-color:rgb(240,240,240);"><th>SQL</th><td><pre style="text-align: left;">' . $e->getQuery() . '</pre></td></tr>';
+            $html .= '<tr style="background-color:rgb(240,240,240); color: black !important;"><th>SQL</th><td><pre style="text-align: left;">' . $e->getQuery() . '</pre></td></tr>';
         }
         $html .= '</table></div>' . PHP_EOL;
         return $html;
@@ -127,9 +129,8 @@ class ErrorHandler {
     
     public function __destruct() {
         if(DEBUG){
-           $msgsErro  = '<div class="errosDEBUG">' . $this->errosSistema . '</div>';
-           $msgsErro .= '<div class="consoleDEBUG" style="display:none">'. PHP_EOL ;
-           $msgsErro .=        '*****'. PHP_EOL . $this->errorLog . PHP_EOL. '****</div>';
+           $msgsErro  = '<div  class="errosDEBUG" style="background-color:white; ">' . $this->errosSistema . '</div>';
+           $msgsErro .= '<script>console.log("'. $this->errorLog . '");</script>';
            echo $msgsErro;
         }
         if(ErrorHandler::$exit){

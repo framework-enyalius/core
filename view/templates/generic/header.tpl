@@ -25,6 +25,7 @@
         <meta name="revisit-after" content="none" />
         <meta name="keywords" content="{$KEYWORDS}" />
         <meta name="description" content="{$DESCRIPTION}" />
+        <link rel="shortcut icon" href="imagens/favicon.png">
 
         {foreach $CDN->getCSS() as $src}
         <link rel="stylesheet" type="text/css" href="{$src}"/>

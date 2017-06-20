@@ -24,9 +24,7 @@ trait DTOTrait
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ((  $this->verificaCampo($chave)) 
-                    && ($chave != 'isValid') 
-                    && ($chave != 'table')) {
+            if ($this->verificaCampo($chave, $valor)) {
                 $campos[\StringUtil::underscoreNumber($chave)] = $valor;
             }
         }
@@ -45,7 +43,7 @@ trait DTOTrait
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ($this->verificaCampo($chave) && $valor !== null ) {
+            if ($this->verificaCampo($chave, $valor) && $valor !== null  ) {
                 $campos[\StringUtil::toUnderscore($chave)] = $valor;
             }
         }
@@ -98,12 +96,24 @@ trait DTOTrait
         return $valor;
     }
     
-    private function verificaCampo($chave){
+    /**
+     * Método que deve verificar se o parametro do objeto vai ser usado para o 
+     * mapeamento objeto relacional. 
+     *      * 
+     * @param type $chave
+     * @param type $valor
+     * @return boolean
+     */
+    private function verificaCampo($chave, $valor){
+        $ignore = isset($this->ignoreFields) ? !(in_array($chave, $this->ignoreFields)): true;   
+        //ds($ignore);
         return ((   strcasecmp($chave, 'id' . __CLASS__) != 0) 
                     && ($chave != 'isValid')
                     && ($chave != 'table')
-                    && ($chave[0] != '_'));
-            
+                    && ($chave != 'ignoreFields')
+                    && $ignore
+                    && ($chave[0] != '_')
+                    && !is_array($valor));
         
     }
 }

@@ -29,7 +29,10 @@ abstract class AbstractController {
     
     
     protected function getArg($pos, $tipo = FILTER_SANITIZE_STRING){
-        return filter_var($GLOBALS['ARGS'][$pos], $tipo);
+        if(isset($GLOBALS['ARGS'][$pos])){
+            return filter_var($GLOBALS['ARGS'][$pos], $tipo);
+        }
+        return '';
     }
 
 
@@ -56,8 +59,27 @@ abstract class AbstractController {
         }        
         return $array;
     }
+    /**
+     * Método que garante o retorno de um Int.
+     * 
+     * @param misc $value
+     * @return int
+     */
+    protected function trataInt($value){
+        return filter_var($value, FILTER_SANITIZE_NUMBER_INT); 
+    }
+    
+    protected function trataString($value){
+        return filter_var($value, FILTER_SANITIZE_STRING); 
+    }
+    
+    protected function error400($message){
+        $this->view->setRenderizado(); 
+        http_response_code(400);
+        echo $message;
+        exit();
+    }
 
-     
     public function __destruct() {
         if(isset($this->view) && !$this->view->isRender()){
             $this->view->render();
