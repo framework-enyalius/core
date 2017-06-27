@@ -35,7 +35,8 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->db->insert($object->getTable(), $object->getArrayDados());
     }
-
+    
+  
     public function getOne(DTOInterface $object)
     {
         return $this->getByID($object->getID());

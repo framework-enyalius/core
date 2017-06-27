@@ -225,7 +225,7 @@ class BDHelper
         }
     }
 
-    private function exec($sql)
+    public function exec($sql)
     {
         try {
             if ($this->debug) {
