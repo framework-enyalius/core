@@ -22,8 +22,8 @@ trait StorageTrait{
     }
     
     public function get($key){
-        if(isset($_SESSION['storage']['key'])){
-            return $_SESSION['storage']['key'];
+        if(isset($_SESSION['storage'][$key])){
+            return $_SESSION['storage'][$key];
         }        
         return null;
     }
