@@ -10,10 +10,12 @@ class Aes
 {
 
     private $key;
+    private $cripto;
 
     public function __construct($key = LOGIN_CHAVE)
     {
         $this->key = pack('H*', md5($key));
+        $this->cripto = defined(CRYPTO)?CRYPTO:MCRYPT_RIJNDAEL_256;
     }
     
     private function getIV(){
@@ -21,7 +23,7 @@ class Aes
     }
     
     private function getIVSize(){
-        return mcrypt_get_iv_size(MCRYPT_RIJNDAEL_128, MCRYPT_MODE_CBC);
+        return mcrypt_get_iv_size($this->cripto, MCRYPT_MODE_CBC);
     }
 
     /**
@@ -36,7 +38,7 @@ class Aes
         # to keep the text confidential 
         # only suitable for encoded input that never ends with value 00h
         # (because of default zero padding)
-        $ciphertext = mcrypt_encrypt(MCRYPT_RIJNDAEL_128, $this->key, $valor, MCRYPT_MODE_CBC, $iv);
+        $ciphertext = mcrypt_encrypt($this->cripto, $this->key, $valor, MCRYPT_MODE_CBC, $iv);
 
         # prepend the IV for it to be available for decryption
         $ciphertext = $iv . $ciphertext;
@@ -57,7 +59,7 @@ class Aes
         $ciphertext_dec = substr($ciphertext_dec, $iv_size);
 
         # may remove 00h valued characters from end of plain text
-        return mcrypt_decrypt(MCRYPT_RIJNDAEL_128, $this->key, $ciphertext_dec, MCRYPT_MODE_CBC, $iv_dec);
+        return mcrypt_decrypt($this->cripto, $this->key, $ciphertext_dec, MCRYPT_MODE_CBC, $iv_dec);
     }
 
 }
