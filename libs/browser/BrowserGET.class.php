@@ -37,7 +37,6 @@ class BrowserGET extends Browser
            $url = $this->url;
        }
        $this->url = $url . $this->getRequestArray();
-       ds($this->url);
        parent::requisita($this->url);
    }
    

@@ -24,9 +24,7 @@ class MoodleUtil
     public static function geraToken($usuario, $senha)
     {
         $url = 'https://' .self::$site . '/login/token.php';
-        $url .= '?username=' . $usuario . '&password=' . $senha .  '&service=moodle_mobile_app';
-        
-        
+        $url .= '?username=' . $usuario . '&password=' . $senha .  '&service=moodle_mobile_app';    
     }
 
     /**
@@ -54,8 +52,7 @@ class MoodleUtil
                $retorno .= $variavel . '=' . $valor . '&';
            }
            return trim($retorno, '&');
-        }
-        
+        }        
         return $extras;
     }
 
