@@ -21,11 +21,11 @@ class MensagemSistema
     private $lista = array();
     private $tipoMensagem = 'alert-info';
     private $mensagem = '';
-    private $template = CORE . 'view/templates/generic/message';
+    private $template;
 
     public function __construct()
     {
-       
+        $this->template = CORE . 'view/templates/generic/message';
     }
 
     public function getTemplate()
@@ -49,6 +49,10 @@ class MensagemSistema
         $this->lista[] = $erro;
     }
 
+    /**
+     * 
+     * @param Array $lista
+     */
     public function addListaErro($lista)
     {
         $this->addErro('Multiplos erros');
@@ -59,7 +63,9 @@ class MensagemSistema
             } else {
                 $this->lista = $lista;
             }
+            return ;
         }
+        throw new \ProgramacaoException("O argumento deve ser uma lista");
     }
 
     public function setMensagem($mensagem)
