@@ -2,7 +2,7 @@
 #
 # Versão 1.0.0: Pede quais funcionalidades quer fazer e adicionado texto de ajuda
 #
-# Marcio Bigolin, Setembro de 2014
+# Marcio Bigolin, Setembro de 2016
 #
 MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
@@ -10,9 +10,13 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
 
   -h		Mostra esta tela de ajuda e sai.
   -i		Instala um projeto recem clonado.
-  -g		Inicia o grunt
+  -g		Inicia o grunt.
+  -m            Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
+  -d            Inicia um ambiente de desenvolvimento a partir do projeto corrente.
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
 "
+
+
 function init(){
     cd ..
 
@@ -23,7 +27,7 @@ function init(){
     chmod 777 z_data
     composer update
     
-}s
+}
 
 #function make_tools(){
 #}
@@ -31,6 +35,16 @@ function init(){
 function inicia_grunt(){
   cd view/core_client/
   grunt w
+}
+
+function inicia_docker(){
+    if which docker-compose >/dev/null; then
+        echo 'O docker composer está instalado'
+    else
+        sudo apt update -yqq && sudo apt install docker-compose -y
+    fi
+    cd build
+    sudo docker-compose up --build 
 }
 
 # Tratamento das opções de linha de comando
@@ -56,6 +70,11 @@ case "$1" in
 
 	-g | -G | --grunt)
                 inicia_grunt
+    		exit 0
+	;;
+
+	-d | -D | --docker)
+                inicia_docker
     		exit 0
 	;;
 

@@ -1,0 +1,27 @@
+version: '2'
+services:
+  webserver:
+    build:
+      context: .
+      dockerfile: Dockerfile-prod
+    volumes:
+      - ./../../:/var/www/html/
+    ports:
+      - '80:80'
+    links:
+      - postgresql
+  postgresql:
+    image: postgres:9.5-alpine
+    environment:
+      - POSTGRES_PASSWORD=eny-pass
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./../../z_data/postgres-data:/var/lib/postgresql/data
+  phppgadmin:
+    image: turgon37/phppgadmin
+    environment:
+    - POSTGRES_PORT=5432
+    - POSTGRES_NAME=EnyaliusBase
+    ports:
+      - '8080:80'
