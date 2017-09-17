@@ -1,8 +1,8 @@
 #!/bin/bash
 #
-# Versão 1.0.0: Pede quais funcionalidades quer fazer e adicionado texto de ajuda
+# Versão 2.0.0: Deve estar no diretorio bin para ser global
 #
-# Marcio Bigolin, Setembro de 2016
+# Marcio Bigolin, Setembro de 2017
 #
 MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
@@ -13,28 +13,59 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   -g		Inicia o grunt.
   -m            Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
   -d            Inicia um ambiente de desenvolvimento a partir do projeto corrente.
+  -r            Usa o composer ou o yarn dependendo do contexto para solicitar uma dependencia.
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
 "
 
 
 function init(){
-    cd ..
-
-    git submodule init
-    git submodule update
-    mkdir z_data
-    mkdir z_data/templates_c
+    mkdir -p z_data/templates_c
     chmod 777 z_data
-    composer update
+    sudo docker run --rm -v $PWD:/app composer:1.4 install
+    #ver de executar um grunt gulp ou sei lá o que?
     
 }
 
-#function make_tools(){
-#}
+function yarn(){
+    echo $1 $2
+    echo "-----"
+    sudo docker run --rm -v $PWD:/workspace adriantoine/yarn yarn add $1
+}
+
+function composer(){
+    sudo docker run --rm -v $PWD:/app composer:1.4 require $1
+}
+
+function require(){
+    if [ -f ".composer.lock" ]
+    then
+        composer $1
+    else
+        yarn $1 
+    fi
+}
+
+function start(){
+    if [ -f "ambienteDev.sh" ]
+    then
+        ./ambienteDev.sh
+    else
+        dialog --backtitle "" --yesno "Você não está em um diretório do enyalius. Deseja criar "  10 0
+        if [ $? = 0 ]; then
+            echo "Bye =["
+        else
+            return "Ajude a desenvolver o enyalius realize essa feat"
+        fi
+    fi
+}
 
 function inicia_grunt(){
   cd view/core_client/
   grunt w
+}
+
+function inicia_gulp(){
+    sudo docker run -v $PWD:/home/gulp ipunktbs/gulp-tasks gulp
 }
 
 function inicia_docker(){
@@ -68,8 +99,8 @@ case "$1" in
     		exit 0
 	;;
 
-	-g | -G | --grunt)
-                inicia_grunt
+	-g | -G | --gulp)
+                inicia_gulp
     		exit 0
 	;;
 
@@ -78,6 +109,15 @@ case "$1" in
     		exit 0
 	;;
 
+        start)
+            start
+            exit 0
+	;;
+
+	-r | -R | --require | require)
+                require $2
+    		exit 0
+	;;
 
 	*)
 		
