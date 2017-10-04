@@ -156,9 +156,27 @@ case "$1" in
 	;;
 
         -t | -T | --terminator | terminator)
-                echo "Que tal implementar essa!! "
-    		exit 0
+            echo "Que tal implementar essa!! "
+            exit 0
 	;;
+        clone)
+            git clone https://gitlab.com/$2
+            exit 0
+	;;
+        clonee)
+            git clone https://gitlab.com/enyalius/$2
+            exit 0
+	;;
+        cloneg)
+            git clone https://gitlab.com/gamificacao/$2
+            exit 0
+	;;
+
+        -e | -e | --eny | eny )
+            docker run -e "WEBAPP_ROOT=." -v $PWD:/app -e WEBAPP_USER_ID=$(id -u) -p $2:80 enyalius/dev:latest
+            exit 0
+	;;
+
 
 	*)
 		

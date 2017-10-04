@@ -1,0 +1,115 @@
+[global_config]
+  enabled_plugins = CustomCommandsMenu, TerminalShot, LaunchpadCodeURLHandler, APTURLHandler, LaunchpadBugURLHandler
+  title_transmit_fg_color = "#fefffe"
+[keybindings]
+[layouts]
+  [[default]]
+    [[[child1]]]
+      parent = window0
+      profile = New Profile
+      type = Terminal
+    [[[window0]]]
+      parent = ""
+      type = Window
+  [[eny]]
+    [[[child0]]]
+      fullscreen = False
+      last_active_term = fbfb6fb1-2a81-426d-8335-20cb98d8fde5
+      last_active_window = True
+      maximised = True
+      order = 0
+      parent = ""
+      position = 592:284
+      size = 734, 452
+      title = Enyalius DEV Tools
+      type = Window
+    [[[child1]]]
+      order = 0
+      parent = child0
+      position = 225
+      ratio = 0.49889380531
+      type = VPaned
+    [[[child3]]]
+      order = 1
+      parent = child1
+      position = 366
+      ratio = 0.49931880109
+      type = HPaned
+    [[[terminal2]]]
+      order = 0
+      parent = child1
+      profile = default
+      type = Terminal
+      title = dev
+      uuid = 8b179d65-058a-4c5f-af0b-e578b18c483d
+    [[[terminal4]]]
+      order = 0
+      parent = child3
+      profile = default
+      type = Terminal
+      title = apache
+      command = eny start
+      uuid = 9ea8abdb-a189-4971-bf66-f6a02bd838e3
+    [[[terminal5]]]
+      order = 1
+      parent = child3
+      profile = default
+      type = Terminal
+      title = gulp
+      uuid = fbfb6fb1-2a81-426d-8335-20cb98d8fde5
+  [[gamification]]
+    [[[child0]]]
+      fullscreen = False
+      last_active_term = fbfb6fb1-2a81-426d-8335-20cb98d8fde5
+      last_active_window = True
+      maximised = True
+      order = 0
+      parent = ""
+      position = 592:284
+      size = 734, 452
+      title = Enyalius DEV Tools
+      type = Window
+    [[[child1]]]
+      order = 0
+      parent = child0
+      position = 225
+      ratio = 0.49889380531
+      type = VPaned
+    [[[child3]]]
+      order = 1
+      parent = child1
+      position = 366
+      ratio = 0.49931880109
+      type = HPaned
+    [[[terminal2]]]
+      order = 0
+      parent = child1
+      profile = default
+      type = Terminal
+      title = dev
+      uuid = 8b179d65-058a-4c5f-af0b-e578b18c483d
+    [[[terminal4]]]
+      order = 0
+      parent = child3
+      profile = default
+      type = Terminal
+      title = apache
+      command = eny start
+      uuid = 9ea8abdb-a189-4971-bf66-f6a02bd838e3
+    [[[terminal5]]]
+      order = 1
+      parent = child3
+      profile = default
+      type = Terminal
+      title = gulp
+      uuid = fbfb6fb1-2a81-426d-8335-20cb98d8fde5
+[plugins]
+[profiles]
+  [[default]]
+    background_darkness = 0.9
+    background_image = None
+    background_type = transparent
+    exit_action = hold
+    foreground_color = "#00ff00"
+    palette = "#000000:#aa0000:#00aa00:#aa5500:#0000aa:#aa00aa:#00aaaa:#aaaaaa:#555555:#ff5555:#55ff55:#ffff55:#5555ff:#ff55ff:#55ffff:#ffffff"
+    split_to_group = True
