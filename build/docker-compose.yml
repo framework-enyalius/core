@@ -12,6 +12,7 @@ services:
       - postgresql
   postgresql:
     image: postgres:9.5-alpine
+    container_name: postgres_db
     environment:
       - POSTGRES_PASSWORD=eny-pass
     ports:
@@ -24,4 +25,4 @@ services:
     - POSTGRES_PORT=5432
     - POSTGRES_NAME=EnyaliusBase
     ports:
-      - '8080:80'
+      - '808:80'
