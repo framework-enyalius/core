@@ -9,6 +9,7 @@ if ($phpVersion >= 5.6) {
         foreach ($args as $a) {
             DebugUtil::show($a);
         }
+        var_dump(debug_backtrace());
     }
 
     /**
@@ -18,6 +19,7 @@ if ($phpVersion >= 5.6) {
         foreach ($args as $a) {
             DebugUtil::show($a);
         }
+        var_dump(debug_backtrace());
         exit();
     }
 }

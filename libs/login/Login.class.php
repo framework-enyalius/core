@@ -63,8 +63,8 @@ abstract class Login
      * @return boolean
      */
     public function verificaLogado()
-    {
-        if (array_key_exists('user', $_SESSION)) {
+    {        
+        if (isset($_SESSION['user'])) {
             $this->userObject = unserialize($_SESSION['user']); 
             return $this->verificaLoginSenha($this->userObject->getLogin(), $this->userObject->getPass());
         } else {
@@ -80,7 +80,6 @@ abstract class Login
      */
     protected function verificaSenha($senhaUsuario, $senhaBanco)
     {
-        ds($this->criptografaSenha($senhaUsuario), $senhaBanco);
         if (strcmp($this->criptografaSenha($senhaUsuario), $senhaBanco) === 0) {
             return true;
         } else {

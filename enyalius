@@ -93,7 +93,7 @@ function pgAdmin(){
 }
 
 function inicia_browsersync(){
-
+    echo 'nessesário implementar';
 }
 
 function inicia_grunt(){

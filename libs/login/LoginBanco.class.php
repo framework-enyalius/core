@@ -38,10 +38,6 @@ class LoginBanco extends Login{
         $this->tabelaLogin = $usuario->getTable();
     }
     
-    public function ativaDebug(){
-        $this->modelo->DB()->debugOn();
-    }
-    
     /**
      * Método que retorna o valor da variável campoIdUsuario
      *
@@ -83,12 +79,12 @@ class LoginBanco extends Login{
     
 
     public function verificaLoginSenha($login, $senha) {
-        $this->modelo->DB()->debugOn();
         $consulta = $this->modelo->queryTable($this->tabelaLogin,
                         'senha, '. $this->campoIdUsuario . $this->getCamposAdicionais(),
                         $this->montaCondicao($login));
         $resultado = $consulta->fetchAll(\PDO::FETCH_ASSOC);
         $resultQtd =  count($resultado);
+      
         if ($resultQtd == 1) {                    
             $senhaCriptografada = $resultado[0]['senha'];
             if ($this->verificaSenha($senha, $senhaCriptografada)) {
@@ -109,7 +105,12 @@ class LoginBanco extends Login{
         return $this->nivel;
     }
 
-
+    /**
+     * Método genérico que recupera o usuario pelo seu id
+     * 
+     * @param String $usuario
+     * @param \AbstractModel $modelo
+     */
     public function recuperaUsuario($usuario, \AbstractModel $modelo) {
         $consulta = $modelo->queryTable($this->tabelaLogin, 'usuario',
                         'id_usuario = ' . $this->idUsuario);

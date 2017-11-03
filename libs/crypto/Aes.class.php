@@ -10,13 +10,11 @@ class Aes
 
     private $key;
     private $crypto;
-    private $iv;//Vetor de inicialização deve ser o mesmo para criptografar e decriptografar
-
+   
     public function __construct($key = LOGIN_CHAVE)
     {
         $this->key = hash('sha256', $key);
-        $this->crypto = defined('CRYPTO')?CRYPTO : "AES-256-CBC"; 
-        $this->iv = openssl_random_pseudo_bytes(16);
+        $this->crypto = defined('CRYPTO') ? CRYPTO : "AES-256-CBC"; 
     }
     
  
@@ -27,13 +25,17 @@ class Aes
      */
     public function crypt($valor)
     {
-        $output = openssl_encrypt($valor, $this->crypto, $this->key, 0, $this->iv);
-        return base64_encode($output);
+        $iv = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
+        $encrypted = openssl_encrypt($valor, $this->crypto, $this->key, 0, $iv);
+        return base64_encode($encrypted . '::' . $iv);
     }
 
     public function decrypt($cript)
     {
-        return openssl_decrypt(base64_decode($cript), $this->crypto, $this->key, 0, $this->iv);
+        // To decrypt, split the encrypted data from our IV - our unique separator used was "::"
+        list($eData, $iv) = explode('::', base64_decode($cript), 2);
+        $decript = openssl_decrypt($eData, $this->crypto, $this->key, 0, $iv);
+        return $decript; 
     }
 
 }
