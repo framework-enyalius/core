@@ -1,9 +1,11 @@
 #!/bin/bash
 #
-# Versão 2.0.6: Deve estar no diretorio bin para ser global
+# Versão 2.0.7: Deve estar no diretorio bin para ser global
 #
-# Marcio Bigolin, Setembro de 2017
 #
+# Marcio Bigolin, Outubro de 2017
+#
+#TODO verificar se é ambiente windows ou linux e usar os diretorios corretos.
 MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
 
@@ -11,6 +13,7 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   -h		Mostra esta tela de ajuda e sai.
   -i		Instala um projeto recem clonado.
   -g | gulp	Inicia o gulp.
+  -p | pgadmin	Inicia o pgadmin conectado no projeto.
   -m            Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
   -d            Inicia um ambiente de desenvolvimento a partir do projeto corrente, necessita uma pasta build no projeto.
   require       Usa o composer ou o yarn dependendo do contexto para solicitar uma dependencia.
@@ -72,6 +75,7 @@ function require(){
 function start(){
     if [ -f "ambienteDev.sh" ]
     then
+        docker pull enyalius/dev
         ./ambienteDev.sh
     else
         dialog --backtitle "" --yesno "Você não está em um diretório do enyalius. Deseja criar "  10 0
@@ -81,6 +85,15 @@ function start(){
             return "Ajude a desenvolver o enyalius realize essa feat"
         fi
     fi
+}
+
+function pgAdmin(){
+    mkdir -p /home/$USER/.eny/pgAdmin
+    docker run -d -p 5050:5050 -e SERVER_MODE=false -v /home/$USER/.eny/pgAdmin:/data chorss/docker-pgadmin4
+}
+
+function inicia_browsersync(){
+
 }
 
 function inicia_grunt(){
@@ -106,10 +119,10 @@ function inicia_docker(){
 while test -n "$1"
 do
 case "$1" in
-	-h | --help | help)
-		echo "$MENSAGEM_USO"
-		exit 0
-	;;
+    -h | --help | help)
+	echo "$MENSAGEM_USO"
+	exit 0
+    ;;
 
 	-v | -V | --version | version)
 		echo -n $(basename "$0")
@@ -130,9 +143,15 @@ case "$1" in
     		exit 0
 	;;
 
+	-p | -P | --pgadmin | pgadmin)
+            pgAdmin
+            exit 0
+	;;
+
+
 	-d | -D | --docker | docker)
-                inicia_docker
-    		exit 0
+            inicia_docker
+            exit 0
 	;;
 
         start)
@@ -180,14 +199,14 @@ case "$1" in
 
 	*)
 		
-	  if test -n "$1"
-	    then
-             echo Opção inválida: $1
-	     exit 1
-	    fi
-	;;
+    if test -n "$1"
+        then
+            echo Opção inválida: $1
+            exit 1
+    fi
+    ;;
 esac
-	# Opção $1 já processada, a fila deve andar
-	shift
+    # Opção $1 já processada, a fila deve andar
+    shift
 done
 
