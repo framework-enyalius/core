@@ -84,7 +84,7 @@ var tasks =
             main: {
                 files: [ {  expand: true, src: ['media/**','css/fonts/**'], dest: '../../../www/'},   
                             libJS('openlayers', true),
-                             libJS('bootstrap', true)
+                            libJS('bootstrap', true)
                         ]
             }
         }, //copy
