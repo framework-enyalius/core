@@ -30,7 +30,7 @@ abstract class Layer
     
 
     /**
-     * Método que retorna o valor da variável label
+     * Retorna o valor da variável label
      *
      * @return String - Valor da variável label
      */
@@ -40,7 +40,7 @@ abstract class Layer
     }
 
     /**
-     * Método que seta o valor da variável label
+     * Seta o valor da variável label
      *
      * @param String $label - Valor da variável label
      */
@@ -52,7 +52,7 @@ abstract class Layer
     }
 
     /**
-     * Método que retorna o valor da variável icone
+     * Retorna o valor da variável icone
      *
      * @return String - Valor da variável icone
      */
@@ -62,7 +62,7 @@ abstract class Layer
     }
 
     /**
-     * Método que seta o valor da variável icone
+     * Seta o valor da variável icone
      *
      * @param String $icone - Valor da variável icone
      */

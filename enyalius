@@ -6,6 +6,7 @@
 # Marcio Bigolin, Outubro de 2017
 #
 #TODO verificar se é ambiente windows ou linux e usar os diretorios corretos.
+
 MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
 

@@ -46,7 +46,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que retorna o valor da variável minimo
+     * Retorna o valor da variável minimo
      *
      * @return String - Valor da variável minimo
      */
@@ -56,7 +56,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que seta o valor da variável minimo
+     * Seta o valor da variável minimo
      *
      * @param String $minimo - Valor da variável minimo
      */
@@ -67,7 +67,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que retorna o valor da variável maximo
+     * Retorna o valor da variável maximo
      *
      * @return String - Valor da variável maximo
      */
@@ -77,7 +77,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que seta o valor da variável maximo
+     * Seta o valor da variável maximo
      *
      * @param String $maximo - Valor da variável maximo
      */
@@ -89,7 +89,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que retorna o valor da variável cor
+     * Retorna o valor da variável cor
      *
      * @return String - Valor da variável cor
      */
@@ -99,7 +99,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que seta o valor da variável cor
+     * Seta o valor da variável cor
      *
      * @param String $cor - Valor da variável cor
      */
@@ -111,7 +111,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que retorna o valor da variável nome
+     * Retorna o valor da variável nome
      *
      * @return String - Valor da variável nome
      */
@@ -121,7 +121,7 @@ class ItemLegendaHeat implements \JsonSerializable
     }
 
     /**
-     * Método que seta o valor da variável nome
+     * Seta o valor da variável nome
      *
      * @param String $nome - Valor da variável nome
      */
@@ -132,6 +132,11 @@ class ItemLegendaHeat implements \JsonSerializable
         return $this;
     }
     
+    /**
+     * Implementação da interface de serialização do JSON
+     * 
+     * @return Array
+     */
     public function jsonSerialize()
     {
         return get_object_vars($this);

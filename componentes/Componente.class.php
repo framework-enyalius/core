@@ -20,7 +20,7 @@ abstract class Componente
 
 
     /**
-     * Método que adiciona o componente na tela.
+     * Adiciona o componente na tela.
      */
     public abstract function add();
 
