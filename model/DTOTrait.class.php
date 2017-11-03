@@ -3,7 +3,8 @@
 namespace core\model;
 
 /**
- * A DTO Trait é uma trait que tem por função dar uma certa inteligência
+ * A DTO Trait é uma trait que tem por função dar manipular de forma mais adequada
+ * e de forma mais transparente todos atributos de um objeto DTO.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
@@ -13,7 +14,7 @@ trait DTOTrait
 {
 
     /**
-     * Método responsável por retornar um array com o formato 
+     * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
      * 
      * para inserir no banco
@@ -32,7 +33,7 @@ trait DTOTrait
     }
     
     /**
-     * Método responsável por retornar um array com o formato 
+     * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
      * 
      * para atualizar tupla em uma tabela no banco
@@ -51,7 +52,7 @@ trait DTOTrait
     }
 
     /**
-     * Método responsável por popular o objeto recebendo um array no formato
+     * Popula o objeto recebendo um array no formato
      * "nomeCampo" => "valor" 
      *
      * @param Array $array - Array de 
@@ -83,8 +84,8 @@ trait DTOTrait
     }
 
     /**
-     * Método que recebe os valores através de variável e caso necessário
-     * faz o parser dos objetos.
+     * Recebe valores através de variável valor e caso necessário
+     * faz o parser dos objetos como o caso de objetos geográficos ou arquivos.
      * 
      * @param misc $valor
      * @return misc pode ser o próprio valor ou um objeto.
@@ -97,7 +98,7 @@ trait DTOTrait
     }
     
     /**
-     * Método que deve verificar se o parametro do objeto vai ser usado para o 
+     * Verifica se o parametro do objeto vai ser usado para o 
      * mapeamento objeto relacional. 
      *      * 
      * @param type $chave

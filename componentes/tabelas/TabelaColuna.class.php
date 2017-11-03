@@ -19,7 +19,7 @@ class TabelaColuna {
     private $congelada;
 
     /**
-     * Construtor da classe que cria as colunas do componente de tabela do SIA
+     * Construtor da classe que cria as colunas do componente de tabela do Enyalius
      * 
      * @param String $label - nome da coluna
      * @param String $id - identificador da coluna
@@ -85,7 +85,7 @@ class TabelaColuna {
     }
     
     /**
-     * Método que retorna o valor do campo se ordenavel
+     * Retorna o valor do campo se ordenavel
      * 
      * @return string retorno para o javascript
      */
@@ -98,7 +98,7 @@ class TabelaColuna {
     }
 
     /**
-     * Método que determina se o campo é ordenavel ou não
+     * Determina se o campo é ordenavel ou não
      * 
      * @param bool $ordenavel
      */
@@ -176,7 +176,7 @@ class TabelaColuna {
     }
 
     /**
-     * Método que seta o valor da variável busca
+     * Seta o valor da variável busca
      *
      * @param String $busca - Valor da variável busca
      */
@@ -186,7 +186,7 @@ class TabelaColuna {
     }
 
     /**
-     * Método que gera o Código fonte para ser adicionado no JS
+     * Gera o Código fonte para ser adicionado no JS
      * 
      * @return string
      */
