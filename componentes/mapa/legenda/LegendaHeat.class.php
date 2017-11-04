@@ -58,7 +58,7 @@ class LegendaHeat extends Legenda
     }
 
     /**
-     * Método que permite adicionar algum pattern pré-definido na camada
+     * Permite adicionar algum pattern pré-definido na camada
      */
     public function doPattern()
     {

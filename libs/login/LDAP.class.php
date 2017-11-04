@@ -19,7 +19,7 @@ class LDAP extends Login {
     }
 
     /**
-     * Método que retorna o valor da variável server
+     * Retorna o valor da variável server
      *
      * @return String - Valor da variável server
      */

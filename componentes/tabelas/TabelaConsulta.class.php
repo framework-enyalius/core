@@ -133,7 +133,7 @@ class TabelaConsulta {
     }
 
     /**
-     * Método que retorna o valor da variável realizarPesquisa
+     * Retorna o valor da variável realizarPesquisa
      *
      * @return String - Valor da variável realizarPesquisa
      */

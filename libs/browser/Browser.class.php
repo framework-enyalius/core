@@ -41,7 +41,7 @@ abstract class Browser
     }
 
     /**
-     * Método que realiza a requisição propiamente dita. Caso tenha sido setada 
+     * Realiza a requisição propiamente dita. Caso tenha sido setada 
      * @param type $url
      * @throws Exception
      */
@@ -92,7 +92,7 @@ abstract class Browser
     }
 
     /**
-     * Método que retorna uma string com 
+     * Retorna uma string com 
      * @return String
      */
     public function getResult()

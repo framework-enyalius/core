@@ -37,7 +37,7 @@ abstract class AbstractController {
 
 
     /**
-     * Método que recebe um array e trata os dados o método é recursivo caso receba um 
+     * Recebe um array e trata os dados o método é recursivo caso receba um 
      * array.
      * 
      * @param Array $array

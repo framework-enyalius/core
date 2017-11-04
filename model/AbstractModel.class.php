@@ -94,7 +94,7 @@ abstract class AbstractModel
     }
      
     /**
-     * Método que cria um mapa de dados simples para se utilizar em campos de
+     * Cria um mapa de dados simples para se utilizar em campos de
      * seleção e etc. O modelo do mapa é $mapa['INDICE_DO_DADO'] = 'VALOR_DO_DADO'
      *
      * @param Resource $consulta

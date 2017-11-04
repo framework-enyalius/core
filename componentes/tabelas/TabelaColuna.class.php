@@ -107,7 +107,7 @@ class TabelaColuna {
     }
     
     /**
-     * Método que retorna o valor do campo se congelada
+     * Retorna o valor do campo se congelada
      * 
      * @return string retorno para o javascript
      */
@@ -141,7 +141,7 @@ class TabelaColuna {
     }
 
     /**
-     * Método que retorna o valor da variável buscaTipo
+     * Retorna o valor da variável buscaTipo
      *
      * @return String - Valor da variável buscaTipo
      */
@@ -163,7 +163,7 @@ class TabelaColuna {
     }
 
     /**
-     * Método que retorna o valor da variável busca
+     * Retorna o valor da variável busca
      *
      * @return String - Valor da variável busca
      */

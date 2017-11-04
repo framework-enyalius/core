@@ -171,7 +171,7 @@ class TabelaRelatorio extends Tabela
     }
 
     /**
-     * Método que retorna o valor da variável editar
+     * Retorna o valor da variável editar
      *
      * @return String - Valor da variável editar
      */
@@ -192,7 +192,7 @@ class TabelaRelatorio extends Tabela
     }
 
     /**
-     * Método que retorna o valor da variável Deletar
+     * Retorna o valor da variável Deletar
      *
      * @return String - Valor da variável Deletar
      */

@@ -15,7 +15,7 @@ class PGHelper extends BDHelper
     }
     
     /**
-     * Método que retorna o próximo valor da tabela e registra esse numero para 
+     * Retorna o próximo valor da tabela e registra esse numero para 
      * a operação garantindo a consistência dos dados e a normalização dos mesmos.
      *
      * @param String  $tabela = Nome da tabela que fornecerá o próximo valor

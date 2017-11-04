@@ -38,7 +38,7 @@ class Point extends GeoType{
     }
 
     /**
-     * Método que retorna a coordenada do ponto.
+     * Retorna a coordenada do ponto.
      * 
      * @return float - Coordenada x do ponto
      */

@@ -196,7 +196,7 @@ abstract class AbstractView
     }
     
         /**
-     * Método que retorna uma string com o resultado dos templates processados.
+     * Retorna uma string com o resultado dos templates processados.
      * 
      * @return String página com as variáveis processadas
      */

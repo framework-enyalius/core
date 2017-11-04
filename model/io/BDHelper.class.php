@@ -125,7 +125,7 @@ class BDHelper
     }
 
     /**
-     * Método que realiza um insert no banco de dados.
+     * Realiza um insert no banco de dados.
      * 
      * @param String $table
      * @param misc $data

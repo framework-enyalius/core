@@ -44,7 +44,7 @@ class Redimensionador {
     }
 
     /**
-     * Método que realiza o redimencionamento
+     * Realiza o redimencionamento
      *
      * @param String $arquivo - Endereço do arquivo a ser redimencionado.
      * @param String $arquivoNovo - Endereço onde será salvo o arquivo novo.
@@ -166,7 +166,7 @@ class Redimensionador {
     }
 
     /**
-     * Método que calcula o valor em porcentagem de quanto tem que reduzir ou 
+     * Calcula o valor em porcentagem de quanto tem que reduzir ou 
      * aumentar da imagem.
      *
      * @param int $maximo - Valor máximo que poderá assumir
@@ -182,7 +182,7 @@ class Redimensionador {
     }
 
     /**
-     * Método que retorna o status do objeto de redimencionamento, se ele estiver em false ou
+     * Retorna o status do objeto de redimencionamento, se ele estiver em false ou
      * porque recebeu uma imagem ou arquivo inválido.
      *
      * @return bool Status do objeto

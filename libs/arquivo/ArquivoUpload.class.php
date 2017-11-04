@@ -68,7 +68,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     }
 
     /**
-     * Método que retorna o tamanho do arquivo.
+     * Retorna o tamanho do arquivo.
      *
      * @return integer - Tamanho do arquivo
      */
@@ -78,7 +78,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     }
 
     /**
-     * Método que retorna o mime/type do arquivo
+     * Retorna o mime/type do arquivo
      * 
      * @return String Mime do arquivo
      */

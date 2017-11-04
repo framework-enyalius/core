@@ -29,7 +29,7 @@ class LoginBanco extends Login{
     }
     
     /**
-     * Método que recebe um objeto do tipo usuario para montar a query de forma 
+     * Recebe um objeto do tipo usuario para montar a query de forma 
      * adequada.
      *  
      * @param \DTOInterface $usuario
@@ -39,7 +39,7 @@ class LoginBanco extends Login{
     }
     
     /**
-     * Método que retorna o valor da variável campoIdUsuario
+     * Retorna o valor da variável campoIdUsuario
      *
      * @return String - Valor da variável campoIdUsuario
      */
