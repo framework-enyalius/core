@@ -88,21 +88,33 @@ class CDNManager
         if (!$this->json) {
             $this->build();
         }
-        if (DEBUG && isset($this->json[$type][$libName]['debug'])) {
-            return $this->cdnDebug($libName, $type);
+        if (DEBUG){
+            if( isset($this->json[$type][$libName]['debug'])) {
+                return $this->cdnDebug($libName, $type);
+            }else if(isset($this->json[$type][$libName]['alternative'])){
+                return $this->getOfflineScript($this->json[$type][$libName]);
+            }
         }
         if (isset($this->json[$type][$libName]) && !$this->offline) {
             return new cdn\CDNNode($this->json[$type][$libName]);
         } else {
-            $pt = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
-            return new cdn\CDNNode($pt . '://' . $_SERVER['SERVER_NAME'] . '/' . $type . '/dist/' . $libName . '/' . $libName . '.' . $type);
+            return new cdn\CDNNode($this->getServerName() . $type . '/dist/' . $libName . '/' . $libName . '.' . $type);
         }
+    }
+    
+    private function getOfflineScript($lib){
+        return new cdn\CDNNode($this->getServerName() . 'js/node_modules/' . $lib['alternative']);
     }
 
     private function cdnDebug($libName, $type = 'js')
     {
         $debug = $type == 'js' ? '/debug' : '/';
-        return new cdn\CDNNode('http://' . $_SERVER['SERVER_NAME'] . '/' . $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
+        return new cdn\CDNNode( $this->getServerName() . $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
+    }
+    
+    private function getServerName(){
+        $pt = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
+        return  $pt . '://' . $_SERVER['SERVER_NAME'] . '/';
     }
 
 }
