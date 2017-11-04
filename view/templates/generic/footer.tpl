@@ -1,12 +1,13 @@
     <script type="text/javascript">
-        <!--
+        //<![CDATA[
         var caminhoImagens = "{$BASE_URL}/imagens/";
         var BASE_URL = "{$BASE_URL}";
         
         {if $selfScript}    
         {$selfScript}
         {/if}
-        -->
+            
+        //]]>
     </script>
 
 {foreach $CDN->getJS() as $lib}
@@ -23,9 +24,9 @@
 
 {if $selfScript}
     <script type="text/javascript">
-        <!--
+         //<![CDATA[
         {$selfScriptPos}
-        -->
+        //]]>
     </script>
 {/if}
     <!--<noscript>
