@@ -60,7 +60,7 @@ abstract class AbstractController {
         return $array;
     }
     /**
-     * Método que garante o retorno de um Int.
+     * Garante o retorno de um Int.
      * 
      * @param misc $value
      * @return int

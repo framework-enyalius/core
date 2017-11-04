@@ -135,7 +135,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     }
     
         /**
-     * Método que gera um nome para o arquivo, caso o mesmo possua um id retorna 
+     * Gera um nome para o arquivo, caso o mesmo possua um id retorna 
      * o nome do arquivo com um id, caso contrário gera u nome único para salvar 
      * em uma pasta
      * 

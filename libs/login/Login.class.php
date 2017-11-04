@@ -57,7 +57,7 @@ abstract class Login
     }
 
     /**
-     * Método que verifica se existe um usuário logado.
+     * Verifica se existe um usuário logado.
      * 
      * 
      * @return boolean
@@ -131,7 +131,7 @@ abstract class Login
     }
 
     /**
-     * Método que verifica se foi enviado um link anteriormente para fazer o 
+     * Verifica se foi enviado um link anteriormente para fazer o 
      * redirect automatico
      * 
      * @param \AbstractController $c
