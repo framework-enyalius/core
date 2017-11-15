@@ -42,6 +42,7 @@ abstract class Browser
 
     /**
      * Realiza a requisição propiamente dita. Caso tenha sido setada 
+     * 
      * @param type $url
      * @throws Exception
      */
@@ -62,6 +63,11 @@ abstract class Browser
         $this->result = substr($result, $headerSize, strlen($result) - $headerSize);
     }
 
+    public function setReferer($referer){
+        curl_setopt($this->ch, CURLOPT_REFERER, $referer);
+    }
+    
+    
     /**
      * Array chave valor de variaveis do tipo post.
      * 

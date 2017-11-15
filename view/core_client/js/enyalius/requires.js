@@ -3,7 +3,7 @@
  */
 
 /**
- * TODO implementar isso 
+ * TODO implementar possibilidade de não ter dados no tpl ser apenas uma view
  * 
  * @param {type} tpl
  * @param {type} div
