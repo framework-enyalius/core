@@ -69,6 +69,13 @@ abstract class AbstractView
         return $this;
     }
 
+    /**
+     * Adiciona um template a tela.
+     * 
+     * OBS: extensão do template é inserida automaticamente
+     * 
+     * @param String $template caminho do template a partir da pasta de templates
+     */
     public function addTemplate($template)
     {
         $this->templates[] = $template . '.tpl';
@@ -100,6 +107,8 @@ abstract class AbstractView
     }
 
     /**
+     * Usar addCSS se for lib a mesma deve ser carregada pelo gerenciador do 
+     * CDN do enyalius
      * 
      * @param type $css
      * @deprecated since version 2.0
@@ -128,7 +137,7 @@ abstract class AbstractView
     }
 
     /**
-     * Método que seta os valores das variaveis do Template a ser carregado pelo visualizador.
+     * Seta os valores das variaveis do Template a ser carregado pelo visualizador.
      *
      * @param String  $variavel = Nome da variavel que será setada
      * @param "object"  $valor = Valor para setar variável.     *
@@ -139,10 +148,12 @@ abstract class AbstractView
     }
 
     /**
-     * Método que seta os valores das variaveis do Template a ser carregado pelo visualizador.
+     * Cria uma variável em javaScript com o valor que recebe como argumento se 
+     * for um array ou um objeto transforma esse em um objeto JavaScript e atribui
+     * para a váriavel definida como argumento 1.
      *
-     * @param String  $variavel = Nome da variavel que será setada
-     * @param "object"  $valor = Valor para setar variável.     *
+     * @param String  $variavel  Nome da variável que será setada
+     * @param misc  $valor  Valor para setar variável.     
      */
     public function attValueJS($variavel, $valor)
     {
