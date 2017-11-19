@@ -3,6 +3,9 @@
 namespace core\view;
 
 /**
+ * Classe que gerencia as bibliotecas com suporte a CDN e as carrega diretamente 
+ * para auxiliar no desempenho.
+ * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
 class CDNManager
@@ -103,7 +106,7 @@ class CDNManager
     }
     
     private function getOfflineScript($lib){
-        return new cdn\CDNNode($this->getServerName() . 'js/node_modules/' . $lib['alternative']);
+        return new cdn\CDNNode($this->getServerName() . 'node_modules/' . $lib['alternative']);
     }
 
     private function cdnDebug($libName, $type = 'js')
