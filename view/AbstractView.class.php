@@ -118,9 +118,11 @@ abstract class AbstractView
         $this->addCSS($css);
     }
 
-    public function addLibJS($js)
+    public function addLibJS($js, $path = null)
     {
-        $path = DEBUG ? '/js/debug/' : '/js/dist/';
+        if(is_null($path)){
+            $path = DEBUG ? '/js/debug/' : '/js/dist/';
+        }
         $this->libJS[$js] = $path . $js;
     }
 

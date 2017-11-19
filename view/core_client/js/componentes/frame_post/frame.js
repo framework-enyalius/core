@@ -17,7 +17,7 @@ function postToIframe(data, url, target) {
 }
 
 /**
- * Método que executa a requisição
+ * Executa a requisição
  * 
  * @param {type} param
  */
