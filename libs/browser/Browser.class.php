@@ -16,7 +16,7 @@ abstract class Browser
     protected $options;
     private $requestArgs;
     private $header;
-    private $result;
+    private $result = null;
     private $body;
     private $cookieFile;
     private $cookies = array();
@@ -89,11 +89,17 @@ abstract class Browser
 
     public function getBodyCode()
     {
+        if(is_null($this->result)){
+            $this->requisita();
+        }
         return htmlspecialchars($this->result, ENT_QUOTES | ENT_SUBSTITUTE, 'utf-8');
     }
 
     public function getHeader()
     {
+        if(is_null($this->result)){
+            $this->requisita();
+        }
         return $this->header;
     }
 
@@ -103,7 +109,10 @@ abstract class Browser
      */
     public function getResult()
     {
-        return $this->result;
+        if(is_null($this->result)){
+            $this->requisita();
+        }
+        return utf8_encode($this->result);
     }
 
     public function imprimeHeader($fonte = true)
