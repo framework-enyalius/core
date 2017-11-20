@@ -25,18 +25,22 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
 "
 
+function requestGit(){
+    if which git >/dev/null; then
+        echo "Ok você tem o git instalado!"
+    else
+        sudo apt install git -yq
+    fi
+}
+
 function verify(){
     echo "Verificando se você tem tudo que o enyalius precisa."
     if which docker >/dev/null; then
         echo "Ok você tem o Docker instalado!"
     else
-        sudo apt install docker.io
+        sudo apt install docker.io -yq
     fi
-    if which git >/dev/null; then
-        echo "Ok você tem o git instalado!"
-    else
-        sudo apt install git
-    fi
+    requestGit
     if which terminator >/dev/null; then
         echo "Que bom! Você tem até o terminator instalado! "
     else
@@ -83,7 +87,7 @@ function start(){
         if [ $? = 0 ]; then
             echo "Bye =["
         else
-            return "Ajude a desenvolver o enyalius realize essa feat"
+            create
         fi
     fi
 }
@@ -104,6 +108,165 @@ function inicia_grunt(){
 
 function inicia_gulp(){
     docker run -v $PWD:/app enyalius/gulp gulp $1
+}
+
+function create(){
+    DIALOG=${DIALOG=dialog}
+    PROGRAM_ROOT=`pwd`
+
+    if dialog 2>/dev/null; then
+        echo 'Dialog disponível vou usar a interface simples'	   
+    else
+        sudo apt-get install dialog
+    fi
+
+    PROJETO=$( dialog  --backtitle '== Geração de Projeto =>  Criando os arquivos de configuração ==' --stdout  \
+                                --inputbox 'Digite o nome do sistema/projeto' 8 100  )
+
+    SERVER_BANCO=$( dialog --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
+    BANCO=$( dialog --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
+    USUARIOBANCO=$( dialog --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
+    SENHABANCO=$( dialog --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
+
+    requestGit
+
+    git clone https://gitlab.com/enyalius/base.git /tmp/base
+    cp -r /tmp/base/app ./app 
+    cp -r /tmp/base/www ./www  
+    cp -r /tmp/base/ambienteDev.sh .
+
+    mkdir -p www/js
+    mkdir -p www/imagens
+    mkdir -p www/media/public
+
+    mkdir confs
+    mkdir -p z_data/templates_c
+    mkdir -p z_data/cache
+    mkdir -p z_data/data
+    mkdir -p app/view/template
+    
+    git init
+    git submodule add https://gitlab.com/enyalius/core.git
+
+
+    #Criando index.php
+	echo "<?php
+\$contentType = strpos(\$_SERVER['HTTP_ACCEPT'], 'application/html') === false ? 'text/html' : 'application/html';
+header('Content-Type: ' . \$contentType . '; charset=utf-8');
+session_start();
+require_once('../confs/config.php');
+require_once(CORE . 'controller/errorTracker/controle_erros.php');
+
+require_once(CORE. 'Factory.class.php');
+    
+\$fabricaAcao = new Factory();
+\$fabricaAcao->start();
+?>" > www/index.php
+
+
+
+senha=`date | md5sum`
+
+        echo "<?php
+/**
+ * Arquivo com as configurações do sistema nesse arquivo fica as constantes
+ * responsáveis pelo funcionamento correto do sistema. Configurações de usuário
+ * e senha de Banco de dados por padrão não ficam nesse arquivo.
+ *
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ */
+
+\$base =  str_replace('confs/config.php','',__FILE__);
+
+
+//Constante que define o caminho onde fica o diretorio dos módulos do sistema
+define('ROOT', \$base. 'app/');
+
+//Constante que define o caminho onde fica o framework servidor do Enyalius
+define('CORE', \$base . 'core/');
+
+//Constante que define onde ficará os templates do sistema
+define('TEMPLATES', ROOT . 'view/templates/');
+
+//Constante para o Framework Smarty utilizar como cache, e outros frameworks usarem
+//para armazenar arquivos de cache.
+define('CACHE', \$base . 'z_data/');
+
+//Constante para o diretorio de logs
+define('LOGS', CACHE . 'logs');
+
+//Constante para a definição se o sistema esta em produção ou teste
+define('DEBUG', true);
+
+//define a chave de critpografia
+define('LOGIN_CHAVE', '$senha');
+
+//Configurações de hora
+date_default_timezone_set('America/Sao_Paulo');
+
+//Configuração de formato
+setlocale(LC_ALL, 'pt_BR');
+
+//Demais configurações
+require __DIR__ . '/conf_bd.php';
+require __DIR__ . '/conf_mail.php';
+" > $NOVODIR/confs/config.php
+
+        echo "<?php
+
+/**
+ * Arquivo que apresenta as configurações de banco de dados.
+ *
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 1.0
+ * @package
+ */
+
+//Constante que define o servidor
+define('DB_SERVER', '$SERVER_BANCO');
+
+//Constante que define a porta do banco de dados
+define('DB_PORT', '5433');
+
+//Constante que define o usuário do banco de dados
+define('DB_USER', '$USUARIOBANCO');
+
+//Constante que define o usuário do banco de dados
+define('DB_PASSWORD', '$SENHABANCO');
+
+//Constante que define o usuário do banco de dados
+define('DB_NAME', '$BANCO');
+
+define('DB_TYPE', 'pgsql');
+
+
+" > confs/conf_bd.php
+
+        echo "<?php
+
+/**
+ * Arquivo que apresenta as configurações para o envio de e-mails .
+ *
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 1.0
+ * @package
+ */
+
+define('MAIL_SERVER', 'smtpi.kinghost.net');
+define('MAIL_PORT', '587');
+define('MAIL_USER', '$USUARIOBANCO@$BANCO');
+define('MAIL_PASS', '$SENHABANCO');
+" > confs/conf_mail.php
+
+  
+   chmod 777 z_data/templates_c
+   chmod 777 www/media/public
+   
+   chmod +x ambienteDev.sh
+   ./ambienteDev.sh
+
+
+
 }
 
 function inicia_docker(){
@@ -177,6 +340,10 @@ case "$1" in
 
         -t | -T | --terminator | terminator)
             echo "Que tal implementar essa!! "
+            exit 0
+	;;
+	create)
+            create
             exit 0
 	;;
         clone)
