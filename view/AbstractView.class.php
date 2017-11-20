@@ -278,6 +278,12 @@ abstract class AbstractView
         $this->mensagemSistema->setMensagem($mensagem);
     }
 
+    /**
+     * Adiciona um array com erros para ser mostrado na tela. 
+     * Caso seja passado apenas uma string adiciona o erro na pilha de erros.
+     * 
+     * @param Misc $erro
+     */
     public function addErros($erro)
     {
         $this->mensagemSistema->setTipoMensagem('ERRO');
@@ -290,7 +296,7 @@ abstract class AbstractView
     }
 
     /**
-     * Método que mostra todos os templates que estão no Buffer de templates.
+     * Mostra todos os templates que estão no Buffer de templates.
      */
     private function mostrarTemplatesNaTela()
     {
