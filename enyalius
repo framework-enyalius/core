@@ -101,11 +101,6 @@ function inicia_browsersync(){
     echo 'nessesário implementar';
 }
 
-function inicia_grunt(){
-  cd view/core_client/
-  grunt w
-}
-
 function inicia_gulp(){
     docker run -v $PWD:/app enyalius/gulp gulp $1
 }
@@ -288,14 +283,14 @@ case "$1" in
 	exit 0
     ;;
 
-	-v | -V | --version | version)
-		echo -n $(basename "$0")
-		# Extrai a versão diretamente dos cabeçalhos do programa
-		grep '^# Versão ' "$0" | tail -1 | cut -d : -f 1 | tr -d \#
-                echo '-------------------'
-                verify
-		exit 0
-	;;
+    -v | -V | --version | version)
+	echo -n $(basename "$0")
+	# Extrai a versão diretamente dos cabeçalhos do programa
+	grep '^# Versão ' "$0" | tail -1 | cut -d : -f 1 | tr -d \#
+        echo '-------------------'
+        verify
+	exit 0
+    ;;
 
 	-i | -I | --install | install)
                 init
@@ -342,10 +337,16 @@ case "$1" in
             echo "Que tal implementar essa!! "
             exit 0
 	;;
-	create)
+
+    	create)
             create
             exit 0
 	;;
+
+        gulp-core)
+            docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
+	;;
+    
         clone)
             git clone https://gitlab.com/$2
             exit 0

@@ -2,20 +2,16 @@ $.jgrid.defaults.width = 780;
 
 function editarDado() {
     var id = $("#tabelaDadosManterDados").jqGrid('getGridParam', 'selrow');
-    //alert(gr);
-    if (id != null) {
-        //$("#tabelaDados_manterDados").jqGrid('delGridRow',gr,{reloadAfterSubmit:false}); 
+    if (id !== null) {
         location.href = tabelaManterDados.acaoEditarDado + '/' + id;
     } else {
         alert("Selecione um dado!");
     }
-
 }
 
 function adicionarDado() {
     location.href = tabelaManterDados.acaoAdicionarDado;
 }
-
 
 function deletarDado() {
     var id = $("#tabelaDadosManterDados").jqGrid('getGridParam', 'selrow');
@@ -29,14 +25,14 @@ function deletarDado() {
 }
 
 $(document).ready(function()
-{
-    
+{    
     var alturaAjuste = isNull(tabelaManterDados.altura)?0: tabelaManterDados.altura;
     
-    largura = parseInt($('#conteudo').css('widt;h'));
+    var largura = parseInt($('#tabelaManterDados').parent().css('width'));
+    var altura =largura = parseInt($('#tabelaManterDados').parent().css('height'));
     var tabelaPaginacao = "#tabelaPaginacaoManterDados";
     calculaLarguras(tabelaManterDados);
-    objeto = {
+    var objeto = {
         url: tabelaManterDados.dados,
         datatype: 'json',
         mtype: 'POST',
@@ -52,7 +48,7 @@ $(document).ready(function()
         rowList: [40, 80, 120],
         editUrl: tabelaManterDados.dados,
         width: largura,
-        height: alturaPagina() - alturaAjuste - 200,
+        height: alturaPagina() - alturaAjuste,
         ondblClickRow: function(rowId) {
             editarDado();
         }

@@ -1,5 +1,5 @@
 /* 
- * Copyright Error: on line 4, column 29 in Templates/Licenses/license-apache20.txt
+ * Copyright 
  The string doesn't match the expected date/time format. The string to parse was: "13/03/2016". The expected format was: "MMM d, yyyy". marcio.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");

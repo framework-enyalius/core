@@ -1,11 +1,11 @@
 //Sources para o concat e o uglify
-exports.PackJS = function (local) {
+module.exports = function(local) {
 
-    this.rootJS = '../../../www/js/';
+    this.rootJS = '';
     this.prefix = '';
-    this.destino = local;
+    this.src = local;
     this.origens = null === arguments[1] ? new Array() : arguments[1];
-    this.mainFile = 'main';
+    this.mainFile = 'main.js'
 
     this.setOrigem = function (array) {
         this.origens = new Array();
@@ -15,11 +15,11 @@ exports.PackJS = function (local) {
     };
 
     this.getDistFile = function () {
-        return this.rootJS + 'dist/' + this.destino + '/' + this.mainFile + '.js';
+        return this.rootJS + 'dist/' + this.src + '/' ;
     };
 
     this.getDebugFile = function () {
-        return this.rootJS + 'debug/' + this.destino + '/' + this.mainFile + '.js';
+        return this.rootJS + 'debug-eny/' + this.src + '/' ;
     };
 
     this.getCompile = function () {

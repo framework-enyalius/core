@@ -121,7 +121,7 @@ abstract class AbstractView
     public function addLibJS($js, $path = null)
     {
         if(is_null($path)){
-            $path = DEBUG ? '/js/debug/' : '/js/dist/';
+            $path = '/js/dist/';
         }
         $this->libJS[$js] = $path . $js;
     }
