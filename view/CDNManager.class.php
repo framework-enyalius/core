@@ -101,21 +101,22 @@ class CDNManager
         if (isset($this->json[$type][$libName]) && !$this->offline) {
             return new cdn\CDNNode($this->json[$type][$libName]);
         } else {
-            return new cdn\CDNNode($this->getServerName() . $type . '/dist/' . $libName . '/' . $libName . '.' . $type);
+            return new cdn\CDNNode('/'. $type . '/dist/' . $libName . '/' . $libName . '.' . $type);
         }
     }
     
     private function getOfflineScript($lib){
-        return new cdn\CDNNode($this->getServerName() . 'node_modules/' . $lib['alternative']);
+        return new cdn\CDNNode( '/node_modules/' . $lib['alternative']);
     }
 
     private function cdnDebug($libName, $type = 'js')
     {
         $debug = $type == 'js' ? '/debug' : '/';
-        return new cdn\CDNNode( $this->getServerName() . $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
+        return new cdn\CDNNode( '/'. $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
     }
     
     private function getServerName(){
+        return '/';
         $pt = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
         return  $pt . '://' . $_SERVER['SERVER_NAME'] . '/';
     }
