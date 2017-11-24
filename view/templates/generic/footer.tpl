@@ -15,7 +15,7 @@
 {/foreach}
 
 {foreach $libsJS as $scriptJavaScript}
-    <script type="text/javascript" src="/{$scriptJavaScript}.js"></script>
+    <script type="text/javascript" src="{$scriptJavaScript}.js"></script>
 {/foreach}
 
 {foreach $scripts as $scriptJavaScript}
