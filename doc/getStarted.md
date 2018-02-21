@@ -4,7 +4,7 @@ Se você usar uma distro like-deb provavelmente poderá iniciar a instalação d
 seu projeto da seguinte maneira
 
 ```
-cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && sudo mv enyalius /bin/eny && sudo cmod +x /bin/eny
+cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && sudo mv enyalius /bin/eny && sudo chmod +x /bin/eny
 eny create
 
 ```
