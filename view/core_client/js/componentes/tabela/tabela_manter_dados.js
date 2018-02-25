@@ -24,11 +24,16 @@ function deletarDado() {
     }
 }
 
+function ajustaLargura(){
+    var larg = parseInt($('#tabelaManterDados').parent().css('width'));
+    var larguraAjuste = isNull(tabelaManterDados.larguraAjuste) ? 0 : tabelaManterDados.larguraAjuste
+    return larg - larguraAjuste;
+}
+
 $(document).ready(function()
 {    
     var alturaAjuste = isNull(tabelaManterDados.altura)?0: tabelaManterDados.altura;
-    
-    var largura = parseInt($('#tabelaManterDados').parent().css('width'));
+    var largura = ajustaLargura();
     var altura  = parseInt($('#tabelaManterDados').parent().css('height'));
     console.log(largura, altura)
     var tabelaPaginacao = "#tabelaPaginacaoManterDados";

@@ -11,18 +11,19 @@ MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
 
 
-  -h		Mostra esta tela de ajuda e sai.
-  -i		Instala um projeto recem clonado.
-  -g | gulp	Inicia o gulp.
-  -p | pgadmin	Inicia o pgadmin conectado no projeto.
-  -m            Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
-  -d            Inicia um ambiente de desenvolvimento a partir do projeto corrente, necessita uma pasta build no projeto.
-  require       Usa o composer ou o yarn dependendo do contexto para solicitar uma dependencia.
-  start         Inicia o ambiente de desenvolvimento do projeto ou o padrão
-  yarn          Executa o yarn com 2 args
-  composer      Executa composer com 2 args podendo ser install ou require
-  terminator    Abre o terminator com a tela de dev pronto
-  --make_tools  Cria no projeto corrente a funcionalidade de tools. 
+  -h                Mostra esta tela de ajuda e sai.
+  -i                Instala um projeto recem clonado.
+  -g | gulp         Inicia o gulp.
+  -gc | gulp-core   Inicia o gulp do enyalius.
+  -p | pgadmin      Inicia o pgadmin conectado no projeto.
+  -m                Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
+  -d                Inicia um ambiente de desenvolvimento a partir do projeto corrente, necessita uma pasta build no projeto.
+  require           Usa o composer ou o yarn dependendo do contexto para solicitar uma dependencia.
+  start             Inicia o ambiente de desenvolvimento do projeto ou o padrão
+  yarn              Executa o yarn com 2 args
+  composer          Executa composer com 2 args podendo ser install ou require
+  terminator        Abre o terminator com a tela de dev pronto
+  --make_tools      Cria no projeto corrente a funcionalidade de tools. 
 "
 
 function requestGit(){
@@ -39,6 +40,7 @@ function verify(){
         echo "Ok você tem o Docker instalado!"
     else
         sudo apt install docker.io -yq
+        
     fi
     requestGit
     if which terminator >/dev/null; then
@@ -55,8 +57,7 @@ function init(){
     mkdir -p z_data/templates_c
     chmod 777 z_data
     docker run --rm -v $PWD:/app composer:1.4 install
-    #ver de executar um grunt gulp ou sei lá o que?
-    
+    #ver de executar um grunt gulp ou sei lá o que?    
 }
 
 function yarn(){
@@ -112,7 +113,7 @@ function create(){
     if dialog 2>/dev/null; then
         echo 'Dialog disponível vou usar a interface simples'	   
     else
-        sudo apt-get install dialog
+        sudo apt install dialog -y
     fi
 
     PROJETO=$( dialog  --backtitle '== Geração de Projeto =>  Criando os arquivos de configuração ==' --stdout  \
@@ -142,23 +143,6 @@ function create(){
     
     git init
     git submodule add https://gitlab.com/enyalius/core.git
-
-
-    #Criando index.php
-	echo "<?php
-\$contentType = strpos(\$_SERVER['HTTP_ACCEPT'], 'application/html') === false ? 'text/html' : 'application/html';
-header('Content-Type: ' . \$contentType . '; charset=utf-8');
-session_start();
-require_once('../confs/config.php');
-require_once(CORE . 'controller/errorTracker/controle_erros.php');
-
-require_once(CORE. 'Factory.class.php');
-    
-\$fabricaAcao = new Factory();
-\$fabricaAcao->start();
-?>" > www/index.php
-
-
 
 senha=`date | md5sum`
 
@@ -233,8 +217,6 @@ define('DB_PASSWORD', '$SENHABANCO');
 define('DB_NAME', '$BANCO');
 
 define('DB_TYPE', 'pgsql');
-
-
 " > confs/conf_bd.php
 
         echo "<?php
@@ -247,22 +229,28 @@ define('DB_TYPE', 'pgsql');
  * @package
  */
 
-define('MAIL_SERVER', 'smtpi.kinghost.net');
+define('MAIL_SERVER', 'smtp.gmail.com');
 define('MAIL_PORT', '587');
 define('MAIL_USER', '$USUARIOBANCO@$BANCO');
 define('MAIL_PASS', '$SENHABANCO');
 " > confs/conf_mail.php
-
   
-   chmod 777 z_data/templates_c
-   chmod 777 www/media/public
-   
+   chmod 777 www/media/public   
    chmod +x ambienteDev.sh
+
    ./ambienteDev.sh
-
-
-
 }
+
+# Função que realiza um teste para verificar se o usuário escolhe sim ou não
+function _ask() {
+    $DIALOG --backtitle "$2" --yesno "$1"  10 0
+    if [ $? = 0 ]; then
+        return 0
+    else
+        return 1
+    fi
+}
+
 
 function inicia_docker(){
     if which docker-compose >/dev/null; then
@@ -343,7 +331,8 @@ case "$1" in
             exit 0
 	;;
 
-        gulp-core)
+        -gc | gulp-core)
+            cd core/view/core_client
             docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
 	;;
     
