@@ -26,7 +26,7 @@ trait StorageTrait{
     }
     
     public function del($key){
-        unset($_SESSION['storage']['key']);
+        unset($_SESSION['storage'][$key]);
     }
     
 }
