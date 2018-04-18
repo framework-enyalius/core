@@ -11,19 +11,21 @@ MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
 
 
-  -h                Mostra esta tela de ajuda e sai.
-  -i                Instala um projeto recem clonado.
-  -g | gulp         Inicia o gulp.
+  -h		Mostra esta tela de ajuda e sai.
+  -i		Instala um projeto recem clonado.
+  -g | gulp	Inicia o gulp.
   -gc | gulp-core   Inicia o gulp do enyalius.
-  -p | pgadmin      Inicia o pgadmin conectado no projeto.
-  -m                Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
-  -d                Inicia um ambiente de desenvolvimento a partir do projeto corrente, necessita uma pasta build no projeto.
-  require           Usa o composer ou o yarn dependendo do contexto para solicitar uma dependencia.
-  start             Inicia o ambiente de desenvolvimento do projeto ou o padrão
-  yarn              Executa o yarn com 2 args
-  composer          Executa composer com 2 args podendo ser install ou require
-  terminator        Abre o terminator com a tela de dev pronto
-  --make_tools      Cria no projeto corrente a funcionalidade de tools. 
+  -p | pgadmin	Inicia o pgadmin conectado no projeto.
+  -m            Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
+  -d            Inicia um ambiente de desenvolvimento a partir do projeto corrente, necessita uma pasta build no projeto.
+  -e | eny      Inicia um servidor http com as confs do Enyalius para poder realizar testes.
+  require       Usa o composer ou o yarn dependendo do contexto para solicitar uma dependencia.
+  start         Inicia o ambiente de desenvolvimento do projeto ou o padrão
+  yarn          Executa o yarn com 2 args
+  composer      Executa composer com 2 args podendo ser install ou require
+  terminator    Abre o terminator com a tela de dev pronto
+  --make_tools  Cria no projeto corrente a funcionalidade de tools. 
+  
 "
 
 function requestGit(){
@@ -49,6 +51,15 @@ function verify(){
         echo "Para versões futuras iremos configurar para você o terminator. Experimente"
     fi
     sudo usermod -aG docker $USER
+}
+
+function enyServer(){
+    if [ "$1" = '' ]; then
+        PORTA="91"
+    else
+        PORTA=$2
+    fi
+    docker run -e "WEBAPP_ROOT=." -v $PWD:/app -v /tmp/eny:/tmp -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
 }
 
 
@@ -350,7 +361,7 @@ case "$1" in
 	;;
 
         -e | -e | --eny | eny )
-            docker run -e "WEBAPP_ROOT=." -v $PWD:/app -e WEBAPP_USER_ID=$(id -u) -p $2:80 enyalius/dev:latest
+            enyServer $2
             exit 0
 	;;
 
