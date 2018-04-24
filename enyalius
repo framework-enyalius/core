@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Versão 2.0.7: Deve estar no diretorio bin para ser global
+# Versão 2.1.7: Deve estar no diretorio bin para ser global
 #
 #
 # Marcio Bigolin, Outubro de 2017
@@ -27,6 +27,13 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
   
 "
+
+    if dialog 2>/dev/null; then
+	DIALOG=dialog   
+    else
+	DIALOG=gdialog
+        #sudo apt install dialog -y
+    fi
 
 function requestGit(){
     if which git >/dev/null; then
@@ -106,7 +113,7 @@ function start(){
 
 function pgAdmin(){
     mkdir -p /home/$USER/.eny/pgAdmin
-    docker run -d -p 5050:5050 -e SERVER_MODE=false -v /home/$USER/.eny/pgAdmin:/data chorss/docker-pgadmin4
+    docker run -d -p 5050:5050 -e UID=$(id -u) -e GID=$(id -u) -e SERVER_MODE=false -v /home/$USER/.eny/pgAdmin:/data chorss/docker-pgadmin4
 }
 
 function inicia_browsersync(){
@@ -118,22 +125,18 @@ function inicia_gulp(){
 }
 
 function create(){
-    DIALOG=${DIALOG=dialog}
+
     PROGRAM_ROOT=`pwd`
 
-    if dialog 2>/dev/null; then
-        echo 'Dialog disponível vou usar a interface simples'	   
-    else
-        sudo apt install dialog -y
-    fi
 
-    PROJETO=$( dialog  --backtitle '== Geração de Projeto =>  Criando os arquivos de configuração ==' --stdout  \
+
+    PROJETO=$( $DIALOG  --backtitle '== Geração de Projeto =>  Criando os arquivos de configuração ==' --stdout  \
                                 --inputbox 'Digite o nome do sistema/projeto' 8 100  )
 
-    SERVER_BANCO=$( dialog --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
-    BANCO=$( dialog --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
-    USUARIOBANCO=$( dialog --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
-    SENHABANCO=$( dialog --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
+    SERVER_BANCO=$( $DIALOG --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
+    BANCO=$( $DIALOG --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
+    USUARIOBANCO=$( $DIALOG --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
+    SENHABANCO=$( $DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
 
     requestGit
 
@@ -200,7 +203,7 @@ setlocale(LC_ALL, 'pt_BR');
 //Demais configurações
 require __DIR__ . '/conf_bd.php';
 require __DIR__ . '/conf_mail.php';
-" > $NOVODIR/confs/config.php
+" > confs/config.php
 
         echo "<?php
 
