@@ -10,7 +10,6 @@
 MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
 
-
   -h		Mostra esta tela de ajuda e sai.
   -i		Instala um projeto recem clonado.
   -g | gulp	Inicia o gulp.
@@ -25,15 +24,17 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   composer      Executa composer com 2 args podendo ser install ou require
   terminator    Abre o terminator com a tela de dev pronto
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
-  
 "
 
-    if dialog 2>/dev/null; then
-	DIALOG=dialog   
-    else
-	DIALOG=gdialog
-        #sudo apt install dialog -y
-    fi
+if which dialog >/dev/null; then
+    DIALOG=dialog   
+elif which gdialog 2>/dev/null; then
+    DIALOG=gdialog
+else
+    sudo apt install dialog -y
+    DIALOG=dialog
+fi	
+
 
 function requestGit(){
     if which git >/dev/null; then
@@ -48,8 +49,7 @@ function verify(){
     if which docker >/dev/null; then
         echo "Ok você tem o Docker instalado!"
     else
-        sudo apt install docker.io -yq
-        
+        sudo apt install docker.io -yq        
     fi
     requestGit
     if which terminator >/dev/null; then
@@ -64,17 +64,16 @@ function enyServer(){
     if [ "$1" = '' ]; then
         PORTA="91"
     else
-        PORTA=$2
+        PORTA=$1
     fi
-    docker run -e "WEBAPP_ROOT=." -v $PWD:/app -v /tmp/eny:/tmp -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
+    docker run -e "WEBAPP_ROOT=." -v $PWD:/app -v /tmp/eny:/tmp/eny -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
 }
-
 
 function init(){
     verify
     mkdir -p z_data/templates_c
     chmod 777 z_data
-    docker run --rm -v $PWD:/app composer:1.4 install
+    composer install
     #ver de executar um grunt gulp ou sei lá o que?    
 }
 
@@ -125,11 +124,7 @@ function inicia_gulp(){
 }
 
 function create(){
-
     PROGRAM_ROOT=`pwd`
-
-
-
     PROJETO=$( $DIALOG  --backtitle '== Geração de Projeto =>  Criando os arquivos de configuração ==' --stdout  \
                                 --inputbox 'Digite o nome do sistema/projeto' 8 100  )
 
@@ -153,14 +148,13 @@ function create(){
     mkdir -p z_data/templates_c
     mkdir -p z_data/cache
     mkdir -p z_data/data
-    mkdir -p app/view/template
     
     git init
     git submodule add https://gitlab.com/enyalius/core.git
 
-senha=`date | md5sum`
+    senha=`date | md5sum`
 
-        echo "<?php
+    echo "<?php
 /**
  * Arquivo com as configurações do sistema nesse arquivo fica as constantes
  * responsáveis pelo funcionamento correto do sistema. Configurações de usuário
@@ -205,7 +199,7 @@ require __DIR__ . '/conf_bd.php';
 require __DIR__ . '/conf_mail.php';
 " > confs/config.php
 
-        echo "<?php
+    echo "<?php
 
 /**
  * Arquivo que apresenta as configurações de banco de dados.
@@ -234,7 +228,6 @@ define('DB_TYPE', 'pgsql');
 " > confs/conf_bd.php
 
         echo "<?php
-
 /**
  * Arquivo que apresenta as configurações para o envio de e-mails .
  *
@@ -242,11 +235,10 @@ define('DB_TYPE', 'pgsql');
  * @version 1.0
  * @package
  */
-
 define('MAIL_SERVER', 'smtp.gmail.com');
 define('MAIL_PORT', '587');
-define('MAIL_USER', '$USUARIOBANCO@$BANCO');
-define('MAIL_PASS', '$SENHABANCO');
+define('MAIL_USER', 'usuario@gmail.com');
+define('MAIL_PASS', 'senha');
 " > confs/conf_mail.php
   
    chmod 777 www/media/public   
@@ -264,7 +256,6 @@ function _ask() {
         return 1
     fi
 }
-
 
 function inicia_docker(){
     if which docker-compose >/dev/null; then
@@ -294,10 +285,10 @@ case "$1" in
 	exit 0
     ;;
 
-	-i | -I | --install | install)
-                init
-    		exit 0
-	;;
+    -i | -I | --install | install)
+        init
+        exit 0
+    ;;
 
 	-g | -G | --gulp | gulp)
                 inicia_gulp
@@ -381,4 +372,3 @@ esac
     # Opção $1 já processada, a fila deve andar
     shift
 done
-
