@@ -85,7 +85,7 @@ class BDHelper
     {
         $this->lastQuery = $sql;
         if ($this->debug) {
-            DebugUtil::show($sql);
+            DebugUtil::showCode($sql);
         }
         try {
             return $this->database->query($sql);
@@ -218,8 +218,8 @@ class BDHelper
     {
         try {
             if ($this->debug) {
-                DebugUtil::show($sql);
-                DebugUtil::show($data);;
+                DebugUtil::showCode($sql);
+                DebugUtil::show($data);
             }
             $stmt = $this->database->prepare($sql);
             $this->lastQuery = $sql;
@@ -233,7 +233,7 @@ class BDHelper
     {
         try {
             if ($this->debug) {
-                DebugUtil::show($sql);
+                DebugUtil::showCode($sql);
             }
             return $this->database->exec($sql);
         } catch (PDOException $exception) {

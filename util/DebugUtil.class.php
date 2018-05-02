@@ -20,6 +20,13 @@ class DebugUtil
         echo '</pre>';
     }
     
+    public static function showCode($misc){
+        echo '<pre><code>';
+        echo $misc;
+        echo '</code></pre>';
+    }
+    
+    
     public static function remoteShow($misc){
         ob_start(); 
         self::show($misc);

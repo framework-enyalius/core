@@ -13,15 +13,14 @@ abstract class AbstractDAO extends AbstractModel
     public function __construct()
     {
         parent::__construct();
-        
     }
-    
+
     public function save(DTOInterface $object)
     {
         $id = $object->getID();
-        if(empty($id)){
+        if (empty($id)) {
             return $this->create($object);
-        }else{
+        } else {
             return $this->update($object);
         }
     }
@@ -35,45 +34,56 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->db->insert($object->getTable(), $object->getArrayDados());
     }
-    
-  
+
+    /**
+     * Alias para getById pode ser sobscrito para se utilizar o comparable.
+     * 
+     * @param DTOInterface $object
+     * @return type
+     */
     public function getOne(DTOInterface $object)
     {
         return $this->getByID($object->getID());
     }
-    
+
     /**
      * 
      * @param type $condicao
      * @return DTOInterface
      */
-    public function getOneByCondition($condicao){
-        $lista = $this->getLista($condicao);
-        if($lista){
-            #TODO issue #17 - Verificar a performance de logar se caso retornou mais de um resultado.
-            return $lista[0];
+    public function getOneByCondition($condicao)
+    {
+        try {
+            $lista = $this->getLista($condicao);
+            if ($lista) {
+                #TODO issue #17 - Verificar a performance de logar se caso retornou mais de um resultado.
+                return $lista[0];
+            }
+            return false;
+        } catch (ErrorException $e) {
+            ds('LastQuery: ' .$this->DB()->getLastQuery());
+            echo $e->getTraceAsString();
         }
-        return false;
     }
-
 
     /**
      * 
      * @param Misc $id
      */
     public abstract function getByID($id);
-    
+
     /**
      * 
      * @param Misc $condicao
      */
     public abstract function getLista($condicao);
-    
-    public function getMapa($coluna, DTOInterface $object){
+
+    public function getMapa($coluna, DTOInterface $object)
+    {
         return $this->getMapaSimplesDados($this->queryTable($object->getTable()), $object->getID(), $coluna);
     }
-    
-   /**
+
+    /**
      * @return Array  Objetos 
      */
     public function getAll()
