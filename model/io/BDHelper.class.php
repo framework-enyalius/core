@@ -174,10 +174,8 @@ class BDHelper
                     $valor = '?';
                 }
                 $sql .= $name . '= ' . $valor . ' ,';
-            }
-
-            //Retira a vírgula excedente
-            $sql = trim($sql, ",");
+            }            
+            $sql = trim($sql, ',');//Retira a vírgula excedente
             $isArray = true;
         } else {
             $sql .= $data;
@@ -192,7 +190,13 @@ class BDHelper
         $this->lastQuery = $sql;
         return $this->exec($sql);
     }
+    
+    public function getLastQuery()
+    {
+        return $this->lastQuery;
+    }
 
+    
     public function delete($table, $condition)
     {
         if (is_array($condition)) {

@@ -3,16 +3,23 @@
 namespace core\controller;
 
 /**
+ *  Trait que implementa a funcionalidade de adicionar/gerenciar informações na
+ *  sessão de forma transparente ao usuário
+ * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @author Larissa Rosa
  */
 trait StorageTrait{
     
+    /**
+     * Adiciona um dado na sessão 
+     * 
+     * @param String $key
+     * @param misc $value
+     */
     public function add($key, $value){
         if(is_object($value)){
-            $_SESSION['storage'][$key]['obj'] = serialize($value);
-        }if(is_array($value)){
-            $_SESSION['storage'][$key]['array'] = $value;
+            $_SESSION['storage'][$key] = serialize($value);
         }else{
             $_SESSION['storage'][$key] = $value;
         }
