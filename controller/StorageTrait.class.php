@@ -19,7 +19,7 @@ trait StorageTrait{
      */
     public function add($key, $value){
         if(is_object($value)){
-            $_SESSION['storage'][$key] = serialize($value);
+            $_SESSION['storage'][$key]['object'] = serialize($value);
         }else{
             $_SESSION['storage'][$key] = $value;
         }
@@ -27,6 +27,9 @@ trait StorageTrait{
     
     public function get($key){
         if(isset($_SESSION['storage'][$key])){
+            if(isset($_SESSION['storage'][$key]['object'])){
+                return unserialize($_SESSION['storage'][$key]['object']);
+            }
             return $_SESSION['storage'][$key];
         }        
         return null;
