@@ -16,7 +16,15 @@ class DateUtil
         return $date->format('m/Y');
     }
     
-     public static function preparaData($data, $obrigatorio = true) {
+    /**
+     * 
+     * 
+     * @param Data $data
+     * @param bool $obrigatorio 
+     * @return boolean|string
+     */
+    public static function preparaData($data, $obrigatorio = true)
+    {
         if (empty($data) && !$obrigatorio) {
             return '';
         }

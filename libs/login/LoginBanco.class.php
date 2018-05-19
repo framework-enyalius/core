@@ -60,8 +60,15 @@ class LoginBanco extends Login{
     
 
     public function getUsuario(){
-        return $this->usuario;
-        
+        return $this->userObject->getLogin();        
+    }
+    
+    /**
+     * 
+     * @return int id do usuário no banco de dados
+     */
+    public function getIdUsuario(){
+        return $this->userObject->getExtra('id');        
     }
     
     public function getEmail(){
@@ -90,8 +97,7 @@ class LoginBanco extends Login{
             if ($this->verificaSenha($senha, $senhaCriptografada)) {
                 $this->geraObjSessao($login, $senha);
                 $this->userObject->addExtra('id', $resultado[0][$this->campoIdUsuario]);
-                $this->userObject->setId($resultado[0][$this->campoIdUsuario]);
-                ///$this->nivel = $resultado[0]['id_nivel'];                   
+                $this->userObject->setId($resultado[0][$this->campoIdUsuario]);       
                 $_SESSION['user'] = serialize($this->userObject);
                 return true; //Autenticação OK
             }
