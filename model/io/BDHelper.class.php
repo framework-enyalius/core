@@ -229,6 +229,13 @@ class BDHelper
         }
     }
 
+    /**
+     * 
+     * @
+     * @param type $sql
+     * @return int|bool numeros de linhas e FALSE em caso de falha
+     * @throws SQLException
+     */
     public function exec($sql)
     {
         try {
