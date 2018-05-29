@@ -167,6 +167,10 @@ abstract class AbstractView
         $this->varsJS .=  'var '.$variavel . ' = '  . $valor . ';' .PHP_EOL;
     }
 
+    /**
+     * Método que seleciona todos os templates scripts e css e gera a tela.
+     * 
+     */
     public function render()
     {
         self::$render = true;
