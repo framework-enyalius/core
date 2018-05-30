@@ -1,5 +1,7 @@
 <?php
+
 use core\view\MensagemSistema;
+
 /**
  * Description of AbstractView
  *
@@ -98,9 +100,9 @@ abstract class AbstractView
 
     public function addSelfScript($script, $posLibs = false)
     {
-        $nl = DEBUG ? PHP_EOL: '';
+        $nl = DEBUG ? PHP_EOL : '';
         if ($posLibs) {
-            $this->selfScriptPos .= $script . $nl; 
+            $this->selfScriptPos .= $script . $nl;
         } else {
             $this->selfScript .= $script . $nl;
         }
@@ -120,7 +122,7 @@ abstract class AbstractView
 
     public function addLibJS($js, $path = null)
     {
-        if(is_null($path)){
+        if (is_null($path)) {
             $path = '/js/dist/';
         }
         $this->libJS[$js] = $path . $js;
@@ -128,8 +130,8 @@ abstract class AbstractView
 
     public function addCSS($css)
     {
-        
-        $this->filesCSS[$css] =  $css;
+
+        $this->filesCSS[$css] = $css;
     }
 
     public function addJS($js)
@@ -159,12 +161,12 @@ abstract class AbstractView
      */
     public function attValueJS($variavel, $valor)
     {
-        if(is_array($valor) || is_object($valor)){
+        if (is_array($valor) || is_object($valor)) {
             $valor = json_encode($valor);
-        }else if(!is_numeric($valor)){
-            $valor = '"'.$valor.'"';
+        } else if (!is_numeric($valor)) {
+            $valor = '"' . $valor . '"';
         }
-        $this->varsJS .=  'var '.$variavel . ' = '  . $valor . ';' .PHP_EOL;
+        $this->varsJS .= 'var ' . $variavel . ' = ' . $valor . ';' . PHP_EOL;
     }
 
     /**
@@ -180,10 +182,24 @@ abstract class AbstractView
         $this->show(CORE . 'view/templates/generic/footer.tpl');
     }
 
+    /**
+     * Método que renderiza a página em formato ajax e não em formato html padrão 
+     * adicionando todos os templates default scripts e css.
+     */
     public function renderAjax()
     {
         self::$render = true;
         $this->mostrarTemplatesNaTela();
+    }
+
+    /**
+     * Método que remove todos os templates colocados por padrão em um visualizador
+     * pode ser útil para evitar renderizar coisas desnecessárias.
+     * 
+     */
+    public function resetTemplates()
+    {
+        $this->templates = array();
     }
 
     public function isRender()
@@ -211,13 +227,14 @@ abstract class AbstractView
         }
         return;
     }
-    
-        /**
+
+    /**
      * Retorna uma string com o resultado dos templates processados.
      * 
      * @return String página com as variáveis processadas
      */
-    public function resultAsString(){
+    public function resultAsString()
+    {
         $strResult = '';
         if (sizeof($this->templates) > 0) {
             foreach ($this->templates as $template) {
@@ -227,7 +244,7 @@ abstract class AbstractView
         return $strResult;
     }
 
-    public function startForm($action, $id='formPrincipal')
+    public function startForm($action, $id = 'formPrincipal')
     {
         $this->addTemplate(CORE . 'view/templates/generic/start_form');
         $this->addLibCSS('componentes/forms');
@@ -343,18 +360,18 @@ abstract class AbstractView
     {
         $this->mensagemSistema = $m == null ? new MensagemSistema() : $m;
         $this->attValue('MSG', $this->mensagemSistema);
-        $this->attValue('MSG_FILE', $this->mensagemSistema->getTemplate() .'.tpl'); //Variável para dar include do template
+        $this->attValue('MSG_FILE', $this->mensagemSistema->getTemplate() . '.tpl'); //Variável para dar include do template
     }
-    
-    public function getMensagemSystem(){
+
+    public function getMensagemSystem()
+    {
         return $this->mensagemSistema;
     }
-    
-    private function baseJs(){
+
+    private function baseJs()
+    {
         $this->CDN()->add('jquery');
         $this->addLibJS('enyalius/main');
     }
-    
-    
 
 }
