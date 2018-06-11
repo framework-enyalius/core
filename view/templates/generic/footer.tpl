@@ -1,12 +1,10 @@
     <script type="text/javascript">
         //<![CDATA[
         var caminhoImagens = "{$BASE_URL}/imagens/";
-        var BASE_URL = "{$BASE_URL}";
-        
-        {if $selfScript}    
+        var BASE_URL = "{$BASE_URL}";        
+    {if $selfScript}    
         {$selfScript}
-        {/if}
-            
+    {/if}            
         //]]>
     </script>
 
