@@ -42,7 +42,8 @@ $(document).ready(function()
         url: tabelaManterDados.dados,
         datatype: 'json',
         mtype: 'POST',
-        styleUI : 'Bootstrap',
+        styleUI : 'Bootstrap4',
+        iconSet : 'Octicons',
         colModel: tabelaManterDados.colunas,
         colNames: tabelaManterDados.labelsColunas,
         usepager: true,
@@ -95,7 +96,7 @@ $(document).ready(function()
         $('#tabelaDadosManterDados').jqGrid('navButtonAdd',
                 tabelaPaginacao, {
             caption: "",
-            buttonicon: "glyphicon-trash",
+            buttonicon: "octicon-trashcan",
             onClickButton: deletarDado,
             position: "last",
             title: "Deletar dado",
@@ -108,7 +109,7 @@ $(document).ready(function()
         $('#tabelaDadosManterDados').jqGrid('navButtonAdd',
                 tabelaPaginacao, {
             caption: "",
-            buttonicon: "glyphicon-pencil",
+            buttonicon: "octicon-pencil",
             onClickButton: editarDado,
             position: "last",
             title: "Editar dado",
@@ -122,7 +123,7 @@ $(document).ready(function()
         $('#tabelaDadosManterDados').jqGrid('navButtonAdd',
                 tabelaPaginacao, {
             caption: "",
-            buttonicon: "glyphicon-plus",
+            buttonicon: "octicon-plus",
             onClickButton: adicionarDado,
             position: "last",
             title: "Adicionar dado",

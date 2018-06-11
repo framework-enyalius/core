@@ -33,6 +33,3 @@
         {foreach $filesCSS as $file}
         <link rel="stylesheet" type="text/css" href="/css/{$file}.css"/>
         {/foreach}
-    </head>
-    <body>
-    

@@ -8,19 +8,20 @@
         "googlemaps" : {  "cdn": "http://maps.google.com/maps/api/js?v=3&sensor=false",
                           "version":"3.10.1",
                           "alternative": false},
-        "bootstrap"  : {  "cdn": "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js",
-                          "version":"3.3.7",
-                          "sha": "sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa",
+        "bootstrap"  : {  "cdn": "https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js",
+                          "version":"4.0.0",
+                          "sha": "sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl",
                           "alternative": "bootstrap/dist/js/bootstrap.min.js"
                       },
-        "summernote" : {     "cdn":"http://cdnjs.cloudflare.com/ajax/libs/summernote/0.7.3/summernote.js" }
+        "summernote" : {     "cdn":"http://cdnjs.cloudflare.com/ajax/libs/summernote/0.7.3/summernote.js" },
+        "popper" : {     "cdn":"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" }
     },
   "css":{
         "openlayers" : {    "cdn": "https://cdnjs.cloudflare.com/ajax/libs/ol3/3.17.1/ol.css",
                             "version":"3.17.1",
                             "alternative": "openlayers/ol.css",
                             "debug": true},
-        "bootstrap" : {     "cdn":"https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css",
+        "bootstrap" : {     "cdn":"https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css",
                             "debug":true},
         "summernote" : {     "cdn":"http://cdnjs.cloudflare.com/ajax/libs/summernote/0.7.3/summernote.css" }
     }
