@@ -1,3 +1,4 @@
 /view/core_client/node_modules
 .sass-cache
 /view/core_client/yarn.lock
+/view/core_client/yarn-error.log
