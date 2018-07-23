@@ -1,11 +1,12 @@
 <?php
-
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 /**
  * Classe com métodos 
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
- * @package util
+ * @package core.util
  */
 class MailUtil
 {
@@ -21,7 +22,7 @@ class MailUtil
     public static function sendMail($from, $dest, $title, $message)
     {  
 
-        $mail = new PHPMailer();
+        $mail = new PHPMailer(TRUE);
         $mail->SetLanguage('br', CORE . 'vendor/phpmailer/phpmailer/language');
         $mail->IsSMTP();
 
@@ -44,7 +45,6 @@ class MailUtil
         $mail->Body = nl2br($message);
 
         if (!$mail->Send()) {
-            #TODO criar e lançar exessão
             echo "Erro: " . $mail->ErrorInfo;
         } else {
             return true;
