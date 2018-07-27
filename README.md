@@ -10,6 +10,6 @@ do composer.
 
 O Core_client agora é parte integrante do core_server visto que os códigos são compilados pelo uglify usando o gulp e colocados nas pastas do cliente. 
 
-Todos os comandos e utilização desse programa pode ser encontrado no script enyalius se quiser ver como usar ele em seu computador experimente.
+Todos os comandos e utilização do enyalius pode ser encontrado no script `./enyalius` se quiser ver como usar ele em seu computador experimente.
 
 <img src="doc/conceitual.jpg" />

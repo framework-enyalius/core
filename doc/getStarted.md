@@ -10,13 +10,5 @@ eny create
 ```
 ## Windows
 Se você está pensando em desenvolver em windows começou errado mas vamos lhe ajudar 
-na medida do possível. Uma solução é usar o outra solução é usar 
-o docker [1], outra solução é instalar o ubuntu dentro de seu sistema [1]
-operacional, isso vai permitir usar todos os recursos do enyalius .
+na medida do possível. Uma solução é usar o [docker](docker_win).
 
-*1 Use o docker:
-
-*2 Use esse tutorial ou outro qualquer da internet 
-    https://www.tecmundo.com.br/software/120083-windows-10-instalar-ubuntu-windows-store.htm
-
- 
