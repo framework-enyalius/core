@@ -26,9 +26,9 @@ class Factory
 
     public function __construct()
     {
-        $url = filter_var($_SERVER['REQUEST_URI']);//Manter assim bug apache se usar filter_input
+        $url = filter_var($_SERVER['REQUEST_URI']); //Manter assim bug apache se usar filter_input
         $this->url = preg_replace('[^aA-zZ/0-9çãõéíóáúêô?&]', '', urldecode($url));
-        $protocolo = $_SERVER['SERVER_PORT']  == 443? 'https' : 'http';
+        $protocolo = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
         $this->protocolo = $protocolo;
         require_once(CORE . 'autoload.php');
         $this->baseUrl();
@@ -49,14 +49,14 @@ class Factory
 
     public function geraAcao()
     {
-        $url = $this->removeArgs($this->url); 
+        $url = $this->removeArgs($this->url);
         $GLOBALS['URL'] = $url;
         if ($this->searchControl($url)) {
-            require_once $this->path. '/'. $this->control . '.class.php';
+            require_once $this->path . '/' . $this->control . '.class.php';
             $c = $this->control;
-            $controlador = new $c();            
-        } 
-        if(!isset($controlador)){
+            $controlador = new $c();
+        }
+        if (!isset($controlador)) {
             require_once ROOT . 'control/ControladorGeral.class.php';
             $controlador = new ControladorGeral();
         }
@@ -92,6 +92,8 @@ class Factory
         } else {
             $this->acao = 'index';
         }
+
+        $GLOBALS['CONTROLER_ACAO'] = $this->acao; //Variável global que permite saber se é uma funçao do enyalius
     }
 
     private function removeArgs($url)
@@ -99,7 +101,7 @@ class Factory
         $tamanhoUrl = strpos($url, '?') ? strpos($url, '?') : strlen($url);
         return substr($url, 0, $tamanhoUrl);
     }
-  
+
     private function baseUrl()
     {
         $urlBase = $this->protocolo . '://' . filter_input(INPUT_SERVER, 'SERVER_NAME');

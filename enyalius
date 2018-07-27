@@ -26,14 +26,18 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
 "
 
-if which dialog >/dev/null; then
+if which dialoggg >/dev/null; then
     DIALOG=dialog   
-elif which gdialog 2>/dev/null; then
-    DIALOG=gdialog
+#elif which gdialog >/dev/null; then
+#    DIALOG=gdialog
 else
-    sudo apt install dialog -y
-    DIALOG=dialog
-fi	
+    DIALOG=MyRead
+fi
+
+function MyRead(){
+    read -p "$3: " TMPVAR
+    echo "$TMPVAR"
+}	
 
 
 function requestGit(){
@@ -123,17 +127,31 @@ function inicia_gulp(){
     docker run -v $PWD:/app enyalius/gulp gulp $1
 }
 
+function geraDadosRepositorio(){
+    NOME=$( $DIALOG --stdout --inputbox 'Digite o seu nome para o git e para a documentação' 0 100 "" )
+    EMAIL=$( $DIALOG --stdout --inputbox 'Digite o seu email para o git e para a documentação' 0 100 "" )
+    git config add user.name $NOME
+    git config add user.email $EMAIL
+}
+
 function create(){
+    clear
+    echo "==== Criando Projeto ENYALIUS ===="
+    PROJETO=$( $DIALOG --stdout --inputbox 'Digite o nome do sistema/projeto' 8 100 )
+    mkdir $PROJETO
+    cd $PROJETO
     PROGRAM_ROOT=`pwd`
-    PROJETO=$( $DIALOG  --backtitle '== Geração de Projeto =>  Criando os arquivos de configuração ==' --stdout  \
-                                --inputbox 'Digite o nome do sistema/projeto' 8 100  )
-
-    SERVER_BANCO=$( $DIALOG --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
-    BANCO=$( $DIALOG --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
-    USUARIOBANCO=$( $DIALOG --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
-    SENHABANCO=$( $DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
-
+   
+    git init
     requestGit
+    geraDadosRepositorio
+    SERVER_BANCO=$($DIALOG --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
+    BANCO=$($DIALOG --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
+    USUARIOBANCO=$($DIALOG --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
+    SENHABANCO=$($DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
+
+
+   
 
     git clone https://gitlab.com/enyalius/base.git /tmp/base
     cp -r /tmp/base/app ./app 
@@ -149,7 +167,6 @@ function create(){
     mkdir -p z_data/cache
     mkdir -p z_data/data
     
-    git init
     git submodule add https://gitlab.com/enyalius/core.git
 
     senha=`date | md5sum`
@@ -160,7 +177,9 @@ function create(){
  * responsáveis pelo funcionamento correto do sistema. Configurações de usuário
  * e senha de Banco de dados por padrão não ficam nesse arquivo.
  *
- * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @author $NOME <$EMAIL>
+ * @version 1.0
+ * @package conf
  */
 
 \$base =  str_replace('confs/config.php','',__FILE__);
@@ -204,9 +223,9 @@ require __DIR__ . '/conf_mail.php';
 /**
  * Arquivo que apresenta as configurações de banco de dados.
  *
- * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @author $NOME <$EMAIL>
  * @version 1.0
- * @package
+ * @package conf
  */
 
 //Constante que define o servidor
@@ -231,13 +250,13 @@ define('DB_TYPE', 'pgsql');
 /**
  * Arquivo que apresenta as configurações para o envio de e-mails .
  *
- * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @author $NOME <$EMAIL>
  * @version 1.0
- * @package
+ * @package conf
  */
 define('MAIL_SERVER', 'smtp.gmail.com');
 define('MAIL_PORT', '587');
-define('MAIL_USER', 'usuario@gmail.com');
+define('MAIL_USER', '$EMAIL');
 define('MAIL_PASS', 'senha');
 " > confs/conf_mail.php
   
@@ -290,77 +309,82 @@ case "$1" in
         exit 0
     ;;
 
-	-g | -G | --gulp | gulp)
-                inicia_gulp
-    		exit 0
-	;;
-
-	-p | -P | --pgadmin | pgadmin)
-            pgAdmin
+    -g | -G | --gulp | gulp)
+            inicia_gulp
             exit 0
-	;;
+    ;;
+
+    -p | -P | --pgadmin | pgadmin)
+        pgAdmin
+        exit 0
+    ;;
 
 
-	-d | -D | --docker | docker)
-            inicia_docker
-            exit 0
-	;;
+    -cgit | --gitconfig | gitconfig)
+        geraDadosRepositorio
+        exit 0
+    ;;
 
-        start)
-            start
-            exit 0
-	;;
+    -d | -D | --docker | docker)
+        inicia_docker
+        exit 0
+    ;;
 
-	-r | -R | --require | require)
-                require $2
-    		exit 0
-	;;
+    start)
+        start
+        exit 0
+    ;;
 
-	-y | -Y | --yarn | yarn)
-                yarn $2 $3
-    		exit 0
-	;;
+    -r | -R | --require | require)
+        require $2
+        exit 0
+    ;;
 
-        -c | -C | --composer | composer)
-                composer $2 $3
-    		exit 0
-	;;
+    -y | -Y | --yarn | yarn)
+        yarn $2 $3
+        exit 0
+    ;;
 
-        -t | -T | --terminator | terminator)
-            echo "Que tal implementar essa!! "
-            exit 0
-	;;
+    -c | -C | --composer | composer)
+        composer $2 $3
+        exit 0
+    ;;
 
-    	create)
-            create
-            exit 0
-	;;
+    -t | -T | --terminator | terminator)
+        echo "Que tal implementar essa!! "
+        exit 0
+    ;;
 
-        -gc | gulp-core)
-            cd core/view/core_client
-            docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
-	;;
-    
-        clone)
-            git clone https://gitlab.com/$2
-            exit 0
-	;;
-        clonee)
-            git clone https://gitlab.com/enyalius/$2
-            exit 0
-	;;
-        cloneg)
-            git clone https://gitlab.com/gamificacao/$2
-            exit 0
-	;;
+    create)
+        create
+        exit 0
+    ;;
 
-        -e | -e | --eny | eny )
-            enyServer $2
-            exit 0
-	;;
+    -gc | gulp-core)
+        cd core/view/core_client
+        docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
+    ;;
+
+    clone)
+        git clone https://gitlab.com/$2
+        exit 0
+    ;;
+    clonee)
+        git clone https://gitlab.com/enyalius/$2
+        exit 0
+    ;;
+    cloneg)
+        git clone https://gitlab.com/gamificacao/$2
+        exit 0
+    ;;
+
+    -e | -e | --eny | eny )
+        enyServer $2
+        exit 0
+    ;;
 
 
-	*)
+    *)
 		
     if test -n "$1"
         then
