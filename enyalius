@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-# Versão 2.1.7: Deve estar no diretorio bin para ser global
+# Versão 2.2.0: Deve estar no diretorio bin para ser global
 #
 #
 # Marcio Bigolin, Outubro de 2017
@@ -26,7 +26,9 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
 "
 
-if which dialoggg >/dev/null; then
+
+
+if which dialdog >/dev/null; then
     DIALOG=dialog   
 #elif which gdialog >/dev/null; then
 #    DIALOG=gdialog
@@ -34,11 +36,32 @@ else
     DIALOG=MyRead
 fi
 
+#testar se estiver no windows usar o 192 senao localhost
+HOST=localhost
+
+function verficaPorta(){
+    PORTA=$1
+    if nc -w1 $HOST $PORTA <<< ” 1>>/dev/null 2>>/dev/null ; then
+        true
+    else
+        false
+    fi
+}
+
+#
 function MyRead(){
     read -p "$3: " TMPVAR
     echo "$TMPVAR"
 }	
 
+#Criptografa um arquivo
+#
+# $1 entrada
+# $2 saida
+# $3 senha
+function crypt(){
+    openssl enc -k secretpassword123 -aes256 -base64 -e -in plain.txt -out cipher.txt
+}
 
 function requestGit(){
     if which git >/dev/null; then
@@ -130,8 +153,8 @@ function inicia_gulp(){
 function geraDadosRepositorio(){
     NOME=$( $DIALOG --stdout --inputbox 'Digite o seu nome para o git e para a documentação' 0 100 "" )
     EMAIL=$( $DIALOG --stdout --inputbox 'Digite o seu email para o git e para a documentação' 0 100 "" )
-    git config add user.name $NOME
-    git config add user.email $EMAIL
+    git config user.name $NOME
+    git config user.email $EMAIL
 }
 
 function create(){
@@ -148,10 +171,7 @@ function create(){
     SERVER_BANCO=$($DIALOG --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
     BANCO=$($DIALOG --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
     USUARIOBANCO=$($DIALOG --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
-    SENHABANCO=$($DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
-
-
-   
+    SENHABANCO=$($DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )   
 
     git clone https://gitlab.com/enyalius/base.git /tmp/base
     cp -r /tmp/base/app ./app 
@@ -262,8 +282,9 @@ define('MAIL_PASS', 'senha');
   
    chmod 777 www/media/public   
    chmod +x ambienteDev.sh
-
+    geraProjetoNetBeans
    ./ambienteDev.sh
+    
 }
 
 # Função que realiza um teste para verificar se o usuário escolhe sim ou não
@@ -284,6 +305,29 @@ function inicia_docker(){
     fi
     cd build
     sudo docker-compose up --build 
+}
+
+function geraProjetoNetBeans(){
+        mkdir $NOVODIR/nbproject
+    echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
+<project xmlns=\"http://www.netbeans.org/ns/project/1\">
+    <type>org.netbeans.modules.php.project</type>
+    <configuration>
+        <data xmlns=\"http://www.netbeans.org/ns/php-project/1\">
+            <name>$PROJETO</name>
+        </data>
+    </configuration>
+</project>" > $PROGRAM_ROOT/nbproject/project.xml
+
+
+   echo "auxiliary.org-netbeans-modules-php-smarty.smarty-framework=true
+include.path=\${php.global.include.path}
+php.version=PHP_56
+source.encoding=UTF-8
+src.dir=.
+tags.asp=false
+tags.short=false
+web.root=." > $PROGRAM_ROOT/nbproject/project.properties
 }
 
 # Tratamento das opções de linha de comando
