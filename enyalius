@@ -1,9 +1,11 @@
 #!/bin/bash
 #
-# Versão 2.1.7: Deve estar no diretorio bin para ser global
+# Versão 3.0: Agora com auto update!!!
 #
+# versão 2.0: Eny Global
+# versão 1: Criador de projeto
 #
-# Marcio Bigolin, Outubro de 2017
+# Marcio Bigolin, Agosto de 2018
 #
 #TODO verificar se é ambiente windows ou linux e usar os diretorios corretos.
 
@@ -26,7 +28,7 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   --make_tools  Cria no projeto corrente a funcionalidade de tools. 
 "
 
-if which dialoggg >/dev/null; then
+if which dialog >/dev/null; then
     DIALOG=dialog   
 #elif which gdialog >/dev/null; then
 #    DIALOG=gdialog
@@ -44,7 +46,7 @@ function requestGit(){
     if which git >/dev/null; then
         echo "Ok você tem o git instalado!"
     else
-        sudo apt install git -yq
+        executaSudo apt install git -yq
     fi
 }
 
@@ -52,16 +54,17 @@ function verify(){
     echo "Verificando se você tem tudo que o enyalius precisa."
     if which docker >/dev/null; then
         echo "Ok você tem o Docker instalado!"
+        #TODO Verificar se o docker está no grupo do usuario
     else
-        sudo apt install docker.io -yq        
+        executaSudo apt install docker.io -yq   
+        executaSudo usermod -aG docker $USER     
     fi
     requestGit
     if which terminator >/dev/null; then
         echo "Que bom! Você tem até o terminator instalado! "
     else
         echo "Para versões futuras iremos configurar para você o terminator. Experimente"
-    fi
-    sudo usermod -aG docker $USER
+    fi    
 }
 
 function enyServer(){
@@ -120,7 +123,7 @@ function pgAdmin(){
 }
 
 function inicia_browsersync(){
-    echo 'nessesário implementar';
+    echo 'nessesário implementar começe por aqui https://hub.docker.com/r/ustwo/browser-sync/';
 }
 
 function inicia_gulp(){
@@ -130,8 +133,25 @@ function inicia_gulp(){
 function geraDadosRepositorio(){
     NOME=$( $DIALOG --stdout --inputbox 'Digite o seu nome para o git e para a documentação' 0 100 "" )
     EMAIL=$( $DIALOG --stdout --inputbox 'Digite o seu email para o git e para a documentação' 0 100 "" )
-    git config add user.name $NOME
-    git config add user.email $EMAIL
+    git config user.name $NOME
+    git config user.email $EMAIL
+}
+
+function criptografaPasta(){
+    echo "Atenção se possuir conteudo na pasta a mesma será excluida."
+    PASTA=$( $DIALOG --stdout --inputbox 'Digite o nome da pasta' 0 100 "" )
+    executaSudo mount -t ecryptfs $PASTA $PASTA
+}
+
+function executaSudo(){
+    prompt=$(sudo -nv 2>&1)
+    if [ $? -eq 0 ]; then
+        sudo $@
+    else
+        TESTE=$@
+        USUARIO=$( $DIALOG --stdout --inputbox 'Digite um usuario que tenha permissão de SUDO' 0 100 "" )
+        su -c "sudo -S su -c '$TESTE'" $USUARIO
+    fi
 }
 
 function create(){
@@ -149,9 +169,6 @@ function create(){
     BANCO=$($DIALOG --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
     USUARIOBANCO=$($DIALOG --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
     SENHABANCO=$($DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
-
-
-   
 
     git clone https://gitlab.com/enyalius/base.git /tmp/base
     cp -r /tmp/base/app ./app 
@@ -183,7 +200,6 @@ function create(){
  */
 
 \$base =  str_replace('confs/config.php','',__FILE__);
-
 
 //Constante que define o caminho onde fica o diretorio dos módulos do sistema
 define('ROOT', \$base. 'app/');
@@ -219,7 +235,6 @@ require __DIR__ . '/conf_mail.php';
 " > confs/config.php
 
     echo "<?php
-
 /**
  * Arquivo que apresenta as configurações de banco de dados.
  *
@@ -280,10 +295,10 @@ function inicia_docker(){
     if which docker-compose >/dev/null; then
         echo 'O docker composer está instalado'
     else
-        sudo apt update -yqq && sudo apt install docker-compose -y
+        executaSudo apt update -yqq && executaSudo apt install docker-compose -y
     fi
     cd build
-    sudo docker-compose up --build 
+    executaSudo docker-compose up --build 
 }
 
 # Tratamento das opções de linha de comando
@@ -360,6 +375,11 @@ case "$1" in
         exit 0
     ;;
 
+    update)
+        cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && executaSudo mv enyalius /bin/eny && executaSudo chmod +x /bin/eny
+        exit
+    ;;
+
     -gc | gulp-core)
         cd core/view/core_client
         docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
@@ -373,8 +393,14 @@ case "$1" in
         git clone https://gitlab.com/enyalius/$2
         exit 0
     ;;
+
     cloneg)
-        git clone https://gitlab.com/gamificacao/$2
+        git clone https://gitlab.com/gtechedu/$2
+        exit 0
+    ;;
+
+    cript)
+        criptografaPasta
         exit 0
     ;;
 
@@ -382,6 +408,7 @@ case "$1" in
         enyServer $2
         exit 0
     ;;
+
 
 
     *)
