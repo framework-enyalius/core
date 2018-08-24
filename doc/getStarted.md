@@ -12,3 +12,9 @@ eny create
 Se você está pensando em desenvolver em windows começou errado mas vamos lhe ajudar 
 na medida do possível. Uma solução é usar o [docker](docker_win).
 
+*1 Use o docker: [passo a passo](windows.md)
+
+*2 Use esse tutorial ou outro qualquer da internet 
+    https://www.tecmundo.com.br/software/120083-windows-10-instalar-ubuntu-windows-store.htm
+
+ 
