@@ -1,9 +1,10 @@
 <?php
 
-/**
- * 
+/** 
+ * Exceção de façanha de programador. 
  * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @package core.controller.errortraker
  */
 class ProgramacaoException extends Exception{
     #TODO implementar log para salvar o usuario e a data do programador que conseguir disparar essa exceção =]

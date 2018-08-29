@@ -26,7 +26,7 @@ class BDHelper
     public function debugOn($status = true)
     {
         $this->debug = $status;
-        
+
         if ($this->debug) {
             $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
         }
@@ -49,17 +49,19 @@ class BDHelper
         $this->inTrasaction = false;
         return $this->database->commit();
     }
-    
-    public function inTransaction(){
+
+    public function inTransaction()
+    {
         return $this->inTrasaction;
     }
-    
-    
-    public function saveFile($table, $colunm, $file, $extras = array()){
+
+    public function saveFile($table, $colunm, $file, $extras = array())
+    {
         
     }
-    
-    public function readFile($table, $colunm, $file, $extras = array()){
+
+    public function readFile($table, $colunm, $file, $extras = array())
+    {
         
     }
 
@@ -106,9 +108,9 @@ class BDHelper
     public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null)
     {
         $sql = 'SELECT ' . $fields . ' FROM ' . $table;
-    
+
         if (isset($condition) && $condition) {
-            if(is_array($condition)){
+            if (is_array($condition)) {
                 //ver de montar o prepared
             }
             $sql .= ' WHERE ' . $condition;
@@ -174,29 +176,27 @@ class BDHelper
                     $valor = '?';
                 }
                 $sql .= $name . '= ' . $valor . ' ,';
-            }            
-            $sql = trim($sql, ',');//Retira a vírgula excedente
+            }
+            $sql = trim($sql, ','); //Retira a vírgula excedente
             $isArray = true;
         } else {
             $sql .= $data;
         }
-
         if (isset($condition)) {
             $sql .= ' WHERE ' . $condition;
         }
         if ($isArray) {
             return $this->execute($sql, $data);
         }
-        $this->lastQuery = $sql;
+
         return $this->exec($sql);
     }
-    
+
     public function getLastQuery()
     {
         return $this->lastQuery;
     }
 
-    
     public function delete($table, $condition)
     {
         if (is_array($condition)) {
@@ -221,8 +221,8 @@ class BDHelper
                 DebugUtil::showCode($sql);
                 DebugUtil::show($data);
             }
-            $stmt = $this->database->prepare($sql);
             $this->lastQuery = $sql;
+            $stmt = $this->database->prepare($sql);
             return $stmt->execute(array_values($data));
         } catch (PDOException $exception) {
             throw new SQLException($exception, $sql, array_values($data));
@@ -242,25 +242,27 @@ class BDHelper
             if ($this->debug) {
                 DebugUtil::showCode($sql);
             }
+            $this->lastQuery = $sql;
             return $this->database->exec($sql);
         } catch (PDOException $exception) {
             throw new SQLException($exception, $sql);
         }
     }
-    
+
     /**
      * 
      * @param String $name sequence_name ou tabela
      * @return type
      */
-    public function lastInsertId($name){
+    public function lastInsertId($name)
+    {
         return $this->database->lastInsertId($name);
     }
 
     public function __destruct()
     {
-        if($this->inTrasaction){            
-            $this->commit();//FIXME ver se não é melhor lançar uma exceção
+        if ($this->inTrasaction) {
+            $this->commit(); //FIXME ver se não é melhor lançar uma exceção
         }
         $this->database = null;
     }

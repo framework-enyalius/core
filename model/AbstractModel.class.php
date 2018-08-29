@@ -41,7 +41,7 @@ abstract class AbstractModel
     public function  getErro(){
         return $this->erro;
     }
-
+    
     /**
      * 
      * @param type $sql

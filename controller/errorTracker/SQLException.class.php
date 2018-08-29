@@ -24,13 +24,18 @@ class SQLException extends Exception
 
     /**
      * 
-     * @param Exception $e
+     * @param Exception/String $e
      * @param String $query
      * @param Array $prepared
      */
-    public function __construct(Exception $e, $query, $prepared = null)
+    public function __construct($e, $query, $prepared = null)
     {
-        parent::__construct($e->getMessage());
+        if(is_object($e)){
+            $message = $e->getMessage();
+        }else{
+            $message = $e;
+        }
+        parent::__construct($message);
         $this->query = $query;
         if ($prepared !== null) {
             $this->prepared = $prepared;
