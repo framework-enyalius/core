@@ -104,8 +104,9 @@ class Factory
 
     private function baseUrl()
     {
-        $urlBase = $this->protocolo . '://' . filter_input(INPUT_SERVER, 'SERVER_NAME');
-
+        
+        $host = isset($_SERVER['HTTP_X_FORWARDED_HOST'])?filter_input(INPUT_SERVER, 'HTTP_X_FORWARDED_HOST'):filter_input(INPUT_SERVER, 'SERVER_NAME');;
+        $urlBase = $this->protocolo . '://' . $host;
         if (!defined('BASE_URL')) {
             define('BASE_URL', $urlBase);
         }
