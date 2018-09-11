@@ -39,6 +39,7 @@ fi
 #testar se estiver no windows usar o 192 senao localhost
 HOST=localhost
 
+########## Funções Genéricas ##########
 function verficaPorta(){
     PORTA=$1
     if nc -w1 $HOST $PORTA <<< ” 1>>/dev/null 2>>/dev/null ; then
@@ -52,6 +53,16 @@ function verficaPorta(){
 function MyRead(){
     read -p "$3: " TMPVAR
     echo "$TMPVAR"
+}
+
+# Função que realiza um teste para verificar se o usuário escolhe sim ou não
+function _ask() {
+    $DIALOG --backtitle "$2" --yesno "$1"  10 0
+    if [ $? = 0 ]; then
+        return 0
+    else
+        return 1
+    fi
 }	
 
 #Criptografa um arquivo
@@ -161,6 +172,11 @@ function geraDadosRepositorio(){
 function criptografaPasta(){
     echo "Atenção se possuir conteudo na pasta a mesma será excluida."
     PASTA=$( $DIALOG --stdout --inputbox 'Digite o nome da pasta' 0 100 "" )
+    if which ecryptfs-setup-private >/dev/null; then
+        echo "Você tem tudo o que precisa continuando"
+    else
+        executaSudo apt -y install ecryptfs-utils
+    fi 
     executaSudo mount -t ecryptfs $PASTA $PASTA
 }
 
@@ -298,19 +314,9 @@ define('MAIL_PASS', 'senha');
   
    chmod 777 www/media/public   
    chmod +x ambienteDev.sh
-    geraProjetoNetBeans
+   geraProjetoNetBeans
    ./ambienteDev.sh
     
-}
-
-# Função que realiza um teste para verificar se o usuário escolhe sim ou não
-function _ask() {
-    $DIALOG --backtitle "$2" --yesno "$1"  10 0
-    if [ $? = 0 ]; then
-        return 0
-    else
-        return 1
-    fi
 }
 
 function inicia_docker(){
@@ -335,7 +341,6 @@ function geraProjetoNetBeans(){
     </configuration>
 </project>" > $PROGRAM_ROOT/nbproject/project.xml
 
-
    echo "auxiliary.org-netbeans-modules-php-smarty.smarty-framework=true
 include.path=\${php.global.include.path}
 php.version=PHP_56
@@ -346,7 +351,7 @@ tags.short=false
 web.root=." > $PROGRAM_ROOT/nbproject/project.properties
 }
 
-# Tratamento das opções de linha de comando
+############################## Tratamento das opções de linha de comando
 while test -n "$1"
 do
 case "$1" in
