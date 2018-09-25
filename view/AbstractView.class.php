@@ -25,6 +25,7 @@ abstract class AbstractView
     protected $selfScript;
     protected $varsJS = '';
     protected $selfScriptPos;
+    protected $lang = '';
 
     /**
      *
@@ -71,6 +72,22 @@ abstract class AbstractView
         return $this;
     }
 
+    public function getLang()
+    {
+        return $this->lang;
+    }
+
+    public function setLang($lang)
+    {
+        $this->lang = $lang;
+        if(count($this->templates)>0){
+            foreach($this->templates as $chave => $tpl){
+                $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, count($tpl)-5));
+            }
+        }
+        return $this;
+    }
+
     /**
      * Adiciona um template a tela.
      * 
@@ -80,7 +97,16 @@ abstract class AbstractView
      */
     public function addTemplate($template)
     {
-        $this->templates[] = $template . '.tpl';
+        $this->templates[] = $this->verifyTemplate($template);
+    }
+
+    private function verifyTemplate($template)
+    {
+        //dd((TEMPLATES . $template . '_' . $this->lang . '.tpl'));
+        if(!empty($this->lang) && (is_file(TEMPLATES  . $template . '_' . $this->lang . '.tpl'))) {
+            return $template . '_' . $this->lang . '.tpl';
+        }
+        return $template . '.tpl';
     }
 
     /**
