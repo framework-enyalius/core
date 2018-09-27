@@ -21,7 +21,7 @@ abstract class AbstractView
     protected $templates = array();
     protected $filesJS = array();
     protected $libJS = array();
-    protected $filesCSS = array();
+    protected $filesCSS = array('eny');
     protected $selfScript;
     protected $varsJS = '';
     protected $selfScriptPos;
