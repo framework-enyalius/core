@@ -435,6 +435,11 @@ case "$1" in
         docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
     ;;
 
+    -renew)
+        docker stop $(docker ps -a -q)
+        docker rm $(docker ps -a -q)
+    ;;
+
     clone)
         git clone https://gitlab.com/$2
         exit 0

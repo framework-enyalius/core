@@ -43,7 +43,7 @@ function smarty_function_html_toogle($params, $template)
 
     return '<label>
         <span class="enySwitch">
-     <input type="checkbox" name="'.$name.'" id="' . $name. '" value-"' . $value . '"> 
+     <input type="checkbox" name="'.$name.'" id="' . $name. '" value="' . $value . '"> 
      <span class="enySlider"></span> </span> ' . $label . '
    </label>';
 }
