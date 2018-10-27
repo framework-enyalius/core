@@ -55,6 +55,14 @@ abstract class Login
     {
         return $this->userObject->getExtra($key);
     }
+    
+    public static function idUsuario(){
+        if(isset($_SESSION['user'])){
+            $usuario = unserialize($_SESSION['user']);
+            return $usuario->getExtra('id');
+        }
+        return -1;
+    }
 
     /**
      * Verifica se existe um usuário logado.
