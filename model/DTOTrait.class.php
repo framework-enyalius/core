@@ -12,7 +12,17 @@ namespace core\model;
  */
 trait DTOTrait
 {
-
+    private $ignoreFields = array();
+    
+    /**
+     * Adiciona em tempo de execução um campo para ser ignorado. 
+     * 
+     * @param String $field nome do campo a ser ignorado
+     */
+    public function ignoreField($field){
+        $this->ignoreFields[] = $field;
+    }
+    
     /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
