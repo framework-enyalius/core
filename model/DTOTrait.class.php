@@ -11,8 +11,7 @@ namespace core\model;
  * @package core.c
  */
 trait DTOTrait
-{
-    private $ignoreFields = array();
+{   
     
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
@@ -20,7 +19,14 @@ trait DTOTrait
      * @param String $field nome do campo a ser ignorado
      */
     public function ignoreField($field){
-        $this->ignoreFields[] = $field;
+        if (!isset($this->ignoreFields)){
+            $this->ignoreFields = array();
+        }
+        if (is_array($field)){
+            $this->ignoreFields = array_merge($this->ignoreFields, $field);
+        }else{
+            $this->ignoreFields[] = $field;
+        }
     }
     
     /**
