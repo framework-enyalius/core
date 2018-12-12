@@ -11,24 +11,30 @@ namespace core\model;
  * @package core.c
  */
 trait DTOTrait
-{   
-    
+{
+
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
      * 
      * @param String $field nome do campo a ser ignorado
      */
-    public function ignoreField($field){
-        if (!isset($this->ignoreFields)){
+    public function ignoreField($fields)
+    {
+        if (!isset($this->ignoreFields)) {
             $this->ignoreFields = array();
         }
-        if (is_array($field)){
+        $args = func_get_args();
+        if (is_array($fields)) {
             $this->ignoreFields = array_merge($this->ignoreFields, $field);
-        }else{
-            $this->ignoreFields[] = $field;
+        } else if(sizeof ($args)> 1){
+            foreach($args as $field){
+                $this->ignoreFields[] = $field;
+            }
+        } else{
+            $this->ignoreFields[] = $fields;
         }
     }
-    
+
     /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
@@ -47,7 +53,7 @@ trait DTOTrait
         }
         return $campos;
     }
-    
+
     /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
@@ -60,7 +66,7 @@ trait DTOTrait
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ($this->verificaCampo($chave, $valor) && $valor !== null  ) {
+            if ($this->verificaCampo($chave, $valor) && $valor !== null) {
                 $campos[\StringUtil::toUnderscore($chave)] = $valor;
             }
         }
@@ -86,15 +92,17 @@ trait DTOTrait
         }
         return $erros;
     }
-    
-    public function load($tabela, $id){
-        $daoName = \StringUtil::toCamelCase($tabela,1).'DAO';
+
+    public function load($tabela, $id)
+    {
+        $daoName = \StringUtil::toCamelCase($tabela, 1) . 'DAO';
         $dao = new $daoName();
         return $dao->getById($id);
     }
-    
-    public function loadList($tabela, $condicao){
-        $daoName = \StringUtil::toCamelCase($tabela,1).'DAO';
+
+    public function loadList($tabela, $condicao)
+    {
+        $daoName = \StringUtil::toCamelCase($tabela, 1) . 'DAO';
         $dao = new $daoName();
         return $dao->getLista($condicao);
     }
@@ -106,13 +114,14 @@ trait DTOTrait
      * @param misc $valor
      * @return misc pode ser o próprio valor ou um objeto.
      */
-    private function trataValor($valor){
-        if(is_string($valor) && strpos($valor, 'POINT(')!== false){
+    private function trataValor($valor)
+    {
+        if (is_string($valor) && strpos($valor, 'POINT(') !== false) {
             return new \Point($valor);
         }
         return $valor;
     }
-    
+
     /**
      * Verifica se o parametro do objeto vai ser usado para o 
      * mapeamento objeto relacional. 
@@ -121,16 +130,11 @@ trait DTOTrait
      * @param type $valor
      * @return boolean
      */
-    private function verificaCampo($chave, $valor){
-        $ignore = isset($this->ignoreFields) ? !(in_array($chave, $this->ignoreFields)): true;   
+    private function verificaCampo($chave, $valor)
+    {
+        $ignore = isset($this->ignoreFields) ? !(in_array($chave, $this->ignoreFields)) : true;
         //ds($ignore);
-        return ((   strcasecmp($chave, 'id' . __CLASS__) != 0) 
-                    && ($chave != 'isValid')
-                    && ($chave != 'table')
-                    && ($chave != 'ignoreFields')
-                    && $ignore
-                    && ($chave[0] != '_')
-                    && !is_array($valor));
-        
+        return (( strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table') && ($chave != 'ignoreFields') && $ignore && ($chave[0] != '_') && !is_array($valor));
     }
+
 }
