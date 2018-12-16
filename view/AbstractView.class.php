@@ -189,6 +189,10 @@ abstract class AbstractView
     {
         if (is_array($valor) || is_object($valor)) {
             $valor = json_encode($valor);
+            $error = json_last_error();
+            if($error){
+                throw new JSONErrorException($error);
+            }
         } else if (!is_numeric($valor)) {
             $valor = '"' . $valor . '"';
         }
