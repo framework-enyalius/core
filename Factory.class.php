@@ -105,8 +105,13 @@ class Factory
     private function baseUrl()
     {
         
-        $host = isset($_SERVER['HTTP_X_FORWARDED_HOST'])?filter_input(INPUT_SERVER, 'HTTP_X_FORWARDED_HOST'):filter_input(INPUT_SERVER, 'SERVER_NAME');;
-        $port = isset($_SERVER['SERVER_PORT']) &&  !($_SERVER['SERVER_PORT'] == 80 || $_SERVER['SERVER_PORT'] ==443) ? ':'. $_SERVER['SERVER_PORT']: '';
+        $host = filter_input(INPUT_SERVER, 'SERVER_NAME');
+        if(isset($_SERVER['HTTP_X_FORWARDED_HOST'])){
+            $host = filter_input(INPUT_SERVER, 'HTTP_X_FORWARDED_HOST');
+            $port = '';
+        }else{
+            $port = isset($_SERVER['SERVER_PORT']) &&  !($_SERVER['SERVER_PORT'] == 80 || $_SERVER['SERVER_PORT'] ==443) ? ':'. $_SERVER['SERVER_PORT']: '';
+        }
         $urlBase = $this->protocolo . '://' . $host . $port;
         if (!defined('BASE_URL')) {
             define('BASE_URL', $urlBase);
