@@ -25,7 +25,7 @@ trait DTOTrait
         }
         $args = func_get_args();
         if (is_array($fields)) {
-            $this->ignoreFields = array_merge($this->ignoreFields, $field);
+            $this->ignoreFields = array_merge($this->ignoreFields, $fields);
         } else if(sizeof ($args)> 1){
             foreach($args as $field){
                 $this->ignoreFields[] = $field;
