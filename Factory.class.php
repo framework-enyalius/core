@@ -54,8 +54,8 @@ class Factory
         if ($this->searchControl($url)) {
             require_once $this->path . '/' . $this->control . '.class.php';
             $c = $this->control;
-            $controlador = new $c();
             $GLOBALS['CONTROLER'] = $this->control;
+            $controlador = new $c();
         }
         if (!isset($controlador)) {
             require_once ROOT . 'control/ControladorGeral.class.php';
