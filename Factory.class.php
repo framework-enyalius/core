@@ -55,14 +55,18 @@ class Factory
             require_once $this->path . '/' . $this->control . '.class.php';
             $c = $this->control;
             $controlador = new $c();
+            $GLOBALS['CONTROLER'] = $this->control;
         }
         if (!isset($controlador)) {
             require_once ROOT . 'control/ControladorGeral.class.php';
+            $this->control = 'ControladorGeral';
+            $GLOBALS['CONTROLER'] = $this->control;
             $controlador = new ControladorGeral();
         }
         if (method_exists($controlador, $this->acao)) {
             return $controlador->{$this->acao}();
         }
+
         return $controlador->paginaNaoEncontrada();
     }
 
