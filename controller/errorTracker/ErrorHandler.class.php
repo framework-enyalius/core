@@ -48,6 +48,7 @@ class ErrorHandler {
             MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], 'marcio.bigolinn@gmail.com', '[UNCONFIGURED-SYSTEM] - ' . $erro, $e);
         }
         include(ROOT . 'erro.php');
+        exit();
     }  
     
     public function getOcultarNotices() {
