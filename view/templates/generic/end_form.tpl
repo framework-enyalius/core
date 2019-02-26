@@ -3,10 +3,10 @@
         
         <div class="form-group col-sm-10" style="text-align: right;">
             <br>
-            <button type="reset" class="btn btn-default btn-danger " style="margin-right:50px"> Reset text </button>
+            <button type="reset" class="btn btn-default btn-danger " style="margin-right:50px"> Limpar campos </button>
             
 
-                <button type="submit" class="btn btn-default btn-success" style="font-weight: bold">Submit</button>
+                <button type="submit" class="btn btn-default btn-success" style="font-weight: bold">Enviar</button>
             </div>
         </div>
     </fieldset>
