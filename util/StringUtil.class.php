@@ -72,8 +72,9 @@ abstract class StringUtil
         if ($first_char_caps == true) {
             $input[0] = strtoupper($input[0]);
         }
-        $func = create_function('$c', 'return strtoupper($c[1]);');
-        return preg_replace_callback('/ ([a-z0-9])/', $func, $input);
+        return preg_replace_callback(   '/ ([a-z0-9])/',
+                                        function($c){return strtoupper($c[1]);}, 
+                                        $input);
     }
 
     public static function replaceByDictionary($string, $dicionario)
