@@ -28,6 +28,14 @@ trait StorageTrait
         }
     }
 
+    /**
+     * Método que retorna uma variável salva na sessão.
+     * 
+     * Retorna nulo em caso de não existencia
+     * 
+     * @param String $key
+     * @return misc
+     */
     public function get($key)
     {
         if (isset($_SESSION['storage'][$key])) {
