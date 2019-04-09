@@ -358,6 +358,15 @@ tags.short=false
 web.root=." > $PROGRAM_ROOT/nbproject/project.properties
 }
 
+function localInstall(){
+   mkdir ~/.enyalius
+   cp core/enyalius ~/.enyalius
+    chmod +x ~/.enyalius/enyalius
+    echo "alias eny='~/.enyalius/enyalius'" >> ~/.bashrc
+    . ~/.bashrc   
+    source ~/.bashrc
+}
+
 ############################## Tratamento das opções de linha de comando
 while test -n "$1"
 do
@@ -378,6 +387,11 @@ case "$1" in
 
     -i | -I | --install | install)
         init
+        exit 0
+    ;;
+
+    -li | -LI | --localinstall | localinstall)
+        localInstall
         exit 0
     ;;
 
