@@ -80,9 +80,9 @@ abstract class AbstractView
     public function setLang($lang)
     {
         $this->lang = $lang;
-        if(count($this->templates)>0){
-            foreach($this->templates as $chave => $tpl){
-                $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, count($tpl)-5));
+        if (count($this->templates) > 0) {
+            foreach ($this->templates as $chave => $tpl) {
+                $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, count($tpl) - 5));
             }
         }
         return $this;
@@ -103,7 +103,7 @@ abstract class AbstractView
     private function verifyTemplate($template)
     {
         //dd((TEMPLATES . $template . '_' . $this->lang . '.tpl'));
-        if(!empty($this->lang) && (is_file(TEMPLATES  . $template . '_' . $this->lang . '.tpl'))) {
+        if (!empty($this->lang) && (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl'))) {
             return $template . '_' . $this->lang . '.tpl';
         }
         return $template . '.tpl';
@@ -166,6 +166,16 @@ abstract class AbstractView
         $this->filesJS[$js] = $path . $js;
     }
 
+    public function addJSVendor($js)
+    {
+        $this->addJS('../vendor/' . $js);
+    }
+
+    public function addCSSVendor($css)
+    {
+        $this->addCSS('../vendor/' . $css);
+    }
+
     /**
      * Seta os valores das variaveis do Template a ser carregado pelo visualizador.
      *
@@ -190,7 +200,7 @@ abstract class AbstractView
         if (is_array($valor) || is_object($valor)) {
             $valor = json_encode($valor);
             $error = json_last_error();
-            if($error){
+            if ($error) {
                 throw new JSONErrorException($error);
             }
         } else if (!is_numeric($valor)) {
@@ -274,6 +284,12 @@ abstract class AbstractView
         return $strResult;
     }
 
+    /**
+     * Adiciona um template com cabeçalho de formulário
+     * 
+     * @param string $action
+     * @param string $id - default = formPrincipal
+     */
     public function startForm($action, $id = 'formPrincipal')
     {
         $this->addTemplate(CORE . 'view/templates/generic/start_form');

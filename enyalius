@@ -1,31 +1,38 @@
 #!/bin/bash
 #
-# Versão 3.0: Agora com auto update!!!
+# Versão 3.1: Adicionada função requirejs para usar o yarn global
 #
+# versão 3.0: Agora com auto update!!!
 # versão 2.0: Eny Global
 # versão 1: Criador de projeto
 #
-# Marcio Bigolin, Agosto de 2018
+# Marcio Bigolin, Abril de 2019
 #
 #TODO verificar se é ambiente windows ou linux e usar os diretorios corretos.
 
 MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g ]
 
-  -h		Mostra esta tela de ajuda e sai.
-  -i		Instala um projeto recem clonado.
-  -g | gulp	Inicia o gulp.
+  -h                Mostra esta tela de ajuda e sai.
+  -i                Instala um projeto recem clonado.
+  start             Inicia o ambiente de desenvolvimento do projeto ou o padrão
+  -e | eny  [porta] Inicia um servidor http com as confs do Enyalius para poder realizar testes.
+  -m                Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
+
+Funções JavaScript / Client Side
+  -g | gulp         Inicia o gulp.
   -gc | gulp-core   Inicia o gulp do enyalius.
-  -p | pgadmin	Inicia o pgadmin conectado no projeto.
-  -m            Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
-  -d            Inicia um ambiente de desenvolvimento a partir do projeto corrente, necessita uma pasta build no projeto.
-  -e | eny      Inicia um servidor http com as confs do Enyalius para poder realizar testes.
-  require       Usa o composer ou o yarn dependendo do contexto para solicitar uma dependencia.
-  start         Inicia o ambiente de desenvolvimento do projeto ou o padrão
-  yarn          Executa o yarn com 2 args
-  composer      Executa composer com 2 args podendo ser install ou require
-  terminator    Abre o terminator com a tela de dev pronto
-  --make_tools  Cria no projeto corrente a funcionalidade de tools. 
+  -y | yarn         Executa o yarn com 2 args (depreciado 3.1)
+  -requirejs        Executa o yarn de forma global colocando a pasta em vendor no www
+
+Funções PHP / Server Side
+  -p | pgadmin      Inicia o pgadmin conectado no projeto.
+  composer          Executa composer com 2 args podendo ser install ou require
+
+Extras
+  terminator        Abre o terminator com a tela de dev pronto
+  --make_tools      Cria no projeto corrente a funcionalidade de tools. 
+  cript             Criptografa a pasta em ambientes debianlike
 "
 
 if which dialog >/dev/null; then
@@ -409,6 +416,11 @@ case "$1" in
         yarn $2 $3
         exit 0
     ;;
+
+    requirejs )
+        yarn --production=true --modules-folder=./www/vendor add $2
+        exit 0
+    ;;  
 
     -c | -C | --composer | composer)
         composer $2 $3
