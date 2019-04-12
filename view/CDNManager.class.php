@@ -106,7 +106,7 @@ class CDNManager
     }
     
     private function getOfflineScript($lib){
-        return new cdn\CDNNode( '/node_modules/' . $lib['alternative']);
+        return new cdn\CDNNode( '/vendor/' . $lib['alternative']);
     }
 
     private function cdnDebug($libName, $type = 'js')
