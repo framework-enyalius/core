@@ -1,11 +1,14 @@
 <?php
 
 /**
- * Description of AbstractDAO
+ * A classe AbstractDAO possui os métodos bases dos objetos DAO. 
+ * 
+ * Também determina que métodos devem ser gerados de forma especificas em cada um 
+ * dos objetos filhos.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
- * @package 
+ * @package core.model
  */
 abstract class AbstractDAO extends AbstractModel
 {
@@ -15,6 +18,12 @@ abstract class AbstractDAO extends AbstractModel
         parent::__construct();
     }
 
+    /**
+     * Método que insere se for um objeto novo ou atualiza se for um existente
+     * 
+     * @param DTOInterface $object
+     * @return bool
+     */
     public function save(DTOInterface $object)
     {
         $id = $object->getID();
@@ -33,6 +42,21 @@ abstract class AbstractDAO extends AbstractModel
     public function create(DTOInterface $object)
     {
         return $this->db->insert($object->getTable(), $object->getArrayDados());
+    }
+
+    /**
+     * Retorna um array com todos os objetos.
+     * 
+     * @return Array DTOInterface 
+     */
+    public function getAll()
+    {
+        return $this->getLista(false);
+    }
+
+    public function update(DTOInterface $object)
+    {
+        return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
     }
 
     /**
@@ -61,39 +85,24 @@ abstract class AbstractDAO extends AbstractModel
             }
             return false;
         } catch (ErrorException $e) {
-            ds('LastQuery: ' .$this->DB()->getLastQuery());
+            ds('LastQuery: ' . $this->DB()->getLastQuery());
             echo $e->getTraceAsString();
         }
     }
 
     /**
      * 
-     * @param Misc $id
-     */
-    public abstract function getByID($id);
-
-    /**
+     * Depreciado pois foi implementado no gerador de CRUD o método especifico que
+     * retorna um array de objetos com a chava como ID.
      * 
-     * @param Misc $condicao
+     * @param type $coluna
+     * @param DTOInterface $object
+     * @return type
+     * @deprecated since version 2.0
      */
-    public abstract function getLista($condicao);
-
     public function getMapa($coluna, DTOInterface $object)
     {
         return $this->getMapaSimplesDados($this->queryTable($object->getTable()), $object->getID(), $coluna);
-    }
-
-    /**
-     * @return Array  Objetos 
-     */
-    public function getAll()
-    {
-        return $this->getLista(false);
-    }
-
-    public function update(DTOInterface $object)
-    {
-        return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
     }
 
     /**
@@ -105,6 +114,132 @@ abstract class AbstractDAO extends AbstractModel
     public function delete(DTOInterface $object)
     {
         return $this->db->delete($object->getTable(), $object->getCondition());
+    }
+
+    /**
+     * 
+     * @param Misc $id
+     */
+    public function getByID($id)
+    {
+        $consulta = $this->queryTable($this->getTable(), $this->getColunmsString(), $this->getColunmID() . '=' . $id);
+        if ($consulta) {
+            $usuario = $this->setDados($consulta->fetch());
+            return $usuario;
+        } else {
+            throw new EntradaDeDadosException('Id inválido ' . $id);
+        }
+    }
+
+    /**
+     * Método que insere um objeto do tipo DTOInterface
+     * na tabela do banco de dados
+     *
+     * @param DTOInterface Objeto data transfer
+     */
+    public function inserirEmTransacao(DTOInterface $obj)
+    {
+        $this->DB()->begin();
+        if ($this->save($obj)) {
+            $sequencia = 'public.' . $this->getTable() . '_' . $this->getColunmID() . '_seq';
+            $id = $this->DB()->lastInsertId($sequencia);
+            $this->DB()->commit();
+            return $id;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * 
+     * @param Misc $condicao
+     */
+    public function getLista($condicao)
+    {
+        $dados = array();
+        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condicao);
+        if ($result) {
+            foreach ($result as $linhaBanco) {
+                $objeto = $this->setDados($linhaBanco);
+                $dados[] = $objeto;
+            }
+        }
+        return $dados;
+    }
+
+    /**
+     * Retorna um array com a tabela dos dados para o componente de tabela
+     *
+     * @return Array tabela de dados
+     */
+    public function getTabela(TabelaConsulta $tabela)
+    {
+        $dados = array();
+        $nLinhasCon = $this->queryTable($this->getTable(), 'count(' . $this->getColunmID() . ') as num');
+        $nLinhas = $nLinhasCon->fetch();
+        $result = $this->queryTable($this->getTable() . ' ' . $tabela->getcondicao(),
+                $this->getColunmsString()
+        );
+        $resultado = array(
+            'page' => $tabela->getPagina(),
+            'total' => $tabela->calculaPaginacao($nLinhas['num']),
+            'records' => $nLinhas['num']
+        );
+        foreach ($result as $linhaBanco) {
+            $row = array();
+            $objeto = $this->setDados($linhaBanco);
+            $row['id'] = $objeto->getID();
+            $row['cell'] = $objeto->getArrayJson();
+            $dados[] = $row;
+        }
+        $resultado['rows'] = $dados;
+        return $resultado;
+    }
+
+    //protected abstract function setDados($array); //Somente quando tiver todo o sistema testado
+
+    /**
+     * Método que retorna uma string montando o nome das colunas que devem ser buscadas
+     * na tabela especifica
+     * 
+     */
+    protected function getColunms()
+    {
+        return $this->colunms;
+    }
+
+    protected function getColunmsString()
+    {
+        $string = $this->getColunmID() . ' as principal, ';
+        $string .= rtrim(implode(', ', $this->getColunms()), ',');
+        return $string;
+    }
+
+    protected function getTable()
+    {
+        return $this->table;
+    }
+
+    protected function getColunmID()
+    {
+        return $this->colunmID;
+    }
+
+    /**
+     * Retorna todos os resultados mas com o ID como chave da lista
+     * 
+     */
+    public function getAllWithID()
+    {
+        $dados = array();
+        $result = $this->queryTable($this->getTable(), $this->getColunmsString());
+        if ($result) {
+            foreach ($result as $linhaBanco) {
+                $objeto = $this->setDados($linhaBanco);
+                $dados[$linhaBanco['principal']] = $objeto;
+            }
+        }
+        return $dados;
     }
 
     /**

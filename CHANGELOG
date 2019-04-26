@@ -7,3 +7,13 @@ Versão 1 - Migração da ideia do SIA Base.
  
 Versão 2 - Adicionada a core_cliente dentro da pasta view 
  - necessário usar o grunt para poder compilar e gerar os javaScripts corretos.
+
+Versão 3 - Adição do comando eny 
+ - mudado o grunt para o gulp
+ - preparado para usar o docker em conjunto. 
+ - Criado o arquivo enyalius que da várias funcionalidades por linha de comando. 
+ - Ver a documentação especifica para isso e a versão que se instala com o alias eny
+
+Versão 4 - Reescrito os models e o gerador de CRUD
+ -  O comando de getTable e getID passaram para o DAO deixando os DTO mais cleans.
+ - Maior integração com o JavaScript implementando a classe JSONSerializable por padrão
