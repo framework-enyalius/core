@@ -15,20 +15,32 @@ class BDHelper
     private $debug;
     private $lastQuery = '';
     private $inTrasaction = false;
+    private static $strConexao = '';
+    private static $conexao = null;
 
     public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
-        $this->debug = false;
         $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
-        $this->database = new PDO($str, $user, $password);
+        $this->database = $this->verificaConexao($str, $user, $password);
+        $this->debugOn(false);
+    }
+    
+    private function verificaConexao($str, $user, $password){       
+        if(self::$conexao != null && self::$strConexao == $str.$user.$password){
+            return self::$conexao;
+        }else{
+            self::$strConexao = $str.$user.$password;
+            self::$conexao = new PDO($str, $user, $password);
+            return self::$conexao;
+        }              
     }
 
     public function debugOn($status = true)
     {
         $this->debug = $status;
 
-        if ($this->debug) {
-            $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_WARNING);
+        if (DEBUG) {
+            $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         }
     }
 

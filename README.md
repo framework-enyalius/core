@@ -1,7 +1,7 @@
 Sugira algo pode mandar um e-mail <a href="mailto:incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com">incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com </a> 
 
 # Como começar
-* [Como instalar](doc/getStarted.md)
+* [Como instalar](doc/install.md)
 * [CRUD Usuário](doc/getStarted.md)
 
 # CORE

@@ -1,4 +1,4 @@
---Windows
+## Windows
 
 O tutorial utiliza como base o Docker Toolbox que funciona no windows 7 e em todas as versões do windows 10. Para baixar o docker toolbox utilize:
 

@@ -141,7 +141,7 @@ abstract class AbstractDAO extends AbstractModel
     {
         $this->DB()->begin();
         if ($this->save($obj)) {
-            $sequencia = 'public.' . $this->getTable() . '_' . $this->getColunmID() . '_seq';
+            $sequencia =  $this->getTable() . '_' . $this->getColunmID() . '_seq';
             $id = $this->DB()->lastInsertId($sequencia);
             $this->DB()->commit();
             return $id;
@@ -196,7 +196,7 @@ abstract class AbstractDAO extends AbstractModel
         return $resultado;
     }
 
-    //protected abstract function setDados($array); //Somente quando tiver todo o sistema testado
+    protected abstract function setDados($array); //Somente quando tiver todo o sistema testado
 
     /**
      * Método que retorna uma string montando o nome das colunas que devem ser buscadas
