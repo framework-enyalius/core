@@ -58,7 +58,10 @@ class LoginBanco extends Login{
          return true;
      }
     
-
+    /**
+     * 
+     * @return String nome de usuário no banco de dados
+     */
     public function getUsuario(){
         return $this->userObject->getLogin();        
     }
