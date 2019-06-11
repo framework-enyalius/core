@@ -124,8 +124,8 @@ function init(){
 }
 
 function yarn(){
-    echo "-----"
-    docker run --rm -v $PWD:/app enyalius/yarn yarn $1 $2
+    echo "----- yarn $@"
+    docker run --rm -v $PWD:/app enyalius/yarn yarn $@
 }
 
 function composer(){
@@ -162,7 +162,7 @@ function pgAdmin(){
 }
 
 function inicia_browsersync(){
-    echo 'nessesário implementar começe por aqui https://hub.docker.com/r/ustwo/browser-sync/';
+    echo 'necessário implementar começe por aqui https://hub.docker.com/r/ustwo/browser-sync/';
 }
 
 function inicia_gulp(){
@@ -427,12 +427,13 @@ case "$1" in
     ;;
 
     -y | -Y | --yarn | yarn)
+        echo "DEPRECATED SINCE 3.1: Usar requirejs ou installjs"       
         yarn $2 $3
         exit 0
     ;;
 
     requirejs )
-        yarn --production=true --modules-folder=./www/vendor add $2
+        yarn add $2 --production=true --modules-folder=./www/vendor
         exit 0
     ;;  
 
