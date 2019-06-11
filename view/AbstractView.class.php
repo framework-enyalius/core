@@ -297,8 +297,17 @@ abstract class AbstractView
         $this->attValue('action', $action);
     }
 
-    public function endForm()
+    /**
+     * Método que termina um formulário colocando os botões padrões de acordo com 
+     * a lingua definida.
+     * 
+     * @param bool $botoes - se false não mostra os botões padrões
+     */
+    public function endForm($botoes = true)
     {
+        if(!$botoes){
+            $this->attValue('WITHOUT_BUTTONS', true);
+        }
         $this->addTemplate(CORE . 'view/templates/generic/end_form');
     }
 
