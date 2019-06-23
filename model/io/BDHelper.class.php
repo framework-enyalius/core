@@ -212,10 +212,14 @@ class BDHelper
     public function delete($table, $condition)
     {
         if (is_array($condition)) {
-            
-        } else {
-            $sql = 'DELETE FROM ' . $table . ' WHERE ' . $condition;
-        }
+            $condicao = '';
+            foreach ($variable as $key => $value) {
+                $condicao .= $key .' = ' . $value;
+            }
+            $condition = $condicao;
+        } 
+        
+        $sql = 'DELETE FROM ' . $table . ' WHERE ' . $condition;
         return $this->exec($sql);
     }
 
@@ -237,13 +241,15 @@ class BDHelper
             $stmt = $this->database->prepare($sql);
             return $stmt->execute(array_values($data));
         } catch (PDOException $exception) {
-            throw new SQLException($exception, $sql, array_values($data));
+            if($this->debug)
+                throw new SQLException($exception, $sql, array_values($data));
+            return false;
         }
     }
 
     /**
+     * Função que executa uma string de SQL no banco de dados
      * 
-     * @
      * @param type $sql
      * @return int|bool numeros de linhas e FALSE em caso de falha
      * @throws SQLException
@@ -257,7 +263,9 @@ class BDHelper
             $this->lastQuery = $sql;
             return $this->database->exec($sql);
         } catch (PDOException $exception) {
-            throw new SQLException($exception, $sql);
+            if($this->debug)
+                throw new SQLException($exception, $sql, array_values($data));
+            return false;
         }
     }
 

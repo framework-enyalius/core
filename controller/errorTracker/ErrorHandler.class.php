@@ -31,7 +31,7 @@ class ErrorHandler {
         if (DEBUG == true) {
             $this->errosSistema = $this->geraHtml($e, $severidade);
         } else {
-            $this->mandarEmail($e->getMessage(), $e->getTraceAsString());
+            $this->mandarEmail($e, $severidade);
         }
         if($sair && DEBUG){                     
             exit();
@@ -40,15 +40,17 @@ class ErrorHandler {
         }     
     }
 
-    public static function mandarEmail($erro, $e) {
+    /**
+    * Envia um email para os programadores do sistema e caso a variável esteja indefinida manda para o e-mail DEV marcio.
+    *
+    */
+    public static function mandarEmail($e, $severidade) {
         if (isset($GLOBALS['EMAILS_PROGRAMADORES'])) {
             $emails = $GLOBALS['EMAILS_PROGRAMADORES'];
-            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], $emails, '[SYSTEM] - ' . $erro, $e);            
+            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], $emails, '[SYSTEM] - ' . $e->getMessage(), $this->geraHtml($e, $severidade));            
         } else {
-            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], 'marcio.bigolinn@gmail.com', '[UNCONFIGURED-SYSTEM] - ' . $erro, $e);
+            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], 'marcio.bigolinn@gmail.com', '[UNCONFIGURED-SYSTEM] - ' . $e->getMessage(), $this->geraHtml($e, $severidade));
         }
-        include(ROOT . 'erro.php');
-        exit();
     }  
     
     public function getOcultarNotices() {
