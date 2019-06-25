@@ -241,8 +241,9 @@ class BDHelper
             $stmt = $this->database->prepare($sql);
             return $stmt->execute(array_values($data));
         } catch (PDOException $exception) {
-            if($this->debug)
+            if ($this->debug) {
                 throw new SQLException($exception, $sql, array_values($data));
+            }
             return false;
         }
     }
@@ -263,8 +264,9 @@ class BDHelper
             $this->lastQuery = $sql;
             return $this->database->exec($sql);
         } catch (PDOException $exception) {
-            if($this->debug)
-                throw new SQLException($exception, $sql, array_values($data));
+            if ($this->debug) {
+                throw new SQLException($exception, $sql);
+            }
             return false;
         }
     }
