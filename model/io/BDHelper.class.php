@@ -18,21 +18,30 @@ class BDHelper
     private static $strConexao = '';
     private static $conexao = null;
 
+    /**
+     * 
+     * @param type $dbName
+     * @param type $databaseType
+     * @param type $dbServer
+     * @param type $user
+     * @param type $password
+     */
     public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
         $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
         $this->database = $this->verificaConexao($str, $user, $password);
         $this->debugOn(false);
     }
-    
-    private function verificaConexao($str, $user, $password){       
-        if(self::$conexao != null && self::$strConexao == $str.$user.$password){
+
+    private function verificaConexao($str, $user, $password)
+    {
+        if (self::$conexao != null && self::$strConexao == $str . $user . $password) {
             return self::$conexao;
-        }else{
-            self::$strConexao = $str.$user.$password;
+        } else {
+            self::$strConexao = $str . $user . $password;
             self::$conexao = new PDO($str, $user, $password);
             return self::$conexao;
-        }              
+        }
     }
 
     public function debugOn($status = true)
@@ -214,11 +223,11 @@ class BDHelper
         if (is_array($condition)) {
             $condicao = '';
             foreach ($variable as $key => $value) {
-                $condicao .= $key .' = ' . $value;
+                $condicao .= $key . ' = ' . $value;
             }
             $condition = $condicao;
-        } 
-        
+        }
+
         $sql = 'DELETE FROM ' . $table . ' WHERE ' . $condition;
         return $this->exec($sql);
     }

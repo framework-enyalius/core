@@ -11,7 +11,7 @@ class PGHelper extends BDHelper
 {
     public function __construct($dbName, $server, $user, $pass)
     {
-        parent::__construct($dbName, 'pgsql', $server, $user, $pass);
+        parent::__construct($dbName . ";options='-c client_encoding=utf8'", 'pgsql', $server, $user, $pass);
     }
     
     /**

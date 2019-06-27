@@ -22,6 +22,7 @@ $loader->addClass('Model', CORE . 'model/Model');
 $loader->addClass('AbstractDAO', CORE . 'model/AbstractDAO');
 
 //Util
+$loader->addClass('JSON', CORE . 'util/JSON');
 $loader->addClass('StringUtil', CORE . 'util/StringUtil');
 $loader->addClass('DebugUtil', CORE . 'util/DebugUtil');
 $loader->addClass('ValidatorUtil', CORE . 'util/ValidatorUtil');
