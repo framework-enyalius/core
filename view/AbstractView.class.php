@@ -100,9 +100,14 @@ abstract class AbstractView
         $this->templates[] = $this->verifyTemplate($template);
     }
 
+    /**
+     * Verifica que se existe um template na lingua setada no sistema senão retorna template padrão
+     * 
+     * @param type $template
+     * @return type
+     */
     private function verifyTemplate($template)
     {
-        //dd((TEMPLATES . $template . '_' . $this->lang . '.tpl'));
         if (!empty($this->lang) && (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl'))) {
             return $template . '_' . $this->lang . '.tpl';
         }
@@ -164,16 +169,6 @@ abstract class AbstractView
     {
         $path = DEBUG ? '' : 'dist/';
         $this->filesJS[$js] = $path . $js;
-    }
-
-    public function addJSVendor($js)
-    {
-        $this->addJS('../vendor/' . $js);
-    }
-
-    public function addCSSVendor($css)
-    {
-        $this->addCSS('../vendor/' . $css);
     }
 
     /**

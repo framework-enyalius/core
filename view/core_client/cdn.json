@@ -11,7 +11,7 @@
         "bootstrap"  : {  "cdn": "https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js",
                           "version":"4.0.0",
                           "sha": "sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl",
-                          "alternative": "bootstrap/dist/js/bootstrap.min.js"
+                          "alternative": "/bootstrap/dist/js/bootstrap.min.js"
                       },
         "summernote" : {     "cdn":"http://cdnjs.cloudflare.com/ajax/libs/summernote/0.7.3/summernote.js" },
         "popper" : {     "cdn":"https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" }
@@ -22,6 +22,7 @@
                             "alternative": "openlayers/ol.css",
                             "debug": true},
         "bootstrap" : {     "cdn":"https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css",
+                            "alternative": "/vendor/bootstrap/dist/js/bootstrap.min.css",
                             "debug":true},
         "summernote" : {     "cdn":"http://cdnjs.cloudflare.com/ajax/libs/summernote/0.7.3/summernote.css" }
     }

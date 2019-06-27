@@ -359,12 +359,13 @@ web.root=." > $PROGRAM_ROOT/nbproject/project.properties
 }
 
 function localInstall(){
-   mkdir ~/.enyalius
-   cp core/enyalius ~/.enyalius
-    chmod +x ~/.enyalius/enyalius
-    echo "alias eny='~/.enyalius/enyalius'" >> ~/.bashrc
-    . ~/.bashrc   
-    source ~/.bashrc
+    mkdir ~/.enyalius
+    cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && o mv enyalius ~/.enyalius
+
+   chmod +x ~/.enyalius/enyalius
+   echo "alias eny='~/.enyalius/enyalius'" >> ~/.bashrc
+   . ~/.bashrc   
+   source ~/.bashrc
 }
 
 ############################## Tratamento das opções de linha de comando
@@ -459,6 +460,7 @@ case "$1" in
 
     -gc | gulp-core)
         cd core/view/core_client
+        yarn install
         docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
     ;;
 
