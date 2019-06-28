@@ -17,6 +17,7 @@ class BDHelper
     private $inTrasaction = false;
     private static $strConexao = '';
     private static $conexao = null;
+    private $error = array();
 
     /**
      * 
@@ -31,6 +32,7 @@ class BDHelper
         $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
         $this->database = $this->verificaConexao($str, $user, $password);
         $this->debugOn(false);
+        $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     }
 
     private function verificaConexao($str, $user, $password)
@@ -47,10 +49,6 @@ class BDHelper
     public function debugOn($status = true)
     {
         $this->debug = $status;
-
-        if (DEBUG) {
-            $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        }
     }
 
     public function begin()
@@ -253,6 +251,7 @@ class BDHelper
             if ($this->debug) {
                 throw new SQLException($exception, $sql, array_values($data));
             }
+            $this->error[] = [$exception, $sql, array_values($data)];
             return false;
         }
     }
@@ -276,6 +275,7 @@ class BDHelper
             if ($this->debug) {
                 throw new SQLException($exception, $sql);
             }
+            $this->error[] = [$exception, $sql];
             return false;
         }
     }
@@ -289,7 +289,14 @@ class BDHelper
     {
         return $this->database->lastInsertId($name);
     }
+    
+    public function getLogErrors(){
+        return $this->error;
+    }
 
+    /**
+     * 
+     */
     public function __destruct()
     {
         if ($this->inTrasaction) {

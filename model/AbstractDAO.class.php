@@ -124,8 +124,8 @@ abstract class AbstractDAO extends AbstractModel
     {
         $consulta = $this->queryTable($this->getTable(), $this->getColunmsString(), $this->getColunmID() . '=' . $id);
         if ($consulta) {
-            $usuario = $this->setDados($consulta->fetch());
-            return $usuario;
+            $objeto = $this->setDados($consulta->fetch());
+            return $objeto;
         } else {
             throw new EntradaDeDadosException('Id inválido ' . $id);
         }
