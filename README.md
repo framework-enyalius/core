@@ -3,6 +3,7 @@ Sugira algo pode mandar um e-mail <a href="mailto:incoming+enyalius/core+czxzBjG
 # Como começar
 * [Como instalar](doc/install.md)
 * [CRUD Usuário](doc/getStarted.md)
+* [Usando o comando eny](doc/eny.md)
 
 # CORE
 O CORE é o núcleo de desenvolvimento em MVC do PHP. Esse núcleo é composto de pequenas

@@ -18,10 +18,10 @@ use core\view\MensagemSistema;
 abstract class AbstractView
 {
 
-    protected $templates = array();
-    protected $filesJS = array();
-    protected $libJS = array();
-    protected $filesCSS = array('eny');
+    protected $templates = [];
+    protected $filesJS = [];
+    protected $libJS = [];
+    protected $filesCSS = [];
     protected $selfScript;
     protected $varsJS = '';
     protected $selfScriptPos;
@@ -59,6 +59,7 @@ abstract class AbstractView
         $this->CDN->build();
         $this->baseJs();
         $this->attValue('BASE_URL', BASE_URL);
+        $this->addCSS('eny');
     }
 
     public function getTitle()
@@ -159,10 +160,15 @@ abstract class AbstractView
         $this->libJS[$js] = $path . $js;
     }
 
-    public function addCSS($css)
+    /**
+     * 
+     * @param type $css
+     * @param [String $media] Midia type accepted por exemplo print
+     */
+    public function addCSS($css, $media = '')
     {
-
-        $this->filesCSS[$css] = $css;
+        $add = !empty($media)? 'media="'. $media .'"' : $media;
+        $this->filesCSS[$css] = array('src' => $css, 'extra' => $add);
     }
 
     public function addJS($js)

@@ -17,9 +17,9 @@ Uso: $(basename "$0") [-h | -V | -i | -g ]
   -i                Instala um projeto recem clonado.
   start             Inicia o ambiente de desenvolvimento do projeto ou o padrão
   -e | eny  [porta] Inicia um servidor http com as confs do Enyalius para poder realizar testes.
-  -m                Cria o básico de um projeto sem necessidade de rodar um geraProjeto.
+  -m                Cria o básico de um projeto sem necessidade de rodar um create.
 
-Funções JavaScript / Client Side
+Funções JS/Client Side
   -g | gulp         Inicia o gulp.
   -gc | gulp-core   Inicia o gulp do enyalius.
   -y | yarn         Executa o yarn com 2 args (depreciado 3.1)
@@ -33,6 +33,8 @@ Extras
   terminator        Abre o terminator com a tela de dev pronto
   --make_tools      Cria no projeto corrente a funcionalidade de tools. 
   cript             Criptografa a pasta em ambientes debianlike
+  create            Cria um projeto padrão do enyalius
+  clon(e|g|ee)      Alias para o gitlab, para projetos do gtechedu e do próprio Framework
 "
 
 if which dialog >/dev/null; then
@@ -64,13 +66,55 @@ function MyRead(){
 
 # Função que realiza um teste para verificar se o usuário escolhe sim ou não
 function _ask() {
-    $DIALOG --backtitle "$2" --yesno "$1"  10 0
-    if [ $? = 0 ]; then
-        return 0
-    else
-        return 1
+    if [ $DIALOG = "MyRead" ]; then
+        local prompt default reply
+
+            if [ "${2:-}" = "Y" ]; then
+                prompt="Y/n"
+                default=Y
+            elif [ "${2:-}" = "N" ]; then
+                prompt="y/N"
+                default=N
+            else
+                prompt="y/n"
+                default=
+            fi
+
+            while true; do
+
+                # Ask the question (not using "read -p" as it uses stderr not stdout)
+                echo -n "$1 [$prompt] "
+
+                # Read the answer (use /dev/tty in case stdin is redirected from somewhere else)
+                read reply </dev/tty
+
+                # Default?
+                if [ -z "$reply" ]; then
+                    reply=$default
+                fi
+
+                # Check if the reply is valid
+                case "$reply" in
+                    Y*|y*) return 0 ;;
+                    N*|n*) return 1 ;;
+                esac
+
+        done
     fi
+    dialog --title "" --backtitle "$2" --yesno "$1" 10 60
+    return $?
 }	
+
+function executaSudo(){
+    prompt=$(sudo -nv 2>&1)
+    if [ $? -eq 0 ]; then
+        sudo $@
+    else
+        TESTE=$@
+        USUARIO=$( $DIALOG --stdout --inputbox 'Digite um usuario que tenha permissão de SUDO' 0 100 "" )
+        su -c "sudo -S su -c '$TESTE'" $USUARIO
+    fi
+}
 
 #Criptografa um arquivo
 #
@@ -147,11 +191,11 @@ function start(){
         docker pull enyalius/dev
         ./ambienteDev.sh
     else
-        dialog --backtitle "" --yesno "Você não está em um diretório do enyalius. Deseja criar "  10 0
-        if [ $? = 0 ]; then
-            echo "Bye =["
+        if _ask "Você não está em um diretório do enyalius. Deseja criar?";  then
+           create
         else
-            create
+            clear
+            echo "Bye =["
         fi
     fi
 }
@@ -187,37 +231,34 @@ function criptografaPasta(){
     executaSudo mount -t ecryptfs $PASTA $PASTA
 }
 
-function executaSudo(){
-    prompt=$(sudo -nv 2>&1)
-    if [ $? -eq 0 ]; then
-        sudo $@
-    else
-        TESTE=$@
-        USUARIO=$( $DIALOG --stdout --inputbox 'Digite um usuario que tenha permissão de SUDO' 0 100 "" )
-        su -c "sudo -S su -c '$TESTE'" $USUARIO
-    fi
-}
+
 
 function create(){
     clear
     echo "==== Criando Projeto ENYALIUS ===="
     PROJETO=$( $DIALOG --stdout --inputbox 'Digite o nome do sistema/projeto' 8 100 )
-    mkdir $PROJETO
-    cd $PROJETO
-    PROGRAM_ROOT=`pwd`
-   
+  
     git init
     requestGit
     geraDadosRepositorio
-    SERVER_BANCO=$($DIALOG --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
-    BANCO=$($DIALOG --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
-    USUARIOBANCO=$($DIALOG --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
-    SENHABANCO=$($DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
-
+    
+    if _ask "Você quer usar banco de dados?";  then
+        BD=true
+        SERVER_BANCO=$($DIALOG --stdout --inputbox 'Digite o servidor de banco de dados padrão' 8 100 "localhost" )
+        BANCO=$($DIALOG --stdout --inputbox 'Digite o nome do banco de dados padrão' 0 100 "$PROJETO" )
+        USUARIOBANCO=$($DIALOG --stdout --inputbox 'Digite o usuário do banco de dados padrão' 0 100 "$PROJETO" )
+        SENHABANCO=$($DIALOG --stdout --inputbox 'Digite a senha do banco de dados padrão' 0 100 "" )
+    else
+        echo 'sem banco'
+        BD=false
+    fi
+  
     git clone https://gitlab.com/enyalius/base.git /tmp/base
-    cp -r /tmp/base/app ./app 
-    cp -r /tmp/base/www ./www  
-    cp -r /tmp/base/ambienteDev.sh .
+    git submodule add https://gitlab.com/enyalius/core.git
+
+    #cp -r /tmp/base/app ./app 
+    #cp -r /tmp/base/www ./www  
+    cp -r /tmp/base/* .
 
     mkdir -p www/js
     mkdir -p www/imagens
@@ -321,7 +362,8 @@ define('MAIL_PASS', 'senha');
   
    chmod 777 www/media/public   
    chmod +x ambienteDev.sh
-   geraProjetoNetBeans
+    
+   sed -i "s/PROJETO/$PROJETO/" nbproject/project.xml
    ./ambienteDev.sh
     
 }
@@ -334,28 +376,6 @@ function inicia_docker(){
     fi
     cd build
     executaSudo docker-compose up --build 
-}
-
-function geraProjetoNetBeans(){
-        mkdir $NOVODIR/nbproject
-    echo "<?xml version=\"1.0\" encoding=\"UTF-8\"?>
-<project xmlns=\"http://www.netbeans.org/ns/project/1\">
-    <type>org.netbeans.modules.php.project</type>
-    <configuration>
-        <data xmlns=\"http://www.netbeans.org/ns/php-project/1\">
-            <name>$PROJETO</name>
-        </data>
-    </configuration>
-</project>" > $PROGRAM_ROOT/nbproject/project.xml
-
-   echo "auxiliary.org-netbeans-modules-php-smarty.smarty-framework=true
-include.path=\${php.global.include.path}
-php.version=PHP_56
-source.encoding=UTF-8
-src.dir=.
-tags.asp=false
-tags.short=false
-web.root=." > $PROGRAM_ROOT/nbproject/project.properties
 }
 
 function localInstall(){
@@ -405,7 +425,6 @@ case "$1" in
         pgAdmin
         exit 0
     ;;
-
 
     -cgit | --gitconfig | gitconfig)
         geraDadosRepositorio
@@ -493,13 +512,11 @@ case "$1" in
         exit 0
     ;;
 
-
-
     *)
 		
     if test -n "$1"
         then
-            echo Opção inválida: $1
+            echo Opção indisponível: $1
             exit 1
     fi
     ;;

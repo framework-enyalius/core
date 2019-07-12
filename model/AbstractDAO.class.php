@@ -7,7 +7,7 @@
  * dos objetos filhos.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 1.0
+ * @version 2.0
  * @package core.model
  */
 abstract class AbstractDAO extends AbstractModel
@@ -49,9 +49,19 @@ abstract class AbstractDAO extends AbstractModel
      * 
      * @return Array DTOInterface 
      */
-    public function getAll()
+    public function getAll($condicao = false)
     {
-        return $this->getLista(false);
+        return $this->getLista($condicao);
+    }
+    
+    /**
+     * Retorna um array com todos os objetos de acordo com a condição.
+     * 
+     * @return Array DTOInterface 
+     */
+    public function getAllByCondition($condicao)
+    {
+        return $this->getLista($condicao);
     }
 
     public function update(DTOInterface $object)
@@ -152,6 +162,7 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * 
+     * @deprecated since 1.0 - Usar getAll esse método será privado nas próximas versões
      * @param Misc $condicao
      */
     public function getLista($condicao)

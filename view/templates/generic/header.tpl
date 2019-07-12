@@ -3,7 +3,7 @@
     <head>
         <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
         <title>{$TITLE} </title>
-          <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="content-language" content="pt, pt-br" />
         <meta http-equiv="cache-control" content="public" />
         <meta http-equiv="imagetoolbar" content="no" />
@@ -27,9 +27,10 @@
         <meta name="description" content="{$DESCRIPTION}" />
         <link rel="shortcut icon" href="/imagens/favicon.png">
 
-        {foreach $CDN->getCSS() as $src}
-        <link rel="stylesheet" type="text/css" href="{$src}"/>
-        {/foreach}
-        {foreach $filesCSS as $file}
-        <link rel="stylesheet" type="text/css" href="/css/{$file}.css"/>
-        {/foreach}
+    {foreach $CDN->getCSS() as $libcss}
+        <link rel="stylesheet" type="text/css" href="{$libcss}"/>
+    {/foreach}
+        
+    {foreach $filesCSS as $css}
+        <link rel="stylesheet" type="text/css" href="/css/{$css['src']}.css" {$css['extra']}/>
+    {/foreach}
