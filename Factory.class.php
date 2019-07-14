@@ -118,7 +118,8 @@ class Factory
         if(isset($_SERVER['HTTP_X_FORWARDED_HOST'])){
             $host = filter_input(INPUT_SERVER, 'HTTP_X_FORWARDED_HOST');
         }
-        $urlBase = $this->protocolo . '://' . $host . $this->porta;
+        $porta =  $this->porta != 80 || $this->porta != 443 ?  ':' . $this->porta :'';  
+        $urlBase = $this->protocolo . '://' . $host . $porta;
         if (!defined('BASE_URL')) {
             define('BASE_URL', $urlBase);
         }
