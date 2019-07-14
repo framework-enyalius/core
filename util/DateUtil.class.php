@@ -146,10 +146,22 @@ class DateUtil
         return $hora;
     }
 
-    public static function formataDataExtenso($data, $comHora = false)
+    /**
+     * Formata a data para mostar a informação em formato PT-BR  
+     *
+     * @param $dataOriginal Data em formato YYYY-MM-DD para ser formatada.
+     */
+    public static function formataDataExtenso($dataOriginal, $comHora = false)
     {
-        list($data, $hora) = explode(' ', $data);
+        
+        $parts = explode(' ', $dataOriginal);
+        $data = isset($parts[0])? $parts[0]: '';
+        $hora = isset($parts[1])? $parts[1]: '';
         $data = explode('-', $data);
+        if(!isset($data[2])){
+            return $dataOriginal;
+        }
+        
         $data = $data[2] . ' de ' . self::getMes($data[1]) . ' de ' . $data[0];
         if ($hora != '00:00:00' && $comHora) {
             $hora = explode(':', $hora);

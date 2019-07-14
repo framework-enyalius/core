@@ -23,13 +23,14 @@ class Factory
     private $control;
     private $path = 'control';
     private $protocolo = 'http';
+    private $porta;
 
     public function __construct()
     {
         $url = filter_var($_SERVER['REQUEST_URI']); //Manter assim bug apache se usar filter_input
         $this->url = preg_replace('[^aA-zZ/0-9çãõéíóáúêô?&]', '', urldecode($url));
-        $protocolo = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
-        $this->protocolo = $protocolo;
+        $this->porta = isset($_SERVER['HTTP_X_FORWARDED_PORT']) ? $_SERVER['HTTP_X_FORWARDED_PORT'] : $_SERVER['SERVER_PORT'];
+        $this->protocolo = $this->getProtocolo();
         require_once(CORE . 'autoload.php');
         $this->baseUrl();
     }
@@ -41,10 +42,15 @@ class Factory
 
     /**
      * Método que tranforma a requisicao em HTTPS
+     *
+     * OBS: Só funciona com porta padrão 80
      */
     public function toHTTPS()
     {
-        #TODO verificar se já esta em https e caso não estiver trocar o estatus
+        if($this->porta == 80) {
+            header('Location: https://' . $_SERVER['HTTP_HOST']);
+            exit();
+        }    
     }
 
     public function geraAcao()
@@ -108,18 +114,18 @@ class Factory
 
     private function baseUrl()
     {
-        
         $host = filter_input(INPUT_SERVER, 'SERVER_NAME');
         if(isset($_SERVER['HTTP_X_FORWARDED_HOST'])){
             $host = filter_input(INPUT_SERVER, 'HTTP_X_FORWARDED_HOST');
-            $port = '';
-        }else{
-            $port = isset($_SERVER['SERVER_PORT']) &&  !($_SERVER['SERVER_PORT'] == 80 || $_SERVER['SERVER_PORT'] ==443) ? ':'. $_SERVER['SERVER_PORT']: '';
         }
-        $urlBase = $this->protocolo . '://' . $host . $port;
+        $urlBase = $this->protocolo . '://' . $host . $this->porta;
         if (!defined('BASE_URL')) {
             define('BASE_URL', $urlBase);
         }
+    }
+
+    private function getProtocolo(){
+        return $this->porta == 443 ? 'https' : 'http';
     }
 
 }
