@@ -164,6 +164,7 @@ function init(){
     mkdir -p z_data/templates_c
     chmod 777 z_data
     composer install
+    eny yarn --production=true --modules-folder=./www/vendor
     #ver de executar um grunt gulp ou sei lá o que?    
 }
 
@@ -456,6 +457,11 @@ case "$1" in
         yarn add $2 --production=true --modules-folder=./www/vendor
         exit 0
     ;;  
+
+    intalljs )
+        eny yarn --production=true --modules-folder=./www/vendor
+        exit 0
+    ;;
 
     -c | -C | --composer | composer)
         composer $2 $3
