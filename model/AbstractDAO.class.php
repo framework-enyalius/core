@@ -156,6 +156,7 @@ abstract class AbstractDAO extends AbstractModel
             $this->DB()->commit();
             return $id;
         } else {
+            $this->DB()->rollback();
             return false;
         }
     }
