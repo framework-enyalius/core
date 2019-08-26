@@ -161,14 +161,28 @@ abstract class AbstractView
     }
 
     /**
+     * Método que permita adicionar um css por caminho absoluto. 
+     * 
+     * Útil para adicionar CDNs não padronizados, ou css gerado pelo sistema.
+     * 
+     * @param type $src
+     * @param [String $media] Midia type accepted por exemplo print
+     */
+    public function addAbsoluteCSS($src, $media = ''){
+        $add = !empty($media)? 'media="'. $media .'"' : $media;
+        $this->filesCSS[$src] = ['src' => $src, 'extra'=> $add];
+    }
+    
+    /**
+     * Método que adiciona um recurso de css a view atual. 
      * 
      * @param type $css
      * @param [String $media] Midia type accepted por exemplo print
      */
     public function addCSS($css, $media = '')
     {
-        $add = !empty($media)? 'media="'. $media .'"' : $media;
-        $this->filesCSS[$css] = array('src' => $css, 'extra' => $add);
+        $src = '/css/' . $css . '.css'; 
+        $this->addAbsoluteCSS($src, $media);
     }
 
     public function addJS($js)

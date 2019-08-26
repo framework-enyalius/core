@@ -32,5 +32,5 @@
     {/foreach}
         
     {foreach $filesCSS as $css}
-        <link rel="stylesheet" type="text/css" href="/css/{$css['src']}.css" {$css['extra']}/>
+        <link rel="stylesheet" type="text/css" href="{$css['src']}" {$css['extra']}/>
     {/foreach}
