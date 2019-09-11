@@ -82,7 +82,7 @@ abstract class AbstractView
         $this->lang = $lang;
         if (count($this->templates) > 0) {
             foreach ($this->templates as $chave => $tpl) {
-                $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, strlen($tpl) - 5));
+                $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, strlen($tpl) - 4));
             }
         }
         return $this;
