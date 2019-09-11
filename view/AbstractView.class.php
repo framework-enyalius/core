@@ -51,7 +51,6 @@ abstract class AbstractView
 
     public function __construct()
     {
-        $this->templates = array();
         $this->selfScript = '';
         $this->renderEngine = new core\view\templateEngine\TemplateEngine();
         $this->CDN = new core\view\CDNManager();
@@ -83,7 +82,7 @@ abstract class AbstractView
         $this->lang = $lang;
         if (count($this->templates) > 0) {
             foreach ($this->templates as $chave => $tpl) {
-                $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, sizeof($tpl) - 5));
+                $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, strlen($tpl) - 5));
             }
         }
         return $this;
