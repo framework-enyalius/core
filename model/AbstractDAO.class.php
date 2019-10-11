@@ -163,13 +163,29 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * 
-     * @deprecated since 1.0 - Usar getAll esse método será privado nas próximas versões
+     * @deprecated since version 3.0 Usar getList mantido para retrocompatibilidade.
      * @param Misc $condicao
+     * @return Array
      */
-    public function getLista($condicao)
+    public function getLista($condicao){
+        return $this->getList($condicao);
+    }
+    
+    /**
+     * Método que permite retornar listas de DAOs especificos 
+     * 
+     * Método mais completo que permite ordenação e limit. 
+     * 
+     *  
+     * @param Misc $condition
+     * @param String [$order] Se informado aplica a ordenação do argumento
+     * @param String [$limit] Se informado aplica o limite do argumento
+     * @return Array
+     */
+    public function getList($condition,  $order = false, $limit = false )
     {
         $dados = array();
-        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condicao);
+        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order, $limit);
         if ($result) {
             foreach ($result as $linhaBanco) {
                 $objeto = $this->setDados($linhaBanco);

@@ -116,12 +116,13 @@ class BDHelper
     }
 
     /**
+     * Método que monta uma query SQL 
      * 
      * @param type $table
-     * @param type $fields
-     * @param misc $condition Se String aplica a condição caso, for um array usa Prepared
-     * @param type $order
-     * @param type $limit
+     * @param type [$fields]
+     * @param misc [$condition] Se String aplica a condição caso, for um array usa Prepared
+     * @param type [$order]
+     * @param type [$limit]
      * @return SQLPointer
      */
     public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null)
@@ -135,11 +136,11 @@ class BDHelper
             $sql .= ' WHERE ' . $condition;
         }
 
-        if (isset($order)) {
+        if (!empty($order)) {
             $sql .= ' ORDER BY ' . $order;
         }
 
-        if (isset($limit)) {
+        if (!empty($limit)) {
             $sql .= ' LIMIT ' . $limit;
         }
         return $this->query($sql);
