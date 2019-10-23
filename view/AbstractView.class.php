@@ -25,6 +25,10 @@ abstract class AbstractView
     protected $selfScript;
     protected $varsJS = '';
     protected $selfScriptPos;
+
+    /**
+     * @var String linguagem do sistema padrão nenhuma. 
+     */
     protected $lang = '';
 
     /**
@@ -85,6 +89,8 @@ abstract class AbstractView
                 $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, strlen($tpl) - 4));
             }
         }
+        Lang::$lang = $lang;
+        Lang::load();
         return $this;
     }
 
@@ -108,8 +114,13 @@ abstract class AbstractView
      */
     private function verifyTemplate($template)
     {
-        if (!empty($this->lang) && (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl'))) {
-            return $template . '_' . $this->lang . '.tpl';
+        if (!empty($this->lang)){
+           if (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl')) {
+               return $template . '_' . $this->lang . '.tpl';
+           }
+           if(is_file(TEMPLATES .'i18n/' . $this->lang . '/' . $template . '.tpl')){
+               return TEMPLATES .'i18n/' . $this->lang . '/' . $template . '.tpl';
+           }
         }
         return $template . '.tpl';
     }
@@ -350,7 +361,7 @@ abstract class AbstractView
     public function addMensagemErro($mensagem)
     {
         $this->mensagemSistema->setTipoMensagem('ERRO');
-        $this->mensagemSistema->setMensagem($mensagem);
+        $this->mensagemSistema->setMensagem(Lang::get($mensagem));
     }
 
     /**
@@ -359,13 +370,13 @@ abstract class AbstractView
      */
     public function addErro($erro)
     {
-        $this->mensagemSistema->addErro($erro);
+        $this->mensagemSistema->addErro(Lang::get($erro));
     }
 
     public function addMensagemSucesso($mensagem)
     {
         $this->mensagemSistema->setTipoMensagem('SUCESSO');
-        $this->mensagemSistema->setMensagem($mensagem);
+        $this->mensagemSistema->setMensagem(Lang::get($mensagem));
     }
 
     /**
