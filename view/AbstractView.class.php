@@ -81,6 +81,15 @@ abstract class AbstractView
         return $this->lang;
     }
 
+    /**
+     * Método que seta a lingua que vai ser exibida o sistema. 
+     * 
+     * Esse método também carrega as strings disponiveis na pasta 
+     *    - app/view/i18n/lang/STRINGS.ini
+     * 
+     * @param type $lang
+     * @return $this
+     */
     public function setLang($lang)
     {
         $this->lang = $lang;
@@ -89,8 +98,9 @@ abstract class AbstractView
                 $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, strlen($tpl) - 4));
             }
         }
-        Lang::$lang = $lang;
+        Lang::$lang = $lang;        
         Lang::load();
+        $this->attValueJS('LANG', $lang);
         return $this;
     }
 
@@ -370,13 +380,13 @@ abstract class AbstractView
      */
     public function addErro($erro)
     {
-        $this->mensagemSistema->addErro(Lang::get($erro));
+        $this->mensagemSistema->addErro($erro);
     }
 
     public function addMensagemSucesso($mensagem)
     {
         $this->mensagemSistema->setTipoMensagem('SUCESSO');
-        $this->mensagemSistema->setMensagem(Lang::get($mensagem));
+        $this->mensagemSistema->setMensagem($mensagem);
     }
 
     /**

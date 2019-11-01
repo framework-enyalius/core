@@ -46,7 +46,7 @@ class MensagemSistema
     public function addErro($erro)
     {
         $this->ativa = true;
-        $this->lista[] = $erro;
+        $this->lista[] = Lang::get($erro);
     }
 
     /**
@@ -55,7 +55,7 @@ class MensagemSistema
      */
     public function addListaErro($lista)
     {
-        $this->addErro('Multiplos erros');
+        $this->addErro(Lang::get('Multiplos erros'));
         if (count($lista) > 0) {
             $this->ativa = true;
             if (count($this->lista) > 0) {
@@ -71,7 +71,7 @@ class MensagemSistema
     public function setMensagem($mensagem)
     {
         $this->ativa = true;
-        $this->mensagem = $mensagem;
+        $this->mensagem = Lang::get($mensagem);
     }
 
     public function getMensagem()
