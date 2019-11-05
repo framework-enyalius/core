@@ -2,6 +2,7 @@
 
 namespace core\view;
 
+use core\view\Lang;
 /**
  * Classe que armazena os textos que aparecerão nas mensagens do
  * sistema.
@@ -17,6 +18,7 @@ namespace core\view;
 class MensagemSistema
 {
 
+    
     private $ativa = false;
     private $lista = array();
     private $tipoMensagem = 'alert-info';
@@ -55,7 +57,7 @@ class MensagemSistema
      */
     public function addListaErro($lista)
     {
-        $this->addErro(\Lang::get('Multiplos erros'));
+        $this->addErro(Lang::get('Multiplos erros'));
         if (count($lista) > 0) {
             $this->ativa = true;
             if (count($this->lista) > 0) {
@@ -71,7 +73,7 @@ class MensagemSistema
     public function setMensagem($mensagem)
     {
         $this->ativa = true;
-        $this->mensagem = \Lang::get($mensagem);
+        $this->mensagem = Lang::get($mensagem);
     }
 
     public function getMensagem()
