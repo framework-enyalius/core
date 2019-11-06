@@ -1,6 +1,7 @@
 <?php
 
 use core\view\MensagemSistema;
+use core\view\Lang;
 
 /**
  * Description of AbstractView
