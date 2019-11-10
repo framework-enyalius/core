@@ -12,7 +12,7 @@ namespace core\model;
  */
 trait DTOTrait
 {
-
+   
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
      * 
@@ -133,8 +133,9 @@ trait DTOTrait
     private function verificaCampo($chave, $valor)
     {
         $ignore = isset($this->ignoreFields) ? !(in_array($chave, $this->ignoreFields)) : true;
-        //ds($ignore);
         return (( strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table') && ($chave != 'ignoreFields') && $ignore && ($chave[0] != '_') && !is_array($valor));
     }
+    
+    
 
 }
