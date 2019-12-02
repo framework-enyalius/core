@@ -15,6 +15,15 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     private $tipo;
     private $nome;
     private $oid;
+    
+    /**
+     * 1 - Salvo em diretorio
+     * 2 - Salvo em Bytes
+     * 3 - Salvo como large object
+     * @var int 
+     */
+    private $_system = 3;
+   
     private $id = false;
     private $extensao = false;
 
@@ -121,7 +130,14 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
 
     public function codigoInsercao()
     {
-        return $this->oid;
+        if($this->_system == 3){
+            return $this->oid;
+        }elseif($this->_system == 2){
+            return $this->bytes;
+        }else{
+            return $this->getNome();
+        }
+        
     }
     
     public function nomePorValor($nome = false){

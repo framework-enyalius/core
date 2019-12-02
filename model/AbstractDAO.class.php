@@ -43,7 +43,8 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->db->insert($object->getTable(), $object->getArrayDados());
     }
-
+    
+   
     /**
      * Retorna um array com todos os objetos.
      * 
@@ -243,6 +244,11 @@ abstract class AbstractDAO extends AbstractModel
         return $string;
     }
 
+    /**
+     * Nome da tabela 
+     * 
+     * @return String 
+     */
     protected function getTable()
     {
         return $this->table;

@@ -76,12 +76,22 @@ class BDHelper
 
     public function saveFile($table, $colunm, $file, $extras = array())
     {
-        
+        throw new ProgramacaoException('Código não implementado para o SGBD em uso');
+    }
+    
+    /**
+     * Método que prepara o LargeObject ou o array de bytes para salvar em coluna
+     * 
+     * @param type $file
+     * @param type [$type] Tipo do salvamento em coluna byte ou largeObject - Padrão lo
+     */
+    public function saveFileInColunm($file, $type = 'lo'){
+        throw new ProgramacaoException('Código não implementado para o SGBD em uso');
     }
 
     public function readFile($table, $colunm, $file, $extras = array())
     {
-        
+        throw new ProgramacaoException('Código não implementado para o SGBD em uso');
     }
 
     public function queryAsArray($sql)
@@ -290,8 +300,9 @@ class BDHelper
     {
         return $this->database->lastInsertId($name);
     }
-    
-    public function getLogErrors(){
+
+    public function getLogErrors()
+    {
         return $this->error;
     }
 

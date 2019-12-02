@@ -10,7 +10,8 @@
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 2.0.0 
  */
-class Coordenadas {
+class Coordenadas
+{
 
     private $modelo;
     private $condicao;
@@ -30,7 +31,8 @@ class Coordenadas {
      *
      * @param Modelo $modelo
      */
-    public function Coordenadas(Modelo $modelo, $tabela, $condicao) {
+    public function Coordenadas(Modelo $modelo, $tabela, $condicao)
+    {
         $this->modelo = $modelo;
         $this->tabela = $tabela;
         $this->condicao = $condicao;
@@ -42,10 +44,11 @@ class Coordenadas {
         $this->longitudeUtm = false;
     }
 
-    public function setCoordenadas() {
-         $consulta = $this->modelo->queryTable(
-                        $this->tabela,
-                        "ST_AsText(ST_Transform(coordenadas,4618)) as decimal,
+    public function setCoordenadas()
+    {
+        $consulta = $this->modelo->queryTable(
+                $this->tabela,
+                "ST_AsText(ST_Transform(coordenadas,4618)) as decimal,
                  ST_AsText(coordenadas) as utm,
                  DD2DMS(ST_x(ST_GeomFromText(
                         ST_AsText(ST_Transform(coordenadas,4618)))), '°','''','\"'
@@ -53,12 +56,12 @@ class Coordenadas {
                  DD2DMS(ST_y(ST_GeomFromText(
                         ST_AsText(ST_Transform(coordenadas,4618)))), '°','''','\"'
                        ) as Latitude",
-                        $this->condicao);
+                $this->condicao);
 
         $coordenadas = $this->modelo->resultadoAssoc($consulta);
         $cor = str_replace('POINT(', '', $coordenadas['decimal']);
         $cor = str_replace(')', '', $cor);
-        if($cor == ''){
+        if ($cor == '') {
             $msg = ' [Não cadastrado]';
             $this->longitudeDecimal = $msg;
             $this->latitudeDecimal = $msg;
@@ -74,10 +77,10 @@ class Coordenadas {
         list($this->latitudeUtm, $this->longitudeUtm) = explode(' ', $cor);
         $this->latitudeGrau = $coordenadas['latitude'];
         $this->longitudeGrau = $coordenadas['longitude'];
-
     }
 
-    public function getLatitudeDecimal() {
+    public function getLatitudeDecimal()
+    {
         if ($this->latitudeDecimal === false) {
             $this->setCoordenadas();
             return $this->latitudeDecimal;
@@ -86,7 +89,8 @@ class Coordenadas {
         }
     }
 
-    public function getLongitudeDecimal() {
+    public function getLongitudeDecimal()
+    {
         if ($this->longitudeDecimal === false) {
             $this->setCoordenadas();
             return $this->longitudeDecimal;
@@ -95,7 +99,8 @@ class Coordenadas {
         }
     }
 
-    public function getLatitudeUtm() {
+    public function getLatitudeUtm()
+    {
         if ($this->latitudeUtm === false) {
             $this->setCoordenadas();
             return $this->latitudeUtm;
@@ -104,7 +109,8 @@ class Coordenadas {
         }
     }
 
-    public function getLongitudeUtm() {
+    public function getLongitudeUtm()
+    {
         if ($this->longitudeUtm === false) {
             $this->setCoordenadas();
             return $this->longitudeUtm;
@@ -113,7 +119,8 @@ class Coordenadas {
         }
     }
 
-    public function getLatitudeGrau() {
+    public function getLatitudeGrau()
+    {
         if ($this->latitudeGrau === false) {
             $this->setCoordenadas();
             return $this->latitudeGrau;
@@ -122,7 +129,8 @@ class Coordenadas {
         }
     }
 
-    public function getLongitudeGrau() {
+    public function getLongitudeGrau()
+    {
         if ($this->longitudeGrau === false) {
             $this->setCoordenadas();
             return $this->longitudeGrau;

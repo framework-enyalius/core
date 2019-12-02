@@ -30,4 +30,33 @@ abstract class ValidatorUtil
         $var = filter_var($var, FILTER_SANITIZE_NUMBER_INT);
         return (int) $var;
     }
+    
+    /**
+     * Recebe um array e trata os dados o método é recursivo caso receba um 
+     * array.
+     * 
+     * @param Array $array
+     * @return Array
+     */
+    public static function trataArrayDados($array, ...$ignore) {
+        foreach ($array as $key => $value) {
+            if (is_array($value)){ 
+                $array[$key] = $this->trataArrayDados($value);                
+            }else if (is_int($value)){ 
+                $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_INT); 
+            } else if (is_float($value)){ 
+                $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_FLOAT,FILTER_FLAG_ALLOW_FRACTION);
+            } else if (is_string($value)){ 
+                $array[$key] = filter_var($value, FILTER_SANITIZE_STRING);                 
+            } else {
+                $array[$key] = filter_var($value, FILTER_DEFAULT); continue;
+            }
+        }        
+        return $array;
+    }
+    
+    public static function sanitizeForm(...$ignore){
+        $dados = self::trataArrayDados($_POST, $ignore);
+        return $dados;
+    }
 }

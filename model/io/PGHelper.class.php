@@ -45,19 +45,54 @@ class PGHelper extends BDHelper
         }
     }
     
-    public function geraOid($file){
+    /**
+     * Método que prepara o LargeObject ou o array de bytes para salvar em coluna
+     * 
+     * @param type $file
+     * @param type [$type] Tipo do salvamento em coluna byte ou largeObject - Padrão lo
+     */
+    public function saveFileInColunm($file, $type =  'lo')
+    {
+        if($type == 'bytea'){
+            //FIXME gerar código para  inserir como bytea
+        }else{//oid
+            return $this->writeOID($file);
+        }
+    }
+    
+    /**
+     * 
+     * @param type $file
+     * @return type
+     * @throws SQLException
+     */
+    private function writeOID($file){
         if (!$this->inTransaction()) {
             throw new SQLException("Voce deve estar em uma transação");
         }
-        DebugUtil::show($file);
         $oid = $this->database->pgsqlLOBCreate();
         $stream = $this->database->pgsqlLOBOpen($oid, 'w');
         $local = fopen($file, 'rb');
-        DebugUtil::show($oid);
         stream_copy_to_stream($local, $stream);
-        $local = null;
-        $stream = null;
+        $local = $stream = null;//Limpa os ponteiros
         return $oid;
+    }
+    
+    private function readOID()
+    {
+        $db->beginTransaction();
+        $stmt = $db->prepare("select oid from BLOBS where ident = ?");
+        $stmt->execute(array($some_id));
+        $stmt->bindColumn('oid', $oid, PDO::PARAM_STR);
+        $stmt->fetch(PDO::FETCH_BOUND);
+        $stream = $db->pgsqlLOBOpen($oid, 'r');
+        header("Content-type: application/octet-stream");
+        fpassthru($stream);
+    }
+
+    public function readFile($table, $colunm, $file, $extras = array())
+    {
+        
     }
 
 }
