@@ -36,10 +36,14 @@ abstract class ValidatorUtil
      * array.
      * 
      * @param Array $array
+     * @param Array $ignore
      * @return Array
      */
-    public static function trataArrayDados($array, ...$ignore) {
+    public static function trataArrayDados($array, $ignore) {
         foreach ($array as $key => $value) {
+            if(in_array($key, $ignore)){
+                continue;
+            }
             if (is_array($value)){ 
                 $array[$key] = $this->trataArrayDados($value);                
             }else if (is_int($value)){ 
