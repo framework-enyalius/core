@@ -31,6 +31,8 @@ $loader->addClass('MailUtil', CORE . 'util/MailUtil');
 $loader->addClass('MoodleUtil', CORE . 'util/MoodleUtil');
 $loader->addClass('AvatarUtil', CORE . 'util/AvatarUtil');
 $loader->addClass('Lang', CORE . 'view/Lang');
+$loader->addClass('_LOG', CORE . 'libs/log/_LOG');
+
 
 //add Libs common
 $loader->addClass('ArquivoUpload', CORE . 'libs/arquivo/ArquivoUpload');

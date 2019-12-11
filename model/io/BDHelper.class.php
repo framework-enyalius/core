@@ -78,20 +78,38 @@ class BDHelper
     {
         throw new ProgramacaoException('Código não implementado para o SGBD em uso');
     }
-    
+
     /**
      * Método que prepara o LargeObject ou o array de bytes para salvar em coluna
      * 
      * @param type $file
      * @param type [$type] Tipo do salvamento em coluna byte ou largeObject - Padrão lo
      */
-    public function saveFileInColunm($file, $type = 'lo'){
+    public function saveFileInColunm($file, $type = 'lo')
+    {
         throw new ProgramacaoException('Código não implementado para o SGBD em uso');
     }
 
+    /**
+     * Método que le um arquivo do banco de dados
+     * 
+     * @param string $table - nome da tabela
+     * @param string $colunm
+     * @param int $id - seletor
+     * @param type $extras - Opções extras que podem ser usados 
+     * @throws ProgramacaoException
+     */
     public function readFile($table, $colunm, $file, $extras = array())
     {
         throw new ProgramacaoException('Código não implementado para o SGBD em uso');
+    }
+
+    private function verificaArquivo($arquivo)
+    {
+        if (get_class($arquivo) == 'ArquivoUpload') {
+            $data = $this->saveFileInColunm($arquivo->getArquivo(), $arquivo->getBDType());
+            $arquivo->setDataBD($data);
+        }
     }
 
     public function queryAsArray($sql)
@@ -156,6 +174,17 @@ class BDHelper
         return $this->query($sql);
     }
 
+    private function geraStringDeInsercao(&$data, $key, $value)
+    {
+        $valor = '?';
+        if (is_object($value)) {
+            unset($data[$key]);
+            $this->verificaArquivo($value);
+            $valor = $value->codigoInsercao();
+        }
+        return $valor;
+    }
+
     /**
      * Realiza um insert no banco de dados.
      * 
@@ -171,18 +200,16 @@ class BDHelper
         if (is_array($data)) {
             $sql .= '(';
             $values = '';
-            //Acrescenta o nome dos campos
+            //Acrescenta o nome dos campos e valida objetos
             foreach ($data as $name => $value) {
                 $sql .= $name . ',';
-                $values .= '?,';
+                $values .= $this->geraStringDeInsercao($data, $name, $value) . ',';                        
             }
 
             //Retira a última vírgula, para não ser necessário fazer um contador
             $sql = trim($sql, ',');
-            $placeHolders = implode(',', array_fill(0, count($data), '?'));
             $sql .= ') ';
-            $sql .= 'VALUES (' . $placeHolders . ')';
-
+            $sql .= 'VALUES (' . trim($values, ',') . ')';
             return $this->execute($sql, $data);
         } else {
             $sql .= $data;
@@ -199,12 +226,7 @@ class BDHelper
         if (is_array($data)) {
             //Percorre os campos e os valores
             foreach ($data as $name => $value) {
-                if (is_object($value)) {
-                    unset($data[$name]);
-                    $valor = $value->codigoInsercao();
-                } else {
-                    $valor = '?';
-                }
+                $valor = $this->geraStringDeInsercao($data, $name, $value);
                 $sql .= $name . '= ' . $valor . ' ,';
             }
             $sql = trim($sql, ','); //Retira a vírgula excedente

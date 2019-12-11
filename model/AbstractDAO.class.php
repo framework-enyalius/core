@@ -17,6 +17,18 @@ abstract class AbstractDAO extends AbstractModel
     {
         parent::__construct();
     }
+    
+    /**
+     * Método que retorna um ponteiro para um arquivo ou null caso alguma condição
+     * não for satisfeita.
+     * 
+     * @param $colunaArquivo
+     * @param $id
+     */
+    public function getFile($colunaArquivo, $id){
+       $this->DB()->begin();
+       return $this->DB()->readFile($this->getTable(), $colunaArquivo, $id); 
+    }
 
     /**
      * Método que insere se for um objeto novo ou atualiza se for um existente

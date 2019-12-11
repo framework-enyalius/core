@@ -49,6 +49,7 @@ class MensagemSistema
     {
         $this->ativa = true;
         $this->lista[] = Lang::get($erro);
+
     }
 
     /**
@@ -78,6 +79,9 @@ class MensagemSistema
 
     public function getMensagem()
     {
+        if($this->tipoMensagem == 'ERRO'){
+            \_LOG::warning($this->mensagem);
+        }
         return $this->mensagem;
     }
 
@@ -105,7 +109,7 @@ class MensagemSistema
             }
             $str .= '</ul>';
         }
-
+       
         return $str;
     }
 

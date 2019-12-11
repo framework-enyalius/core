@@ -3,12 +3,14 @@
 namespace core\components;
 
 /**
- * A classe AutoCoplete permite que seja adicionado o componente de autocompletar em
- * inputs. Para isso a mesma utiliza a lib JS Typeahead do twitter.
+ * A classe HTMLEditor permite que seja adicionado o componente Froala em textAreas
+ * tornando em um poderoso editor WYSIWYG HTML
+ * 
+ * Mais informações em https://www.froala.com/wysiwyg-editor
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @package sistema.controlador.componentes
- * @version 1.0.0 21/11/2015
+ * @package core.componentes
+ * @version 1.0.0 10/12/2019
  */
 class HTMLEditor implements Componente{
     private static $adicionado = false;

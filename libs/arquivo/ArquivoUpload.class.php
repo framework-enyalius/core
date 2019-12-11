@@ -15,7 +15,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     private $tipo;
     private $nome;
     private $oid;
-    
+
     /**
      * 1 - Salvo em diretorio
      * 2 - Salvo em Bytes
@@ -23,7 +23,6 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
      * @var int 
      */
     private $_system = 3;
-   
     private $id = false;
     private $extensao = false;
 
@@ -65,7 +64,6 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
             return 'Erro ao carregar arquivo';
         }
     }
-
 
     /**
      * 
@@ -125,32 +123,43 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
 
     public function __toString()
     {
-        return $this->nome . ' ' . $this->tamanho;
+        return $this->nome . ' ' . $this->tipo;
     }
 
     public function codigoInsercao()
     {
-        if($this->_system == 3){
+        if ($this->_system == 3) {
             return $this->oid;
-        }elseif($this->_system == 2){
+        } elseif ($this->_system == 2) {
             return $this->bytes;
-        }else{
+        } else {
             return $this->getNome();
         }
-        
     }
-    
-    public function nomePorValor($nome = false){
+
+    public function getBDType()
+    {
+        if ($this->_system == 3) {
+            return 'lo';
+        } elseif ($this->_system == 2) {
+            return 'bytea';
+        } else {
+            return 'varchar';
+        }
+    }
+
+    public function nomePorValor($nome = false)
+    {
         $nomeTmp = $nome == false ? $this->nome : $nome;
         $sluger = new Slug\Slugifier();
         $sluger->setLowercase(true);
-        $sluger->setTransliterate(true);            
+        $sluger->setTransliterate(true);
         $nomeFinal = $sluger->slugify($nomeTmp);
-        
+
         return $nomeFinal . '.' . $this->getExtensao();
     }
-    
-        /**
+
+    /**
      * Gera um nome para o arquivo, caso o mesmo possua um id retorna 
      * o nome do arquivo com um id, caso contrário gera u nome único para salvar 
      * em uma pasta
@@ -164,18 +173,23 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
         } else {
             $nome = $this->id;
         }
-        return $nome .  '.' . $this->getExtensao();
+        return $nome . '.' . $this->getExtensao();
     }
 
-    
-    public function getExtensao(){
-        if(!$this->extensao){
+    public function getExtensao()
+    {
+        if (!$this->extensao) {
             $pieces = explode('.', $this->nome);
             $this->extensao = end($pieces);
         }
         return $this->extensao;
     }
-    
-    
+
+    public function setDataBD($data)
+    {
+        if ($this->_system == 3) {
+            $this->oid = $data;
+        }
+    }
 
 }
