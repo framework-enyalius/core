@@ -8,3 +8,4 @@ Após a instalação do enyalius e com  um projeto pronto vamos entender a estru
 
 Atalhos para coisas mais perguntadas:
 * [Como internacionalizar - Versões em mais de uma língua](doc/i18n.md)
+* [Trabalhando com arquivos](doc/model/oid.md)
