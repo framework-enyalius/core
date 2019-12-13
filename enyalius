@@ -486,7 +486,7 @@ case "$1" in
     -gc | gulp-core)
         cd core/view/core_client
         yarn install
-        docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny enyalius/gulp gulp 
+        docker run -v $PWD:/app -v $PWD/../../../www/js:/tmp/eny/js  -v $PWD/../../../www/css:/tmp/eny/css enyalius/gulp gulp 
     ;;
 
     -renew)
