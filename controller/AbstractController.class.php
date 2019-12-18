@@ -109,4 +109,19 @@ abstract class AbstractController {
             $this->view->render();
         }
     }
+    
+    public function logoEny(){
+        $this->view->setRenderizado();
+
+        //header('Content-type: image/svg+xml');
+        echo file_get_contents(CORE . 'doc/Logotipia/eny.svg');
+    }
+    
+    public function aboutEny(){
+        $string = file_get_contents(CORE . 'enyalius');
+        $inicio = strpos($string, '# Versão');
+        echo 'Versão: ' . substr($string, $inicio+10,3);
+        echo '<br> Mais informações: <a href="https://gitlab.com/enyalius">https://gitlab.com/enyalius</a>';
+        $this->view->setRenderizado();
+    }
 }

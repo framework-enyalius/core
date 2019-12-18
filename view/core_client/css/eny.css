@@ -80,3 +80,15 @@ input:checked + .enySlider:before {
     -ms-transform: translateX(16px);
     transform: translateX(16px);
 }
+
+.fileEdit{
+    border:1px solid red;
+    
+}
+
+.containerFile{
+    width: 20%;
+    height: 20%;
+    border:1px solid red;
+
+}

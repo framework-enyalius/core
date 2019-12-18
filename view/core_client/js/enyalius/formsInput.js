@@ -32,8 +32,18 @@
             event.preventDefault();            
         }
     });
-
+    
+    mapEdits();
 }
+
+function mapEdits(){
+    $(".fileEdit").each(function (i, ele){
+        var input = $(ele).data('ref');
+        console.log(input);
+        $("#"+input).hide();
+    });
+}
+
 $(document).ready(function () {
     formsInput();
   

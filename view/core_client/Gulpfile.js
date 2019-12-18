@@ -42,6 +42,7 @@ var sass = require('gulp-sass');
 
 //Criamos outra tarefa com o nome 'dist'
 gulp.task('distjs', function () {
+    console.log('--- Executando JSCompiller')
    // console.log(concatLibs.getGulpList())
     var tasks = concatLibs.getList().map(function(element){
         console.log("Executando para Lib " + element.src);
@@ -68,11 +69,14 @@ gulp.task('css', function () {
 
 //Criamos uma tarefa 'default' que vai rodar quando rodamos `gulp` no projeto
 gulp.task('default', function () {
-// Usamos o `gulp.run` para rodar as tarefas
-// E usamos o `gulp.watch` para o Gulp esperar mudanças nos arquivos para rodar novamente
     gulp.run('distjs');
     gulp.run('css');
+
+    // E usamos o `gulp.watch` para o Gulp esperar mudanças nos arquivos para rodar novamente
     gulp.watch('./js/**', function (evt) {
         gulp.run('distjs');
+    });
+    gulp.watch('./css/**', function (evt) {
+        gulp.run('css');
     });
 });
