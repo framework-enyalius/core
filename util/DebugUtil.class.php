@@ -12,7 +12,7 @@ class DebugUtil
 
     public static function show($misc)
     {
-        echo '<pre>';
+        echo '<pre style="position:absolute; z-index:999999; border:1px dashed red; background-color: #cfc;">';
         $pilha = debug_backtrace();
         $type = !is_string($misc) && is_callable($misc) ? "Callable" : ucfirst(gettype($misc));
         $varName =  self::varName($pilha[1]['line'], $pilha[1]['file']);
@@ -34,7 +34,7 @@ class DebugUtil
         $vLine = file($file);
         $fLine = $vLine[$line - 1];
         preg_match("#\\$(\w+)#", $fLine, $match);
-        return $match[0];
+        return isset($match[0]) ? $match[0] : 'LITERAL';
     }
 
     public static function showCode($misc)
