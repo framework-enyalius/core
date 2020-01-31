@@ -12,7 +12,7 @@ class DebugUtil
 
     public static function show($misc)
     {
-        echo '<pre style="position:absolute; z-index:999999; border:1px dashed red; background-color: #cfc;">';
+        echo '<pre style="position:relative; z-index:999999; border:1px dashed red; background-color: #cfc;">';
         $pilha = debug_backtrace();
         $type = !is_string($misc) && is_callable($misc) ? "Callable" : ucfirst(gettype($misc));
         $varName =  self::varName($pilha[1]['line'], $pilha[1]['file']);
