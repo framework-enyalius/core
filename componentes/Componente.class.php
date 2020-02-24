@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Interface que determina os métodos que um componente da interface gráfica deve
+ * Classe abstrata que determina os métodos que um componente da interface gráfica deve
  * possuir
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
@@ -62,6 +62,20 @@ abstract class Componente
     
     protected function generateId(){
         return self::$i++;
+    }
+    
+    /**
+     * 
+     * #TODO ver de integrar ao CDN
+     * 
+     * @param type $nome
+     * @param Visualizador $view
+     */
+    protected function addVendorJS($path){
+        if(!is_file(PUBLIC_DIR . '/' . $path)){
+            throw new ProgramacaoException('Necessário adicionar a dependencia externa no Yarn do ' . $path);
+        }
+        $view->addLibJS($js, $path);
     }
 
 }

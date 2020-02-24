@@ -1,6 +1,5 @@
 <?php
 
-namespace core\components;
 
 /**
  * A classe HTMLEditor permite que seja adicionado o componente Froala em textAreas
@@ -12,8 +11,8 @@ namespace core\components;
  * @package core.componentes
  * @version 1.0.0 10/12/2019
  */
-class HTMLEditor implements Componente{
-    private static $adicionado = false;
+class HTMLEditor extends Componente{
+    protected static $adicionado = false;
     private static $cont = 0;
     private $id;
 
@@ -21,18 +20,15 @@ class HTMLEditor implements Componente{
         $this->id = $id;
     }
     
-    public function adicionaComponente(Visualizador $visualizador) {
+    public function add() {
         if(!self::$adicionado){
-            $visualizador->addJquery();
-            $visualizador->addLibJavaScript('componentes/autoComplete/typeahead');
-            $visualizador->addLibJavaScript('componentes/autoComplete/autocomplete');
-            $visualizador->addLibCss('componentes/autoComplete/typeahead');
+            $this->view->addLibJS('froala_editor.min', '/vendor/froala-editor/js/');
+            $this->view->addAbsoluteCSS('/vendor/froala-editor/css/froala_editor.min.css');
+
             self::$adicionado = true;
-            $visualizador->addScriptInterno('var autoComplete = new Array();');
-        }
-        
-        $visualizador->addScriptInterno('autoComplete['.self::$cont.'] = new Object();');
-        $visualizador->addScriptInterno('autoComplete['.self::$cont.'].idCampo = "'.$this->id.'";');
+            $this->view->addSelfScript('var editor = new Array();', true);
+        }        
+        $this->view->addSelfScript('editor['.self::$cont.'] = new FroalaEditor("'.$this->id.'");', true);
         self::$cont++;
     }
 }
