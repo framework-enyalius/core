@@ -444,6 +444,11 @@ case "$1" in
         exit 0
     ;;
 
+    --docker_bash | bash)
+        docker exec -i -t $2 /bin/sh
+        exit 0
+    ;;
+
     start)
         start
         exit 0

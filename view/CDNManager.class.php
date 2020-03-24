@@ -14,7 +14,7 @@ class CDNManager
     private $css = array();
     private $js = array();
     private $json = false;
-    private $singleton = array();
+    private $libVerify = array();
     private $offline = false;
 
     public function __construct()
@@ -56,7 +56,7 @@ class CDNManager
             return;
             #TODO verificar o quanto prejudica a performance e se é necessário logar iiso
         }
-        $this->singleton[strtolower($lib)] = 1;
+        $this->libVerify[strtolower($lib)] = 1;
         $cdnFind = 0;
         if (isset($this->json['js'][$lib])) {
             $this->js[] = $this->getCDN($lib);
@@ -71,7 +71,7 @@ class CDNManager
 
     public function isAdd($lib)
     {
-        if (isset($this->singleton[strtolower($lib)])) {
+        if (isset($this->libVerify[strtolower($lib)])) {
             return true;
         }
     }
@@ -101,7 +101,7 @@ class CDNManager
         if (isset($this->json[$type][$libName]) && !$this->offline) {
             return new cdn\CDNNode($this->json[$type][$libName]);
         } else {
-            return new cdn\CDNNode('/'. $type . '/dist/' . $libName . '/' . $libName . '.' . $type);
+            return new cdn\CDNNode();
         }
     }
     

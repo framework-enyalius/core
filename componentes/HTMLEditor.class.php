@@ -22,13 +22,21 @@ class HTMLEditor extends Componente{
     
     public function add() {
         if(!self::$adicionado){
-            $this->view->addLibJS('froala_editor.min', '/vendor/froala-editor/js/');
-            $this->view->addAbsoluteCSS('/vendor/froala-editor/css/froala_editor.min.css');
+            $this->view->addLibJS('summernote-bs4.min', '/vendor/summernote/dist/');
+            $this->view->addAbsoluteCSS('/vendor/summernote/dist/summernote-bs4.min.css');
 
             self::$adicionado = true;
             $this->view->addSelfScript('var editor = new Array();', true);
         }        
-        $this->view->addSelfScript('editor['.self::$cont.'] = new FroalaEditor("'.$this->id.'");', true);
+        $this->view->addSelfScript('editor['.self::$cont.'] =   $(("'.$this->id. '")).summernote( {toolbar: [
+          ["style", []],
+          ["font", ["bold", "underline", "italic", "clear"]],
+          ["color", ["color"]],
+          ["para", ["ul", "ol", "paragraph"]],
+          ["table", []],
+          ["insert", ["link"]],
+          ["view", ["help"]]
+        ]});', true);
         self::$cont++;
     }
 }
