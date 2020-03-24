@@ -20,8 +20,8 @@ function logExcecao($e){
 function checkFatal(){
     
     $error = error_get_last();
-    if ( $error["line"] != 0 ){
-        logErro( $error["type"], $error["message"], $error["file"], $error["line"] );
+    if ( isset($error['line']) && $error['line'] != 0 ){
+        logErro( $error['type'], $error['message'], $error['file'], $error['line'] );
     }
 }
 
