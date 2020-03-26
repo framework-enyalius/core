@@ -393,7 +393,8 @@ function localInstall(){
 
 function gulp_core(){
     docker run --rm -v $PWD/core/view/core_client:/app enyalius/yarn yarn install
-    docker run -v $PWD/core/view/core_client:/app -v $PWD/../../../www/js:/tmp/eny/js  -v $PWD/../../../www/css:/tmp/eny/css enyalius/gulp gulp $1
+  #docker run --rm -v $PWD/core/view/core_client:/app enyalius/yarn yarn upgrade
+    docker run -v $PWD/core/view/core_client:/app -v $PWD/www/js:/tmp/eny/js -v $PWD/www/css:/tmp/eny/css enyalius/gulp gulp $1
 }
 
 ############################## Tratamento das opções de linha de comando
