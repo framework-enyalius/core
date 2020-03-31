@@ -17,6 +17,14 @@ class TabelaColuna {
     private $buscaTipo;
     private $busca;
     private $congelada;
+    private $template = null;
+    
+    /**
+     * Permite controlar se pode modificar o comportamento padrão ou não de propriedades e templates pelo tipo.
+     * 
+     * @var array
+     */
+    private $modificado = [];
 
     /**
      * Construtor da classe que cria as colunas do componente de tabela do Enyalius
@@ -79,8 +87,9 @@ class TabelaColuna {
                 || $alinhamento == 'center'
                 || $alinhamento == 'justify') {
             $this->alinhamento = $alinhamento;
+            $this->modificado['alinhamento'] = 1; 
         } else {
-            echo 'NOTICE: Verifique alinhamento da coluna ' . $this->label;
+            throw new ProgramacaoException('Alinhamento de coluna inválido');
         }
     }
     
@@ -159,7 +168,24 @@ class TabelaColuna {
         $this->buscaTipo = $tipo;
         $this->busca = true;
         $_SESSION['coluna'. $this->id] = $tipo;
+        $this->modificaPorTipo($buscaTipo);
         return true;
+    }
+    
+    private function modificaPorTipo($tipo){
+        if($tipo == 'integer'){
+            if(!isset($this->modificado['alinhamento'])){
+                $this->alinhamento = 'center';                
+            }            
+        }
+        if($tipo == 'boolean'){
+            if(!isset($this->modificado['template'])){
+                $this->template = 'booleanCheckboxFa';                
+            } 
+            if(!isset($this->modificado['alinhamento'])){
+                $this->alinhamento = 'center';                
+            }    
+        }
     }
 
     /**
@@ -184,6 +210,13 @@ class TabelaColuna {
         $this->busca = $busca;
         return true;
     }
+    
+    private function getTemplate(){
+        if(is_null($this->template)){
+            return '';
+        }
+        return 'template: "'. $this->template . '",';
+    }
 
     /**
      * Gera o Código fonte para ser adicionado no JS
@@ -196,7 +229,8 @@ class TabelaColuna {
         $string .= 'id: "' . $this->id . '", ';
         $string .= 'width: ' . $this->largura . ', fixed: true, ';
         $string .= 'align: "' . $this->alinhamento . '", ';
-       
+        $string .= $this->getTemplate();
+        
         if ($this->busca) {
             $string .= 'search: ' . $this->getBusca() . ', ';
             $string .= 'searchrules: {}, ';

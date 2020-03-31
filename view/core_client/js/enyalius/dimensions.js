@@ -14,17 +14,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-
-function alturaPagina(tab){
-    var cabecalho = $("#cabecalho").length ? parseInt($('#cabecalho').height()): 0;
-    var altura = parseInt($(document).innerHeight()) - cabecalho;
-//    $('body').append('<div id="oi">Content</div>');
-//    $('#oi').css('border', '1px solid red');
-//    $('#oi').height(altura);
-//    $('#oi').css('position', 'absolute');
-//    $('#oi').css('top', cabecalho);
+function alturaPagina(){
+    var altura = parseInt($(document).innerHeight()) ;
     return  altura  ;
+}
+
+function alturaPaginaConteudo(){
+    //Se existir uma div de conteudo retorna a altura
+    if($("#conteudo").length){
+        return parseInt($('#conteudo').height())
+    }
+    var cabecalho = $("#cabecalho").length  ? parseInt($('#cabecalho').height()): 0;
+    if(cabecalho == 0){
+        cabecalho = $("header").length  ? parseInt($('header').height()): 0;
+    }
+    var rodape = $("#rodape").length ? parseInt($('#rodape').height()): 0;
+       if(rodape == 0){
+        rodape = $("footer").length  ? parseInt($('footer').height()): 0;
+    }
+    console.log(cabecalho)
+    return alturaPagina() - cabecalho -rodape - 30;
 }
 
 function getLargura(){

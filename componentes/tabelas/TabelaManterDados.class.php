@@ -40,13 +40,15 @@ class TabelaManterDados extends Tabela
                 $this->labelColunas);
 
         if ($visualizador->CDN()->isAdd('bootstrap')) {
-            $visualizador->addLibCss('componentes/tabela/tabela_bootstrap');
+            $visualizador->addAbsoluteCSS('/vendor/free-jqgrid/dist/css/ui.jqgrid.min.css');
         } else {
             $visualizador->addLibCss('componentes/tabela/tabela');
         }
-        $visualizador->addLibJS('jqgrid/main');
+        //$visualizador->addLibJS('jqgrid/main');
+               
+        $visualizador->addLibJS('jquery.jqgrid.min', '/vendor/free-jqgrid/dist/');
         $visualizador->addLibJS('componentes/tabela/tabela_manter_dados');
-
+     
         $visualizador->addTemplate(CORE . 'view/templates/componentes/tabelas/tabela_manter_dados', true);
         $visualizador->attValue('ID_TABELA', 'ManterDados');
     }
@@ -96,6 +98,10 @@ class TabelaManterDados extends Tabela
         $this->adicionar = $adicionar;
     }
 
+    /**
+     * 
+     * @param boolean $editar
+     */
     public function setEditar($editar)
     {
         $this->editar = $editar;

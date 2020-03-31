@@ -19,6 +19,8 @@ abstract class Tabela extends Componente {
     protected $altura;
     protected $ordenavel;
 
+    protected $_propriedades;
+    
     /**
      * Construtor da Classe Tabela
      *
@@ -32,6 +34,10 @@ abstract class Tabela extends Componente {
         $this->camposPesquisa = $this->variavel . '.camposPesquisa = new Array(); ';
         $this->ordenavel = $this->variavel . '.ordenavel = true;';
         $this->altura = 50;
+    }
+    
+    public function setPropriedade($chave, $valor){
+        $this->_propriedades[$chave] = $valor;
     }
 
     public function setSelecaoSimples($selecao) {

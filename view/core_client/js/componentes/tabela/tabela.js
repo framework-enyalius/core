@@ -27,6 +27,7 @@ function calculaLarguras(tab) {
     var larguraDisponivel = getLargura();
     var cols = new Array();
     var i = 0;
+
     for (var a in colModel) {
         if (colModel[a].width == 40) { //padrão para números
             larguraDisponivel -= 40;
@@ -37,7 +38,7 @@ function calculaLarguras(tab) {
     if(cols.length == 0){
         return true;
     }
-    var larguraFinal = parseInt(larguraDisponivel / cols.length)-10;
+    var larguraFinal = parseInt(larguraDisponivel / cols.length)-(20 + cols.length);
     for (var a in cols) {
         cols[a].width = larguraFinal;
     }

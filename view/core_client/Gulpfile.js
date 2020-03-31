@@ -26,10 +26,8 @@ var tabelaRelatorio =   new PackJS('componentes/tabela');
    tabelaRelatorio.setOrigem(['tabela.js', 'tabela_relatorio.js']);   
    tabelaRelatorio.mainFile  = 'tabela_relatorio.js';
     concatLibs.add(tabelaRelatorio);
-   
-var jqgrid = new PackJS('jqgrid');
-    jqgrid.origens = ['js/jqgrid/jqgrid.js', 'js/jqgrid/i18n/grid.locale-pt-br.js' ];
-  concatLibs.add(jqgrid);
+  
+
 
 // Aqui nós carregamos o gulp e os plugins através da função `require` do nodejs
 var gulp = require('gulp');
@@ -55,28 +53,23 @@ gulp.task('distjs', function () {
                 .pipe(rename(element.mainFile))
                 .pipe(uglify())
             .pipe(sourcemaps.write()) 
-            .pipe(gulp.dest('/tmp/eny/'+element.getDistFile()));
+            .pipe(gulp.dest('/tmp/eny/js/'+element.getDistFile()));
     });
     return merge(tasks);
 });
 
 gulp.task('css', function () {
     console.log('--- Executando SASS')
-    gulp.src(['css/*.scss', 'css/*.css', 'css/**/*.scss', 'css/**/*.css'])
+    return gulp.src(['css/*.scss', 'css/*.css', 'css/**/*.scss', 'css/**/*.css'])
         .pipe(sass({outputStyle: 'compressed'}))
         .pipe(gulp.dest('/tmp/eny/css'));
 });
 
-//Criamos uma tarefa 'default' que vai rodar quando rodamos `gulp` no projeto
-gulp.task('default', function () {
-    gulp.run('distjs');
-    gulp.run('css');
+// E usamos o `gulp.watch` para o Gulp esperar mudanças nos arquivos para rodar novamente
+gulp.task('watch', gulp.series(function(){
+    gulp.watch(['./js/**'], gulp.parallel(['distjs']));
+    gulp.watch(['./css/**'], gulp.parallel(['css']));
+}));
 
-    // E usamos o `gulp.watch` para o Gulp esperar mudanças nos arquivos para rodar novamente
-    gulp.watch('./js/**', function (evt) {
-        gulp.run('distjs');
-    });
-    gulp.watch('./css/**', function (evt) {
-        gulp.run('css');
-    });
-});
+//Criamos uma tarefa 'default' que vai rodar quando rodamos `gulp` no projeto
+gulp.task('default', gulp.series(['css', 'distjs', 'watch']));

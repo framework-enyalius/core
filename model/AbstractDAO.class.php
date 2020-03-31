@@ -227,11 +227,12 @@ abstract class AbstractDAO extends AbstractModel
             'records' => $nLinhas['num']
         );
         foreach ($result as $linhaBanco) {
-            $row = array();
+            $row = $row2 = array();
             $objeto = $this->setDados($linhaBanco);
             $row['id'] = $objeto->getID();
             $row['cell'] = $objeto->getArrayJson();
-            $dados[] = $row;
+            $row2[] = $objeto->getID();
+            $dados[] = array_merge($row2, $row['cell']);
         }
         $resultado['rows'] = $dados;
         return $resultado;
