@@ -41,7 +41,8 @@ function ajustaAltura(){
         altura = alturaPaginaConteudo();
     }
     var alturaAjuste = isNull(tabelaManterDados.altura) ? 0 : tabelaManterDados.altura;
-    return altura - alturaAjuste;
+    var alturaFinal = altura - alturaAjuste;
+    return alturaFinal > 350 ? alturaFinal: 350 ;
 }
 
 $(document).ready(function()

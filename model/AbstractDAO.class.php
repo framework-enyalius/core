@@ -229,10 +229,11 @@ abstract class AbstractDAO extends AbstractModel
         foreach ($result as $linhaBanco) {
             $row = $row2 = array();
             $objeto = $this->setDados($linhaBanco);
-            $row['id'] = $objeto->getID();
-            $row['cell'] = $objeto->getArrayJson();
-            $row2[] = $objeto->getID();
-            $dados[] = array_merge($row2, $row['cell']);
+            $id = $objeto->getID();
+            $row['id'] = $id;
+            $row['cell'] = $objeto->getArrayJson();            
+            array_unshift($row['cell'], $id);
+            $dados[] = $row;
         }
         $resultado['rows'] = $dados;
         return $resultado;
