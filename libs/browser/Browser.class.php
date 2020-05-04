@@ -1,5 +1,6 @@
 <?php
 namespace core\libs\browser;
+
 /**
  * Classe que permite navegar em outros sistemas.
  * 
@@ -35,7 +36,7 @@ abstract class Browser
         $this->ch = curl_init();
 
         if (FALSE === $this->ch) {
-            throw new Exception('failed to initialize');
+            throw new \ProgramacaoException('failed to initialize');
         }
         $this->options();
     }
@@ -53,11 +54,11 @@ abstract class Browser
         }
         $this->enviaCookies();
         curl_setopt_array($this->ch, $this->options);
-        $result = utf8_decode(curl_exec($this->ch));
+        $result = curl_exec($this->ch);
         if (FALSE === $result) {
-            throw new Exception(curl_error($this->ch), curl_errno($this->ch));
+            throw new \ProgramacaoException(curl_error($this->ch), curl_errno($this->ch));
         }
-
+        $result = utf8_decode($result);
         $headerSize = curl_getinfo($this->ch, CURLINFO_HEADER_SIZE);
         $this->header = substr($result, 0, $headerSize);
         $this->result = substr($result, $headerSize, strlen($result) - $headerSize);
