@@ -56,7 +56,16 @@ abstract class AbstractDAO extends AbstractModel
         return $this->db->insert($object->getTable(), $object->getArrayDados());
     }
     
-   
+    /**
+     * 
+     * @param DTOInterface $object
+     * @return type
+     */
+    public function update(DTOInterface $object)
+    {
+        return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
+    }
+       
     /**
      * Retorna um array com todos os objetos.
      * 
@@ -76,12 +85,7 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->getLista($condicao);
     }
-
-    public function update(DTOInterface $object)
-    {
-        return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
-    }
-
+    
     /**
      * Alias para getById pode ser sobscrito para se utilizar o comparable.
      * 
@@ -276,11 +280,12 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Retorna todos os resultados mas com o ID como chave da lista
      * 
+     * @param misc $condition Description
      */
-    public function getAllWithID()
+    public function getAllWithID($condition = false)
     {
         $dados = array();
-        $result = $this->queryTable($this->getTable(), $this->getColunmsString());
+        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition);
         if ($result) {
             foreach ($result as $linhaBanco) {
                 $objeto = $this->setDados($linhaBanco);
