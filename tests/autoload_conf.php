@@ -4,3 +4,6 @@
 require_once __DIR__. '/../../confs/config.php';
 
 require_once CORE . 'autoload.php';
+require_once CORE . '/tests/CSVFileIterator.php';
+
+define('TESTS_APP_DIR', CORE . '../testes/');
