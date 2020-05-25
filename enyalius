@@ -11,13 +11,14 @@
 #TODO verificar se é ambiente windows ou linux e usar os diretorios corretos.
 
 MENSAGEM_USO="
-Uso: $(basename "$0") [-h | -V | -i | -g ]
+Uso: $(basename "$0") [-h | -V | -i | -g | -gc ]
 
   -h                Mostra esta tela de ajuda e sai.
   -i                Instala um projeto recem clonado.
   start             Inicia o ambiente de desenvolvimento do projeto ou o padrão
   -e | eny  [porta] Inicia um servidor http com as confs do Enyalius para poder realizar testes.
   -m                Cria o básico de um projeto sem necessidade de rodar um create.
+
 
 Funções JS/Client Side
   -g | gulp         Inicia o gulp.
@@ -30,6 +31,7 @@ Funções PHP / Server Side
   composer          Executa composer com 2 args podendo ser install ou require
 
 Extras
+  bash              Inicia o bash da imagem docker. Use: eny bash server
   terminator        Abre o terminator com a tela de dev pronto
   --make_tools      Cria no projeto corrente a funcionalidade de tools. 
   cript             Criptografa a pasta em ambientes debianlike
@@ -235,6 +237,8 @@ function criptografaPasta(){
 }
 
 
+function makeFullDev(){
+}
 
 function create(){
     clear
@@ -259,8 +263,6 @@ function create(){
     git clone https://gitlab.com/enyalius/base.git /tmp/base
     git submodule add https://gitlab.com/enyalius/core.git
 
-    #cp -r /tmp/base/app ./app 
-    #cp -r /tmp/base/www ./www  
     cp -r /tmp/base/* .
 
     mkdir -p www/js
@@ -493,6 +495,11 @@ case "$1" in
 
     update)
         cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && executaSudo mv enyalius /bin/eny && executaSudo chmod +x /bin/eny
+        exit 0
+    ;;
+
+    --make_tools | -addTools | -at )
+        git submodule add https://gitlab.com/enyalius/tools.git
         exit
     ;;
 
