@@ -76,7 +76,7 @@ abstract class Browser
      */
     public function setRequestArray($array)
     {
-        $this->options[CURLOPT_POSTFIELDS] = $array;
+        $this->options[CURLOPT_POSTFIELDS] = http_build_query($array);
     }
 
     public function setUrl($url)
