@@ -21,7 +21,7 @@ trait ToolsTrait
     {
         $this->view->setRenderizado();
         if (!(isset($GLOBALS['ARGS']['0']) && !empty($GLOBALS['ARGS']['0']) && $this->carregaTool($GLOBALS['ARGS']['0']))) {
-            echo '<pre> :(   tool Inexistente. Verifique em <a href="http://gitlab.com/enaliyus/tools">http://gitlab.com/enaliyus/tools</a></pre>';
+            echo '<pre> :(   tool Inexistente. Verifique em <a href="http://gitlab.com/enyalius/tools">http://gitlab.com/enyalius/tools</a></pre>';
         }
     }
 
