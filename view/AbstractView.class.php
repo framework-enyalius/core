@@ -77,6 +77,22 @@ abstract class AbstractView
         return $this;
     }
 
+    /**
+     * Método que verifica se tem alguma configuração de sistema que define a 
+     * linguagem padrão
+     * 
+     */
+    public function defineLanguage(){
+       if(defined('LANG')){
+           $this->setLang(LANG);
+       } 
+    }
+
+
+    /**
+     * 
+     * @return String linguagem setada no sistema
+     */
     public function getLang()
     {
         return $this->lang;

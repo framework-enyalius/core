@@ -1,5 +1,6 @@
 <?php
 namespace core\view;
+
 /**
  * Classe Estática que fornece algumas funcionalidades para trabalhar com strings internacionalizadas no sistema
  *
@@ -17,7 +18,12 @@ class Lang {
      *
      */
     public static function load() {
-        self::$palavras = parse_ini_file(TEMPLATES . '/i18n/' . self::$lang . '/STRINGS.ini', true);
+        if(file_exists(TEMPLATES . '/i18n/' . self::$lang . '/STRINGS.ini')){
+            self::$palavras = parse_ini_file(TEMPLATES . '/i18n/' . self::$lang . '/STRINGS.ini', true);
+        }else{
+            \_LOG::warning('Arquivo de Strings de ' . self::$lang . ' não definido.');
+        }
+       
     }
 
     /**

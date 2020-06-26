@@ -21,7 +21,7 @@ class _LOG{
         self::$logger->error($message);
     }
     
-    public static function warning(){
+    public static function warning($message, ...$extras){
         self::iniciaLogger();
         self::$logger->warning($message);
     }
