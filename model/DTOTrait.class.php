@@ -48,7 +48,8 @@ trait DTOTrait
         $campos = array();
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor)) {
-                $campos[\StringUtil::underscoreNumber($chave)] = $valor;
+                //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
+                $campos[\StringUtil::underscoreNumber($chave)] = $valor ===false? '0' : $valor; 
             }
         }
         return $campos;
@@ -125,9 +126,9 @@ trait DTOTrait
     /**
      * Verifica se o parametro do objeto vai ser usado para o 
      * mapeamento objeto relacional. 
-     *      * 
-     * @param type $chave
-     * @param type $valor
+     *       
+     * @param string $chave
+     * @param misc $valor
      * @return boolean
      */
     private function verificaCampo($chave, $valor)
