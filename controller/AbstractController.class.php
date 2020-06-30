@@ -98,10 +98,16 @@ abstract class AbstractController {
      * @param String $message
      */    
     protected function error400($message){
-        $this->view->setRenderizado(); 
+        $this->setRenderizado();
         http_response_code(400);
         echo $message;
         exit();
+    }
+    
+    protected function setRenderizado(){
+        if(isset($this->view) && !$this->view->isRender()){
+            $this->view->setRenderizado(); 
+        }
     }
 
     public function __destruct() {
