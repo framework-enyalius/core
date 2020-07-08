@@ -7,51 +7,90 @@ namespace core\libs\login;
  * as páginas
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 2.0.0
  */
 class User implements \JsonSerializable
 {
-    private $id = null;
+
+    private $idUser;
     private $login = null;
     private $pass = null;
-    private $access = 1000;
+    private $groups = [];
+
     /**
      * Pack no padrão chave=>valor para adicionar propriedades no objeto de login
      * 
      * @var array 
      */
     private $extras = array();
-    private $aes ; 
-    
+    private $autenticador = 'LoginBD';
+
+    /**
+     * @deprecated since 2.0.0
+     * @var type 
+     */
+    private $access = 1000;
+    private $aes;
+
     public function __construct($login)
     {
         $this->login = $login;
         $this->aes = new \Aes();
     }
-    
+
     /**
      * 
      * @param type $senha
      * @return type
      */
-    public static function geraHashSenha($senha){
+    public static function geraHashSenha($senha)
+    {
         return sha1(md5(LOGIN_CHAVE . sha1($senha) . LOGIN_CHAVE));
-        
     }
     
-    public function addExtra($key, $value){
+    /**
+     * 
+     * @return User
+     */
+    public static function unserialize(){
+        if (!isset($_SESSION['user'])){
+            return null;
+        }
+        return unserialize($_SESSION['user']);
+    }
+
+    public function serialize()
+    {
+        $_SESSION['user'] = serialize($this);
+    }
+
+    public function addExtra($key, $value)
+    {
         $this->extras[$key] = $value;
     }
-    
-    public function getExtra($key){
-        if(!isset($this->extras[$key])){
+
+    public function getExtra($key)
+    {
+        if (!isset($this->extras[$key])) {
             return '';
         }
         return $this->extras[$key];
     }
-    
+
+    public function getAutenticador()
+    {
+        return $this->autenticador;
+    }
+
+    public function setAutenticador($autenticador)
+    {
+        $this->autenticador = $autenticador;
+        return $this;
+    }
+
     public function getId()
     {
-        return $this->id;
+        return $this->idUser;
     }
 
     public function getLogin()
@@ -61,7 +100,7 @@ class User implements \JsonSerializable
 
     public function getPass()
     {
-        if(empty($this->aes)){
+        if (empty($this->aes)) {
             $this->aes = new \Aes();
         }
         return trim($this->aes->decrypt($this->pass));
@@ -74,7 +113,7 @@ class User implements \JsonSerializable
 
     public function setId($id)
     {
-        $this->id = $id;
+        $this->idUser = $id;
         return $this;
     }
 
@@ -96,16 +135,17 @@ class User implements \JsonSerializable
         return $this;
     }
 
-
-    public function __sleep() {
-        return array('id', 'login', 'access', 'extras', 'pass');
+    public function __sleep()
+    {
+        return array('idUser', 'login', 'access', 'extras', 'pass', 'groups', 'autenticador');
     }
 
     public function jsonSerialize()
     {
-        return array(   'id' => $this->id,
-                        'login' => $this->login, 
-                        'data' => json_encode ($this->extras));
+        return array('id' => $this->idUser,
+            'login' => $this->login,
+            'autenticador' => $this->autenticador,
+            'data' => json_encode($this->extras));
     }
 
 }

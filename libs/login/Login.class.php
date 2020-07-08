@@ -8,6 +8,7 @@ namespace core\libs\login;
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.2
  */
+
 abstract class Login
 {
 
@@ -36,8 +37,17 @@ abstract class Login
         if (isset($_SESSION['LOGIN_REDIRECTION'])) {
             $this->redirect = $_SESSION['LOGIN_REDIRECTION'];
         }
+        
+        if(isset($_SESSION['user'])){
+            $this->userObject = unserialize($_SESSION['user']);
+        }
     }
 
+    /**
+     * Método que verifica o Login e Senha 
+     * 
+     * @return bool 
+     */
     public abstract function verificaLoginSenha($login, $senha);
 
     public function getNivelUsuario()
@@ -55,11 +65,12 @@ abstract class Login
     {
         return $this->userObject->getExtra($key);
     }
-    
-    public static function idUsuario(){
-        if(isset($_SESSION['user'])){
+
+    public static function idUsuario()
+    {
+        if (isset($_SESSION['user'])) {
             $usuario = unserialize($_SESSION['user']);
-            return $usuario->getExtra('id');
+            return $usuario->getId();
         }
         return -1;
     }
@@ -71,13 +82,22 @@ abstract class Login
      * @return boolean
      */
     public function verificaLogado()
-    {        
-        if (isset($_SESSION['user'])) {
-            $this->userObject = unserialize($_SESSION['user']); 
+    {
+        $this->userObject = User::unserialize();
+        if ($this->userObject != null) {
             return $this->verificaLoginSenha($this->userObject->getLogin(), $this->userObject->getPass());
         } else {
             return false;
         }
+    }
+
+    /**
+     * 
+     * @return int id do usuário no sistema
+     */
+    public function getIdUsuario()
+    {
+        return $this->userObject->getId();
     }
 
     /**
@@ -99,7 +119,7 @@ abstract class Login
     {
         $this->userObject = new User($login);
         $this->userObject->setPass($senha);
-        $_SESSION['user'] = serialize($this->userObject);
+        $this->userObject->serialize();
         return $this->userObject;
     }
 
@@ -147,13 +167,14 @@ abstract class Login
      */
     public function redirect(\AbstractController $c, $redirect)
     {
-        if (isset($_SESSION['LOGIN_REDIRECTION'])){
+        if (isset($_SESSION['LOGIN_REDIRECTION'])) {
             $r = $_SESSION['LOGIN_REDIRECTION'];
             unset($_SESSION['LOGIN_REDIRECTION']);
-            $c->redirect($r);
-        } else {
-            $c->redirect($redirect);
+            
+            $redirect = $r;
         }
+        session_write_close();        
+        $c->redirect($redirect);
     }
 
     /**
