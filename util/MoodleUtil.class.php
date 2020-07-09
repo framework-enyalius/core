@@ -4,6 +4,7 @@
  * Classe estatica que facilita a manipulação do webService do moodle
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 1.0.0 06/07/2020
  */
 class MoodleUtil
 {
@@ -23,8 +24,9 @@ class MoodleUtil
 
     public static function geraToken($usuario, $senha)
     {
-        $url = 'https://' .self::$site . '/login/token.php';
-        $url .= '?username=' . $usuario . '&password=' . $senha .  '&service=moodle_mobile_app';    
+        $url = self::$site . '/login/token.php';
+        $url .= '?username=' . $usuario . '&password=' . $senha .  '&service=moodle_mobile_app'; 
+        return json_decode(file_get_contents($url));
     }
 
     /**
@@ -37,10 +39,12 @@ class MoodleUtil
      */
     public static function requisita($servico, $extras = '', $token = false)
     {       
+        $server = isset($_SESSION['moodleServer']) ? $_SESSION['moodleServer'] : self::$site; 
+        
         $extrasOK = self::preparaUrlExtras($extras);
-      
+        
         $tokenOK = $token ? $token : self::$token;
-        $url = self::$site . '/webservice/rest/server.php?wsfunction=' . $servico . $extrasOK . '&wstoken=' . $tokenOK . '&moodlewsrestformat=json';
+        $url = $server . '/webservice/rest/server.php?wsfunction=' . $servico . $extrasOK . '&wstoken=' . $tokenOK . '&moodlewsrestformat=json';
         return json_decode(file_get_contents($url));
     }
 
@@ -49,9 +53,9 @@ class MoodleUtil
         if(is_array($extras)){
            $retorno = '';
            foreach ($extras as $variavel => $valor){
-               $retorno .= $variavel . '=' . $valor . '&';
+               $retorno .= '&' . $variavel . '=' . $valor ;
            }
-           return trim($retorno, '&');
+           return $retorno;
         }        
         return $extras;
     }
