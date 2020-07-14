@@ -68,7 +68,7 @@ trait DTOTrait
         $campos = array();
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $campos[\StringUtil::toUnderscore($chave)] = $valor;
+                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor; 
             }
         }
         return $campos;
