@@ -8,8 +8,6 @@
 # versão 1: Criador de projeto
 #
 # Marcio Bigolin, Jun de 2020
-#
-#TODO verificar se é ambiente windows ou linux e usar os diretorios corretos.
 
 MENSAGEM_USO="
 Uso: $(basename "$0") [-h | -V | -i | -g | -gc ]
@@ -19,7 +17,6 @@ Uso: $(basename "$0") [-h | -V | -i | -g | -gc ]
   start             Inicia o ambiente de desenvolvimento do projeto ou o padrão
   -e | eny  [porta] Inicia um servidor http com as confs do Enyalius para poder realizar testes.
   -m                Cria o básico de um projeto sem necessidade de rodar um create.
-
 
 Funções JS/Client Side
   -g | gulp         Inicia o gulp.
@@ -41,10 +38,8 @@ Extras
   update	    Atualiza o script do enyalius
 "
 clear
-if which dialog >/dev/null; then
+if which dialog >/dev/null 2>&1 ; then
     DIALOG=dialog   
-#elif which gdialog >/dev/null; then
-#    DIALOG=gdialog
 else
     DIALOG=MyRead
 fi
@@ -120,7 +115,7 @@ function crypt(){
 }
 
 function requestGit(){
-    if which git >/dev/null; then
+    if which git >/dev/null 2>&1; then
         echo "[OK] Git instalado."
     else
         executaSudo apt install git -yq
