@@ -1,11 +1,12 @@
 #!/bin/bash
+# ENYalius
 #
-# Versão 3.2: Atualizado o gulp4
-#
-# Versão 3.1: Adicionada função requirejs para usar o yarn global
-# versão 3.0: Agora com auto update!!!
-# versão 2.0: Eny Global
-# versão 1: Criador de projeto
+# Versão 3.3: Funcionando no ming e no cygwin
+# 3.2: Atualizado o gulp4
+# 3.1: Adicionada função requirejs para usar o yarn global
+# 3.0: Agora com auto update!!!
+# 2.0: Eny Global
+# 1: Criador de projeto
 #
 # Marcio Bigolin, Jun de 2020
 
@@ -37,7 +38,10 @@ Extras
   renew	    Limpa todos os container dockers
   update	    Atualiza o script do enyalius
 "
-clear
+function _clear(){
+    clear
+    echo '-__-___---___--_-_-____---'
+}
 if which dialog >/dev/null 2>&1 ; then
     DIALOG=dialog   
 else
@@ -55,6 +59,22 @@ function verficaPorta(){
     else
         false
     fi
+}
+
+function so(){
+    os=$(uname -s)
+    case "${os}" in
+        'Linux')
+        echo "LINUX"
+        ;;
+        MINGW*)
+        echo "MINGW"
+        ;;
+        CYGWIN*)
+        echo "CYGWIN"
+        ;;
+    esac
+
 }
 
 #
@@ -95,15 +115,45 @@ function _ask() {
 }	
 
 function executaSudo(){
-    prompt=$(sudo -nv 2>&1)
-    if [ $? -eq 0 ]; then
-        sudo $@
-    else
-        TESTE=$@
-        USUARIO=$( $DIALOG --stdout --inputbox 'Digite um usuario que tenha permissão de SUDO' 0 100 "" )
-        su -c "sudo -S su -c '$TESTE'" $USUARIO
-    fi
+    so=$(so)
+    case "$so" in
+        'CYGWIN' | 'MINGW')
+            $@
+        ;;
+        *)
+             prompt=$(sudo -nv 2>&1)
+            if [ $? -eq 0 ]; then
+                sudo $@
+            else
+                TESTE=$@
+                USUARIO=$( $DIALOG --stdout --inputbox 'Digite um usuario que tenha permissão de SUDO' 0 100 "" )
+                su -c "sudo -S su -c '$TESTE'" $USUARIO
+            fi
+        ;;
+    esac
+   
 }
+
+#---------- COMANDOS ----
+function pwd_func(){
+    so=$(so)
+    case "$so" in
+        'CYGWIN')
+            replace=''
+            find='cygdrive/'
+            part="${PWD/$find/$replace}"
+            echo ${part/'//'/$replace}
+        ;;
+        'MINGW')
+            var="/$PWD"
+            echo $var
+        ;;
+        *)
+            echo "$PWD"
+        ;;
+    esac
+}
+ENYPWD=$(pwd_func)
 
 #Criptografa um arquivo
 #
@@ -123,6 +173,7 @@ function requestGit(){
 }
 
 function verify(){
+    
     echo "Verificando se você tem tudo que o enyalius precisa."
     if which docker >/dev/null; then
         echo "[OK] Docker instalado"
@@ -140,7 +191,7 @@ function enyServer(){
     else
         PORTA=$1
     fi
-    docker run -e "WEBAPP_ROOT=." -v $PWD:/app -v /tmp/eny:/tmp/eny -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
+    docker run -e "WEBAPP_ROOT=." -v $ENYPWD:/app -v /tmp/eny:/tmp/eny -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
 }
 
 function init(){
@@ -149,18 +200,19 @@ function init(){
     chmod 777 z_data
     composer install
     yarn --production=true --modules-folder=./www/vendor
-    #ver de executar um grunt gulp ou sei lá o que? 
     gulp_core css
     gulp_core distjs
 }
 
 function yarn(){
     echo "----- yarn $@"
-    docker run --rm -v $PWD:/app enyalius/yarn yarn $@
+    docker run --rm -v $ENYPWD:/app enyalius/yarn yarn $@
 }
 
 function composer(){
-    docker run --rm -v $PWD:/app composer $1 $2
+    _clear
+    echo "composer $@"
+    docker run --rm -v $ENYPWD:/app composer $@
 }
 
 function require(){
@@ -201,7 +253,7 @@ function inicia_browsersync(){
            --link $1 \
            -p 3000:3000 \
            -p 3001:3001 \
-           -v $PWD:/source \
+           -v $ENYPWD:/source \
            ustwo/browser-sync \
            start --proxy "$1:80" --files "./www/css/*.css" "app" "www/js/*.js"		
 }
@@ -242,7 +294,6 @@ function docArquivos(){
 }
 
 function create(){
-    clear
     echo "==== Criando Projeto ENYALIUS ===="
     PROJETO=$( $DIALOG --stdout --inputbox 'Digite o nome do sistema/projeto' 8 100 )
     
@@ -314,7 +365,7 @@ function inicia_docker(){
 
 function localInstall(){
     mkdir ~/.enyalius
-    cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && o mv enyalius ~/.enyalius
+    cd /tmp && curl https://gitlab.com/enyalius/core/raw/master/enyalius -O ~/.enyalius/enyalius
     chmod +x ~/.enyalius/enyalius
     echo "alias eny='~/.enyalius/enyalius'" >> ~/.bashrc
     . ~/.bashrc   
@@ -325,18 +376,43 @@ function gulp_core(){
     if [ ! -f "core/view/core_client/node_modules/gulp/index.js" ]
     then
     	echo 'Baixando deps Gulp...'
-    	docker run --rm -v $PWD/core/view/core_client:/app enyalius/yarn yarn install
+    	docker run --rm -v $ENYPWD/core/view/core_client:/app enyalius/yarn yarn install
     fi
-    docker run -v $PWD/core/view/core_client:/app -v $PWD/www/js:/tmp/eny/js -v $PWD/www/css:/tmp/eny/css -v $PWD/www/debug:/tmp/eny/debug enyalius/gulp gulp $1
+    docker run -v $ENYPWD/core/view/core_client:/app -v $ENYPWD/www/js:/tmp/eny/js -v $ENYPWD/www/css:/tmp/eny/css -v $ENYPWD/www/debug:/tmp/eny/debug enyalius/gulp gulp $1
 }
 
 function inicia_gulp(){
     if [ ! -f "node_modules/gulp/index.js" ]
     then
     	echo "Instalando as dependencias do gulp"
-    	docker run --rm -v $PWD/core/view/core_client:/app enyalius/yarn yarn install 
+    	docker run --rm -v $ENYPWD/core/view/core_client:/app enyalius/yarn yarn install 
     fi
-    docker run -v $PWD:/app enyalius/gulp gulp $1
+    docker run -v $ENYPWD:/app enyalius/gulp gulp $1
+}
+
+function update(){
+    so=$(so)
+    cd /tmp && curl https://gitlab.com/enyalius/core/raw/master/enyalius -O
+    case "$so" in
+        'CYGWIN')
+            mv enyalius /bin/eny && chmod +x /bin/eny
+        ;;
+        'MINGW')
+            mv enyalius ~/bin/eny && executaSudo chmod +x ~/bin/eny
+        ;;
+        *)
+           executaSudo mv enyalius /bin/eny && executaSudo chmod +x /bin/eny
+        ;;
+    esac
+    version
+}
+
+function version(){
+    echo '-------------------'
+	echo -n $(basename "$0")
+	grep '^# Versão ' "$0" | tail -1 | cut -d : -f 1 | tr -d \#  	# Extrai a versão diretamente dos cabeçalhos do programa
+    echo '-------------------'
+    verify
 }
 
 ############################## Tratamento das opções de linha de comando
@@ -349,11 +425,7 @@ case "$1" in
     ;;
 
     -v | -V | --version | version)
-        echo '-------------------'
-	echo -n $(basename "$0")
-	grep '^# Versão ' "$0" | tail -1 | cut -d : -f 1 | tr -d \#  	# Extrai a versão diretamente dos cabeçalhos do programa
-        echo '-------------------'
-        verify
+        version
 	exit 0
     ;;
 
@@ -362,7 +434,13 @@ case "$1" in
         exit 0
     ;;
 
+    pwd)
+        pwd_func
+        exit 0
+    ;;
+
     -li | -LI | --localinstall | localinstall)
+        _clear
         localInstall
         exit 0
     ;;
@@ -378,6 +456,7 @@ case "$1" in
     ;;
 
     -cgit | --gitconfig | gitconfig)
+        _clear
         geraDadosRepositorio $@
         exit 0
     ;;
@@ -404,7 +483,7 @@ case "$1" in
 
     -y | -Y | --yarn | yarn)
         echo "DEPRECATED SINCE 3.1: Usar requirejs ou installjs"       
-        yarn $2 $3
+        yarn $2 $3 $4 $5 $6 
         exit 0
     ;;
 
@@ -419,7 +498,7 @@ case "$1" in
     ;;
 
     -c | -C | --composer | composer)
-        composer $2 $3
+        composer $2 $3 $4 $5 $6
         exit 0
     ;;
     
@@ -434,7 +513,8 @@ case "$1" in
     ;;
 
     update)
-        cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && executaSudo mv enyalius /bin/eny && executaSudo chmod +x /bin/eny
+        _clear
+        update
         exit 0
     ;;
 
@@ -458,6 +538,7 @@ case "$1" in
     ;;
 
     clone)
+        _clear
         git clone https://gitlab.com/$2
         exit 0
     ;;
