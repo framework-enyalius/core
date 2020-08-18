@@ -49,7 +49,7 @@ trait DTOTrait
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor)) {
                 //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
-                $campos[\StringUtil::underscoreNumber($chave)] = $valor ===false? '0' : $valor; 
+                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor; 
             }
         }
         return $campos;
@@ -134,7 +134,8 @@ trait DTOTrait
     private function verificaCampo($chave, $valor)
     {
         $ignore = isset($this->ignoreFields) ? !(in_array($chave, $this->ignoreFields)) : true;
-        return (( strcasecmp($chave, 'id' . __CLASS__) != 0) && ($chave != 'isValid') && ($chave != 'table') && ($chave != 'ignoreFields') && $ignore && ($chave[0] != '_') && !is_array($valor));
+        $id = ( strcasecmp($chave, 'id' . __CLASS__) != 0 && $chave != 'id' );
+        return ( $id && ($chave != 'isValid') && ($chave != 'table') && ($chave != 'ignoreFields') && $ignore && ($chave[0] != '_') && !is_array($valor));
     }
     
     
