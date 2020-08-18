@@ -12,7 +12,7 @@ namespace core\model;
  */
 trait DTOTrait
 {
-   
+
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
      * 
@@ -26,11 +26,11 @@ trait DTOTrait
         $args = func_get_args();
         if (is_array($fields)) {
             $this->ignoreFields = array_merge($this->ignoreFields, $fields);
-        } else if(sizeof ($args)> 1){
-            foreach($args as $field){
+        } else if (sizeof($args) > 1) {
+            foreach ($args as $field) {
                 $this->ignoreFields[] = $field;
             }
-        } else{
+        } else {
             $this->ignoreFields[] = $fields;
         }
     }
@@ -49,7 +49,7 @@ trait DTOTrait
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor)) {
                 //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
-                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor; 
+                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
             }
         }
         return $campos;
@@ -68,7 +68,7 @@ trait DTOTrait
         $campos = array();
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor; 
+                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor;
             }
         }
         return $campos;
@@ -87,7 +87,7 @@ trait DTOTrait
         foreach ($array as $campo => $valor) {
             $metodo = 'set' . ucfirst($campo);
             if (method_exists($this, $metodo) && !$this->{$metodo}($this->trataValor($valor))) {
-                $erros ++;
+                $erros++;
                 $this->isValid = false;
             }
         }
@@ -137,7 +137,5 @@ trait DTOTrait
         $id = ( strcasecmp($chave, 'id' . __CLASS__) != 0 && $chave != 'id' );
         return ( $id && ($chave != 'isValid') && ($chave != 'table') && ($chave != 'ignoreFields') && $ignore && ($chave[0] != '_') && !is_array($valor));
     }
-    
-    
 
 }
