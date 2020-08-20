@@ -8,7 +8,7 @@ namespace core\model;
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
- * @package core.c
+ * @package core.model
  */
 trait DTOTrait
 {
@@ -33,6 +33,29 @@ trait DTOTrait
         } else {
             $this->ignoreFields[] = $fields;
         }
+    }
+    
+    /** 
+     * Campos que deverão ser removidos do vetor de campos ignorados
+     * 
+     * @param misc $values
+     */
+    public function considereField($values){
+        if (!isset($this->ignoreFields)) {
+            return ;
+        }
+        $args = func_get_args();
+        $fields = [];
+        foreach ($args as $field) {
+            if (is_array($field)){
+                $fields = array_merge($fields, $field);
+            }else{
+                $fields[] = $field;
+            }
+        }
+
+        $this->ignoreFields = array_diff($this->ignoreFields, $fields);
+
     }
 
     /**
@@ -94,18 +117,33 @@ trait DTOTrait
         return $erros;
     }
 
-    public function load($tabela, $id)
+    /**
+     * 
+     * @param type $id
+     */
+    public static function getOne($id)
     {
-        $daoName = \StringUtil::toCamelCase($tabela, 1) . 'DAO';
+        $class = substr(__CLASS__, strrpos(__CLASS__, '\\')+1); 
+        $daoName = $class . 'DAO';
         $dao = new $daoName();
         return $dao->getById($id);
     }
 
-    public function loadList($tabela, $condicao)
+    public function load($id){
+        $obj = self::getOne($this->getID()); 
+        foreach ($this as $chave => $valor) {
+            if ($this->verificaCampo($chave, $valor) && $valor !== null) {
+                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor; 
+            }
+        }
+    }
+    
+    public static function getAll($condition = false)
     {
-        $daoName = \StringUtil::toCamelCase($tabela, 1) . 'DAO';
+        $class = substr(__CLASS__, strrpos(__CLASS__, '\\')+1); 
+        $daoName = $class . 'DAO';
         $dao = new $daoName();
-        return $dao->getLista($condicao);
+        return $dao->getLista($condition);
     }
 
     /**
