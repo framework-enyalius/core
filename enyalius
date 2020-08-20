@@ -385,7 +385,7 @@ function inicia_gulp(){
     if [ ! -f "node_modules/gulp/index.js" ]
     then
     	echo "Instalando as dependencias do gulp"
-    	docker run --rm -v $ENYPWD/core/view/core_client:/app enyalius/yarn yarn install 
+    	docker run --rm -v $ENYPWD:/app enyalius/yarn yarn install 
     fi
     docker run -v $ENYPWD:/app enyalius/gulp gulp $1
 }
