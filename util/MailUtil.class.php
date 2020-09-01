@@ -1,18 +1,40 @@
 <?php
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
+
 /**
- * Classe com métodos 
+ * Classe com métodos que facilitam a manipulação de e-mail
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 1.0
+ * @version 2.0
  * @package core.util
  */
 class MailUtil
 {
 
+    private static $debug = false;
+    private static $name = false;
+
+    public static function send($from, $dest, $title, $message, $mail = false)
+    {
+        if ($mail) {
+            return self::mailFunction($from, $dest, $title, $message);
+        }
+        self::sendMail($from, $dest, $title, $message);
+    }
+    
+    public static function addName($name){
+        self::$name = $name;
+    }
+
+    public static function debugOn()
+    {
+        self::$debug = true;
+    }
+
     /**
-     * 
+     * @deprecated since version 2 use send
      * @param type $from
      * @param type $dest
      * @param type $title
@@ -20,7 +42,7 @@ class MailUtil
      * @return boolean
      */
     public static function sendMail($from, $dest, $title, $message)
-    {  
+    {
 
         $mail = new PHPMailer(TRUE);
         $mail->SetLanguage('br', CORE . 'vendor/phpmailer/phpmailer/language');
@@ -36,8 +58,8 @@ class MailUtil
 
         $mail->From = $from;
         $mail->FromName = $from;
-        $eMails = is_array($dest)? $dest : explode(',',$dest);
-        foreach($eMails as $destinatario){
+        $eMails = is_array($dest) ? $dest : explode(',', $dest);
+        foreach ($eMails as $destinatario) {
             $mail->AddAddress($destinatario);
         }
         $mail->IsHTML(true);
@@ -46,13 +68,43 @@ class MailUtil
 
         if (!$mail->Send()) {
             echo "Erro: " . $mail->ErrorInfo;
+            return false;
         } else {
             return true;
         }
     }
-    
-    public static function debugMail($message){
+
+    private static function mailFunction($from, $dest, $title, $message)
+    {
         
+        $headers  = 'MIME-Version: 1.1' . "\r\n";
+        $headers .= 'Content-type: text/html; charset=UTF-8' . "\r\n";
+        // Create email headers
+        $headers .= 'From: ' . $from . "\r\n".
+                    'Reply-To: ' . $from . "\r\n" .
+                    'X-Mailer: PHP/' . phpversion();
+        
+        $envio = mail($dest, $title, $message, $headers, "-r" . $from);
+
+        if (self::$debug) {
+            if ($envio) {
+                $debug = "Mensagem enviada com sucesso" . PHP_EOL.PHP_EOL;
+            } else {
+                $debug = "A mensagem não pode ser enviada" . PHP_EOL.PHP_EOL;
+            }
+            
+            $debug .= PHP_EOL . 'HEADERS: ' . $headers .PHP_EOL;
+            $debug .= PHP_EOL . 'TITLE: ' . $title;
+            $debug .= PHP_EOL . 'DESTINATARIO: ' . $dest;
+
+            $debug .= PHP_EOL . 'MESSAGE: ' . $message;
+
+
+            
+            echo '<pre>' . $debug;
+        }
+
+        return $envio;
     }
 
 }
