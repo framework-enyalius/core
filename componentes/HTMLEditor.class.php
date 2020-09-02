@@ -1,6 +1,5 @@
 <?php
 
-
 /**
  * A classe HTMLEditor permite que seja adicionado o componente Froala em textAreas
  * tornando em um poderoso editor WYSIWYG HTML
@@ -11,24 +10,18 @@
  * @package core.componentes
  * @version 1.0.0 10/12/2019
  */
-class HTMLEditor extends Componente{
+class HTMLEditor extends Componente
+{
+
     protected static $adicionado = false;
     private static $cont = 0;
     private $id;
+    private $confs = [];
 
-    public function __construct($id){
+    public function __construct($id)
+    {
         $this->id = $id;
-    }
-    
-    public function add() {
-        if(!self::$adicionado){
-            $this->view->addLibJS('summernote-bs4.min', '/vendor/summernote/dist/');
-            $this->view->addAbsoluteCSS('/vendor/summernote/dist/summernote-bs4.min.css');
-
-            self::$adicionado = true;
-            $this->view->addSelfScript('var editor = new Array();', true);
-        }        
-        $this->view->addSelfScript('editor['.self::$cont.'] =   $(("'.$this->id. '")).summernote( {toolbar: [
+        $this->confs = ['toolbar' => [
           ["style", []],
           ["font", ["bold", "underline", "italic", "clear"]],
           ["color", ["color"]],
@@ -36,7 +29,30 @@ class HTMLEditor extends Componente{
           ["table", []],
           ["insert", ["link"]],
           ["view", ["help"]]
-        ]});', true);
+        ]];
+    }
+
+    public function addVideo()
+    {
+        
+    }
+
+    public function setConf($obj)
+    {
+        $this->confs = $obj;
+    }
+
+    public function add()
+    {
+        if (!self::$adicionado) {
+            $this->view->addLibJS('summernote-bs4.min', '/vendor/summernote/dist/');
+            $this->view->addAbsoluteCSS('/vendor/summernote/dist/summernote-bs4.min.css');
+
+            self::$adicionado = true;
+            $this->view->addSelfScript('var editor = new Array();', true);
+        }
+        $this->view->addSelfScript('editor[' . self::$cont . '] =   $(("' . $this->id . '")).summernote( ' . json_encode($this->confs) . ');', true);
         self::$cont++;
     }
+
 }

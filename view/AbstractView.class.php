@@ -64,6 +64,7 @@ abstract class AbstractView
         $this->baseJs();
         $this->attValue('BASE_URL', BASE_URL);
         $this->addCSS('eny');
+        $this->gtag();
     }
 
     public function getTitle()
@@ -479,6 +480,14 @@ abstract class AbstractView
     {
         $this->CDN()->add('jquery');
         $this->addLibJS('enyalius/main');
+    }
+
+    private function gtag()
+    {
+        if(!defined('GTAG')){
+            define('GTAG', '');
+        }
+        $this->attValue('GTAG', GTAG);
     }
 
 }

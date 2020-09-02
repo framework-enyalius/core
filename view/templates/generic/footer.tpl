@@ -32,5 +32,15 @@
 		Seu navegador não possui JavaScript algumas funcionalidades do sistema poderá ser afetada
 	</p>
     </noscript>-->
+<script async src="https://www.googletagmanager.com/gtag/js?id={$GTAG}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  {literal}
+  function gtag(){dataLayer.push(arguments);}
+  {/literal}
+  gtag('js', new Date());
+  gtag('config', '{$GTAG}');
+</script>
+
 </body>
 </html>
