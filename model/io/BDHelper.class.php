@@ -29,10 +29,16 @@ class BDHelper
      */
     public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
-        $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
-        $this->database = $this->verificaConexao($str, $user, $password);
-        $this->debugOn(false);
-        $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        try {
+            $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
+            $this->database = $this->verificaConexao($str, $user, $password);
+            $this->debugOn(false);
+            $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        } catch (Exception $ex) {
+            echo 'Estamos com problemas o sistema pode não funcionar corretamente.';
+            _LOG::error('Falha na conexão' . $ex->getMessage());
+            exit();
+        }
     }
 
     private function verificaConexao($str, $user, $password)
@@ -40,6 +46,7 @@ class BDHelper
         if (self::$conexao != null && self::$strConexao == $str . $user . $password) {
             return self::$conexao;
         } else {
+
             self::$strConexao = $str . $user . $password;
             self::$conexao = new PDO($str, $user, $password);
             return self::$conexao;
@@ -203,7 +210,7 @@ class BDHelper
             //Acrescenta o nome dos campos e valida objetos
             foreach ($data as $name => $value) {
                 $sql .= $name . ',';
-                $values .= $this->geraStringDeInsercao($data, $name, $value) . ',';                        
+                $values .= $this->geraStringDeInsercao($data, $name, $value) . ',';
             }
 
             //Retira a última vírgula, para não ser necessário fazer um contador
