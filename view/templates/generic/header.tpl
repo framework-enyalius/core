@@ -26,6 +26,9 @@
         <meta name="keywords" content="{$KEYWORDS}" />
         <meta name="description" content="{$DESCRIPTION}" />
         <link rel="shortcut icon" href="/imagens/favicon.png">
+        
+        {*OpenGraph SECTION*}
+        {$OPENGRAPH->process()}
 
     {foreach $CDN->getCSS() as $libcss}
         <link rel="stylesheet" type="text/css" href="{$libcss}"/>

@@ -2,6 +2,8 @@
 
 use core\view\MensagemSistema;
 use core\view\Lang;
+use core\view\OpenGraph;
+
 
 /**
  * Description of AbstractView
@@ -37,11 +39,26 @@ abstract class AbstractView
      * @var \core\view\CDNManager
      */
     protected $CDN;
+    
+    /**
+     *
+     * @var String título da página 
+     */
     private $title;
     private $description;
     private $keywords;
+    
+    /**
+     *
+     * @var OpenGraph
+     */
+    public $og;
+    
+    
+    
     private static $render = false;
-
+  
+    
     /**
      *
      * @var \core\view\MensagemSistema
@@ -65,6 +82,7 @@ abstract class AbstractView
         $this->attValue('BASE_URL', BASE_URL);
         $this->addCSS('eny');
         $this->gtag();
+        $this->og = new OpenGraph($this);
     }
 
     public function getTitle()
@@ -364,6 +382,18 @@ abstract class AbstractView
         $this->addTemplate(CORE . 'view/templates/generic/end_form');
     }
 
+    /**
+     * 
+     * @return OpenGraph
+     */
+    public function og(){
+        return $this->og;
+    }
+    
+    /**
+     * 
+     * @return type
+     */
     public function getDescription()
     {
         return $this->description;
@@ -441,6 +471,7 @@ abstract class AbstractView
         $this->attValue('TITLE', $this->title);
         $this->attValue('DESCRIPTION', $this->description);
         $this->attValue('KEYWORDS', $this->keywords);
+        $this->attValue('OPENGRAPH', $this->og);
         $this->attCDN();
         $this->attCSS();
         $this->attJS();
