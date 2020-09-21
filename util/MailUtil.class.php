@@ -15,16 +15,18 @@ class MailUtil
 
     private static $debug = false;
     private static $name = false;
+    public static $smtpSecureMode = 'tls';
 
     public static function send($from, $dest, $title, $message, $mail = false)
     {
         if ($mail) {
             return self::mailFunction($from, $dest, $title, $message);
         }
-        self::sendMail($from, $dest, $title, $message);
+        return self::sendMail($from, $dest, $title, $message);
     }
-    
-    public static function addName($name){
+
+    public static function addName($name)
+    {
         self::$name = $name;
     }
 
@@ -46,9 +48,12 @@ class MailUtil
 
         $mail = new PHPMailer(TRUE);
         $mail->SetLanguage('br', CORE . 'vendor/phpmailer/phpmailer/language');
+        if (self::$debug) {
+            $mail->SMTPDebug  = 1;                     // enables SMTP debug information (for testing)
+        }
         $mail->IsSMTP();
 
-        $mail->SMTPSecure = "tls";
+        $mail->SMTPSecure = self::$smtpSecureMode;
         $mail->CharSet = 'UTF-8';
         $mail->Host = MAIL_SERVER;
         $mail->Port = MAIL_PORT;
@@ -67,7 +72,19 @@ class MailUtil
         $mail->Body = nl2br($message);
 
         if (!$mail->Send()) {
-            echo "Erro: " . $mail->ErrorInfo;
+            if (self::$debug) {
+                $debug = "A mensagem não pode ser enviada" . PHP_EOL . PHP_EOL;
+
+                $debug .= PHP_EOL . 'HEADERS: ' . $headers . PHP_EOL;
+                $debug .= PHP_EOL . 'TITLE: ' . $title;
+                $debug .= PHP_EOL . 'DESTINATARIO: ' . $dest;
+
+                $debug .= PHP_EOL . 'MESSAGE: ' . $message;
+
+
+
+                echo '<pre>' . $debug;
+            }
             return false;
         } else {
             return true;
@@ -76,31 +93,31 @@ class MailUtil
 
     private static function mailFunction($from, $dest, $title, $message)
     {
-        
-        $headers  = 'MIME-Version: 1.1' . "\r\n";
+
+        $headers = 'MIME-Version: 1.1' . "\r\n";
         $headers .= 'Content-type: text/html; charset=UTF-8' . "\r\n";
         // Create email headers
-        $headers .= 'From: ' . $from . "\r\n".
-                    'Reply-To: ' . $from . "\r\n" .
-                    'X-Mailer: PHP/' . phpversion();
-        
+        $headers .= 'From: ' . $from . "\r\n" .
+                'Reply-To: ' . $from . "\r\n" .
+                'X-Mailer: PHP/' . phpversion();
+
         $envio = mail($dest, $title, $message, $headers, "-r" . $from);
 
         if (self::$debug) {
             if ($envio) {
-                $debug = "Mensagem enviada com sucesso" . PHP_EOL.PHP_EOL;
+                $debug = "Mensagem enviada com sucesso" . PHP_EOL . PHP_EOL;
             } else {
-                $debug = "A mensagem não pode ser enviada" . PHP_EOL.PHP_EOL;
+                $debug = "A mensagem não pode ser enviada" . PHP_EOL . PHP_EOL;
             }
-            
-            $debug .= PHP_EOL . 'HEADERS: ' . $headers .PHP_EOL;
+
+            $debug .= PHP_EOL . 'HEADERS: ' . $headers . PHP_EOL;
             $debug .= PHP_EOL . 'TITLE: ' . $title;
             $debug .= PHP_EOL . 'DESTINATARIO: ' . $dest;
 
             $debug .= PHP_EOL . 'MESSAGE: ' . $message;
 
 
-            
+
             echo '<pre>' . $debug;
         }
 
