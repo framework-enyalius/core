@@ -255,7 +255,7 @@ function inicia_browsersync(){
            -p 3001:3001 \
            -v $ENYPWD:/source \
            ustwo/browser-sync \
-           start --proxy "$1:80" --files "./www/css/*.css" "app" "www/js/*.js"		
+           start --proxy "$1" --files "./www/css/*.css" "app" "www/js/*.js"		
 }
 
 function geraDadosRepositorio(){
