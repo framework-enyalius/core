@@ -25,7 +25,7 @@ class MoodleUtil
     public static function geraToken($usuario, $senha)
     {
         $url = self::$site . '/login/token.php';
-        $url .= '?username=' . $usuario . '&password=' . $senha .  '&service=moodle_mobile_app'; 
+        $url .= '?username=' . $usuario . '&password=' . $senha . '&service=moodle_mobile_app';
         return json_decode(file_get_contents($url));
     }
 
@@ -38,11 +38,11 @@ class MoodleUtil
      * @return stdObject Objeto de retorno do serviço
      */
     public static function requisita($servico, $extras = '', $token = false)
-    {       
-        $server = isset($_SESSION['moodleServer']) ? $_SESSION['moodleServer'] : self::$site; 
-        
+    {
+        $server = isset($_SESSION['moodleServer']) ? $_SESSION['moodleServer'] : self::$site;
+
         $extrasOK = self::preparaUrlExtras($extras);
-        
+
         $tokenOK = $token ? $token : self::$token;
         $url = $server . '/webservice/rest/server.php?wsfunction=' . $servico . $extrasOK . '&wstoken=' . $tokenOK . '&moodlewsrestformat=json';
         return json_decode(file_get_contents($url));
@@ -50,14 +50,30 @@ class MoodleUtil
 
     private static function preparaUrlExtras($extras)
     {
-        if(is_array($extras)){
-           $retorno = '';
-           foreach ($extras as $variavel => $valor){
-               $retorno .= '&' . $variavel . '=' . $valor ;
-           }
-           return $retorno;
-        }        
+        if (is_array($extras)) {
+            $retorno = '';
+            foreach ($extras as $variavel => $valor) {
+                if (is_array($valor)) {                   
+                    $retorno = self::processaArray($valor, $variavel, $retorno);
+                }else {
+                   $retorno .= '&' . $variavel . '=' . $valor; 
+                }
+            }
+            return $retorno;
+        }
         return $extras;
+    }
+    
+    private static function processaArray($array, $variavelMae, $retorno = '')
+    {
+        foreach ($array as $variavel => $valor) {
+            if (is_array($valor)) {
+                $this->processaArray($valor, $variavel, $retorno);
+            } else {
+                $retorno .= '&' . $variavelMae . '['.$variavel.']=' . $valor;
+            }
+        }
+        return $retorno;
     }
 
 }
