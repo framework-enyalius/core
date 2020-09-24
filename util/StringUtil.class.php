@@ -31,8 +31,12 @@ abstract class StringUtil
      */
     public static function toUnderscore($input)
     {
-        $str = preg_replace('/(?!^)[[:upper:]][[:lower:]]/', '$0', preg_replace('/(?!^)[[:upper:]]+/', '_' . '$0', $input));
-        return strtolower($str);
+        preg_match_all('!([A-Z][A-Z0-9]*(?=$|[A-Z][a-z0-9])|[A-Za-z][a-z0-9]+)!', $input, $matches);
+        $ret = $matches[0];
+        foreach ($ret as &$match) {
+            $match = $match == strtoupper($match) ? strtolower($match) : lcfirst($match);
+        }
+        return implode('_', $ret);
     }
 
     public static function underscoreNumber($input)
@@ -55,9 +59,11 @@ abstract class StringUtil
         if ($first_char_caps == true) {
             $input[0] = strtoupper($input[0]);
         }
-        return preg_replace_callback(   '/_([a-z0-9])/',
-                                         function($c){return strtoupper($c[1]);}
-                                         , $input);
+        return preg_replace_callback('/_([a-z0-9])/',
+                function($c) {
+            return strtoupper($c[1]);
+        }
+                , $input);
     }
 
     /**
@@ -72,9 +78,11 @@ abstract class StringUtil
         if ($first_char_caps == true) {
             $input[0] = strtoupper($input[0]);
         }
-        return preg_replace_callback(   '/ ([a-z0-9])/',
-                                        function($c){return strtoupper($c[1]);}, 
-                                        $input);
+        return preg_replace_callback('/ ([a-z0-9])/',
+                function($c) {
+            return strtoupper($c[1]);
+        },
+                $input);
     }
 
     public static function replaceByDictionary($string, $dicionario)
