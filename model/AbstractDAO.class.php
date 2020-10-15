@@ -17,7 +17,7 @@ abstract class AbstractDAO extends AbstractModel
     {
         parent::__construct();
     }
-    
+
     /**
      * Método que retorna um ponteiro para um arquivo ou null caso alguma condição
      * não for satisfeita.
@@ -25,9 +25,10 @@ abstract class AbstractDAO extends AbstractModel
      * @param $colunaArquivo
      * @param $id
      */
-    public function getFile($colunaArquivo, $id){
-       $this->DB()->begin();
-       return $this->DB()->readFile($this->getTable(), $colunaArquivo, $id); 
+    public function getFile($colunaArquivo, $id)
+    {
+        $this->DB()->begin();
+        return $this->DB()->readFile($this->getTable(), $colunaArquivo, $id);
     }
 
     /**
@@ -55,7 +56,7 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->db->insert($object->getTable(), $object->getArrayDados());
     }
-    
+
     /**
      * 
      * @param DTOInterface $object
@@ -65,7 +66,7 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
     }
-       
+
     /**
      * Retorna um array com todos os objetos.
      * 
@@ -75,7 +76,7 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->getLista($condicao);
     }
-    
+
     /**
      * Retorna um array com todos os objetos de acordo com a condição.
      * 
@@ -85,7 +86,7 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->getLista($condicao);
     }
-    
+
     /**
      * Alias para getById pode ser sobscrito para se utilizar o comparable.
      * 
@@ -184,10 +185,11 @@ abstract class AbstractDAO extends AbstractModel
      * @param Misc $condicao
      * @return Array
      */
-    public function getLista($condicao){
+    public function getLista($condicao)
+    {
         return $this->getList($condicao);
     }
-    
+
     /**
      * Método que permite retornar listas de DAOs especificos 
      * 
@@ -199,7 +201,7 @@ abstract class AbstractDAO extends AbstractModel
      * @param String [$limit] Se informado aplica o limite do argumento
      * @return Array
      */
-    public function getList($condition,  $order = false, $limit = false )
+    public function getList($condition, $order = false, $limit = false)
     {
         $dados = array();
         $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order, $limit);
@@ -235,12 +237,18 @@ abstract class AbstractDAO extends AbstractModel
             $objeto = $this->setDados($linhaBanco);
             $id = $objeto->getID();
             $row['id'] = $id;
-            $row['cell'] = $objeto->getArrayJson();            
+            $row['cell'] = $objeto->getArrayJson();
             array_unshift($row['cell'], $id);
             $dados[] = $row;
         }
         $resultado['rows'] = $dados;
         return $resultado;
+    }
+
+    public function countRowsTable($table, $condicao = false)
+    {
+        $nLinhasCon = $this->queryTable($table, 'count(*)', $condicao);
+        return $nLinhasCon->fetch()[0];
     }
 
     protected abstract function setDados($array); //Somente quando tiver todo o sistema testado
@@ -294,13 +302,4 @@ abstract class AbstractDAO extends AbstractModel
         }
         return $dados;
     }
-
-    /**
-     * 
-     */
-    private function isValid()
-    {
-        
-    }
-
 }
