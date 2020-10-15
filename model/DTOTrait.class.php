@@ -128,6 +128,17 @@ trait DTOTrait
         $dao = new $daoName();
         return $dao->getById($id);
     }
+    
+     /**
+     * Método que atualiza ou salva o objeto 
+     */
+    public function save()
+    {
+        $class = substr(__CLASS__, strrpos(__CLASS__, '\\')); 
+        $daoName = $class . 'DAO';
+        $dao = new $daoName();
+        return $dao->save($this);
+    }
 
     public function load($id){
         $obj = self::getOne($this->getID()); 

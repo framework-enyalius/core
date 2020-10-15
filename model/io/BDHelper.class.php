@@ -287,8 +287,9 @@ class BDHelper
             $this->lastQuery = $sql;
             $stmt = $this->database->prepare($sql);
             return $stmt->execute(array_values($data));
-        } catch (PDOException $exception) {
+        } catch (PDOException $exception) {            
             if ($this->debug) {
+                ds($exception->getMessage());
                 throw new SQLException($exception, $sql, array_values($data));
             }
             $this->error[] = [$exception, $sql, array_values($data)];

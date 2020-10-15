@@ -168,15 +168,18 @@ abstract class AbstractDAO extends AbstractModel
     public function inserirEmTransacao(DTOInterface $obj)
     {
         $this->DB()->begin();
-        if ($this->save($obj)) {
-            $sequencia = $this->getTable() . '_' . $this->getColunmID() . '_seq';
-            $id = $this->DB()->lastInsertId($sequencia);
-            $this->DB()->commit();
-            return $id;
-        } else {
-            $this->DB()->rollback();
-            return false;
+        try{
+            if ($this->save($obj)) {
+                $sequencia = $this->getTable() . '_' . $this->getColunmID() . '_seq';
+                $id = $this->DB()->lastInsertId($sequencia);
+                $this->DB()->commit();
+                return $id;
+            }
+        } catch (Exception $e){
+            _LOG::error('Transação inválida: ', $this->DB()->getLogErrors());
         }
+        $this->DB()->rollback();
+        return false;
     }
 
     /**
