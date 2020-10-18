@@ -58,6 +58,14 @@ class User implements \JsonSerializable
         }
         return unserialize($_SESSION['user']);
     }
+    
+    public static function ID(){
+        $user = User::unserialize();
+        if($user){
+            return $user->getId();
+        }
+        return -1;
+    }
 
     public function serialize()
     {
