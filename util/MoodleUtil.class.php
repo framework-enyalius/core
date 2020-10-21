@@ -15,6 +15,7 @@ class MoodleUtil
      * @var String
      */
     public static $token = false;
+    public static $debug = false;
 
     /**
      *
@@ -39,41 +40,33 @@ class MoodleUtil
      */
     public static function requisita($servico, $extras = '', $token = false)
     {
-        $server = isset($_SESSION['moodleServer']) ? $_SESSION['moodleServer'] : self::$site;
-
-        $extrasOK = self::preparaUrlExtras($extras);
-
+        $server = isset($_SESSION['moodleServer']) ? $_SESSION['moodleServer'] : self::$site;    
         $tokenOK = $token ? $token : self::$token;
-        $url = $server . '/webservice/rest/server.php?wsfunction=' . $servico . $extrasOK . '&wstoken=' . $tokenOK . '&moodlewsrestformat=json';
+        $url = $server . '/webservice/rest/server.php?wsfunction=' . $servico . self::preparaARGS($extras) . '&wstoken=' . $tokenOK . '&moodlewsrestformat=json';
+        if(self::$debug){
+            $url2 = $server . '/webservice/rest/server.php?wsfunction=' . $servico . self::debugARGS($extras) . '&wstoken=' . $tokenOK . '&moodlewsrestformat=json';
+            ds($url2);
+        }
         return json_decode(file_get_contents($url));
     }
-
-    private static function preparaUrlExtras($extras)
-    {
-        if (is_array($extras)) {
-            $retorno = '';
-            foreach ($extras as $variavel => $valor) {
-                if (is_array($valor)) {                   
-                    $retorno = self::processaArray($valor, $variavel, $retorno);
-                }else {
-                   $retorno .= '&' . $variavel . '=' . $valor; 
-                }
-            }
-            return $retorno;
+    
+    private static function preparaARGS($extras){
+        if(is_string($extras)){
+            $extrasBuild = $extras; 
+        }else{
+            $extrasBuild = http_build_query($extras);
         }
-        return $extras;
+        return !empty($extrasBuild) ? '&' . $extrasBuild : '';
     }
     
-    private static function processaArray($array, $variavelMae, $retorno = '')
-    {
-        foreach ($array as $variavel => $valor) {
-            if (is_array($valor)) {
-                $this->processaArray($valor, $variavel, $retorno);
-            } else {
-                $retorno .= '&' . $variavelMae . '['.$variavel.']=' . $valor;
-            }
+     private static function debugARGS($extras){
+        if(is_string($extras)){
+            $extrasBuild = $extras; 
+        }else{
+            $extrasBuild = urldecode(http_build_query($extras));
         }
-        return $retorno;
+        return !empty($extrasBuild) ? '&' . $extrasBuild : '';
     }
+
 
 }

@@ -7,7 +7,7 @@
  * dos objetos filhos.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 2.0
+ * @version 2.1
  * @package core.model
  */
 abstract class AbstractDAO extends AbstractModel
@@ -292,11 +292,23 @@ abstract class AbstractDAO extends AbstractModel
      * Retorna todos os resultados mas com o ID como chave da lista
      * 
      * @param misc $condition Description
+     * @deprecated since version 2.1
      */
     public function getAllWithID($condition = false)
     {
+        return $this->getListWithID($condition);
+    }
+    
+        /**
+     * Retorna todos os resultados mas com o ID como chave da lista
+     * 
+     * @param misc $condition Description
+     * @
+     */
+    public function getListWithID($condition = false, $order = false)
+    {
         $dados = array();
-        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition);
+        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order);
         if ($result) {
             foreach ($result as $linhaBanco) {
                 $objeto = $this->setDados($linhaBanco);

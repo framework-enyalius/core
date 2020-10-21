@@ -563,6 +563,14 @@ case "$1" in
         enyServer $2
         exit 0
     ;;
+
+    --test | -t | --phpUnit | --phpunit | phpunit | t )
+        _clear
+        echo 'ATENÇÃO: Vou rodar o phpUnit na VM server!'
+        echo ''
+        docker container exec server sh -c "cd /app && /app/vendor/bin/phpunit $2 $3 $4 $5"
+        exit 0
+    ;;
     
     *)
 		
