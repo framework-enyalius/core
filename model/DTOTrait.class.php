@@ -124,7 +124,10 @@ trait DTOTrait
      */
     public static function getOne($id)
     {
-        $class = substr(__CLASS__, strrpos(__CLASS__, '\\')+1); 
+        $class = __CLASS__;
+        if(strrpos($class, '\\') !== false){
+            $class = substr(__CLASS__, strrpos(__CLASS__, '\\')+1);
+        }
         $daoName = $class . 'DAO';
         $dao = new $daoName();
         return $dao->getById($id);
