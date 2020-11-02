@@ -25,6 +25,10 @@ class EnyLOG extends AbstractLogger
     {
         $this->escreveNoArquivo($message . ']#[Detalhes]' . $this->getDetalhes(), \Psr\Log\LogLevel::ERROR, $this->fileError);
     }
+    
+    public function put($log, $file){
+        $this->escreveNoArquivo($log, 1, $file);
+    }
 
     public function getUsuario()
     {

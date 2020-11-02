@@ -59,6 +59,11 @@ abstract class ValidatorUtil
         return $array;
     }
     
+    /**
+     * 
+     * @param type $ignore
+     * @return type
+     */
     public static function sanitizeForm(...$ignore){
         $dados = self::trataArrayDados($_POST, $ignore);
         return $dados;

@@ -47,6 +47,7 @@ class MoodleUtil
             $url2 = $server . '/webservice/rest/server.php?wsfunction=' . $servico . self::debugARGS($extras) . '&wstoken=' . $tokenOK . '&moodlewsrestformat=json';
             ds($url2);
         }
+        _LOG::put($url, CORE . '../z_data/moodlelog.log');
         return json_decode(file_get_contents($url));
     }
     

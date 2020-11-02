@@ -120,6 +120,7 @@ trait DTOTrait
     /**
      * 
      * @param type $id
+     * @return this
      */
     public static function getOne($id)
     {

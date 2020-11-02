@@ -52,6 +52,9 @@ class LoginMoodle extends Login
                 $this->geraSessao($return->token, $this->geraObjSessao($login, $senha));
                 return true;
             }
+            if($return->errorcode !== 'invalidlogin'){
+                throw new \ErrorException('Erro ' . $return->errorcode);
+            }
             #TODO ver os erros possíveis para retornar algo mais interesante ao usuario
             return false;
         } else {

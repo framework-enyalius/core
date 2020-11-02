@@ -14,6 +14,14 @@
 class JSON
 {
 
+    /**
+     * 
+     * @param type $value
+     * @param type $options
+     * @param type $depth
+     * @param type $utfErrorFlag
+     * @return string
+     */
     public static function encode($value, $options = 0, $depth = 512, $utfErrorFlag = false)
     {
         $encoded = json_encode($value, $options, $depth);
@@ -41,12 +49,73 @@ class JSON
 
     private static function utf8ize($array)
     {
-     #Método obtido no site: http://nazcalabs.com/blog/convert-php-array-to-utf8-recursively/
-        array_walk_recursive($array, function(&$item, $key){
-            if(!mb_detect_encoding($item, 'utf-8', true)){
+        #Método obtido no site: http://nazcalabs.com/blog/convert-php-array-to-utf8-recursively/
+        array_walk_recursive($array, function(&$item, $key) {
+            if (!mb_detect_encoding($item, 'utf-8', true)) {
                 $item = utf8_encode($item);
             }
         });
         return $array;
     }
+
+    public static function getLastError($asString = FALSE)
+    {
+        $lastError = \json_last_error();
+
+        if (!$asString)
+            return $lastError;
+
+        // Define the errors.
+        $constants = \get_defined_constants(TRUE);
+        $errorStrings = array();
+
+        foreach ($constants["json"] as $name => $value)
+            if (!strncmp($name, "JSON_ERROR_", 11))
+                $errorStrings[$value] = $name;
+
+        return isset($errorStrings[$lastError]) ? $errorStrings[$lastError] : FALSE;
+    }
+
+    public static function getLastErrorMessage()
+    {
+        return \json_last_error_msg();
+    }
+
+    public static function clean($jsonString)
+    {
+        if (!is_string($jsonString) || !$jsonString)
+            return '';
+
+        $jsonString = trim($jsonString);
+        $jsonString=preg_replace('/\s+/', ' ', $jsonString);
+        $jsonString = stripslashes($jsonString);
+        
+        return $jsonString;
+    }
+
+    public static function decode($jsonString, $asArray = false, $depth = 512, $options = JSON_BIGINT_AS_STRING)
+    {
+        if (!is_string($jsonString) || !$jsonString)
+            return NULL;
+   
+
+        $result = \json_decode($jsonString, $asArray, $depth, $options);
+
+        if ($result === NULL)
+            switch (self::getLastError()) {
+                case JSON_ERROR_SYNTAX :
+                    // Try to clean json string if syntax error occured
+                    $jsonString = self::clean($jsonString);
+                   
+
+                    $result = \json_decode($jsonString, $asArray, $depth, $options);
+                    break;
+
+                default:
+                
+            }
+            
+        return $result;
+    }
+
 }
