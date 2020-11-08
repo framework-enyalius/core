@@ -55,6 +55,7 @@ class MoodleUtil
         if(is_string($extras)){
             $extrasBuild = $extras; 
         }else{
+            setlocale(LC_ALL, 'us_En');
             $extrasBuild = http_build_query($extras);
         }
         return !empty($extrasBuild) ? '&' . $extrasBuild : '';
@@ -64,6 +65,7 @@ class MoodleUtil
         if(is_string($extras)){
             $extrasBuild = $extras; 
         }else{
+            setlocale(LC_ALL, 'us_En');
             $extrasBuild = urldecode(http_build_query($extras));
         }
         return !empty($extrasBuild) ? '&' . $extrasBuild : '';
