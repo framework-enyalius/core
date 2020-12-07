@@ -128,7 +128,7 @@ abstract class AbstractView
      */
     public function setLang($lang)
     {
-        $this->lang = $lang;
+        $this->lang = strtolower($lang);
         if (count($this->templates) > 0) {
             foreach ($this->templates as $chave => $tpl) {
                 $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, strlen($tpl) - 4));
