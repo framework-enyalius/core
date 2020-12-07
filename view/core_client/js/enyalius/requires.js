@@ -16,7 +16,7 @@ function requireTpl(tpl, div, dados) {
             function (data) {
                 str = data;
                 for (var d in dados) {
-                    processa( dados[d], d);
+                    processa(dados[d], d);
                 }
                 $(div).html(str);
                 $(div).removeClass('loading');
@@ -24,12 +24,12 @@ function requireTpl(tpl, div, dados) {
     );
 
     function processa(obj, tipo) {
-        for (var d in obj) {         
+        for (var d in obj) {
             if ((typeof obj[d]) === "object") {
-                processa( obj[d], d);
+                processa(obj[d], d);
             }
-            var pt = tipo+"."+d;
-            var rg = new RegExp("{{"+pt+"}}", 'g');
+            var pt = tipo + "." + d;
+            var rg = new RegExp("{{" + pt + "}}", 'g');
             str = str.replace(rg, obj[d]);
         }
     }
@@ -56,6 +56,49 @@ function requireServerTPL(url) {
     return dataReturn;
 }
 
-function requireJS(js){
-    $('body').prepend('<script src="'+js+'"> </script>')
+
+function getJson(item) {
+    item = typeof item !== "string" ?
+            JSON.stringify(item) :
+            item;
+
+    try {
+        item = JSON.parse(item);
+    } catch (e) {
+        return false;
+    }
+
+    if (typeof item === "object" && item !== null) {
+        return item;
+    }
+
+    return false;
+}
+
+
+function tpl(tpl, dados, objetoInicial) {
+    var str = tpl;
+
+    processa(dados, objetoInicial);
+    function processa(obj, tipo) {
+        for (var d in obj) {
+            if ((typeof obj[d]) === "object") {
+                processa(obj[d], d);
+            }
+            if (tipo) {
+                var pt = tipo + "." + d;
+            }else{
+                var pt = d;
+            }
+            var rg = new RegExp("{{" + pt + "}}", 'g');
+            str = str.replace(rg, obj[d]);
+        }
+    }
+
+    return str;
+}
+
+
+function requireJS(js) {
+    $('body').prepend('<script src="' + js + '"> </script>')
 }

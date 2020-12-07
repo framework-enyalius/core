@@ -36,6 +36,18 @@ function alturaPaginaConteudo(){
     return alturaPagina() - cabecalho -rodape - 30;
 }
 
+/**
+ * 
+ * @returns {Number}
+ */
 function getLargura(){
     return parseInt($('body').css('width'))-5;
+}
+
+/**
+ * 
+ * @returns {alturaPagina.altura}
+ */
+function getAltura(){
+    return alturaPagina();
 }
