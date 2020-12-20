@@ -186,6 +186,12 @@ abstract class AbstractView
         $c->add();
     }
 
+    /**
+     * Adiciona um script na página através de PHP útil para scripts gerados automaticamente
+     * 
+     * @param type $script
+     * @param type $posLibs
+     */
     public function addSelfScript($script, $posLibs = false)
     {
         $nl = DEBUG ? PHP_EOL : '';
@@ -452,6 +458,15 @@ abstract class AbstractView
         } else {
             $this->mensagemSistema->addErro($erro);
         }
+    }
+    
+    /**
+     * Método usado para processar os scripts dinamicos para renderização em 
+     * ajax.  
+     */
+    public function addDinamicJS()
+    {
+        $this->attValue('selfScript', $this->varsJS . PHP_EOL . $this->selfScript);
     }
 
     /**
