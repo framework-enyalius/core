@@ -34,28 +34,28 @@ trait DTOTrait
             $this->ignoreFields[] = $fields;
         }
     }
-    
-    /** 
+
+    /**
      * Campos que deverão ser removidos do vetor de campos ignorados
      * 
      * @param misc $values
      */
-    public function considereField($values){
+    public function considereField($values)
+    {
         if (!isset($this->ignoreFields)) {
-            return ;
+            return;
         }
         $args = func_get_args();
         $fields = [];
         foreach ($args as $field) {
-            if (is_array($field)){
+            if (is_array($field)) {
                 $fields = array_merge($fields, $field);
-            }else{
+            } else {
                 $fields[] = $field;
             }
         }
 
         $this->ignoreFields = array_diff($this->ignoreFields, $fields);
-
     }
 
     /**
@@ -118,45 +118,53 @@ trait DTOTrait
     }
 
     /**
+     * Retorna apenas um objeto da classe Repassada
      * 
      * @param type $id
      * @return this
      */
     public static function getOne($id)
     {
-        $class = __CLASS__;
-        if(strrpos($class, '\\') !== false){
-            $class = substr(__CLASS__, strrpos(__CLASS__, '\\')+1);
-        }
-        $daoName = $class . 'DAO';
+        $daoName = self::DAOClass() . 'DAO';
         $dao = new $daoName();
         return $dao->getById($id);
     }
-    
-     /**
+
+    /**
      * Método que atualiza ou salva o objeto 
      */
     public function save()
     {
-        $class = substr(__CLASS__, strrpos(__CLASS__, '\\')); 
-        $daoName = $class . 'DAO';
+        $daoName = self::DAOClass() . 'DAO';
         $dao = new $daoName();
         return $dao->save($this);
     }
 
-    public function load($id){
-        $obj = self::getOne($this->getID()); 
+    /**
+     * Carrega dados da linha da tabela para um objeto em especifico.
+     * 
+     * @param type $id
+     */
+    public function load($id)
+    {
+        $obj = self::getOne($this->getID());
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor; 
+                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor;
             }
         }
     }
-    
+
+    /**
+     * Retorna uma lista de todos os objetos que atendem uma condição
+     * 
+     * @param type $condition
+     * @return type
+     */
     public static function getAll($condition = false)
     {
-        $class = substr(__CLASS__, strrpos(__CLASS__, '\\')+1); 
-        $daoName = $class . 'DAO';
+
+        $daoName = self::DAOClass() . 'DAO';
         $dao = new $daoName();
         return $dao->getLista($condition);
     }
@@ -189,6 +197,20 @@ trait DTOTrait
         $ignore = isset($this->ignoreFields) ? !(in_array($chave, $this->ignoreFields)) : true;
         $id = ( strcasecmp($chave, 'id' . __CLASS__) != 0 && $chave != 'id' );
         return ( $id && ($chave != 'isValid') && ($chave != 'table') && ($chave != 'ignoreFields') && $ignore && ($chave[0] != '_') && !is_array($valor));
+    }
+
+    /**
+     * Retorna o nome da classe DTO para usar o respectivo DAO.
+     * 
+     * @return String
+     */
+    private static function DAOClass()
+    {
+        $class = __CLASS__;
+        if (strrpos($class, '\\') !== false) {
+            $class = substr(__CLASS__, strrpos(__CLASS__, '\\') + 1);
+        }
+        return $class;
     }
 
 }
