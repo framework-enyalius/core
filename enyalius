@@ -155,6 +155,17 @@ function pwd_func(){
 }
 ENYPWD=$(pwd_func)
 
+function public_dir_func(){
+    if [ -d "public_html" ]
+    then
+        echo "public_html"
+    else
+        echo "www"
+    fi
+}
+PUBLIC_DIR=$(public_dir_func)
+
+
 #Criptografa um arquivo
 #
 # $1 entrada
@@ -191,7 +202,7 @@ function enyServer(){
     else
         PORTA=$1
     fi
-    docker run -e "WEBAPP_ROOT=." -v $ENYPWD:/app -v /tmp/eny:/tmp/eny -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
+    docker run -e "WEBAPP_ROOT=." -v "$ENYPWD":/app -v /tmp/eny:/tmp/eny -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
 }
 
 function init(){
@@ -199,20 +210,20 @@ function init(){
     mkdir -p z_data/templates_c
     chmod 777 z_data
     composer install
-    yarn --production=true --modules-folder=./www/vendor
+    yarn --production=true --modules-folder=./$PUBLIC_DIR/vendor
     gulp_core css
     gulp_core distjs
 }
 
 function yarn(){
     echo "----- yarn $@"
-    docker run --rm -v $ENYPWD:/app enyalius/yarn yarn $@
+    docker run --rm -v "$ENYPWD":/app enyalius/yarn yarn $@
 }
 
 function composer(){
     _clear
     echo "composer $@"
-    docker run --rm -v $ENYPWD:/app composer $@
+    docker run --rm -v "$ENYPWD":/app composer $@
 }
 
 function require(){
@@ -253,9 +264,9 @@ function inicia_browsersync(){
            --link $1 \
            -p 3000:3000 \
            -p 3001:3001 \
-           -v $ENYPWD:/source \
+           -v "$ENYPWD":/source \
            ustwo/browser-sync \
-           start --proxy "$1" --files "./www/css/*.css" "app" "www/js/*.js"		
+           start --proxy "$1" --files "./$PUBLIC_DIR/css/*.css" "app" "./$PUBLIC_DIR/js/*.js"		
 }
 
 function geraDadosRepositorio(){
@@ -376,19 +387,19 @@ function gulp_core(){
     if [ ! -f "core/view/core_client/node_modules/gulp/index.js" ]
     then
     	echo 'Baixando deps Gulp...'
-    	docker run --rm -v $ENYPWD/core/view/core_client:/app enyalius/yarn yarn install
+    	docker run --rm -v "$ENYPWD/core/view/core_client":/app enyalius/yarn yarn install
     fi
-    docker run -v $ENYPWD/core/view/core_client:/app -v $ENYPWD/www/js:/tmp/eny/js -v $ENYPWD/www/css:/tmp/eny/css -v $ENYPWD/www/debug:/tmp/eny/debug enyalius/gulp gulp $1
+    docker run -v "$ENYPWD/core/view/core_client":/app -v "$ENYPWD/$PUBLIC_DIR/js":/tmp/eny/js -v "$ENYPWD/$PUBLIC_DIR/css":/tmp/eny/css -v "$ENYPWD/$PUBLIC_DIR/debug":/tmp/eny/debug enyalius/gulp gulp $1
 }
 
 function inicia_gulp(){
     if [ ! -f "node_modules/gulp/index.js" ]
     then
     	echo "Instalando as dependencias do gulp"
-    	docker run --rm -v $ENYPWD:/app enyalius/yarn yarn install 
+    	docker run --rm -v "$ENYPWD":/app enyalius/yarn yarn install 
     fi
     echo "gulp $@"
-    docker run -v $ENYPWD:/app enyalius/gulp gulp $@
+    docker run -v "$ENYPWD":/app enyalius/gulp gulp $@
 }
 
 function update(){
