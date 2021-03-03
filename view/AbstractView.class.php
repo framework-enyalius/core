@@ -427,6 +427,12 @@ abstract class AbstractView
         $this->mensagemSistema->setTipoMensagem('ERRO');
         $this->mensagemSistema->setMensagem(Lang::get($mensagem));
     }
+    
+    public function addMensagemAlerta($mensagem)
+    {
+        $this->mensagemSistema->setTipoMensagem('ALERTA');
+        $this->mensagemSistema->setMensagem(Lang::get($mensagem));
+    }
 
     /**
      * 
