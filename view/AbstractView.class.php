@@ -158,7 +158,7 @@ abstract class AbstractView
      * @param type $template
      * @return type
      */
-    private function verifyTemplate($template)
+    protected function verifyTemplate($template)
     {
         if (!empty($this->lang)){
            if (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl')) {
