@@ -248,12 +248,22 @@ abstract class AbstractDAO extends AbstractModel
         return $resultado;
     }
 
+    /**
+     * Conta quantas linhas inseridas uma tabela possui.
+     * 
+     * @param type $table
+     * @param type $condicao
+     * @return type
+     */
     public function countRowsTable($table, $condicao = false)
     {
         $nLinhasCon = $this->queryTable($table, 'count(*)', $condicao);
         return $nLinhasCon->fetch()[0];
     }
 
+    /**
+     * Método que precisa ser sobscrito para cada um dos DAOS
+     */
     protected abstract function setDados($array); //Somente quando tiver todo o sistema testado
 
     /**
@@ -266,11 +276,38 @@ abstract class AbstractDAO extends AbstractModel
         return $this->colunms;
     }
 
-    protected function getColunmsString()
+    /**
+     * Método util para gerar a consulta que deve ser realizada no banco de dados
+     * facilita a manipulação interna sem necessidade de mudar vários trechos no código
+     * @return type
+     */
+    public function getColunmsString()
     {
         $string = $this->getColunmID() . ' as principal, ';
         $string .= rtrim(implode(', ', $this->getColunms()), ',');
         return $string;
+    }
+    
+    /**
+     * 
+     * @param resource $query
+     * @return type
+     */
+    public function listByQuery($query, $chave = false){
+
+        $dados = array();
+
+        if ($query) {
+            foreach ($query as $linhaBanco) {
+                $objeto = $this->setDados($linhaBanco);
+                if($chave){
+                    $dados[$linhaBanco[$chave]] = $objeto;
+                }else{
+                    $dados[] = $objeto;
+                }
+            }
+        }
+        return $dados;
     }
 
     /**
@@ -283,6 +320,10 @@ abstract class AbstractDAO extends AbstractModel
         return $this->table;
     }
 
+    /** 
+     * 
+     * @return nome da coluna ou colunas que reprensentam o ID da tabela
+     */
     protected function getColunmID()
     {
         return $this->colunmID;
@@ -299,7 +340,7 @@ abstract class AbstractDAO extends AbstractModel
         return $this->getListWithID($condition);
     }
     
-        /**
+    /**
      * Retorna todos os resultados mas com o ID como chave da lista
      * 
      * @param misc $condition Description
