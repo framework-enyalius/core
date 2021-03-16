@@ -161,12 +161,12 @@ trait DTOTrait
      * @param type $condition
      * @return type
      */
-    public static function getAll($condition = false)
+    public static function getAll($condition = false, $order = false)
     {
 
         $daoName = self::DAOClass() . 'DAO';
         $dao = new $daoName();
-        return $dao->getLista($condition);
+        return $dao->getList($condition, $order);
     }
 
     /**
