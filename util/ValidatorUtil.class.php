@@ -39,13 +39,13 @@ abstract class ValidatorUtil
      * @param Array $ignore
      * @return Array
      */
-    public static function trataArrayDados($array, $ignore) {
+    public static function trataArrayDados($array, $ignore = []) {
         foreach ($array as $key => $value) {
             if(in_array($key, $ignore)){
                 continue;
             }
             if (is_array($value)){ 
-                $array[$key] = $this->trataArrayDados($value);                
+                $array[$key] = self::trataArrayDados($value, $ignore);                
             }else if (is_int($value)){ 
                 $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_INT); 
             } else if (is_float($value)){ 
@@ -65,6 +65,7 @@ abstract class ValidatorUtil
      * @return type
      */
     public static function sanitizeForm(...$ignore){
+        //ds($ignore);
         $dados = self::trataArrayDados($_POST, $ignore);
         return $dados;
     }

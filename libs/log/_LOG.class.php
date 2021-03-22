@@ -19,6 +19,12 @@ class _LOG
             self::$logger = new EnyLOG();
         }
     }
+    
+    public static function fatalError($message){
+        self::iniciaLogger();
+        self::$logger->error($message);
+        MailUtil::send(MAIL_USER, MAIL_USER, '[fatal error]', $message);
+    }
 
     public static function error($message, ...$extras)
     {
