@@ -13,9 +13,11 @@ concatLibs.add(new PackJS('enyalius', 'js/enyalius/**/*.js'));
 
 var tabelaManterDados = new PackJS('componentes/tabela');
 tabelaManterDados.prefix = 'js/componentes/tabela/';
-tabelaManterDados.setOrigem(['tabela.js', 'tabela_manter_dados.js']);
+tabelaManterDados.setOrigem(['tabela.js', 'tabela_manter_dados.js', 'formatos_colunas.js']);
 tabelaManterDados.mainFile = 'tabela_manter_dados.js';
 concatLibs.add(tabelaManterDados);
+
+
 
 var tabelaRelatorio = new PackJS('componentes/tabela');
 tabelaRelatorio.prefix = 'js/componentes/tabela/';

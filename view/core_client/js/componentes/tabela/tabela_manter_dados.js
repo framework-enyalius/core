@@ -13,6 +13,11 @@ function editarDado(row) {
     }
 }
 
+/**
+ * Retorna o link para ir para a tela de adicionar dado
+ * 
+ * @returns {undefined}
+ */
 function adicionarDado() {
     location.href = tabelaManterDados.acaoAdicionarDado;
 }
@@ -31,19 +36,23 @@ function deletarDado(row) {
 function ajustaLargura(){
     var larg = parseInt($('#tabelaManterDados').parent().css('width'));
     var larguraAjuste = isNull(tabelaManterDados.larguraAjuste) ? 0 : tabelaManterDados.larguraAjuste
-    return larg - larguraAjuste - 30;
+    return larg - larguraAjuste - 40;
 }
 
 function ajustaAltura(){
     
     var altura = parseInt($('#tabelaManterDados').parent().css('height'));
-    if(altura < 80){
+    if(altura < 300){
         altura = alturaPaginaConteudo();
     }
+    console.log(altura)
     var alturaAjuste = isNull(tabelaManterDados.altura) ? 0 : tabelaManterDados.altura;
     var alturaFinal = altura - alturaAjuste;
     return alturaFinal > 350 ? alturaFinal: 350 ;
 }
+
+
+
 
 $(document).ready(function()
 {    
@@ -70,7 +79,7 @@ $(document).ready(function()
         datatype: 'json',
         mtype: 'POST',
         guiStyle : 'bootstrap4',
-        iconSet : 'fontAwesome',
+        iconSet : 'fontAwesomeSVG',
         cmTemplate: { editable: true, autoResizable: true },
         autoResizing: { compact: true },
         colModel: tabelaManterDados.colunas,
@@ -85,7 +94,6 @@ $(document).ready(function()
         editUrl: tabelaManterDados.dados,
         width: largura,
         height: altura,
-       // toppager: true,
         viewrecords: true,
         ondblClickRow: function(rowId) {
             editarDado(rowId);
@@ -97,13 +105,15 @@ $(document).ready(function()
             editRowtitle: "Editar dado",
             deleteRowicon: "fas fa-trash",
             deleteRowtitle: "Deletar dado",
+            refreshRowicon: "fas fa-pen",
+            
             custom: [
                 { action: "editRow", position: "first", onClick: function (options) { editarDado(options.rowid) } },
                 { action: "deleteRow", onClick: function (options) { deletarDado(options.rowid); } }
             ]
             }        
     };
-    
+   
     //Cria a tabela
     $("#tabelaDadosManterDados").jqGrid(objeto).jqGrid('setFrozenColumns');
     $("#tabelaDadosManterDados").jqGrid('gridResize', {
@@ -113,7 +123,7 @@ $(document).ready(function()
         maxHeight: 1200
     });
     
-        $("#tabelaManterDados").jqGrid('setGridHeight', $("#container").height() - ($('#tabelaManterDados').height() - $('#tabelaManterDados .ui-jqgrid-bdiv').height()));
+    $("#tabelaManterDados").jqGrid('setGridHeight', $("#container").height() - ($('#tabelaManterDados').height() - $('#tabelaManterDados .ui-jqgrid-bdiv').height()));
 
 
     $('#tabelaDadosManterDados').navGrid( {
@@ -122,7 +132,7 @@ $(document).ready(function()
         add: false,
         del: false,
         view: false,
-        iconsOverText: true
+        refresh: false
     },
     {}, {}, {},
             {
@@ -151,39 +161,6 @@ $(document).ready(function()
     //Adicionar os filtros nas colunas
     $('#tabelaDadosManterDados').jqGrid('filterToolbar', {stringResult: true, searchOnEnter: false});
 
-//    $('#tabelaDadosManterDados').navSeparatorAdd(tabelaPaginacao,
-//            {
-//                sepclass: 'ui-separator',
-//                sepcontent: ''
-//            });
-
-    //Botão deletar dados  
-    if (tabelaManterDados.botaoDeletar) {
-//        $('#tabelaDadosManterDados').jqGrid('navButtonAdd',
-//                tabelaPaginacao, {
-//            caption: "",
-//            buttonicon: "fas fa-trash-alt",
-//            onClickButton: function(row){deletarDado(row.rowid)},
-//            position: "last",
-//            title: "Deletar dado",
-//            cursor: "hand"
-//        });
-    }
-
-    //Botão editar dados                        
-    if (tabelaManterDados.botaoEditar) {
-//        $('#tabelaDadosManterDados').jqGrid('navButtonAdd',
-//                tabelaPaginacao, {
-//            caption: "",
-//            buttonicon: "fas fa-pen",
-//            onClickButton: editarDado,
-//            position: "last",
-//            title: "Editar dado",
-//            cursor: "hand"
-//        });
-
-    }
-
     //Botão de adicionar Dados   
     if (tabelaManterDados.botaoAdicionar) {
         $('#tabelaDadosManterDados').jqGrid('navButtonAdd', {
@@ -196,12 +173,8 @@ $(document).ready(function()
         });
     }
 
-    $('#tabelaDadosManterDados').navSeparatorAdd(tabelaPaginacao,
-            {
-                sepclass: 'ui-separator',
-                sepcontent: ''
-            });
-
 
 
 });
+
+

@@ -23,7 +23,7 @@ Funções JS/Client Side
   -g | gulp         Inicia o gulp.
   -gc | gulp-core   Inicia o gulp do enyalius.
   -y | yarn         Executa o yarn com 2 args (depreciado 3.1)
-  -requirejs        Executa o yarn de forma global colocando a pasta em vendor no www
+  -requirejs        Executa o yarn de forma global colocando a pasta em vendor no diretorio $PUBLIC_DIR
 
 Funções PHP / Server Side
   -p | pgadmin      Inicia o pgadmin conectado no projeto.
@@ -328,9 +328,6 @@ function create(){
 
     cp -r /tmp/base/* .
 
-    mkdir -p www/js
-    mkdir -p www/imagens
-    mkdir -p www/media/public
 
     mkdir -p z_data/templates_c
     
@@ -357,7 +354,6 @@ function create(){
    #Configura arquivo de e-mail
    docArquivos confs/conf_mail.php   
   
-   chmod 777 www/media/public   
    chmod +x ambienteDev.sh
     
    sed -i "s/PROJETO/$PROJETO/" nbproject/project.xml
@@ -501,12 +497,12 @@ case "$1" in
     ;;
 
     requirejs )
-        yarn add $2 --production=true --modules-folder=./www/vendor
+        yarn add $2 --production=true --modules-folder=./$PUBLIC_DIR/vendor
         exit 0
     ;;  
 
     installjs )
-        eny yarn --flat --modules-folder=./www/vendor
+        eny yarn --flat --modules-folder=./$PUBLIC_DIR/vendor
         exit 0
     ;;
 
@@ -548,6 +544,7 @@ case "$1" in
     
     --stopallgulp)
      	docker stop $(docker ps --filter ancestor=enyalius/gulp -q)
+        docker rm $(docker ps --filter ancestor=enyalius/gulp -q)
     ;;
 
     clone)

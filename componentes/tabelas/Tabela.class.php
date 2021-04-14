@@ -63,7 +63,7 @@ abstract class Tabela extends Componente {
     }
 
     public function addColuna(TabelaColuna $coluna) {
-        $this->colunas .= $this->variavel . '.colunas.push({' . $coluna . '}); ';
+        $this->colunas .= $this->variavel . '.colunas.push({' . $coluna . '}); '. PHP_EOL;;
         $this->labelColunas .= $this->variavel . '.labelsColunas.push("' . $coluna->getLabel() . '"); ' . PHP_EOL;
     }
 

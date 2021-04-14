@@ -309,6 +309,10 @@ abstract class AbstractDAO extends AbstractModel
         }
         return $dados;
     }
+    
+    public function setTable($table){
+        $this->table = $table;
+    }
 
     /**
      * Nome da tabela 

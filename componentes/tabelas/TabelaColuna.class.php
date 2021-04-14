@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Classe que constrói as colunas que serão utilizadas em uma tabela de componente 
  * do sistema. 
@@ -6,10 +7,11 @@
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version  1.0.0 10/11/2013
  */
-class TabelaColuna {
+class TabelaColuna
+{
 
     private $label;
-    private $id;
+    private $nomeColunaBD;
     private $largura;
     private $alinhamento;
     private $ordenavel;
@@ -18,7 +20,8 @@ class TabelaColuna {
     private $busca;
     private $congelada;
     private $template = null;
-    
+    private $formatter = null;
+
     /**
      * Permite controlar se pode modificar o comportamento padrão ou não de propriedades e templates pelo tipo.
      * 
@@ -32,9 +35,10 @@ class TabelaColuna {
      * @param String $label - nome da coluna
      * @param String $id - identificador da coluna
      */
-    public function __construct($label, $id) {
+    public function __construct($label, $id)
+    {
         $this->label = $label;
-        $this->id = $id;
+        $this->nomeColunaBD = $id;
         $this->largura = '60';
         $this->alinhamento = 'left';
         $this->ordenavel = true;
@@ -44,27 +48,50 @@ class TabelaColuna {
         $this->congelada = false;
     }
 
-    public function getLabel() {
+    /**
+     * Retorna o nome da coluna.
+     * 
+     * @return String
+     */
+    public function getLabel()
+    {
         return $this->label;
     }
 
-    public function setLabel($label) {
+    
+    public function setLabel($label)
+    {
         $this->label = $label;
     }
 
-    public function getNome() {
-        return $this->id;
+    public function getNome()
+    {
+        return $this->nomeColunaBD;
     }
 
-    public function setNome($nome) {
-        $this->id = $nome;
+    /**
+     * Método que seta o nome da coluna na consulta do banco de dados
+     * 
+     * @param type $nome
+     */
+    public function setNome($nome)
+    {
+        $this->nomeColunaBD = $nome;
     }
 
-    public function getLargura() {
+    public function getLargura()
+    {
         return $this->largura;
     }
 
-    public function setLargura($largura) {
+    /**
+     * Seta manualmente o tamanho da coluna. Se a tabela for relativa ao tamanho 
+     * da tela esse método ajusta para ter colunas maiores ou menores.
+     * 
+     * @param int $largura
+     */
+    public function setLargura($largura)
+    {
         if (is_int($largura)) {
             $this->largura = $largura;
         } else {
@@ -77,28 +104,79 @@ class TabelaColuna {
         }
     }
 
-    public function getAlinhamento() {
+    /**
+     * Método que gera um link para todos os itens da coluna
+     * 
+     * @param String $link Url base para todas as colunas
+     */
+    public function addLink($link)
+    {
+        $this->setFormatter('EnyLinkBuilder', 'baseLinkUrl: "' . $link . '"');
+    }
+    
+    /**
+     * 
+     * @param String $nomeFuncao
+     * @param String $options
+     */
+     public function setFormatter($nomeFuncao, $options = null)
+    {
+        $this->formatter = [];
+        $this->formatter['nomeFuncao'] =  $nomeFuncao;
+        if($options){
+            if(is_array($options)){
+                $data = '';
+                foreach($options as $param => $value){
+                    $data .= '"' . $param . '":"'. $value .'",';                    
+                }
+                $this->formatter['options'] =  '{' . rtrim($data, ',') . '}';
+            }else{
+                $this->formatter['options'] =  '{' .$options . '}';
+            }
+        }
+    }
+    
+    private function getFormatter()
+    {
+        if (is_null($this->formatter)) {
+            return '';
+        }
+        $retorno =  'formatter: "' . $this->formatter['nomeFuncao'] . '",';
+        if(isset($this->formatter['options'])){
+            $retorno .= 'options: ' . $this->formatter['options'] . ',';
+        }
+        //echo $retorno;
+        return $retorno;
+    }
+
+
+    /**
+     * Recupera o alinhamento do conteúdo na coluna
+     * 
+     * @return alinhamento
+     */
+    public function getAlinhamento()
+    {
         return $this->alinhamento;
     }
 
-    public function setAlinhamento($alinhamento) {
-        if ($alinhamento == 'left'
-                || $alinhamento == 'right'
-                || $alinhamento == 'center'
-                || $alinhamento == 'justify') {
+    public function setAlinhamento($alinhamento)
+    {
+        if ($alinhamento == 'left' || $alinhamento == 'right' || $alinhamento == 'center' || $alinhamento == 'justify') {
             $this->alinhamento = $alinhamento;
-            $this->modificado['alinhamento'] = 1; 
+            $this->modificado['alinhamento'] = 1;
         } else {
             throw new ProgramacaoException('Alinhamento de coluna inválido');
         }
     }
-    
+
     /**
      * Retorna o valor do campo se ordenavel
      * 
      * @return string retorno para o javascript
      */
-    public function getOrdenavel() {
+    public function getOrdenavel()
+    {
         if ($this->ordenavel) {
             return 'true';
         } else {
@@ -111,16 +189,18 @@ class TabelaColuna {
      * 
      * @param bool $ordenavel
      */
-    public function setOrdenavel($ordenavel) {
+    public function setOrdenavel($ordenavel)
+    {
         $this->ordenavel = $ordenavel;
     }
-    
+
     /**
      * Retorna o valor do campo se congelada
      * 
      * @return string retorno para o javascript
      */
-    public function getCongelada() {
+    public function getCongelada()
+    {
         if ($this->congelada) {
             return 'true';
         } else {
@@ -133,11 +213,13 @@ class TabelaColuna {
      * 
      * @param bool $congelada
      */
-    public function setCongelada($congelada) {
+    public function setCongelada($congelada)
+    {
         $this->congelada = $congelada;
     }
 
-    public function getVisivel() {
+    public function getVisivel()
+    {
         if (!$this->visivel) {
             return 'true';
         } else {
@@ -145,7 +227,8 @@ class TabelaColuna {
         }
     }
 
-    public function setVisivel($visivel) {
+    public function setVisivel($visivel)
+    {
         $this->visivel = $visivel;
     }
 
@@ -154,7 +237,8 @@ class TabelaColuna {
      *
      * @return String - Valor da variável buscaTipo
      */
-    public function getBuscaTipo() {
+    public function getBuscaTipo()
+    {
         return $this->buscaTipo;
     }
 
@@ -163,28 +247,34 @@ class TabelaColuna {
      *
      * @param String $buscaTipo - Valor da variável buscaTipo
      */
-    public function setBuscaTipo($buscaTipo) {
+    public function setBuscaTipo($buscaTipo)
+    {
         $tipo = trim($buscaTipo);
         $this->buscaTipo = $tipo;
         $this->busca = true;
-        $_SESSION['coluna'. $this->id] = $tipo;
+        $_SESSION['coluna' . $this->nomeColunaBD] = $tipo;
         $this->modificaPorTipo($buscaTipo);
         return true;
     }
-    
-    private function modificaPorTipo($tipo){
-        if($tipo == 'integer'){
-            if(!isset($this->modificado['alinhamento'])){
-                $this->alinhamento = 'center';                
-            }            
+
+    /**
+     * 
+     * @param type $tipo
+     */
+    private function modificaPorTipo($tipo)
+    {
+        if ($tipo == 'integer') {
+            if (!isset($this->modificado['alinhamento'])) {
+                $this->alinhamento = 'center';
+            }
         }
-        if($tipo == 'boolean'){
-            if(!isset($this->modificado['template'])){
-                $this->template = 'booleanCheckboxFa';                
-            } 
-            if(!isset($this->modificado['alinhamento'])){
-                $this->alinhamento = 'center';                
-            }    
+        if ($tipo == 'boolean') {
+            if (!isset($this->modificado['template'])) {
+                $this->template = 'booleanCheckbox';
+            }
+            if (!isset($this->modificado['alinhamento'])) {
+                $this->alinhamento = 'center';
+            }
         }
     }
 
@@ -193,7 +283,8 @@ class TabelaColuna {
      *
      * @return String - Valor da variável busca
      */
-    public function getBusca() {
+    public function getBusca()
+    {
         if ($this->busca) {
             return 'true';
         } else {
@@ -206,16 +297,18 @@ class TabelaColuna {
      *
      * @param String $busca - Valor da variável busca
      */
-    public function setBusca($busca) {
+    public function setBusca($busca)
+    {
         $this->busca = $busca;
         return true;
     }
-    
-    private function getTemplate(){
-        if(is_null($this->template)){
+
+    private function getTemplate()
+    {
+        if (is_null($this->template)) {
             return '';
         }
-        return 'template: "'. $this->template . '",';
+        return 'template: "' . $this->template . '",';
     }
 
     /**
@@ -223,25 +316,28 @@ class TabelaColuna {
      * 
      * @return string
      */
-    public function __toString() {
+    public function __toString()
+    {
         $string = 'display: "' . $this->label . '", ';
-        $string .= 'name: "' . $this->id . '", ';
-        $string .= 'id: "' . $this->id . '", ';
+        $string .= 'name: "' . $this->nomeColunaBD . '", ';
+        $string .= 'id: "' . $this->nomeColunaBD . '", ';
         $string .= 'width: ' . $this->largura . ', fixed: true, ';
         $string .= 'align: "' . $this->alinhamento . '", ';
         $string .= $this->getTemplate();
-        
+        $string .= $this->getFormatter();
+
         if ($this->busca) {
             $string .= 'search: ' . $this->getBusca() . ', ';
             $string .= 'searchrules: {}, ';
         }
         $string .= 'sortable: ' . $this->getOrdenavel() . ', ';
         $string .= 'hide: ' . $this->getVisivel();
-        if($this->congelada){
-             $string .= ', frozen: true';
+        if ($this->congelada) {
+            $string .= ', frozen: true';
         }
         return $string;
     }
 
-}
+   
 
+}

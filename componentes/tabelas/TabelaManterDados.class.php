@@ -41,6 +41,7 @@ class TabelaManterDados extends Tabela
 
         if ($visualizador->CDN()->isAdd('bootstrap')) {
             $visualizador->addAbsoluteCSS('/vendor/free-jqgrid/dist/css/ui.jqgrid.min.css');
+            $visualizador->addCSS('componentes/tabela/tabela_bootstrap');
         } else {
             $visualizador->addLibCss('componentes/tabela/tabela');
         }
