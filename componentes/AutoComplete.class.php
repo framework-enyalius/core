@@ -3,7 +3,7 @@
 namespace core\componentes;
 
 /**
- * A classe AutoCoplete permite que seja adicionado o componente de autocompletar em
+ * A classe AutoComplete permite que seja adicionado o componente de autocompletar em
  * inputs. Para isso a mesma utiliza a lib JS Typeahead do twitter.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>

@@ -4,7 +4,7 @@
  * A classe HTMLEditor permite que seja adicionado o componente Froala em textAreas
  * tornando em um poderoso editor WYSIWYG HTML
  * 
- * Mais informações em https://www.froala.com/wysiwyg-editor
+ * Mais informações em https://www.summernote.org
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @package core.componentes
