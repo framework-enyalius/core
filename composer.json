@@ -1,5 +1,7 @@
 {
+    "name":"enyalius",
     "require": {
+        "php": "^7.3|^8.0",
         "smarty/smarty": "^3.1",
         "mpdf/mpdf": "^6.0"
     }

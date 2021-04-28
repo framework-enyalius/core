@@ -1,7 +1,8 @@
 #!/bin/bash
 # ENYalius
-#
-# Versão 3.3: Funcionando no ming e no cygwin
+
+# Versão 3.4: Removido a dependencia do container do composer. Agora utiliza o CI que fica compativel com o ambiente de deploy
+# 3.3: Funcionando no ming e no cygwin
 # 3.2: Atualizado o gulp4
 # 3.1: Adicionada função requirejs para usar o yarn global
 # 3.0: Agora com auto update!!!
@@ -22,21 +23,22 @@ Uso: $(basename "$0") [-h | -V | -i | -g | -gc ]
 Funções JS/Client Side
   -g | gulp         Inicia o gulp.
   -gc | gulp-core   Inicia o gulp do enyalius.
-  -y | yarn         Executa o yarn com 2 args (depreciado 3.1)
+  -y | yarn         Executa o yarn com 2 args (depreciado 3.1).
   -requirejs        Executa o yarn de forma global colocando a pasta em vendor no diretorio $PUBLIC_DIR
 
 Funções PHP / Server Side
   -p | pgadmin      Inicia o pgadmin conectado no projeto.
-  composer          Executa composer com 2 args podendo ser install ou require
+  composer          Executa composer com 2 args podendo ser install ou require.
 
 Extras
-  bash              Inicia o bash da imagem docker. Use: eny bash server
+  bash              Inicia o bash da imagem docker. Use: eny bash server.
   --make_tools      Cria no projeto corrente a funcionalidade de tools. 
-  cript             Criptografa a pasta em ambientes debianlike
-  create            Cria um projeto padrão do enyalius
-  clon(e|g|ee)      Alias para o gitlab, para projetos do gtechedu e do próprio Framework
-  renew	    Limpa todos os container dockers
-  update	    Atualiza o script do enyalius
+  cript             Criptografa a pasta em ambientes debianlike.
+  create            Cria um projeto padrão do enyalius.
+  clon(e|g|ee)      Alias para o gitlab, para projetos do gtechedu e do próprio Framework.
+  renew	            Limpa todos os container dockers.
+  update	        Atualiza o script do enyalius.
+  verify	        Verifica as dependências do Enyalius e instala em ambientes ubuntu.
 "
 function _clear(){
     clear
@@ -223,7 +225,7 @@ function yarn(){
 function composer(){
     _clear
     echo "composer $@"
-    docker run --rm -v "$ENYPWD":/app composer $@
+    docker run --rm -v "$ENYPWD":/app enyalius/ci composer $@
 }
 
 function require(){
@@ -420,7 +422,6 @@ function version(){
 	echo -n $(basename "$0")
 	grep '^# Versão ' "$0" | tail -1 | cut -d : -f 1 | tr -d \#  	# Extrai a versão diretamente dos cabeçalhos do programa
     echo '-------------------'
-    verify
 }
 
 ############################## Tratamento das opções de linha de comando
@@ -434,7 +435,12 @@ case "$1" in
 
     -v | -V | --version | version)
         version
-	exit 0
+	    exit 0
+    ;;
+
+    verify)
+        verify
+	    exit 0
     ;;
 
     -i | -I | --install | install)
@@ -502,7 +508,7 @@ case "$1" in
     ;;  
 
     installjs )
-        eny yarn --flat --modules-folder=./$PUBLIC_DIR/vendor
+        yarn --flat --modules-folder=./$PUBLIC_DIR/vendor
         exit 0
     ;;
 
