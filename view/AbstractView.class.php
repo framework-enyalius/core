@@ -92,7 +92,7 @@ abstract class AbstractView
 
     public function setTitle($title)
     {
-        $this->title = $title;
+        $this->title = Lang::get($title);
         return $this;
     }
 
@@ -425,13 +425,13 @@ abstract class AbstractView
     public function addMensagemErro($mensagem)
     {
         $this->mensagemSistema->setTipoMensagem('ERRO');
-        $this->mensagemSistema->setMensagem(Lang::get($mensagem));
+        $this->mensagemSistema->setMensagem($mensagem);
     }
     
     public function addMensagemAlerta($mensagem)
     {
         $this->mensagemSistema->setTipoMensagem('ALERTA');
-        $this->mensagemSistema->setMensagem(Lang::get($mensagem));
+        $this->mensagemSistema->setMensagem($mensagem);
     }
 
     /**

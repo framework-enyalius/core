@@ -1,4 +1,5 @@
 <?php
+
 namespace core\view;
 
 /**
@@ -7,7 +8,8 @@ namespace core\view;
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @package core.view
  */
-class Lang {
+class Lang
+{
 
     public static $lang = '';
     private static $palavras = [];
@@ -17,13 +19,14 @@ class Lang {
      * localizado em view/templates/i18n/[lang]/strings.ini
      *
      */
-    public static function load() {
-        if(file_exists(TEMPLATES . '/i18n/' . self::$lang . '/STRINGS.ini')){
-            self::$palavras = parse_ini_file(TEMPLATES . '/i18n/' . self::$lang . '/STRINGS.ini', true);
-        }else{
+    public static function load()
+    {
+        $file = TEMPLATES . '/i18n/' . self::$lang . '/STRINGS.ini';
+        if (file_exists($file)) {
+            self::$palavras = parse_ini_file($file, true);
+        } else {
             \_LOG::warning('Arquivo de Strings de ' . self::$lang . ' não definido.');
         }
-       
     }
 
     /**
@@ -32,7 +35,8 @@ class Lang {
      * @param String $string
      * @return String
      */
-    public static function get($string) {
+    public static function get($string)
+    {
 
         if (isset(self::$palavras[$string])) {
             return self::$palavras[$string];
@@ -46,7 +50,8 @@ class Lang {
      * @param String $key Chave para adicionar
      * @return String
      */
-    public static function put($key, $value) {
+    public static function put($key, $value)
+    {
         self::$palavras[$chave] = $valor;
     }
 
