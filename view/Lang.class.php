@@ -32,16 +32,16 @@ class Lang
     /**
      * Retorna a string na lingua se disponível senão retorna a própria string
      *
-     * @param String $string
+     * @param String $stringOriginal
      * @return String
      */
-    public static function get($string)
+    public static function get($stringOriginal)
     {
-
+        $string = str_replace('!', '', $stringOriginal);
         if (isset(self::$palavras[$string])) {
-            return self::$palavras[$string];
+            return str_replace(  $string, self::$palavras[$string], $stringOriginal);
         }
-        return $string;
+        return $stringOriginal;
     }
 
     /**
