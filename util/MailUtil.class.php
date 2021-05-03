@@ -15,11 +15,20 @@ class MailUtil
 
     private static $debug = false;
     private static $name = false;
-    public static $smtpSecureMode = 'tls';
+    public static $smtpSecureMode = null;
 
-    public static function send($from, $dest, $title, $message, $mail = false)
+    /**
+     * 
+     * @param type $from
+     * @param type $dest
+     * @param type $title
+     * @param type $message
+     * @param boolean $mail [false] - Usar a função mail ao invés de SMTP
+     * @return boolean
+     */
+    public static function send($from, $dest, $title, $message, $mail = null)
     {
-        if ($mail) {
+        if (self::mode($mail)) {
             return self::mailFunction($from, $dest, $title, $message);
         }
         return self::sendMail($from, $dest, $title, $message);
@@ -49,11 +58,11 @@ class MailUtil
         $mail = new PHPMailer(TRUE);
         $mail->SetLanguage('br', CORE . 'vendor/phpmailer/phpmailer/language');
         if (self::$debug) {
-            $mail->SMTPDebug  = 1;                     // enables SMTP debug information (for testing)
+            $mail->SMTPDebug = 1;                     // enables SMTP debug information (for testing)
         }
         $mail->IsSMTP();
 
-        $mail->SMTPSecure = self::$smtpSecureMode;
+        $mail->SMTPSecure = self::getSecure();
         $mail->CharSet = 'UTF-8';
         $mail->Host = MAIL_SERVER;
         $mail->Port = MAIL_PORT;
@@ -80,11 +89,9 @@ class MailUtil
                 $debug .= PHP_EOL . 'DESTINATARIO: ' . $dest;
 
                 $debug .= PHP_EOL . 'MESSAGE: ' . $message;
-
-
-
                 echo '<pre>' . $debug;
             }
+            _Log::error('EMAIL NÃO ENVIADO' . $mail);
             return false;
         } else {
             return true;
@@ -116,12 +123,44 @@ class MailUtil
 
             $debug .= PHP_EOL . 'MESSAGE: ' . $message;
 
-
+            
 
             echo '<pre>' . $debug;
         }
 
         return $envio;
+    }
+
+    private static function getSecure()
+    {
+        if(is_null(self::$smtpSecureMode)){
+            if (defined(MAIL_SECURE)) {
+                self::$smtpSecureMode = MAIL_SECURE;
+            }
+        }
+        return 'tls';
+    }
+    
+    /**
+     * Método que verifica o modo de envio 
+     * 
+     * 1 Se for informado um valor na função send respeita ele
+     * 2 Se 1 não acontecer verifica a constante MAIL_MODE
+     * 3 Caso 1 e 2 não acontecer retorna true - usar função mail 
+     * 
+     * @param type $mail
+     * @return boolean
+     */
+    private static function mode($mail)
+    {
+        if (is_null($mail)) {
+            if (defined(MAIL_MODE)) {
+                return MAIL_MODE == 'mail' ? true : false;
+            }else{
+                return true;
+            }               
+        }
+        return $mail;
     }
 
 }
