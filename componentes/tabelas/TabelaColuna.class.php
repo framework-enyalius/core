@@ -1,9 +1,9 @@
 <?php
 
 /**
- * Classe que constrói as colunas que serão utilizadas em uma tabela de componente 
- * do sistema. 
- * 
+ * Classe que constrói as colunas que serão utilizadas em uma tabela de componente
+ * do sistema.
+ *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version  1.0.0 10/11/2013
  */
@@ -24,14 +24,14 @@ class TabelaColuna
 
     /**
      * Permite controlar se pode modificar o comportamento padrão ou não de propriedades e templates pelo tipo.
-     * 
+     *
      * @var array
      */
     private $modificado = [];
 
     /**
      * Construtor da classe que cria as colunas do componente de tabela do Enyalius
-     * 
+     *
      * @param String $label - nome da coluna
      * @param String $id - identificador da coluna
      */
@@ -50,7 +50,7 @@ class TabelaColuna
 
     /**
      * Retorna o nome da coluna.
-     * 
+     *
      * @return String
      */
     public function getLabel()
@@ -58,12 +58,22 @@ class TabelaColuna
         return $this->label;
     }
 
-    
+    /**
+     * Altera o nome da coluna
+     *
+     * @param string $label
+     * @return void
+     */
     public function setLabel($label)
     {
         $this->label = $label;
     }
 
+    /**
+     * Retorna o nome da coluna no Banco de Dados
+     *
+     * @return string
+     */
     public function getNome()
     {
         return $this->nomeColunaBD;
@@ -71,7 +81,7 @@ class TabelaColuna
 
     /**
      * Método que seta o nome da coluna na consulta do banco de dados
-     * 
+     *
      * @param type $nome
      */
     public function setNome($nome)
@@ -79,15 +89,20 @@ class TabelaColuna
         $this->nomeColunaBD = $nome;
     }
 
+    /**
+     * Retorna a largura da coluna da Tabela
+     *
+     * @return int
+     */
     public function getLargura()
     {
         return $this->largura;
     }
 
     /**
-     * Seta manualmente o tamanho da coluna. Se a tabela for relativa ao tamanho 
+     * Seta manualmente o tamanho da coluna. Se a tabela for relativa ao tamanho
      * da tela esse método ajusta para ter colunas maiores ou menores.
-     * 
+     *
      * @param int $largura
      */
     public function setLargura($largura)
@@ -106,53 +121,52 @@ class TabelaColuna
 
     /**
      * Método que gera um link para todos os itens da coluna
-     * 
+     *
      * @param String $link Url base para todas as colunas
      */
     public function addLink($link)
     {
         $this->setFormatter('EnyLinkBuilder', 'baseLinkUrl: "' . $link . '"');
     }
-    
+
     /**
-     * 
+     *
      * @param String $nomeFuncao
      * @param String $options
      */
-     public function setFormatter($nomeFuncao, $options = null)
+    public function setFormatter($nomeFuncao, $options = null)
     {
         $this->formatter = [];
-        $this->formatter['nomeFuncao'] =  $nomeFuncao;
-        if($options){
-            if(is_array($options)){
+        $this->formatter['nomeFuncao'] = $nomeFuncao;
+        if ($options) {
+            if (is_array($options)) {
                 $data = '';
-                foreach($options as $param => $value){
-                    $data .= '"' . $param . '":"'. $value .'",';                    
+                foreach ($options as $param => $value) {
+                    $data .= '"' . $param . '":"' . $value . '",';
                 }
-                $this->formatter['options'] =  '{' . rtrim($data, ',') . '}';
-            }else{
-                $this->formatter['options'] =  '{' .$options . '}';
+                $this->formatter['options'] = '{' . rtrim($data, ',') . '}';
+            } else {
+                $this->formatter['options'] = '{' . $options . '}';
             }
         }
     }
-    
+
     private function getFormatter()
     {
         if (is_null($this->formatter)) {
             return '';
         }
-        $retorno =  'formatter: "' . $this->formatter['nomeFuncao'] . '",';
-        if(isset($this->formatter['options'])){
+        $retorno = 'formatter: "' . $this->formatter['nomeFuncao'] . '",';
+        if (isset($this->formatter['options'])) {
             $retorno .= 'options: ' . $this->formatter['options'] . ',';
         }
         //echo $retorno;
         return $retorno;
     }
 
-
     /**
      * Recupera o alinhamento do conteúdo na coluna
-     * 
+     *
      * @return alinhamento
      */
     public function getAlinhamento()
@@ -172,7 +186,7 @@ class TabelaColuna
 
     /**
      * Retorna o valor do campo se ordenavel
-     * 
+     *
      * @return string retorno para o javascript
      */
     public function getOrdenavel()
@@ -186,7 +200,7 @@ class TabelaColuna
 
     /**
      * Determina se o campo é ordenavel ou não
-     * 
+     *
      * @param bool $ordenavel
      */
     public function setOrdenavel($ordenavel)
@@ -196,7 +210,7 @@ class TabelaColuna
 
     /**
      * Retorna o valor do campo se congelada
-     * 
+     *
      * @return string retorno para o javascript
      */
     public function getCongelada()
@@ -210,7 +224,7 @@ class TabelaColuna
 
     /**
      * Método que determina se o campo é congelada ou não
-     * 
+     *
      * @param bool $congelada
      */
     public function setCongelada($congelada)
@@ -258,7 +272,7 @@ class TabelaColuna
     }
 
     /**
-     * 
+     *
      * @param type $tipo
      */
     private function modificaPorTipo($tipo)
@@ -313,7 +327,7 @@ class TabelaColuna
 
     /**
      * Gera o Código fonte para ser adicionado no JS
-     * 
+     *
      * @return string
      */
     public function __toString()
@@ -337,7 +351,5 @@ class TabelaColuna
         }
         return $string;
     }
-
-   
 
 }

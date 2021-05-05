@@ -34,9 +34,10 @@ trait StorageTrait
      * Retorna nulo em caso de não existencia
      * 
      * @param String $key
+     * @param misc $default valor a retornar caso não encontre o dado
      * @return misc
      */
-    public function get($key)
+    public function get($key, $default = null)
     {
         if (isset($_SESSION['storage'][$key])) {
             if (isset($_SESSION['storage'][$key]['object'])) {
@@ -47,6 +48,12 @@ trait StorageTrait
         return null;
     }
 
+    /**
+     * Verifica se a key está setada
+     *
+     * @param string $key
+     * @return boolean
+     */
     public function verify($key)
     {
         return isset($_SESSION['storage'][$key]);
@@ -55,7 +62,7 @@ trait StorageTrait
     /**
      * Deleta o campo da sessão
      * 
-     * @param String $key
+     * @param string $key
      */
     public function del($key)
     {

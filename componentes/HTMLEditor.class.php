@@ -22,13 +22,13 @@ class HTMLEditor extends Componente
     {
         $this->id = $id;
         $this->confs = ['toolbar' => [
-          ["style", []],
-          ["font", ["bold", "underline", "italic", "clear"]],
-          ["color", ["color"]],
-          ["para", ["ul", "ol", "paragraph"]],
-          ["table", []],
-          ["insert", ["link"]],
-          ["view", ["help"]]
+          ["style", []],                                        //0
+          ["font", ["bold", "underline", "italic", "clear"]],   //1
+          ["color", ["color"]],                                 //2
+          ["para", ["ul", "ol", "paragraph"]],                  //3
+          ["table", []],                                        //4
+          ["insert", ["link"]],                                 //5
+          ["view", ["help"]]                                    //6
         ]];
     }
 
@@ -37,11 +37,22 @@ class HTMLEditor extends Componente
         
     }
 
+    /**
+     * Adiciona configuração própria para o elemento
+     *
+     * @param array $obj Objeto de configuração para o editor/Summernote
+     * @return void
+     */
     public function setConf($obj)
     {
         $this->confs = $obj;
     }
 
+    /**
+     * Adicionar o componente na página
+     *
+     * @return void
+     */
     public function add()
     {
         if (!self::$adicionado) {
