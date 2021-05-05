@@ -134,7 +134,7 @@ class MailUtil
     private static function getSecure()
     {
         if(is_null(self::$smtpSecureMode)){
-            if (defined(MAIL_SECURE)) {
+            if (defined('MAIL_SECURE')) {
                 self::$smtpSecureMode = MAIL_SECURE;
             }
         }
@@ -154,7 +154,7 @@ class MailUtil
     private static function mode($mail)
     {
         if (is_null($mail)) {
-            if (defined(MAIL_MODE)) {
+            if (defined('MAIL_MODE')) {
                 return MAIL_MODE == 'mail' ? true : false;
             }else{
                 return true;
