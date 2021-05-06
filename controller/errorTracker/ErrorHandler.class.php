@@ -42,14 +42,15 @@ class ErrorHandler {
 
     /**
     * Envia um email para os programadores do sistema e caso a variável esteja indefinida manda para o e-mail DEV marcio.
-    *
+    * #TODO ver esse troço
     */
     public static function mandarEmail($e, $severidade) {
+        $hand = new ErrorHandler();
         if (isset($GLOBALS['EMAILS_PROGRAMADORES'])) {
             $emails = $GLOBALS['EMAILS_PROGRAMADORES'];
-            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], $emails, '[SYSTEM] - ' . $e->getMessage(), $this->geraHtml($e, $severidade));            
+            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], $emails, '[SYSTEM] - ' . $e->getMessage(), $hand->geraHtml($e, $severidade));            
         } else {
-            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], 'marcio.bigolinn@gmail.com', '[UNCONFIGURED-SYSTEM] - ' . $e->getMessage(), $this->geraHtml($e, $severidade));
+            MailUtil::sendMail($GLOBALS['MAIL_CONFIG']['FROM'], 'marcio.bigolinn@gmail.com', '[UNCONFIGURED-SYSTEM] - ' . $e->getMessage(), $hand->geraHtml($e, $severidade));
         }
     }  
     

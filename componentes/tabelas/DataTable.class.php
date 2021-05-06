@@ -35,7 +35,9 @@ class DataTable extends Componente
             "language": {
                 url: "//cdn.datatables.net/plug-ins/1.10.24/i18n/Portuguese-Brasil.json"
             }
-        } );', true);
+        } );
+        $("' . $this->id . '").addClass("table-bordered");
+        ', true);
         self::$cont++;
     }
 
