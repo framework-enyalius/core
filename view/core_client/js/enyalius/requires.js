@@ -13,14 +13,14 @@
 function requireTpl(tpl, div, dados) {
     var tpl = _TPL_BASE + '/' + tpl + '.html';
     $.get(tpl,
-            function (data) {
-                str = data;
-                for (var d in dados) {
-                    processa(dados[d], d);
-                }
-                $(div).html(str);
-                $(div).removeClass('loading');
+        function(data) {
+            str = data;
+            for (var d in dados) {
+                processa(dados[d], d);
             }
+            $(div).html(str);
+            $(div).removeClass('loading');
+        }
     );
 
     function processa(obj, tipo) {
@@ -36,31 +36,53 @@ function requireTpl(tpl, div, dados) {
 }
 
 /**
- * Função que permite requisitar um template para inserir em uma parte de uma página através
- * de ajax.
+ * Função que permite requisitar um template para inserir em uma parte de uma página 
  * 
- * @deprecated Usar a versão requireTPL (url, elemento, dados) que funciona de forma assincrona
+ * @deprecated Usar a versão requireAjaxTPL (url, elemento, dados) que funciona de forma assincrona
  * @param {type} url
  * @returns {data}
  */
 function requireServerTPL(url) {
     var dataReturn;
-    jQuery.ajaxSetup({async: false});
+    jQuery.ajaxSetup({ async: false });
     $.get(url,
-            function (data) {
-                dataReturn = data;
-            }
+        function(data) {
+            dataReturn = data;
+        }
     );
-    jQuery.ajaxSetup({async: true});
-    console.log(dataReturn);
+    jQuery.ajaxSetup({ async: true });
+    // console.log(dataReturn);
+    return dataReturn;
+}
+
+/**
+ * Função que permite requisitar um template para inserir em uma parte de uma página através
+ * de ajax e chamar um callback.
+ * 
+ * @param {seletor} elemento 
+ * @param {string} url 
+ * @param {function} callback - optional
+ * @returns 
+ */
+function requireAjaxTPL(elemento, url, callback) {
+    var dataReturn;
+    $.get(url,
+        function(data) {
+            $(elemento).html(data);
+            if (callback) {
+                callback()
+            }
+        }
+    );
+    // console.log(dataReturn);
     return dataReturn;
 }
 
 
 function getJson(item) {
     item = typeof item !== "string" ?
-            JSON.stringify(item) :
-            item;
+        JSON.stringify(item) :
+        item;
 
     try {
         item = JSON.parse(item);
@@ -80,6 +102,7 @@ function tpl(tpl, dados, objetoInicial) {
     var str = tpl;
 
     processa(dados, objetoInicial);
+
     function processa(obj, tipo) {
         for (var d in obj) {
             if ((typeof obj[d]) === "object") {
@@ -87,7 +110,7 @@ function tpl(tpl, dados, objetoInicial) {
             }
             if (tipo) {
                 var pt = tipo + "." + d;
-            }else{
+            } else {
                 var pt = d;
             }
             var rg = new RegExp("{{" + pt + "}}", 'g');
