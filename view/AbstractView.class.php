@@ -305,7 +305,7 @@ abstract class AbstractView
      */
     public function renderAjax()
     {
-        self::$render = true;
+        $this->setRenderizado();
         $this->mostrarTemplatesNaTela();
     }
 
@@ -324,8 +324,20 @@ abstract class AbstractView
         return self::$render;
     }
 
+    /**
+     * Método que informa ao visualizador que o mesmo já esta renderizado
+     * dessa forma ele ignora uma renderização automática ao destruir um objeto.
+     * 
+     * Pode ser usado como uma alternativa em serviços web. 
+     *
+     * @param boolean $renderizado
+     * @return void
+     */
     public function setRenderizado($renderizado = true)
     {
+        if($renderizado){
+            ErrorHandler::$modoHTML = false;
+        }
         self::$render = $renderizado;
     }
 

@@ -15,10 +15,13 @@ class ErrorHandler {
     private static $enviarEmail = true;
     private static $salvarArquivo = true;
     private static $enderecoArquivoLog = true;
+   
     private $errorLog;
     private $errosSistema = '';    
     private $ocultarNotices = false;
+
     public static $exit = false;
+    public static $modoHTML = true;
 
     /**
      * 
@@ -63,9 +66,9 @@ class ErrorHandler {
     }
     
     private function geraString($e, $severidade){
-        $string  =  '>ENY[' . $severidade. ']\n';
-        $string .=  '    [MENSAGEM] = ' . $e->getMessage() .'\n';
-        $string .=  '    [ONDE]     = ' .$e->getFile(). ', \n';
+        $string  =  '>ENY[' . $severidade. ']' . PHP_EOL;
+        $string .=  '    [MENSAGEM] = ' . $e->getMessage() . PHP_EOL;
+        $string .=  '    [ONDE]     = ' .$e->getFile() .  PHP_EOL;
         $string .=  '    [LINHA]    = ' . $e->getLine();
         return $string;
     }
@@ -135,7 +138,11 @@ class ErrorHandler {
         if(DEBUG){
            $msgsErro  = '<div  class="errosDEBUG" style="background-color:white; ">' . $this->errosSistema . '</div>';
            $msgsErro .= '<script>console.log("'. $this->errorLog . '");</script>';
-           echo $msgsErro;
+           if(self::$modoHTML){
+                echo $msgsErro;
+           }else{
+                echo $this->errorLog . PHP_EOL . PHP_EOL;
+           }           
         }
         if(ErrorHandler::$exit){
             exit();
