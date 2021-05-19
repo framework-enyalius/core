@@ -32,7 +32,7 @@ class PGHelper extends BDHelper
         }
         $result = $this->query($query);
         if ($result) {
-            $array = $this->resultadoAssoc($result);
+            $array = $result->fetch();
             return $array['nextval'];
         }
         return false;
