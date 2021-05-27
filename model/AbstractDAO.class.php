@@ -49,6 +49,10 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Método que insere um objeto em sua respectiva tabela no banco de dados
+     *  
+     * Por padrão o ID da tabela é ignorado para usar o valor default de auto incremento
+     * caso queira usar a propriedade ID utilize o método $dto->removeIgnored('idDTO') 
+     * ou $dto->removeIgnored('id') dependendo de seu modelo. 
      *
      * @param DTOInterface Objeto data transfer
      */
@@ -58,6 +62,10 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
+     * Método que atualiza um objeto no banco de dados. 
+     * 
+     * Em caso de chaves compostas deve-se atentar se o método DTO::getCondition 
+     * foi corretamente sobreescrito.
      * 
      * @param DTOInterface $object
      * @return type
