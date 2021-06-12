@@ -7,11 +7,12 @@ namespace core\model;
  * e de forma mais transparente todos atributos de um objeto DTO.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 1.0
+ * @version 2.0
  * @package core.model
  */
 trait DTOTrait
 {
+    private $ignoreFields = ['id', 'id'.__CLASS__];
 
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
@@ -20,9 +21,6 @@ trait DTOTrait
      */
     public function ignoreField($fields)
     {
-        if (!isset($this->ignoreFields)) {
-            $this->ignoreFields = array();
-        }
         $args = func_get_args();
         if (is_array($fields)) {
             $this->ignoreFields = array_merge($this->ignoreFields, $fields);
@@ -35,16 +33,12 @@ trait DTOTrait
         }
     }
 
-    /**
+   /**
      * Campos que deverão ser removidos do vetor de campos ignorados
      * 
      * @param misc $values
      */
-    public function considereField($values)
-    {
-        if (!isset($this->ignoreFields)) {
-            return;
-        }
+    public function removeIgnored($values){
         $args = func_get_args();
         $fields = [];
         foreach ($args as $field) {
@@ -54,8 +48,18 @@ trait DTOTrait
                 $fields[] = $field;
             }
         }
+        $this->ignoreFields = array_diff($this->ignoreFields, $fields);        
+    }
 
-        $this->ignoreFields = array_diff($this->ignoreFields, $fields);
+    /**
+     * Campos que deverão ser removidos do vetor de campos ignorados
+     * 
+     * @param misc $values
+     * @deprecated 2.0
+     */
+    public function considereField($values)
+    {
+        $this->removeIgnored($values);
     }
 
     /**
@@ -66,11 +70,11 @@ trait DTOTrait
      * 
      * @return Array - Array de dados para inserir 
      */
-    public function getArrayDados()
+    public function getArrayDados($ignoreID = true)
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
-            if ($this->verificaCampo($chave, $valor)) {
+            if ($this->verificaCampo($chave, $valor, $ignoreID)) {
                 //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
                 $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
             }
@@ -194,9 +198,15 @@ trait DTOTrait
      */
     private function verificaCampo($chave, $valor)
     {
-        $ignore = isset($this->ignoreFields) ? !(in_array($chave, $this->ignoreFields)) : true;
-        $id = ( strcasecmp($chave, 'id' . __CLASS__) != 0 && $chave != 'id' );
-        return ( $id && ($chave != 'isValid') && ($chave != 'table') && ($chave != 'ignoreFields') && $ignore && ($chave[0] != '_') && !is_array($valor));
+        //TODO Fazer teste de performance memória x processamento (Aqui se deu preferencia por processamento). 
+        //Ver de jogar para cima já que vai fazer o teste 
+        return ( ($chave != 'isValid') && 
+                 ($chave != 'table') && 
+                 ($chave != 'ignoreFields') && 
+                 ($chave[0] != '_') && 
+                 !is_array($valor) && 
+                 !in_array($chave, $this->ignoreFields)
+                );
     }
 
     /**
