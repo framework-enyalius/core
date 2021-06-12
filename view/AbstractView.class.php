@@ -281,7 +281,7 @@ abstract class AbstractView
                 throw new JSONErrorException($error);
             }
         } else if (!is_numeric($valor)) {
-            $valor = '"' . $valor . '"';
+            $valor =  json_encode($valor);
         }
         $this->varsJS .= 'var ' . $variavel . ' = ' . $valor . ';' . PHP_EOL;
     }
