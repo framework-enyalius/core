@@ -137,7 +137,7 @@ class ErrorHandler {
     public function __destruct() {
         if(DEBUG){
            $msgsErro  = '<div  class="errosDEBUG" style="background-color:white; ">' . $this->errosSistema . '</div>';
-           $msgsErro .= '<script>console.log("'. $this->errorLog . '");</script>';
+           $msgsErro .= '<script>console.log('. json_encode($this->errorLog) . ');</script>';
            if(self::$modoHTML){
                 echo $msgsErro;
            }else{

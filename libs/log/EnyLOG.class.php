@@ -25,8 +25,9 @@ class EnyLOG extends AbstractLogger
     {
         $this->escreveNoArquivo($message . ']#[Detalhes]' . $this->getDetalhes(), \Psr\Log\LogLevel::ERROR, $this->fileError);
     }
-    
-    public function put($log, $file){
+
+    public function put($log, $file)
+    {
         $this->escreveNoArquivo($log, 1, $file);
     }
 
@@ -46,7 +47,7 @@ class EnyLOG extends AbstractLogger
             'POST' => json_encode($_POST),
             'SESSION' => json_encode($_SESSION),
             'userAgent' => $_SERVER['HTTP_USER_AGENT'],
-            'url' => $_SERVER['REQUEST_URI']             
+            'url' => $_SERVER['REQUEST_URI'],
         ];
         return json_encode($dados);
     }

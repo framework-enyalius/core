@@ -7,6 +7,7 @@ var concatLibs = new ListConcat();
 var mapa = new PackJS('componentes/mapa', ['js/componentes/mapa/**/*.js']);
 concatLibs.add(mapa);
 concatLibs.addComponente('date_picker');
+concatLibs.addComponente('modal');
 concatLibs.addComponente('color_picker');
 concatLibs.addComponente('frame_post');
 concatLibs.add(new PackJS('enyalius', 'js/enyalius/**/*.js'));
@@ -37,56 +38,55 @@ var cleanCSS = require('gulp-clean-css');
 
 function scripts() {
     console.log('--- Executando JSCompiller')
-    var tasks = concatLibs.getList().map(function (element) {
+    var tasks = concatLibs.getList().map(function(element) {
         console.log("Gerando Lib " + element.src);
         return gulp.src(element.origens)
-                    .pipe(gulp.dest('/tmp/eny/debug' + element.getDebugFile()))
-                    .pipe(sourcemaps.init())
-                //.pipe(gulp.dest('/tmp/'))       //Seta o diretorio de trabalho
-                .pipe(concat(element.mainFile))         //Une os arquivos
-               // .pipe(rename(element.mainFile)) //Renomeia o arquivo 
-                .pipe(uglify())
-                .pipe(sourcemaps.write('../../debug/'))
-                .pipe(gulp.dest('/tmp/eny/js/' + element.getDistFile()));
+            .pipe(gulp.dest('/tmp/eny/debug' + element.getDebugFile()))
+            .pipe(sourcemaps.init())
+            //.pipe(gulp.dest('/tmp/'))       //Seta o diretorio de trabalho
+            .pipe(concat(element.mainFile)) //Une os arquivos
+            // .pipe(rename(element.mainFile)) //Renomeia o arquivo 
+            .pipe(uglify())
+            .pipe(sourcemaps.write('../../debug/'))
+            .pipe(gulp.dest('/tmp/eny/js/' + element.getDistFile()));
     });
-   
+
     return merge(tasks);
 }
 
 function scriptsOld() {
     console.log('--- Executando JSCompiller')
-    // console.log(concatLibs.getGulpList())
-    var tasks = concatLibs.getList().map(function (element) {
+        // console.log(concatLibs.getGulpList())
+    var tasks = concatLibs.getList().map(function(element) {
         console.log("Gerando Lib " + element.src);
         return gulp.src(element.origens)
-                .pipe(gulp.dest('/tmp/eny/' + element.getDebugFile()))//Copia para a pasta debug, para os mapfile funcionarem corretamente
-                .pipe(sourcemaps.init())
-                .pipe(gulp.dest('/tmp/'))       //Seta o diretorio de trabalho
-                .pipe(concat('concat'))         //Une os arquivos
-                .pipe(rename(element.mainFile)) //Renomeia o arquivo 
-                .pipe(uglify())
-                .pipe(sourcemaps.write())
-                .pipe(gulp.dest('/tmp/eny/js/' + element.getDistFile()));
+            .pipe(gulp.dest('/tmp/eny/' + element.getDebugFile())) //Copia para a pasta debug, para os mapfile funcionarem corretamente
+            .pipe(sourcemaps.init())
+            .pipe(gulp.dest('/tmp/')) //Seta o diretorio de trabalho
+            .pipe(concat('concat')) //Une os arquivos
+            .pipe(rename(element.mainFile)) //Renomeia o arquivo 
+            .pipe(uglify())
+            .pipe(sourcemaps.write())
+            .pipe(gulp.dest('/tmp/eny/js/' + element.getDistFile()));
     });
-   
+
     return merge(tasks);
 }
 
 function styles() {
     console.log('--- Executando SASS')
     return gulp.src(['css/*.scss', 'css/*.css', 'css/**/*.scss', 'css/**/*.css'])
-            .pipe(sass({outputStyle: 'compressed'}))    
-            .pipe(cleanCSS())
-            .pipe(gulp.dest('/tmp/eny/css'));
+        .pipe(sass({ outputStyle: 'compressed' }))
+        .pipe(cleanCSS())
+        .pipe(gulp.dest('/tmp/eny/css'));
 }
 
 //######## watch ########
 function watch() { // ,'browser-sync'
-// keep running, watching and triggering gulp
+    // keep running, watching and triggering gulp
     gulp.watch('./js/**', scripts); //, reload
     gulp.watch('./css/**', styles); //, reload
-}
-;
+};
 var build = gulp.series(gulp.parallel(styles, scripts), watch);
 exports.css = styles;
 exports.distjs = scripts;

@@ -46,7 +46,13 @@ abstract class Componente
         self::$components[$componente] = $path;
     }
 
-    public static function carregaComponente($componente)
+    /**
+     * Carrega um commonente para o loader. 
+     *
+     * @param [type] $componente
+     * @return void
+     */
+    public static function load($componente)
     {
         if (!isset(self::$components[$componente])) {
             self::registraComponente($componente);
@@ -54,6 +60,11 @@ abstract class Componente
         }
         $loader = $GLOBALS['loader'];
         $loader->addClass($componente, self::$components[$componente]);
+    }
+
+    public static function carregaComponente($componente)
+    {
+        return self::load($componente);
     }
     
     protected function addTemplate($template){

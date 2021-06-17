@@ -125,3 +125,35 @@ function tpl(tpl, dados, objetoInicial) {
 function requireJS(js) {
     $('body').prepend('<script src="' + js + '"> </script>')
 }
+
+
+/**
+ * Método que processa um template com um estilo Mustache bem simples. 
+ * 
+ * @param {*} tpl 
+ * @param {*} dados 
+ * @param {*} objetoInicial 
+ * @returns 
+ */
+Eny.processaTPL = function(tpl, dados, objetoInicial) {
+    var str = tpl;
+
+    processa(dados, objetoInicial);
+
+    function processa(obj, tipo) {
+        for (var d in obj) {
+            if ((typeof obj[d]) === "object") {
+                processa(obj[d], d);
+            }
+            if (tipo) {
+                var pt = tipo + "." + d;
+            } else {
+                var pt = d;
+            }
+            var rg = new RegExp("{{" + pt + "}}", 'g');
+            str = str.replace(rg, obj[d]);
+        }
+    }
+
+    return str;
+}
