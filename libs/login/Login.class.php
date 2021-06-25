@@ -2,13 +2,12 @@
 
 namespace core\libs\login;
 
-#TODO implementar classe.
 /**
+ * Classe básica e abstrata de login
  * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 1.2
+ * @version 2.1
  */
-
 abstract class Login
 {
 
@@ -153,7 +152,25 @@ abstract class Login
         return User::geraHashSenha($senha);
     }
 
+    /**
+     * Função que salva um redirect 
+     * 
+     * Usar a versão estática para não precisar ficar criando objeto para essa funcionalidade
+     *
+     * @deprecated 2.1 
+     * @return void
+     */
     public function saveRedirect()
+    {
+        $_SESSION['LOGIN_REDIRECTION'] = filter_var($_SERVER['REQUEST_URI']);
+    }
+
+    /**
+     * Método que permite salvar um redirect em caso de login.
+     *
+     * @return void
+     */
+    public static function registerRedirect()
     {
         $_SESSION['LOGIN_REDIRECTION'] = filter_var($_SERVER['REQUEST_URI']);
     }
@@ -167,6 +184,7 @@ abstract class Login
      */
     public function redirect(\AbstractController $c, $redirect)
     {
+
         if (isset($_SESSION['LOGIN_REDIRECTION'])) {
             $r = $_SESSION['LOGIN_REDIRECTION'];
             unset($_SESSION['LOGIN_REDIRECTION']);
