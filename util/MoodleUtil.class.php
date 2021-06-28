@@ -26,7 +26,7 @@ class MoodleUtil
     public static function geraToken($usuario, $senha)
     {
         $url = self::$site . '/login/token.php';
-        $url .= '?username=' . $usuario . '&password=' . $senha . '&service=moodle_mobile_app';
+        $url .= '?service=moodle_mobile_app&username=' . $usuario . '&password=' . $senha ;
         return json_decode(file_get_contents($url));
     }
 

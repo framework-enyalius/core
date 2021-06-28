@@ -1,9 +1,9 @@
 <?php
 
 /**
- * A classe AbstractDAO possui os métodos bases dos objetos DAO. 
- * 
- * Também determina que métodos devem ser gerados de forma especificas em cada um 
+ * A classe AbstractDAO possui os métodos bases dos objetos DAO.
+ *
+ * Também determina que métodos devem ser gerados de forma especificas em cada um
  * dos objetos filhos.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
@@ -21,7 +21,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Método que retorna um ponteiro para um arquivo ou null caso alguma condição
      * não for satisfeita.
-     * 
+     *
      * @param $colunaArquivo
      * @param $id
      */
@@ -33,7 +33,7 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Método que insere se for um objeto novo ou atualiza se for um existente
-     * 
+     *
      * @param DTOInterface $object
      * @return bool
      */
@@ -49,10 +49,10 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Método que insere um objeto em sua respectiva tabela no banco de dados
-     *  
+     *
      * Por padrão o ID da tabela é ignorado para usar o valor default de auto incremento
-     * caso queira usar a propriedade ID utilize o método $dto->removeIgnored('idDTO') 
-     * ou $dto->removeIgnored('id') dependendo de seu modelo. 
+     * caso queira usar a propriedade ID utilize o método $dto->removeIgnored('idDTO')
+     * ou $dto->removeIgnored('id') dependendo de seu modelo.
      *
      * @param DTOInterface Objeto data transfer
      */
@@ -62,11 +62,11 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     * Método que atualiza um objeto no banco de dados. 
-     * 
-     * Em caso de chaves compostas deve-se atentar se o método DTO::getCondition 
+     * Método que atualiza um objeto no banco de dados.
+     *
+     * Em caso de chaves compostas deve-se atentar se o método DTO::getCondition
      * foi corretamente sobreescrito.
-     * 
+     *
      * @param DTOInterface $object
      * @return type
      */
@@ -77,8 +77,8 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Retorna um array com todos os objetos.
-     * 
-     * @return Array DTOInterface 
+     *
+     * @return Array DTOInterface
      */
     public function getAll($condicao = false)
     {
@@ -87,8 +87,8 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Retorna um array com todos os objetos de acordo com a condição.
-     * 
-     * @return Array DTOInterface 
+     *
+     * @return Array DTOInterface
      */
     public function getAllByCondition($condicao)
     {
@@ -97,7 +97,7 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Alias para getById pode ser sobscrito para se utilizar o comparable.
-     * 
+     *
      * @param DTOInterface $object
      * @return type
      */
@@ -107,7 +107,7 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     * 
+     *
      * @param type $condicao
      * @return DTOInterface
      */
@@ -127,10 +127,10 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     * 
+     *
      * Depreciado pois foi implementado no gerador de CRUD o método especifico que
      * retorna um array de objetos com a chava como ID.
-     * 
+     *
      * @param type $coluna
      * @param DTOInterface $object
      * @return type
@@ -143,7 +143,7 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Remove o objeto do banco de dados
-     * 
+     *
      * @param DTOInterface $object
      * @return boolean
      */
@@ -153,7 +153,7 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     * 
+     *
      * @param Misc $id
      */
     public function getByID($id)
@@ -176,14 +176,14 @@ abstract class AbstractDAO extends AbstractModel
     public function inserirEmTransacao(DTOInterface $obj)
     {
         $this->DB()->begin();
-        try{
+        try {
             if ($this->save($obj)) {
                 $sequencia = $this->getTable() . '_' . $this->getColunmID() . '_seq';
                 $id = $this->DB()->lastInsertId($sequencia);
                 $this->DB()->commit();
                 return $id;
             }
-        } catch (Exception $e){
+        } catch (Exception $e) {
             _LOG::error('Transação inválida: ', $this->DB()->getLogErrors());
         }
         $this->DB()->rollback();
@@ -191,7 +191,7 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     * 
+     *
      * @deprecated since version 3.0 Usar getList mantido para retrocompatibilidade.
      * @param Misc $condicao
      * @return Array
@@ -202,11 +202,11 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     * Método que permite retornar listas de DAOs especificos 
-     * 
-     * Método mais completo que permite ordenação e limit. 
-     * 
-     *  
+     * Método que permite retornar listas de DAOs especificos
+     *
+     * Método mais completo que permite ordenação e limit.
+     *
+     *
      * @param Misc $condition
      * @param String [$order] Se informado aplica a ordenação do argumento
      * @param String [$limit] Se informado aplica o limite do argumento
@@ -236,12 +236,12 @@ abstract class AbstractDAO extends AbstractModel
         $nLinhasCon = $this->queryTable($this->getTable(), 'count(' . $this->getColunmID() . ') as num');
         $nLinhas = $nLinhasCon->fetch();
         $result = $this->queryTable($this->getTable() . ' ' . $tabela->getcondicao(),
-                $this->getColunmsString()
+            $this->getColunmsString()
         );
         $resultado = array(
             'page' => $tabela->getPagina(),
             'total' => $tabela->calculaPaginacao($nLinhas['num']),
-            'records' => $nLinhas['num']
+            'records' => $nLinhas['num'],
         );
         foreach ($result as $linhaBanco) {
             $row = $row2 = array();
@@ -258,26 +258,26 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Conta quantas linhas inseridas uma tabela possui.
-     * 
+     *
      * @param type $table
-     * @param type $condicao
+     * @param type $condition
      * @return type
      */
-    public function countRowsTable($table, $condicao = false)
+    public function countRowsTable($table, $condition = false)
     {
-        $nLinhasCon = $this->queryTable($table, 'count(*)', $condicao);
+        $nLinhasCon = $this->queryTable($table, 'count(*)', $condition);
         return $nLinhasCon->fetch()[0];
     }
 
     /**
      * Método que precisa ser sobscrito para cada um dos DAOS
      */
-    protected abstract function setDados($array); //Somente quando tiver todo o sistema testado
+    abstract protected function setDados($array); //Somente quando tiver todo o sistema testado
 
     /**
      * Método que retorna uma string montando o nome das colunas que devem ser buscadas
      * na tabela especifica
-     * 
+     *
      */
     protected function getColunms()
     {
@@ -295,45 +295,71 @@ abstract class AbstractDAO extends AbstractModel
         $string .= rtrim(implode(', ', $this->getColunms()), ',');
         return $string;
     }
-    
+
     /**
-     * 
+     *
      * @param resource $query
      * @return type
      */
-    public function listByQuery($query, $chave = false){
+    public function listByQuery($query, $key = false)
+    {
 
         $dados = array();
 
         if ($query) {
             foreach ($query as $linhaBanco) {
                 $objeto = $this->setDados($linhaBanco);
-                if($chave){
-                    $dados[$linhaBanco[$chave]] = $objeto;
-                }else{
+                if ($key) {
+                    $dados[$linhaBanco[$key]] = $objeto;
+                } else {
                     $dados[] = $objeto;
                 }
             }
         }
         return $dados;
     }
-    
-    public function setTable($table){
+
+    public function listByRawQuery($query, $key = false)
+    {
+        return $this->listByQuery($this->query($query), $key);
+    }
+
+    /**
+     * Método que permite retornar um array passando o nome da view.
+     * 
+     * Importante a view deve possuir as mesmas colunas do objeto e ter uma 
+     * coluna denominada principal que deve ser uma chave única.
+     *
+     * @param [String] $view
+     * @param [misc] $condition
+     * @param [misc] $order
+     * @param [misc] $limit
+     * @param [misc] $key
+     * @return void
+     */
+    public function listByTableView($view, $condition = false, $order = false, $limit = false, $key = false)
+    {
+        $query = $this->queryTable($view, $this->getColunmsString(), $condition, $order, $limit);
+        return $this->listByQuery($query, $key);
+    }
+
+    public function setTable($table)
+    {
         $this->table = $table;
     }
 
     /**
-     * Nome da tabela 
-     * 
-     * @return String 
+     * Nome da tabela
+     *
+     * @return String
      */
     protected function getTable()
     {
         return $this->table;
     }
 
-    /** 
-     * 
+    /**
+     *
      * @return nome da coluna ou colunas que reprensentam o ID da tabela
      */
     protected function getColunmID()
@@ -343,7 +369,7 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Retorna todos os resultados mas com o ID como chave da lista
-     * 
+     *
      * @param misc $condition Description
      * @deprecated since version 2.1
      */
@@ -351,10 +377,10 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->getListWithID($condition);
     }
-    
+
     /**
      * Retorna todos os resultados mas com o ID como chave da lista
-     * 
+     *
      * @param misc $condition Description
      * @
      */
