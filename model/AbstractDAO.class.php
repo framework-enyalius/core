@@ -7,7 +7,7 @@
  * dos objetos filhos.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 2.1
+ * @version 2.2
  * @package core.model
  */
 abstract class AbstractDAO extends AbstractModel
@@ -228,21 +228,49 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Retorna um array com a tabela dos dados para o componente de tabela
      *
+     * @deprecated 2.2 - Usar getQueryTable permite join e restricoes
      * @return Array tabela de dados
      */
     public function getTabela(TabelaConsulta $tabela)
     {
-        $dados = array();
-        $nLinhasCon = $this->queryTable($this->getTable(), 'count(' . $this->getColunmID() . ') as num');
-        $nLinhas = $nLinhasCon->fetch();
+        //Conta o número de linhas
+        $nLinhas = $this->countRowsTable($this->getTable());
+        //Monta query
         $result = $this->queryTable($this->getTable() . ' ' . $tabela->getcondicao(),
             $this->getColunmsString()
         );
-        $resultado = array(
-            'page' => $tabela->getPagina(),
-            'total' => $tabela->calculaPaginacao($nLinhas['num']),
-            'records' => $nLinhas['num'],
+
+        return $this->getJsonJQGRID($tabela, $result, $nLinhas);
+    }
+
+    public function getQueryTable(TabelaConsulta $queryTable, $aditionalRestriction = false, $aditionalTable = false)
+    {        
+        $table = $this->getTable();
+        //Monta nome da tabela caso de join
+        if($aditionalTable){
+            $table .= ' NATURAL JOIN ' . $aditionalTable;
+        }
+        //Conta o número de linhas
+        $nRows = $this->countRowsTable($table, $aditionalRestriction);
+        if ($aditionalRestriction) {
+            $queryTable->restricaoExtra($aditionalRestriction);
+        }
+        //Monta query
+        $result = $this->queryTable($table . ' ' . $queryTable->getcondicao(),
+            $this->getColunmsString()
         );
+
+        return $this->getJsonJQGRID($queryTable, $result, $nRows);
+    }
+
+    private function getJsonJQGRID(TabelaConsulta $tabela, $result, $countRows)
+    {
+        $dados = [];
+        $resultado = [
+            'page' => $tabela->getPagina(),
+            'total' => $tabela->calculaPaginacao($countRows),
+            'records' => $countRows,
+        ];
         foreach ($result as $linhaBanco) {
             $row = $row2 = array();
             $objeto = $this->setDados($linhaBanco);
@@ -326,8 +354,8 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Método que permite retornar um array passando o nome da view.
-     * 
-     * Importante a view deve possuir as mesmas colunas do objeto e ter uma 
+     *
+     * Importante a view deve possuir as mesmas colunas do objeto e ter uma
      * coluna denominada principal que deve ser uma chave única.
      *
      * @param [String] $view
