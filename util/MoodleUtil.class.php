@@ -48,7 +48,7 @@ class MoodleUtil
         $context  = stream_context_create($opts);
 
         $result = file_get_contents($url, false, $context);
-        ds($result);
+        //ds($result);
 
         return json_decode($result);
     }
