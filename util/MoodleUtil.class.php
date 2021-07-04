@@ -15,7 +15,8 @@ class MoodleUtil
      * @var String
      */
     public static $token = false;
-    public static $debug = false;
+    public static $debug = true;
+    public static $service = 'moodle_mobile_app';
 
     /**
      *
@@ -26,8 +27,30 @@ class MoodleUtil
     public static function geraToken($usuario, $senha)
     {
         $url = self::$site . '/login/token.php';
-        $url .= '?service=moodle_mobile_app&username=' . $usuario . '&password=' . $senha ;
-        return json_decode(file_get_contents($url));
+       // $url .= '?service=moodle_mobile_app&username=' . $usuario . '&password=' . $senha ;
+
+        $postdata = http_build_query(
+            array(
+                'username' => $usuario,
+                'password' => $senha,
+                'service' =>self::$service
+            )
+        );
+        
+        $opts = array('http' =>
+            array(
+                'method'  => 'POST',
+                'header'  => 'Content-Type: application/x-www-form-urlencoded',
+                'content' => $postdata
+            )
+        );
+        
+        $context  = stream_context_create($opts);
+
+        $result = file_get_contents($url, false, $context);
+        ds($result);
+
+        return json_decode($result);
     }
 
     /**
