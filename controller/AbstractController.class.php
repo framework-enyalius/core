@@ -53,6 +53,20 @@ abstract class AbstractController
     }
 
     /**
+     * Atalho para facilitar acesso a IDs 
+     *
+     * @param int $pos
+     * @return misc
+     */
+    protected function getIntArg($pos){
+        $val =  $this->getArg($pos, FILTER_SANITIZE_NUMBER_INT);
+        if($val === ''){
+            return false;
+        }
+        return $val;
+    }
+
+    /**
      * Garante o retorno de um Int.
      * 
      * @param misc $value
