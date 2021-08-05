@@ -174,6 +174,20 @@ trait DTOTrait
     }
 
     /**
+     * Retorna um mapa (id =>valor) de todos os objetos que atendem uma condição
+     * 
+     * @param type $condition
+     * @return type
+     */
+    public static function getMap($condition = false, $order = false)
+    {
+
+        $daoName = self::DAOClass() . 'DAO';
+        $dao = new $daoName();
+        return $dao->getListWithID($condition, $order);
+    }
+
+    /**
      * Recebe valores através de variável valor e caso necessário
      * faz o parser dos objetos como o caso de objetos geográficos ou arquivos.
      * 
