@@ -212,17 +212,11 @@ abstract class AbstractDAO extends AbstractModel
      * @param String [$limit] Se informado aplica o limite do argumento
      * @return Array
      */
-    public function getList($condition, $order = false, $limit = false)
+    public function getList($condition, $order = false, $limit = false, $key = false)
     {
         $dados = array();
-        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order, $limit);
-        if ($result) {
-            foreach ($result as $linhaBanco) {
-                $objeto = $this->setDados($linhaBanco);
-                $dados[] = $objeto;
-            }
-        }
-        return $dados;
+        $query = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order, $limit);
+        return $this->listByQuery($query, $key);
     }
 
     /**
@@ -243,6 +237,14 @@ abstract class AbstractDAO extends AbstractModel
         return $this->getJsonJQGRID($tabela, $result, $nLinhas);
     }
 
+    /**
+     * Tabela opcional de join e restrição opcional
+     *
+     * @param TabelaConsulta $queryTable
+     * @param boolean $aditionalRestriction
+     * @param boolean $aditionalTable
+     * @return void
+     */
     public function getQueryTable(TabelaConsulta $queryTable, $aditionalRestriction = false, $aditionalTable = false)
     {        
         $table = $this->getTable();
@@ -325,15 +327,17 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     *
+     * Retorna uma lista de objetos podendo ser indexados pela chave primária ou não
+     * 
+     * Para retornar com a chave primário o argumento opcional deve estar setado como true.
+     * 
      * @param resource $query
+     * @param bool $key
      * @return type
      */
     public function listByQuery($query, $key = false)
     {
-
         $dados = array();
-
         if ($query) {
             foreach ($query as $linhaBanco) {
                 $objeto = $this->setDados($linhaBanco);
@@ -371,9 +375,44 @@ abstract class AbstractDAO extends AbstractModel
         return $this->listByQuery($query, $key);
     }
 
+        /**
+     * Retorna todos os resultados mas com o ID como chave da lista
+     *
+     * @param misc $condition Description
+     * @deprecated since version 2.1
+     */
+    public function getAllWithID($condition = false)
+    {
+        return $this->getListWithID($condition);
+    }
+
+    /**
+     * Retorna todos os resultados mas com o ID como chave da lista
+     *
+     * @param misc $condition Description
+     */
+    public function getListWithID($condition = false, $order = false)
+    {
+        $dados = array();
+        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order);
+        if ($result) {
+            foreach ($result as $linhaBanco) {
+                $objeto = $this->setDados($linhaBanco);
+                $dados[$linhaBanco['principal']] = $objeto;
+            }
+        }
+        return $dados;
+    }
+
+    /**
+     * Seta qual a tabela deverá ser mapeada pelo objeto DAO.
+     *
+     * @param String $table
+     */
     public function setTable($table)
     {
         $this->table = $table;
+        return $this;
     }
 
     /**
@@ -395,33 +434,5 @@ abstract class AbstractDAO extends AbstractModel
         return $this->colunmID;
     }
 
-    /**
-     * Retorna todos os resultados mas com o ID como chave da lista
-     *
-     * @param misc $condition Description
-     * @deprecated since version 2.1
-     */
-    public function getAllWithID($condition = false)
-    {
-        return $this->getListWithID($condition);
-    }
 
-    /**
-     * Retorna todos os resultados mas com o ID como chave da lista
-     *
-     * @param misc $condition Description
-     * @
-     */
-    public function getListWithID($condition = false, $order = false)
-    {
-        $dados = array();
-        $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order);
-        if ($result) {
-            foreach ($result as $linhaBanco) {
-                $objeto = $this->setDados($linhaBanco);
-                $dados[$linhaBanco['principal']] = $objeto;
-            }
-        }
-        return $dados;
-    }
 }
