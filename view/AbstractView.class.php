@@ -1,19 +1,18 @@
 <?php
 
-use core\view\MensagemSistema;
 use core\view\Lang;
+use core\view\MensagemSistema;
 use core\view\OpenGraph;
-
 
 /**
  * Description of AbstractView
  *
  * Changelog
  * 1.0.0 - Features fundamentais
- * 2.0.0 - 
+ * 2.0.0 -
  *   -Movimentação do core client para o servidor enviando apenas os arquivos compactados para a pasta do cliente
  * 2.1.0 - Movimentado o templateEngine para a pasta view.
- * 
+ *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 2.1.0
  * @package core.view
@@ -30,7 +29,7 @@ abstract class AbstractView
     protected $selfScriptPos;
 
     /**
-     * @var String linguagem do sistema padrão nenhuma. 
+     * @var String linguagem do sistema padrão nenhuma.
      */
     protected $lang = '';
 
@@ -39,26 +38,24 @@ abstract class AbstractView
      * @var \core\view\CDNManager
      */
     protected $CDN;
-    
+
     /**
      *
-     * @var String título da página 
+     * @var String título da página
      */
     private $title;
     private $description;
     private $keywords;
-    
+    private $favicon = '/imagens/favicon.png';
+
     /**
      *
      * @var OpenGraph
      */
     public $og;
-    
-    
-    
+
     private static $render = false;
-  
-    
+
     /**
      *
      * @var \core\view\MensagemSistema
@@ -97,19 +94,19 @@ abstract class AbstractView
     }
 
     /**
-     * Método que verifica se tem alguma configuração de sistema que define a 
+     * Método que verifica se tem alguma configuração de sistema que define a
      * linguagem padrão
-     * 
+     *
      */
-    public function defineLanguage(){
-       if(defined('LANG')){
-           $this->setLang(LANG);
-       } 
+    public function defineLanguage()
+    {
+        if (defined('LANG')) {
+            $this->setLang(LANG);
+        }
     }
 
-
     /**
-     * 
+     *
      * @return String linguagem setada no sistema
      */
     public function getLang()
@@ -118,11 +115,11 @@ abstract class AbstractView
     }
 
     /**
-     * Método que seta a lingua que vai ser exibida o sistema. 
-     * 
-     * Esse método também carrega as strings disponiveis na pasta 
+     * Método que seta a lingua que vai ser exibida o sistema.
+     *
+     * Esse método também carrega as strings disponiveis na pasta
      *    - app/view/i18n/lang/STRINGS.ini
-     * 
+     *
      * @param type $lang
      * @return $this
      */
@@ -134,7 +131,7 @@ abstract class AbstractView
                 $this->templates[$chave] = $this->verifyTemplate(substr($tpl, 0, strlen($tpl) - 4));
             }
         }
-        Lang::$lang = $lang;        
+        Lang::$lang = $lang;
         Lang::load();
         $this->attValueJS('LANG', $lang);
         return $this;
@@ -142,9 +139,9 @@ abstract class AbstractView
 
     /**
      * Adiciona um template a tela.
-     * 
+     *
      * OBS: extensão do template é inserida automaticamente
-     * 
+     *
      * @param String $template caminho do template a partir da pasta de templates
      */
     public function addTemplate($template)
@@ -154,19 +151,19 @@ abstract class AbstractView
 
     /**
      * Verifica que se existe um template na lingua setada no sistema senão retorna template padrão
-     * 
+     *
      * @param type $template
      * @return type
      */
     protected function verifyTemplate($template)
     {
-        if (!empty($this->lang)){
-           if (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl')) {
-               return $template . '_' . $this->lang . '.tpl';
-           }
-           if(is_file(TEMPLATES .'i18n/' . $this->lang . '/' . $template . '.tpl')){
-               return TEMPLATES .'i18n/' . $this->lang . '/' . $template . '.tpl';
-           }
+        if (!empty($this->lang)) {
+            if (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl')) {
+                return $template . '_' . $this->lang . '.tpl';
+            }
+            if (is_file(TEMPLATES . 'i18n/' . $this->lang . '/' . $template . '.tpl')) {
+                return TEMPLATES . 'i18n/' . $this->lang . '/' . $template . '.tpl';
+            }
         }
         return $template . '.tpl';
     }
@@ -188,7 +185,7 @@ abstract class AbstractView
 
     /**
      * Adiciona um script na página através de PHP útil para scripts gerados automaticamente
-     * 
+     *
      * @param type $script
      * @param type $posLibs
      */
@@ -203,9 +200,9 @@ abstract class AbstractView
     }
 
     /**
-     * Usar addCSS se for lib a mesma deve ser carregada pelo gerenciador do 
+     * Usar addCSS se for lib a mesma deve ser carregada pelo gerenciador do
      * CDN do enyalius
-     * 
+     *
      * @param type $css
      * @deprecated since version 2.0
      */
@@ -223,27 +220,28 @@ abstract class AbstractView
     }
 
     /**
-     * Método que permita adicionar um css por caminho absoluto. 
-     * 
+     * Método que permita adicionar um css por caminho absoluto.
+     *
      * Útil para adicionar CDNs não padronizados, ou css gerado pelo sistema.
-     * 
+     *
      * @param type $src
      * @param [String $media] Midia type accepted por exemplo print
      */
-    public function addAbsoluteCSS($src, $media = ''){
-        $add = !empty($media)? 'media="'. $media .'"' : $media;
-        $this->filesCSS[$src] = ['src' => $src, 'extra'=> $add];
+    public function addAbsoluteCSS($src, $media = '')
+    {
+        $add = !empty($media) ? 'media="' . $media . '"' : $media;
+        $this->filesCSS[$src] = ['src' => $src, 'extra' => $add];
     }
-    
+
     /**
-     * Método que adiciona um recurso de css a view atual. 
-     * 
+     * Método que adiciona um recurso de css a view atual.
+     *
      * @param type $css
      * @param [String $media] Midia type accepted por exemplo print
      */
     public function addCSS($css, $media = '')
     {
-        $src = '/css/' . $css . '.css'; 
+        $src = '/css/' . $css . '.css';
         $this->addAbsoluteCSS($src, $media);
     }
 
@@ -265,12 +263,12 @@ abstract class AbstractView
     }
 
     /**
-     * Cria uma variável em javaScript com o valor que recebe como argumento se 
+     * Cria uma variável em javaScript com o valor que recebe como argumento se
      * for um array ou um objeto transforma esse em um objeto JavaScript e atribui
      * para a váriavel definida como argumento 1.
      *
      * @param String  $variavel  Nome da variável que será setada
-     * @param misc  $valor  Valor para setar variável.     
+     * @param misc  $valor  Valor para setar variável.
      */
     public function attValueJS($variavel, $valor)
     {
@@ -281,14 +279,14 @@ abstract class AbstractView
                 throw new JSONErrorException($error);
             }
         } else if (!is_numeric($valor)) {
-            $valor =  json_encode($valor);
+            $valor = json_encode($valor);
         }
         $this->varsJS .= 'var ' . $variavel . ' = ' . $valor . ';' . PHP_EOL;
     }
 
     /**
      * Método que seleciona todos os templates scripts e css e gera a tela.
-     * 
+     *
      */
     public function render()
     {
@@ -300,7 +298,7 @@ abstract class AbstractView
     }
 
     /**
-     * Método que renderiza a página em formato ajax e não em formato html padrão 
+     * Método que renderiza a página em formato ajax e não em formato html padrão
      * adicionando todos os templates default scripts e css.
      */
     public function renderAjax()
@@ -312,7 +310,7 @@ abstract class AbstractView
     /**
      * Método que remove todos os templates colocados por padrão em um visualizador
      * pode ser útil para evitar renderizar coisas desnecessárias.
-     * 
+     *
      */
     public function resetTemplates()
     {
@@ -327,15 +325,15 @@ abstract class AbstractView
     /**
      * Método que informa ao visualizador que o mesmo já esta renderizado
      * dessa forma ele ignora uma renderização automática ao destruir um objeto.
-     * 
-     * Pode ser usado como uma alternativa em serviços web. 
+     *
+     * Pode ser usado como uma alternativa em serviços web.
      *
      * @param boolean $renderizado
      * @return void
      */
     public function setRenderizado($renderizado = true)
     {
-        if($renderizado){
+        if ($renderizado) {
             ErrorHandler::$modoHTML = false;
         }
         self::$render = $renderizado;
@@ -359,7 +357,7 @@ abstract class AbstractView
 
     /**
      * Retorna uma string com o resultado dos templates processados.
-     * 
+     *
      * @return String página com as variáveis processadas
      */
     public function resultAsString()
@@ -375,7 +373,7 @@ abstract class AbstractView
 
     /**
      * Adiciona um template com cabeçalho de formulário
-     * 
+     *
      * @param string $action
      * @param string $id - default = formPrincipal
      */
@@ -387,29 +385,30 @@ abstract class AbstractView
     }
 
     /**
-     * Método que termina um formulário colocando os botões padrões de acordo com 
+     * Método que termina um formulário colocando os botões padrões de acordo com
      * a lingua definida.
-     * 
+     *
      * @param bool $botoes - se false não mostra os botões padrões
      */
     public function endForm($botoes = true)
     {
-        if(!$botoes){
+        if (!$botoes) {
             $this->attValue('WITHOUT_BUTTONS', true);
         }
         $this->addTemplate(CORE . 'view/templates/generic/end_form');
     }
 
     /**
-     * 
+     *
      * @return OpenGraph
      */
-    public function og(){
+    public function og()
+    {
         return $this->og;
     }
-    
+
     /**
-     * 
+     *
      * @return type
      */
     public function getDescription()
@@ -417,6 +416,11 @@ abstract class AbstractView
         return $this->description;
     }
 
+    /**
+     * Palavras chaves da página
+     *
+     * @return []
+     */
     public function getKeywords()
     {
         return $this->keywords;
@@ -434,12 +438,23 @@ abstract class AbstractView
         return $this;
     }
 
+    /**
+     * Altera o Favicon padrão do sistema
+     *
+     * @param string $favicon
+     * @return void
+     */
+    public function setFavicon($favicon)
+    {
+        $this->favicon = $favicon;
+    }
+
     public function addMensagemErro($mensagem)
     {
         $this->mensagemSistema->setTipoMensagem('ERRO');
         $this->mensagemSistema->setMensagem($mensagem);
     }
-    
+
     public function addMensagemAlerta($mensagem)
     {
         $this->mensagemSistema->setTipoMensagem('ALERTA');
@@ -447,7 +462,7 @@ abstract class AbstractView
     }
 
     /**
-     * 
+     *
      * @param unknown $erro
      */
     public function addErro($erro)
@@ -462,9 +477,9 @@ abstract class AbstractView
     }
 
     /**
-     * Adiciona um array com erros para ser mostrado na tela. 
+     * Adiciona um array com erros para ser mostrado na tela.
      * Caso seja passado apenas uma string adiciona o erro na pilha de erros.
-     * 
+     *
      * @param Misc $erro
      */
     public function addErros($erro)
@@ -477,10 +492,10 @@ abstract class AbstractView
             $this->mensagemSistema->addErro($erro);
         }
     }
-    
+
     /**
-     * Método usado para processar os scripts dinamicos para renderização em 
-     * ajax.  
+     * Método usado para processar os scripts dinamicos para renderização em
+     * ajax.
      */
     public function addDinamicJS()
     {
@@ -505,6 +520,7 @@ abstract class AbstractView
         $this->attValue('DESCRIPTION', $this->description);
         $this->attValue('KEYWORDS', $this->keywords);
         $this->attValue('OPENGRAPH', $this->og);
+        $this->attValue('FAVICON', $this->favicon);
         $this->attCDN();
         $this->attCSS();
         $this->attJS();
@@ -548,7 +564,7 @@ abstract class AbstractView
 
     private function gtag()
     {
-        if(!defined('GTAG')){
+        if (!defined('GTAG')) {
             define('GTAG', '');
         }
         $this->attValue('GTAG', GTAG);
