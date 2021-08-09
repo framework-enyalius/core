@@ -53,6 +53,22 @@ abstract class AbstractController
     }
 
     /**
+     * Método que permite adicionar um argumento para demais métodos. 
+     * Útil em redirects
+     *
+     * @param misc $value
+     * @param [int] $pos
+     * @return void
+     */
+    protected function putArg($value, $pos = false){
+        if($pos){
+            $GLOBALS['ARGS'][$pos] = $value;
+        }else{
+            $GLOBALS['ARGS'][] = $value;
+        }
+    }
+
+    /**
      * Atalho para facilitar acesso a IDs 
      *
      * @param int $pos
