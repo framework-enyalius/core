@@ -15,7 +15,7 @@ class MoodleUtil
      * @var String
      */
     public static $token = false;
-    public static $debug = true;
+    public static $debug = false;
     public static $service = 'moodle_mobile_app';
 
     /**

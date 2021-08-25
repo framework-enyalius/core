@@ -22,12 +22,18 @@ class LoginMoodle extends Login
     {
         $user->addExtra('moodleServer', $this->moodleURL);
         $_SESSION['moodleServer'] = $this->moodleURL;
+        \MoodleUtil::$debug = true;
 
         $userMoodle = \MoodleUtil::requisita('core_user_get_users_by_field', 
                 [
                     'field'=> 'username',
                     'values[0]' => $user->getLogin()
-                ], $token)[0];
+                ], $token);
+        if(is_object($userMoodle)){
+            //Precisa aceitar a politica Implementar isso na issue
+        }else{
+            $userMoodle = $userMoodle[0];
+        }     
 
         $user->addExtra('nome', $userMoodle->fullname);
         
@@ -48,6 +54,7 @@ class LoginMoodle extends Login
         if ($revalidate) {
             \MoodleUtil::$site = $this->moodleURL;
             $return = \MoodleUtil::geraToken($login, $senha);
+       
             if (!is_null($return) && !isset($return->error)) {
                 $this->geraSessao($return->token, $this->geraObjSessao($login, $senha));
                 return true;
