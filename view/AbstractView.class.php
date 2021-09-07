@@ -245,10 +245,28 @@ abstract class AbstractView
         $this->addAbsoluteCSS($src, $media);
     }
 
+    /**
+     * Undocumented function
+     *
+     * @param [type] $js
+     * @return void
+     */
     public function addJS($js)
     {
         $path = DEBUG ? '' : 'dist/';
         $this->filesJS[$js] = $path . $js;
+    }
+
+    /**
+     * Método que permita adicionar um js por caminho absoluto.
+     *
+     * Útil para adicionar CDNs não padronizados, ou libs não padrões pelo sistema.
+     *
+     * @param type $src
+     */
+    public function addAbsoluteJS($src)
+    {
+        $this->libJS[$src] = rtrim($src, '.js');
     }
 
     /**
@@ -556,6 +574,11 @@ abstract class AbstractView
         return $this->mensagemSistema;
     }
 
+    /**
+     * Método que adiciona o script básico do Enyalius e o JQuery
+     *
+     * @return void
+     */
     private function baseJs()
     {
         $this->CDN()->add('jquery');
