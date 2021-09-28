@@ -5,7 +5,6 @@ seu enyalius para o seu projeto da seguinte maneira
 
 ```
 cd /tmp && wget https://gitlab.com/enyalius/core/raw/master/enyalius && sudo mv enyalius /bin/eny && sudo chmod +x /bin/eny
-eny create
 
 ```
 ## Windows
