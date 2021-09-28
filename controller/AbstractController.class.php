@@ -68,6 +68,10 @@ abstract class AbstractController
         }
     }
 
+    protected function unsetArg($pos){
+        unset($GLOBALS['ARGS'][$pos]);
+    }
+
     /**
      * Atalho para facilitar acesso a IDs 
      *

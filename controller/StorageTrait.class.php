@@ -45,7 +45,7 @@ trait StorageTrait
             }
             return $_SESSION['storage'][$key];
         }
-        return null;
+        return $default;
     }
 
     /**
