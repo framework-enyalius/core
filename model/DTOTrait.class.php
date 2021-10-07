@@ -14,6 +14,18 @@ trait DTOTrait
 {
     private $ignoreFields = ['id', 'id'.__CLASS__];
 
+     /**
+     * Utiliza como condição de seleção a chave primária
+     *
+     * @return String - Condição para selecionar um dado unico na tabela
+     */
+    public function setID($id)
+    {
+        $metodo = 'setId' . self::DAOClass();
+        $this->{$metodo}($id);
+        return $this;
+    }
+
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
      * 
