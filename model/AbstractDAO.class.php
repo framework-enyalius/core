@@ -181,6 +181,7 @@ abstract class AbstractDAO extends AbstractModel
                 $sequencia = $this->getTable() . '_' . $this->getColunmID() . '_seq';
                 $id = $this->DB()->lastInsertId($sequencia);
                 $this->DB()->commit();
+                $obj->setID($id);
                 return $id;
             }
         } catch (Exception $e) {
