@@ -17,6 +17,7 @@ Uso: $(basename "$0") [-h | -V | -i | -g | -gc ]
   -h                Mostra esta tela de ajuda e sai.
   -i                Instala um projeto recem clonado.
   start             Inicia o ambiente de desenvolvimento do projeto ou o padrão
+  reinstall         Re-inicia o ambiente de desenvolvimento utíl em casos de falhas
   -e | eny  [porta] Inicia um servidor http com as confs do Enyalius para poder realizar testes.
   -m                Cria o básico de um projeto sem necessidade de rodar um create.
 
@@ -444,6 +445,14 @@ case "$1" in
     ;;
 
     -i | -I | --install | install)
+        init
+        exit 0
+    ;;
+
+    -reinstall | --reinstall | reinstall)
+        _clear
+        echo 'Removendo .ready'
+        rm -f .ready
         init
         exit 0
     ;;

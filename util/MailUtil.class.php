@@ -54,6 +54,7 @@ class MailUtil
      */
     public static function sendMail($from, $dest, $title, $message)
     {
+        $name = self::$name ? self::$name : $from; 
 
         $mail = new PHPMailer(TRUE);
         $mail->SetLanguage('br', CORE . 'vendor/phpmailer/phpmailer/language');
@@ -71,7 +72,7 @@ class MailUtil
         $mail->Password = MAIL_PASS;
 
         $mail->From = $from;
-        $mail->FromName = $from;
+        $mail->FromName = $name;
         $eMails = is_array($dest) ? $dest : explode(',', $dest);
         foreach ($eMails as $destinatario) {
             $mail->AddAddress($destinatario);
@@ -101,10 +102,11 @@ class MailUtil
     private static function mailFunction($from, $dest, $title, $message)
     {
 
+        $name = self::$name ? self::$name : $from; 
         $headers = 'MIME-Version: 1.1' . "\r\n";
         $headers .= 'Content-type: text/html; charset=UTF-8' . "\r\n";
         // Create email headers
-        $headers .= 'From: ' . $from . "\r\n" .
+        $headers .= 'From: ' . $name . "\r\n" .
                 'Reply-To: ' . $from . "\r\n" .
                 'X-Mailer: PHP/' . phpversion();
 
