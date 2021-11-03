@@ -30,6 +30,8 @@ $loader->addClass('DateUtil', CORE . 'util/DateUtil');
 $loader->addClass('MailUtil', CORE . 'util/MailUtil');
 $loader->addClass('MoodleUtil', CORE . 'util/MoodleUtil');
 $loader->addClass('AvatarUtil', CORE . 'util/AvatarUtil');
+$loader->addClass('StorageUtil', CORE . 'util/StorageUtil');
+
 $loader->addClass('Lang', CORE . 'view/Lang');
 $loader->addClass('_LOG', CORE . 'libs/log/_LOG');
 

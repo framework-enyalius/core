@@ -21,13 +21,9 @@ trait StorageTrait
      */
     public function add($key, $value)
     {
-        if (is_object($value)) {
-            $_SESSION['storage'][$key]['object'] = serialize($value);
-        } else {
-            $_SESSION['storage'][$key] = $value;
-        }
+        return \StorageUtil::add($key, $value);
     }
-
+ 
     /**
      * Método que retorna uma variável salva na sessão.
      * 
@@ -39,13 +35,7 @@ trait StorageTrait
      */
     public function get($key, $default = null)
     {
-        if (isset($_SESSION['storage'][$key])) {
-            if (isset($_SESSION['storage'][$key]['object'])) {
-                return unserialize($_SESSION['storage'][$key]['object']);
-            }
-            return $_SESSION['storage'][$key];
-        }
-        return $default;
+        return \StorageUtil::get($key, $default);
     }
 
     /**
@@ -56,7 +46,7 @@ trait StorageTrait
      */
     public function verify($key)
     {
-        return isset($_SESSION['storage'][$key]);
+        return \StorageUtil::verify($key);
     }
 
     /**
@@ -66,7 +56,7 @@ trait StorageTrait
      */
     public function del($key)
     {
-        unset($_SESSION['storage'][$key]);
+        return \StorageUtil::del($key);
     }
 
 }
