@@ -269,7 +269,7 @@ function inicia_browsersync(){
            -p 3001:3001 \
            -v "$ENYPWD":/source \
            ustwo/browser-sync \
-           start --proxy "$1" --files "./$PUBLIC_DIR/css/*.css" "app" "./$PUBLIC_DIR/js/*.js"		
+           start --proxy "$1" --files "./$PUBLIC_DIR/css/*.css" "app" "./$PUBLIC_DIR/js/*.js" $2 $3 $4 $5	
 }
 
 function geraDadosRepositorio(){
@@ -527,7 +527,7 @@ case "$1" in
     ;;
     
     browsersync)
-        inicia_browsersync $2 
+        inicia_browsersync $2 $3 $4 $5 $6
         exit 0
     ;;
 
