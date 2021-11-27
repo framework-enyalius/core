@@ -78,7 +78,7 @@ class CDNManager
 
     private function defineCaminho()
     {
-        return CORE . 'view/core_client/cdn.json';
+        return CORE . 'view/cdn/cdn.json';
     }
 
     /**
