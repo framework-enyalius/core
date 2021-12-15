@@ -24,6 +24,7 @@ abstract class AbstractView
     protected $filesJS = [];
     protected $libJS = [];
     protected $filesCSS = [];
+    protected $metaTags = [];
     protected $selfScript;
     protected $varsJS = '';
     protected $selfScriptPos;
@@ -303,6 +304,17 @@ abstract class AbstractView
     }
 
     /**
+     * Método que adiciona uma meta tag ao visualizador
+     *
+     * @param [string] $name
+     * @param [misc] $content
+     * @return void
+     */
+    public function addMetaTag($name, $content){
+        $this->metaTags[$name] = $content;
+    }
+
+    /**
      * Método que seleciona todos os templates scripts e css e gera a tela.
      *
      */
@@ -542,6 +554,8 @@ abstract class AbstractView
         $this->attCDN();
         $this->attCSS();
         $this->attJS();
+        $this->attValue('METATAGS', $this->metaTags);
+        
     }
 
     private function attCSS()

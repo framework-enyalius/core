@@ -27,6 +27,10 @@
         <meta name="description" content="{$DESCRIPTION}" />
         <link rel="shortcut icon" href="{$FAVICON}">
         
+        {foreach $METATAGS as $name => $content}
+         <meta name="{$name}" content="{$content}" />    
+        {/foreach}    
+
         {*OpenGraph SECTION*}
         {$OPENGRAPH->process()}
 
