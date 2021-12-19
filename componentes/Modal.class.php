@@ -58,7 +58,7 @@ class Modal extends Componente
 
             $this->view->addSelfScript('var enyModal = {};', true);
         }
-        $this->view->addSelfScript('enyModal.' . $this->id . ' =   Eny.Modal( ' . json_encode($this->getObjectConf()) . ');', true);
+        $this->view->addSelfScript('enyModal.' . $this->id . ' =  new Eny.Modal( ' . json_encode($this->getObjectConf()) . ');', true);
         self::$cont++;
     }
 
