@@ -172,10 +172,13 @@ trait DTOTrait
     }
 
     /**
-     * Retorna uma lista de todos os objetos que atendem uma condição
+     * Retorna uma lista de todos os objetos da tabela
      * 
-     * @param type $condition
-     * @return type
+     * A condição deve ser usada para restrições do sistema (ex.  apenas objetos de um id_user específico)
+     * para listas complexas usar o getList
+     * 
+     * @param misc $condition
+     * @return []
      */
     public static function getAll($condition = false, $order = false)
     {
@@ -183,6 +186,24 @@ trait DTOTrait
         $daoName = self::DAOClass() . 'DAO';
         $dao = new $daoName();
         return $dao->getList($condition, $order);
+    }
+
+    /**
+     * Forma de acesso estático ao método getList da classe DAO.
+     * Método mais completo que permite ordenação e limit.
+     *
+     *
+     * @param Misc $condition
+     * @param String [$order] Se informado aplica a ordenação do argumento
+     * @param String [$limit] Se informado aplica o limite do argumento
+     * @param String [$key] Se informado utiliza o campo como chave do array de retorno
+     * @return Array
+     */
+    public static function getList($condition = false, $order = false, $limit = false, $key = false)
+    {
+        $daoName = self::DAOClass() . 'DAO';
+        $dao = new $daoName();
+        return $dao->getList($condition, $order, $limit, $key);
     }
 
     /**
