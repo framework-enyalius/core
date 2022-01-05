@@ -1,9 +1,10 @@
 Sugira algo pode mandar um e-mail <a href="mailto:incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com">incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com </a> 
 
-# Como começar
+# ROAD MAP...
 * [Como instalar](doc/install.md)
 * [CRUD Usuário](doc/getStarted.md)
 * [Usando o comando eny](doc/eny.md)
+* [Componentes](doc/componentes/modal.md)
 
 # CORE
 O CORE é o núcleo de desenvolvimento em MVC do PHP. Esse núcleo é composto de pequenas
