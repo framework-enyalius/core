@@ -18,6 +18,7 @@ class BDHelper
     private static $strConexao = '';
     private static $conexao = null;
     private $error = array();
+    private static $debugGlobal = false;//Se ativar todas as quer
 
     /**
      * 
@@ -32,13 +33,17 @@ class BDHelper
         try {
             $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
             $this->database = $this->verificaConexao($str, $user, $password);
-            $this->debugOn(false);
+            $this->debugOn(self::$debugGlobal);
             $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (Exception $ex) {
             echo 'Estamos com problemas o sistema pode não funcionar corretamente.';
             _LOG::error('Falha na conexão' . $ex->getMessage());
             exit();
         }
+    }
+
+    public static function debugALL($status = true){
+        self::$debugGlobal = $status;
     }
 
     private function verificaConexao($str, $user, $password)
