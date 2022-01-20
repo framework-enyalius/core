@@ -21,8 +21,7 @@ Eny.Modal = function(obj) {
                 var link = this;
                 $.get($(this).attr('href'), function(data, textStatus, jqXHR) {
                     $("#" + obj.id + " .modal-body").html(data);
-                    if(funcaoAdicional){
-                        
+                    if(funcaoAdicional){                        
                         funcaoAdicional(link, obj)
                     }
                     $("#" + obj.id).modal('show');
@@ -37,4 +36,13 @@ Eny.Modal = function(obj) {
 
     this.eventAppend();
 
+};
+
+/**
+ * Método que reaplica o evento na modal geral. 
+ * 
+ * Talves seria interessante reaplicar a todas as modais.
+ */
+Eny.Modal.refresh = function(){
+    enyModal.modalGeral.eventAppend();
 };
