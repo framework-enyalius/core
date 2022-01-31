@@ -21,11 +21,11 @@ class Lang
      */
     public static function load()
     {
-        $file = TEMPLATES . '/i18n/' . self::$lang . '/STRINGS.ini';
+        $file = TEMPLATES . '/i18n/' . strtolower(self::$lang) . '/STRINGS.ini';
         if (file_exists($file)) {
             self::$palavras = parse_ini_file($file, true);
         } else {
-            \_LOG::warning('Arquivo de Strings de ' . self::$lang . ' não definido.');
+            \_LOG::warning('Arquivo de Strings: ' . $file . ' de ' . self::$lang . ' não definido.');
         }
     }
 
