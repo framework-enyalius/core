@@ -23,7 +23,7 @@ class Modal extends Componente
 
     private $defaultClassLink = 'linkModal';
     private $tipo = 'AJAX';
-    private $titulo = 'Sempre bom saber mais!';
+    private $titulo = 'Sempre é bom saber mais!';
     private $labelButtonDismiss = 'Ok! Entendi!';
 
     public function __construct($id = 'modalGeral')
