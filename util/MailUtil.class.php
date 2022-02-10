@@ -54,6 +54,10 @@ class MailUtil
      */
     public static function sendMail($from, $dest, $title, $message)
     {
+        if(defined('FAKE_EMAIL') && FAKE_EMAIL){
+            return true;            
+        }
+
         $name = self::$name ? self::$name : $from; 
 
         $mail = new PHPMailer(TRUE);

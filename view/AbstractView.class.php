@@ -28,6 +28,13 @@ abstract class AbstractView
     protected $selfScript;
     protected $varsJS = '';
     protected $selfScriptPos;
+    /**
+     * Váriavel que define qual é a pagina corente para o template 
+     * poder utilizar essa informação para links ativos e breadcumbs
+     *
+     * @var [string]
+     */
+    protected $page;
 
     /**
      * @var String linguagem do sistema padrão nenhuma.
@@ -551,6 +558,7 @@ abstract class AbstractView
         $this->attValue('KEYWORDS', $this->keywords);
         $this->attValue('OPENGRAPH', $this->og);
         $this->attValue('FAVICON', $this->favicon);
+        $this->attValue('PAGE', $this->page);
         $this->attCDN();
         $this->attCSS();
         $this->attJS();
@@ -607,4 +615,24 @@ abstract class AbstractView
         $this->attValue('GTAG', GTAG);
     }
 
+
+    /**
+     * Get the value of page
+     */ 
+    public function getPage()
+    {
+        return $this->page;
+    }
+
+    /**
+     * Set the value of page
+     *
+     * @return  self
+     */ 
+    public function setPage($page)
+    {
+        $this->page = $page;
+
+        return $this;
+    }
 }
