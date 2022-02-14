@@ -32,13 +32,34 @@ class HTMLEditor extends Componente
         ]];
     }
 
+    /**
+     * Método que adiciona o editor de vídeo.
+     *
+     * @return void
+     */
     public function addVideo()
     {
-        
+       // ds($this->confs['toolbar']);
+        if(!in_array('video', $this->confs['toolbar'][5][1])){//previne duplicação de icone
+            $this->confs['toolbar'][5][1][] ='video';
+        }    
+    }
+
+    public function addCodeView(){
+        if(!in_array('video', $this->confs[6][1])){
+            $this->confs['toolbar'][6][1] ='codeview';
+        }
+    }
+
+    public function addFuncao($funcao){
+
     }
 
     /**
      * Adiciona configuração própria para o elemento
+     * 
+     * CUIDADO: Utilize um getConf antes para ter certeza de pegar os elementos na ordem certa,
+     *  caso contrário alguns métodos podem não funcionar devido a posição dos indíces.
      *
      * @param array $obj Objeto de configuração para o editor/Summernote
      * @return void
@@ -46,6 +67,11 @@ class HTMLEditor extends Componente
     public function setConf($obj)
     {
         $this->confs = $obj;
+    }
+
+
+    public function getConf(){
+        return $this->confs;
     }
 
     /**
