@@ -1,10 +1,12 @@
 <?php
+use core\view\cdn\CDNNode;
 
 /**
  * Classe abstrata que determina os métodos que um componente da interface gráfica deve
  * possuir
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 2.0.0
  * @package core.components
  */
 abstract class Componente
@@ -17,6 +19,7 @@ abstract class Componente
     protected static $components = array();
     protected static $i = 1;
     protected static $adicionado = false;
+    protected $deps = null;
 
 
     /**
@@ -62,6 +65,13 @@ abstract class Componente
         $loader->addClass($componente, self::$components[$componente]);
     }
 
+    /**
+     * Undocumented function
+     *
+     * @param [type] $componente
+     * @deprecated 2.0 use "load"
+     * @return void
+     */
     public static function carregaComponente($componente)
     {
         return self::load($componente);

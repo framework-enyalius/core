@@ -9,6 +9,7 @@ concatLibs.add(mapa);
 concatLibs.addComponente('date_picker');
 concatLibs.addComponente('chart');
 concatLibs.addComponente('modal');
+concatLibs.addComponente('split.js');
 concatLibs.addComponente('color_picker');
 concatLibs.addComponente('frame_post');
 concatLibs.add(new PackJS('enyalius', 'js/enyalius/**/*.js'));

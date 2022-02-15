@@ -7,6 +7,8 @@ namespace core\view;
  * para auxiliar no desempenho.
  * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 1.0.0
+ * @package core.view
  */
 class CDNManager
 {
@@ -42,11 +44,29 @@ class CDNManager
         return $this->js;
     }
     
+    /**
+     * Método que adiciona um endereço CDN ao gerenciador para ser usado no carregamento. 
+     *
+     * @param [type] $extra - Endereço CDN. 
+     * @param string $type
+     * @return void
+     */
     public function addExtra($extra, $type = 'js'){
+        $this->addNode(new cdn\CDNNode($extra), $type);
+    }
+
+    /**
+     * Método que adiciona um Nodo CDN direto a lista de dependencias.
+     *
+     * @param cdn\CDNNode $node
+     * @param string $type
+     * @return void
+     */
+    public function addNode(cdn\CDNNode $node, $type = 'js'){
         if($type == 'js'){
-            $this->js[] = new cdn\CDNNode($extra);
+            $this->js[] = $node;
         }else{
-            $this->css[] = new cdn\CDNNode($extra);
+            $this->css[] = $node;
         }
     }
 
@@ -105,6 +125,12 @@ class CDNManager
         }
     }
     
+    /**
+     * Retorna o endereço da Lib gerenciada pelo Yarn.
+     *
+     * @param [type] $lib
+     * @return void
+     */
     private function getOfflineScript($lib){
         return new cdn\CDNNode( '/vendor/' . $lib['alternative']);
     }
@@ -115,6 +141,11 @@ class CDNManager
         return new cdn\CDNNode( '/'. $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
     }
     
+    /**
+     * Retorna o endereço do arquivo respeitando o tipo de conexão HTTP ou HTTPS
+     *
+     * @return void
+     */
     private function getServerName(){
         return '/';
         $pt = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';

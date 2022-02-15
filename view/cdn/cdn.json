@@ -21,9 +21,6 @@
             "sha": "sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl",
             "alternative": "bootstrap/dist/js/bootstrap.bundle.min.js"
         },
-        "summernote": {     
-            "cdn": "https://cdn.jsdelivr.net/npm/summernote@0.8.16/dist/summernote.min.js"
-        },
         "popper": {
             "cdn": "https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js",
             "alternative": "popper.js/dist/umd/popper.js"            
@@ -38,10 +35,6 @@
         "bootstrap": {
             "cdn": "https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css",
             "alternative": "bootstrap/dist/css/bootstrap.min.css"
-        },
-        "summernote": {
-            "cdn": "https://cdn.jsdelivr.net/npm/summernote@0.8.16/dist/summernote.min.css",
-            "alternative": "openlayers/ol.css"
         },
         "FontAwesome": {
             "cdn": "https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
