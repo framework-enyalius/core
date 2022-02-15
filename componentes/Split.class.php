@@ -68,8 +68,8 @@ class Split extends Componente
         if (!self::$adicionado) {
             self::$adicionado = true;
             $this->getDeps();
-            $this->view->addLibJS('componentes/split.js/main');
-            $this->view->addCSS('componentes/split.js/split');
+            $this->view->addLibJS('componentes/splitjs/main');
+            $this->view->addCSS('componentes/splitjs/split');
             $this->view->addSelfScript('var enySplit = {};', true);
         }
         $this->view->addSelfScript('enySplit.' . $this->id . ' =  new Eny.Split( ' . json_encode($this->getObjectConf()) . ');', true);
