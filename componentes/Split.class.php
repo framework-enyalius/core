@@ -44,6 +44,9 @@ class Split extends Componente
         $this->id = $storageID;
     }
 
+    public function setSizes($sizes){
+        $this->sizes = $sizes;
+    }
     
 
     public function getObjectConf()
