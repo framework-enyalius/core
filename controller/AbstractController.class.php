@@ -68,6 +68,12 @@ abstract class AbstractController
         }
     }
 
+    /**
+     * Método que remove algum arg para passar de um método para outro.
+     *
+     * @param [type] $pos
+     * @return void
+     */
     protected function unsetArg($pos){
         unset($GLOBALS['ARGS'][$pos]);
     }
@@ -137,14 +143,33 @@ abstract class AbstractController
     }
 
     /**
+     * Método que retorna 400 
      * 
-     * @param String $message
+     * @param String $content
      */
-    protected function error400($message)
+    protected function error400($content)
+    {
+        $this->response($content, 400);
+    }
+
+    /**
+     * 
+     * @param String $content
+     */
+    protected function response200($content)
+    {
+        $this->response($content);
+    }
+
+    private function response($content, $code = 200)
     {
         $this->setRenderizado();
-        http_response_code(400);
-        echo $message;
+        http_response_code($code);
+        if(is_array($content) || is_object($content)){
+            echo json_encode($content);
+        }else{
+            echo $content;
+        }
         exit();
     }
 
