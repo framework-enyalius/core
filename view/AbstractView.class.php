@@ -128,7 +128,7 @@ abstract class AbstractView
      * Esse método também carrega as strings disponiveis na pasta
      *    - app/view/i18n/lang/STRINGS.ini
      *
-     * @param type $lang
+     * @param string $lang
      * @return $this
      */
     public function setLang($lang)
@@ -210,6 +210,8 @@ abstract class AbstractView
     /**
      * Usar addCSS se for lib a mesma deve ser carregada pelo gerenciador do
      * CDN do enyalius
+     * 
+     * use => addCSS
      *
      * @param type $css
      * @deprecated since version 2.0
@@ -219,6 +221,7 @@ abstract class AbstractView
         $this->addCSS($css);
     }
 
+    
     public function addLibJS($js, $path = null)
     {
         if (is_null($path)) {
@@ -254,7 +257,7 @@ abstract class AbstractView
     }
 
     /**
-     * Undocumented function
+     * Adiciona um script javascript que esteja na pasta js
      *
      * @param [type] $js
      * @return void
@@ -270,7 +273,7 @@ abstract class AbstractView
      *
      * Útil para adicionar CDNs não padronizados, ou libs não padrões pelo sistema.
      *
-     * @param type $src
+     * @param string $src
      */
     public function addAbsoluteJS($src)
     {
@@ -354,6 +357,11 @@ abstract class AbstractView
         $this->templates = array();
     }
 
+    /**
+     * Métod que retorna se a página foi renderezida ou não.
+     * 
+     * @return boolean
+     */
     public function isRender()
     {
         return self::$render;
@@ -417,7 +425,7 @@ abstract class AbstractView
     public function startForm($action, $id = 'formPrincipal')
     {
         $this->addTemplate(CORE . 'view/templates/generic/start_form');
-        $this->addLibCSS('componentes/forms');
+        $this->addCSS('componentes/forms');
         $this->attValue('action', $action);
     }
 

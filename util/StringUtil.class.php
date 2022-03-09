@@ -59,11 +59,13 @@ abstract class StringUtil
         if ($first_char_caps == true) {
             $input[0] = strtoupper($input[0]);
         }
-        return preg_replace_callback('/_([a-z0-9])/',
-                function($c) {
-            return strtoupper($c[1]);
-        }
-                , $input);
+        return preg_replace_callback(
+            '/_([a-z0-9])/',
+            function ($c) {
+                return strtoupper($c[1]);
+            },
+            $input
+        );
     }
 
     /**
@@ -78,11 +80,13 @@ abstract class StringUtil
         if ($first_char_caps == true) {
             $input[0] = strtoupper($input[0]);
         }
-        return preg_replace_callback('/ ([a-z0-9])/',
-                function($c) {
-            return strtoupper($c[1]);
-        },
-                $input);
+        return preg_replace_callback(
+            '/ ([a-z0-9])/',
+            function ($c) {
+                return strtoupper($c[1]);
+            },
+            $input
+        );
     }
 
     public static function replaceByDictionary($string, $dicionario)
@@ -115,4 +119,8 @@ abstract class StringUtil
         return $unit;
     }
 
+    public static function singular($string, $lang = 'pt-br')
+    {
+
+    }
 }

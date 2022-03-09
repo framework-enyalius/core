@@ -21,5 +21,14 @@ if ($phpVersion >= 5.6) {
         }
         var_dump(debug_backtrace());
         exit();
-    }
+    }     
+}
+
+/**
+ * Ativa o debug de ações no banco de dados.
+ *
+ * @return void
+ */
+function dbd(){
+    BDHelper::debugALL();
 }

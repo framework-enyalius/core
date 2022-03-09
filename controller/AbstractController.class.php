@@ -1,10 +1,10 @@
 <?php
 
 /**
- * Description of AbstractController
+ * Model of Controller of system
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 1.0
+ * @version 1.1
  * @package core.controller 
  */
 abstract class AbstractController
@@ -24,6 +24,11 @@ abstract class AbstractController
      */
     public abstract function index();
 
+    /**
+     * Método que executa caso encontra um controlador mas não a sua ação
+     * 
+     * @return void
+     */
     public abstract function paginaNaoEncontrada();
 
     /**
@@ -44,7 +49,7 @@ abstract class AbstractController
      * @param CONST $filter Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
      * @return string
      */
-    protected function getArg($pos, $tipo = FILTER_SANITIZE_STRING)
+    protected function getArg($pos, $tipo = FILTER_SANITIZE_FULL_SPECIAL_CHARS)
     {
         if (isset($GLOBALS['ARGS'][$pos])) {
             return filter_var($GLOBALS['ARGS'][$pos], $tipo);
@@ -60,10 +65,11 @@ abstract class AbstractController
      * @param [int] $pos
      * @return void
      */
-    protected function putArg($value, $pos = false){
-        if($pos){
+    protected function putArg($value, $pos = false)
+    {
+        if ($pos) {
             $GLOBALS['ARGS'][$pos] = $value;
-        }else{
+        } else {
             $GLOBALS['ARGS'][] = $value;
         }
     }
@@ -74,7 +80,8 @@ abstract class AbstractController
      * @param [type] $pos
      * @return void
      */
-    protected function unsetArg($pos){
+    protected function unsetArg($pos)
+    {
         unset($GLOBALS['ARGS'][$pos]);
     }
 
@@ -84,9 +91,10 @@ abstract class AbstractController
      * @param int $pos
      * @return misc
      */
-    protected function getIntArg($pos){
+    protected function getIntArg($pos)
+    {
         $val =  $this->getArg($pos, FILTER_SANITIZE_NUMBER_INT);
-        if($val === ''){
+        if ($val === '') {
             return false;
         }
         return $val;
@@ -107,11 +115,11 @@ abstract class AbstractController
      * Trata o campo para não aceitar uma string maliciosa.
      * 
      * @param type $value
-     * @return type
+     * @return string
      */
     protected function trataString($value)
     {
-        return filter_var($value, FILTER_SANITIZE_STRING);
+        return filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
     }
 
     /**
@@ -123,7 +131,7 @@ abstract class AbstractController
      * @param CONST [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
      * @return misc Valor da variavel null no caso de não existir
      */
-    protected function trataPost($indice, $filter = FILTER_SANITIZE_STRING)
+    protected function trataPost($indice, $filter = FILTER_SANITIZE_FULL_SPECIAL_CHARS)
     {
         return filter_input(INPUT_POST, $indice, $filter);
     }
@@ -137,7 +145,7 @@ abstract class AbstractController
      * @param CONST [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
      * @return misc Valor da variavel null no caso de não existir
      */
-    protected function trataGet($indice, $filter = FILTER_SANITIZE_STRING)
+    protected function trataGet($indice, $filter = FILTER_SANITIZE_FULL_SPECIAL_CHARS)
     {
         return filter_input(INPUT_GET, $indice, $filter);
     }
@@ -161,13 +169,13 @@ abstract class AbstractController
         $this->response($content);
     }
 
-    private function response($content, $code = 200)
+    protected function response($content, $code = 200)
     {
         $this->setRenderizado();
         http_response_code($code);
-        if(is_array($content) || is_object($content)){
+        if (is_array($content) || is_object($content)) {
             echo json_encode($content);
-        }else{
+        } else {
             echo $content;
         }
         exit();
@@ -187,6 +195,11 @@ abstract class AbstractController
         }
     }
 
+    /**
+     * Exibe o logo do Enyalius para o tools e para créditos
+     *
+     * @return void
+     */
     public function logoEny()
     {
         $this->view->setRenderizado();
@@ -195,13 +208,19 @@ abstract class AbstractController
         echo file_get_contents(CORE . 'doc/Logotipia/eny.svg');
     }
 
+    /**
+     * Informações sobre a versão do Enyalius
+     *
+     * @return void
+     */
     public function aboutEny()
     {
-        $string = file_get_contents(CORE . 'enyalius');
-        $inicio = strpos($string, '# Versão');
-        echo 'Versão: ' . substr($string, $inicio + 10, 3);
-        echo '<br> Mais informações: <a href="https://gitlab.com/enyalius">https://gitlab.com/enyalius</a>';
-        $this->view->setRenderizado();
+        if (DEBUG) {
+            $string = file_get_contents(CORE . 'enyalius');
+            $inicio = strpos($string, '# Versão');
+            echo 'Versão: ' . substr($string, $inicio + 10, 3);
+            echo '<br> Mais informações: <a href="https://gitlab.com/enyalius">https://gitlab.com/enyalius</a>';
+            $this->view->setRenderizado();
+        }
     }
-
 }
