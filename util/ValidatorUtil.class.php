@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Description of ValidatorUtil
+ * Classe permite 
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
@@ -9,21 +9,22 @@
  */
 abstract class ValidatorUtil
 {
-        /**
+        
+    /**
      *
-     * @param Misc $var
+     * @param mixed $var
      * @return String 
      */
     public static function variavel($var) {
         $var = trim($var);
-        $var = filter_var($var, FILTER_SANITIZE_STRING);
+        $var = filter_var($var, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         return preg_replace('[^aA-zZ/0-9çãõéíóáúêô_]', '', $var);
     }
 
     /**
      * Método que utiliza o filter sanitize para tratar uma variavel do tipo int
      * 
-     * @param Misc $var
+     * @param mixed $var
      * @return int 
      */
     public static function variavelInt($var) {
@@ -51,7 +52,7 @@ abstract class ValidatorUtil
             } else if (is_float($value)){ 
                 $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_FLOAT,FILTER_FLAG_ALLOW_FRACTION);
             } else if (is_string($value)){ 
-                $array[$key] = filter_var($value, FILTER_SANITIZE_STRING);                 
+                $array[$key] = filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS);                 
             } else {
                 $array[$key] = filter_var($value, FILTER_DEFAULT); continue;
             }
@@ -61,7 +62,7 @@ abstract class ValidatorUtil
     
     /**
      * 
-     * @param type $ignore
+     * @param misc $ignore
      * @return type
      */
     public static function sanitizeForm(...$ignore){

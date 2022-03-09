@@ -57,6 +57,13 @@ abstract class AbstractController
         return '';
     }
 
+    protected function getArgs(){
+        if (isset($GLOBALS['ARGS'])) {
+            return $GLOBALS['ARGS'];
+        }
+        return [];
+    }
+
     /**
      * Método que permite adicionar um argumento para demais métodos. 
      * Útil em redirects

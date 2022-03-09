@@ -1,2 +1,2 @@
 var Eny = {};
-Eny.version = '2.0';
+Eny.version = '3.4';
