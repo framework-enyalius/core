@@ -75,6 +75,30 @@ trait DTOTrait
     }
 
     /**
+     *  Método que realiza um lazyLoad de um ou vários objetos
+     * 
+     * @param misc $classe - Classe ou objeto 
+     * @param misc $condicao - Restricao do lazyLoad
+     */ 
+    public function lazyLoad($classe, $condicao, $order = false, $limit = false, $key = false )
+    {
+        $var = '_' . $classe;
+        if (is_null($this->{$var})) {
+            $daoName = $classe . 'DAO';
+            $dao = new $daoName();
+            $cond = is_int($condicao) ? 'id_'.$classe .  ' = ' .$condicao : $condicao;
+            $lista = $dao->getList($cond, $order, $limit, $key);
+            if(sizeof($lista) > 1){
+                $this->{$var} = $lista[0];
+            }else{
+                $this->{$var} = $lista;
+            }            
+        }
+        return $this->{$var};
+    }
+    
+
+    /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
      * 
@@ -137,7 +161,7 @@ trait DTOTrait
      * Retorna apenas um objeto da classe Repassada
      * 
      * @param type $id
-     * @return this
+     * @return Object
      */
     public static function getOne($id)
     {
