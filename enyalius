@@ -397,7 +397,7 @@ function inicia_gulp(){
     	echo "Instalando as dependencias do gulp"
     	docker run --rm -v "$ENYPWD":/app enyalius/yarn yarn install 
     fi
-    echo "gulp $@"
+    echo "gulp $@ ===> IN $ENYPWD"
     docker run -v "$ENYPWD":/app enyalius/gulp gulp $@
 }
 
@@ -470,6 +470,7 @@ case "$1" in
 
     -g | -G | --gulp | gulp)
        shift
+       _clear
        inicia_gulp $@
        exit 0
     ;;
