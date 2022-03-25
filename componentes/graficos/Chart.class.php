@@ -16,8 +16,8 @@ class Chart extends Componente
         Componente::registraComponente('ChartModel', 'graficos');
         Componente::registraComponente('DatasetChart', 'graficos');
 
-        Componente::carregaComponente('DatasetChart');
-        Componente::carregaComponente('ChartModel');
+        Componente::load('DatasetChart');
+        Componente::load('ChartModel');
     }
 
     public function __construct(ChartModel $chart)
