@@ -185,6 +185,11 @@ abstract class AbstractView
         return $this->CDN;
     }
 
+    /**
+     * Adiciona um componente na view. 
+     *
+     * @param Componente $c
+     */
     public function addComponente(Componente $c)
     {
         $c->setView($this);
@@ -221,7 +226,7 @@ abstract class AbstractView
         $this->addCSS($css);
     }
 
-    
+
     public function addLibJS($js, $path = null)
     {
         if (is_null($path)) {
@@ -302,10 +307,12 @@ abstract class AbstractView
     public function attValueJS($variavel, $valor)
     {
         if (is_array($valor) || is_object($valor)) {
+            $debugValor = $valor;
+  
             $valor = json_encode($valor);
             $error = json_last_error();
             if ($error) {
-                throw new JSONErrorException($error);
+                throw new JSONErrorException($error, $debugValor);
             }
         } else if (!is_numeric($valor)) {
             $valor = json_encode($valor);
@@ -320,7 +327,8 @@ abstract class AbstractView
      * @param [misc] $content
      * @return void
      */
-    public function addMetaTag($name, $content){
+    public function addMetaTag($name, $content)
+    {
         $this->metaTags[$name] = $content;
     }
 
@@ -571,7 +579,6 @@ abstract class AbstractView
         $this->attCSS();
         $this->attJS();
         $this->attValue('METATAGS', $this->metaTags);
-        
     }
 
     private function attCSS()
@@ -626,7 +633,7 @@ abstract class AbstractView
 
     /**
      * Get the value of page
-     */ 
+     */
     public function getPage()
     {
         return $this->page;
@@ -636,7 +643,7 @@ abstract class AbstractView
      * Set the value of page
      *
      * @return  self
-     */ 
+     */
     public function setPage($page)
     {
         $this->page = $page;

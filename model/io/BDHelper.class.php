@@ -265,7 +265,7 @@ class BDHelper
     {
         if (is_array($condition)) {
             $condicao = '';
-            foreach ($variable as $key => $value) {
+            foreach ($condition as $key => $value) {
                 $condicao .= $key . ' = ' . $value;
             }
             $condition = $condicao;
@@ -305,7 +305,7 @@ class BDHelper
     /**
      * Função que executa uma string de SQL no banco de dados
      * 
-     * @param type $sql
+     * @param string $sql
      * @return int|bool numeros de linhas e FALSE em caso de falha
      * @throws SQLException
      */

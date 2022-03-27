@@ -63,6 +63,7 @@ class EnyLOG extends AbstractLogger
         // 4o: usuário
         // 3o: a mensagem propriamente dita
         // 5o: uma quebra de linha
+        $message = preg_replace( "/\r|\n/", "", $message);
         $msg = sprintf("[%s]#[%s]#[%s]#[MESSAGE: %s]%s", $date, $level, $this->getUsuario(), $message, PHP_EOL);
 
         // escreve o log no arquivo

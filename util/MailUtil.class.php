@@ -45,11 +45,13 @@ class MailUtil
     }
 
     /**
+     * 
+     * 
      * @deprecated since version 2 use send
-     * @param type $from
-     * @param type $dest
-     * @param type $title
-     * @param type $message
+     * @param string $from
+     * @param string $dest
+     * @param string $title
+     * @param string $message
      * @return boolean
      */
     public static function sendMail($from, $dest, $title, $message)

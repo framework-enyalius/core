@@ -96,7 +96,7 @@ abstract class AbstractController
      * Atalho para facilitar acesso a IDs 
      *
      * @param int $pos
-     * @return misc
+     * @return int
      */
     protected function getIntArg($pos)
     {

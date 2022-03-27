@@ -34,6 +34,7 @@ class DebugUtil
         $vLine = file($file);
         $fLine = $vLine[$line - 1];
         preg_match("#\\$(\w+)#", $fLine, $match);
+        //ver de usar o yeld com iteratora
         return isset($match[0]) ? $match[0] : 'LITERAL';
     }
 
@@ -49,7 +50,7 @@ class DebugUtil
         ob_start();
         self::show($misc);
         $result = ob_get_clean();
-        MailUtil::debugMail($from, $dest, $title, $message);
+       // MailUtil::debugMail($from, $dest, $title, $message);
     }
 
 }
