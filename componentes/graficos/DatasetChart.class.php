@@ -3,8 +3,9 @@
 class DatasetChart implements JsonSerializable{
 
     private $title;
-    private $data;
+    private $data = [];
     private $color = '#FF0000';
+    private $especialColor = false;
     
 
     public function jsonSerialize(){
@@ -12,14 +13,27 @@ class DatasetChart implements JsonSerializable{
             'label' => $this->title,
             'data' => $this->data,
             'borderColor' => $this->color,
-            'backgroundColor' => $this->color,
+            'backgroundColor' => $this->getBackgroundColor(),
             'barPercentage' => 1,
+            'outlierColor' => '#999999',
+            'borderWidth' => 1,
             'categoryPercentage' => 0.9,
         ];
     }
 
+    public function setEspecialBackgroundColor($color){
+        $this->especialColor = $color;
+    }
+    private function getBackgroundColor(){
+        return $this->especialColor ? $this->especialColor : $this->color;
+    }
+
     public function data($data){
         $this->data = $data;
+    }
+
+    public function addData($data){
+        $this->data[] = $data;
     }
 
     /**
@@ -57,7 +71,6 @@ class DatasetChart implements JsonSerializable{
     public function setcolor($color)
     {
         $this->color = $color;
-
         return $this;
     }
 }

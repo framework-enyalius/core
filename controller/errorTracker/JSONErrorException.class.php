@@ -35,17 +35,44 @@
 class JSONErrorException extends Exception
 {
 
-
-
     /**
      * 
-     * @param Exception/String $e
-     * @param String $query
+     * @param  $e JsonError
+     * @param misc $valor
      */
-    public function __construct($e)
+    public function __construct($e, $valor)
     {
-        dd($e);
-        #TODO http://php.net/manual/pt_BR/function.json-last-error.php
+        switch ($e) {
+            case JSON_ERROR_NONE:
+                $erro = ' - No errors';
+            break;
+            case JSON_ERROR_DEPTH:
+                $erro = ' - Maximum stack depth exceeded';
+            break;
+            case JSON_ERROR_STATE_MISMATCH:
+                $erro = ' - Underflow or the modes mismatch';
+            break;
+            case JSON_ERROR_CTRL_CHAR:
+                $erro = ' - Unexpected control character found';
+            break;
+            case JSON_ERROR_SYNTAX:
+                $erro = ' - Syntax error, malformed JSON';
+            break;
+            case JSON_ERROR_UTF8:
+                $erro = ' - Malformed UTF-8 characters, possibly incorrectly encoded';
+            break;
+            default:
+                $erro = ' - Unknown error';
+            break;
+        }
+  
+        ob_start();
+        print_r($valor);
+        $result = ob_get_clean();
+     
+        _LOG::error('Erro ' . $erro . ' ao processar JSON ##' . $result);
+        ds($erro, $valor);
+
     }
 
 
