@@ -8,6 +8,7 @@ Componente::registraComponente('TabelaRelatorio', 'tabelas');
 Componente::registraComponente('DataTable', 'tabelas');
 
 Componente::registraComponente('Chart', 'graficos');
+Componente::registraComponente('HTMLEditor', 'htmlEditor');
 
 
 Componente::registraComponente('Mapa', 'mapa');

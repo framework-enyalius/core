@@ -89,14 +89,14 @@ abstract class Componente
      * 
      * #TODO ver de integrar ao CDN
      * 
-     * @param type $nome
-     * @param Visualizador $view
+     * @param string $path
+     * @param string $js
      */
-    protected function addVendorJS($path){
+    protected function addVendorJS($path, $js ){
         if(!is_file(PUBLIC_DIR . '/' . $path)){
             throw new ProgramacaoException('Necessário adicionar a dependencia externa no Yarn do ' . $path);
         }
-        $view->addLibJS($js, $path);
+        $this->view->addLibJS($js, $path);
     }
 
 }
