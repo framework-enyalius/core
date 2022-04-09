@@ -31,7 +31,7 @@ class MailUtil
         if (self::mode($mail)) {
             return self::mailFunction($from, $dest, $title, $message);
         }
-        return self::sendMail($from, $dest, $title, $message);
+        return self::smtp($from, $dest, $title, $message);
     }
 
     public static function addName($name)
@@ -56,6 +56,21 @@ class MailUtil
      */
     public static function sendMail($from, $dest, $title, $message)
     {
+        return self::smtp($from, $dest, $title, $message);
+    }
+
+    /**
+     * 
+     * 
+     * @param string $from
+     * @param string $dest
+     * @param string $title
+     * @param string $message
+     * @return boolean
+     */
+    public static function smtp($from, $dest, $title, $message)
+    {
+
         if(defined('FAKE_EMAIL') && FAKE_EMAIL){
             return true;            
         }
@@ -91,7 +106,6 @@ class MailUtil
             if (self::$debug) {
                 $debug = "A mensagem não pode ser enviada" . PHP_EOL . PHP_EOL;
 
-                $debug .= PHP_EOL . 'HEADERS: ' . $headers . PHP_EOL;
                 $debug .= PHP_EOL . 'TITLE: ' . $title;
                 $debug .= PHP_EOL . 'DESTINATARIO: ' . $dest;
 
@@ -133,7 +147,7 @@ class MailUtil
 
             
 
-            echo '<pre>' . $debug;
+            ds($debug);
         }
 
         return $envio;
