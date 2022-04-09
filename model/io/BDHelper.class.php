@@ -14,11 +14,11 @@ class BDHelper
     protected $database;
     private $debug;
     private $lastQuery = '';
-    private $inTrasaction = false;
+    protected static $inTransaction = false;
     private static $strConexao = '';
     private static $conexao = null;
     private $error = array();
-    private static $debugGlobal = false;//Se ativar todas as quer
+    private static $debugGlobal = false; //Se ativar todas as quer
 
     /**
      * 
@@ -42,7 +42,8 @@ class BDHelper
         }
     }
 
-    public static function debugALL($status = true){
+    public static function debugALL($status = true)
+    {
         self::$debugGlobal = $status;
     }
 
@@ -65,25 +66,38 @@ class BDHelper
 
     public function begin()
     {
-        $this->inTrasaction = true;
-        return $this->database->beginTransaction();
+        if (!$this->inTransaction()) {
+            self::$inTransaction = $this->database->beginTransaction();
+        }
+        return self::$inTransaction;
     }
 
     public function rollback()
-    {
-        $this->inTrasaction = false;
-        return $this->database->rollBack();
+    {       
+        if ($this->inTransaction()) {
+            $this->database->rollBack();
+        }
+        self::$inTransaction= false;
+        return true;
     }
 
+    /**
+     * Realiza o commit na transação corrente e libera o recurso para outra transação.
+     *
+     * @return boolean
+     */
     public function commit()
     {
-        $this->inTrasaction = false;
-        return $this->database->commit();
+        if ($this->inTransaction()) {
+            self::$inTransaction= false;
+            return $this->database->commit();
+        }
+        return false;
     }
 
     public function inTransaction()
     {
-        return $this->inTrasaction;
+        return self::$inTransaction;
     }
 
     public function saveFile($table, $colunm, $file, $extras = array())
@@ -292,7 +306,7 @@ class BDHelper
             $this->lastQuery = $sql;
             $stmt = $this->database->prepare($sql);
             return $stmt->execute(array_values($data));
-        } catch (PDOException $exception) {            
+        } catch (PDOException $exception) {
             if ($this->debug) {
                 ds($exception->getMessage());
                 throw new SQLException($exception, $sql, array_values($data));
@@ -346,10 +360,9 @@ class BDHelper
      */
     public function __destruct()
     {
-        if ($this->inTrasaction) {
+        if ($this->inTransaction()) {
             $this->commit(); //FIXME ver se não é melhor lançar uma exceção
         }
         $this->database = null;
     }
-
 }

@@ -119,7 +119,7 @@ class HTMLEditor extends Componente
             $ret = rtrim($ret, '}');
             $ret .= ', buttons:{';
             foreach($this->botoes as $bt){
-                $ret .= $bt->getNome() . ':' . $bt->getFunction();
+                $ret .= $bt->getName() . ':' . $bt->getFunction();
             }
             $ret = rtrim($ret, ',');
             $ret .= '}}'; 

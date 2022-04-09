@@ -12,6 +12,7 @@
  */
 abstract class AbstractDAO extends AbstractModel
 {
+    protected $table, $colunmID, $colunms;
 
     public function __construct()
     {
@@ -58,7 +59,7 @@ abstract class AbstractDAO extends AbstractModel
      */
     public function create(DTOInterface $object)
     {
-        return $this->db->insert($object->getTable(), $object->getArrayDados());
+        return $this->db->insert($object->getTable(), $object->getDataArray());
     }
 
     /**
@@ -72,7 +73,7 @@ abstract class AbstractDAO extends AbstractModel
      */
     public function update(DTOInterface $object)
     {
-        return $this->db->update($object->getTable(), $object->getArrayAtualizar(), $object->getCondition());
+        return $this->db->update($object->getTable(), $object->getUpdateArray(), $object->getCondition());
     }
 
     /**
@@ -82,7 +83,7 @@ abstract class AbstractDAO extends AbstractModel
      */
     public function getAll($condicao = false)
     {
-        return $this->getLista($condicao);
+        return $this->getList($condicao);
     }
 
     /**
@@ -92,7 +93,7 @@ abstract class AbstractDAO extends AbstractModel
      */
     public function getAllByCondition($condicao)
     {
-        return $this->getLista($condicao);
+        return $this->getList($condicao);
     }
 
     /**
@@ -114,7 +115,7 @@ abstract class AbstractDAO extends AbstractModel
     public function getOneByCondition($condicao)
     {
         try {
-            $lista = $this->getLista($condicao);
+            $lista = $this->getList($condicao);
             if ($lista) {
                 #TODO issue #17 - Verificar a performance de logar se caso retornou mais de um resultado.
                 return $lista[0];
@@ -186,6 +187,7 @@ abstract class AbstractDAO extends AbstractModel
                 return $id;
             }
         } catch (Exception $e) {
+            ds($e);
             _LOG::error('Transação inválida: ', $this->DB()->getLogErrors());
         }
         $this->DB()->rollback();
@@ -333,7 +335,7 @@ abstract class AbstractDAO extends AbstractModel
      * 
      * Para retornar com a chave primário o argumento opcional deve estar setado como true.
      * 
-     * @param resource $query
+     * @param PDOStatement $query
      * @param bool $key
      * @return type
      */
@@ -422,7 +424,7 @@ abstract class AbstractDAO extends AbstractModel
      *
      * @return String
      */
-    protected function getTable()
+    public function getTable()
     {
         return $this->table;
     }
@@ -431,7 +433,7 @@ abstract class AbstractDAO extends AbstractModel
      *
      * @return nome da coluna ou colunas que reprensentam o ID da tabela
      */
-    protected function getColunmID()
+    public function getColunmID()
     {
         return $this->colunmID;
     }

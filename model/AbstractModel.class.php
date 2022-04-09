@@ -25,11 +25,12 @@ abstract class AbstractModel
      * @param type $user
      * @param type $pass
      */
-    public function __construct(    $dbName = DB_NAME,
-                                    $server = DB_SERVER, 
-                                    $user = DB_USER, 
-                                    $pass = DB_PASSWORD)
-    {
+    public function __construct(
+        $dbName = DB_NAME,
+        $server = DB_SERVER,
+        $user = DB_USER,
+        $pass = DB_PASSWORD
+    ) {
         $this->registerRequires();
         if (DB_TYPE == 'pgsql') {
             $this->db = new PGHelper($dbName, $server, $user, $pass);
@@ -37,11 +38,28 @@ abstract class AbstractModel
             $this->db = new BDHelper($dbName, DB_TYPE, $server, $user, $pass);
         }
     }
-    
-    public function  getErro(){
+
+    /**
+     * Método que retorna os erros ao tentar realizar operaçoes no banco. 
+     *
+     * @return []
+     */
+    public function getErros()
+    {
+        return $this->db->getLogErrors();
+    }
+
+    /**
+     * Método que processa o erro do 
+     *
+     * @return void
+     */
+    public function getErro()
+    {
+        #TODO processar os erros do banco para não exibir informações sensiveis 
         return $this->erro;
     }
-    
+
     /**
      * 
      * @param type $sql
@@ -51,12 +69,13 @@ abstract class AbstractModel
     {
         return $this->db->query($sql);
     }
-    
+
     /**
      * 
      * @return BDHelper
      */
-    public function DB(){
+    public function DB()
+    {
         return $this->db;
     }
 
@@ -87,12 +106,13 @@ abstract class AbstractModel
     {
         return $result->fetch();
     }
-    
-    
-    public function rowCount(PDOStatement $consulta){
+
+
+    public function rowCount(PDOStatement $consulta)
+    {
         return count($consulta->fetchAll());
     }
-     
+
     /**
      * Cria um mapa de dados simples para se utilizar em campos de
      * seleção e etc. O modelo do mapa é $mapa['INDICE_DO_DADO'] = 'VALOR_DO_DADO'
@@ -102,9 +122,10 @@ abstract class AbstractModel
      * @param String $valor
      * @return array Mapa com os dados
      */
-    public function getMapaSimplesDados($consulta, $indice, $valor) {
+    public function getMapaSimplesDados($consulta, $indice, $valor)
+    {
         $array = array();
-        if($consulta){
+        if ($consulta) {
             foreach ($consulta as $linha) {
                 $array[$linha[$indice]] = $linha[$valor];
             }
@@ -122,5 +143,4 @@ abstract class AbstractModel
         $loader->addClass('PGHelper', CORE . 'model/io/PGHelper');
         $loader->addClass('BDHelper', CORE . 'model/io/BDHelper');
     }
-
 }

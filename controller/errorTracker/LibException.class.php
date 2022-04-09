@@ -7,7 +7,7 @@
 class LibException extends Exception {
 
     public function __construct($message) {
-        parent::__construct($message,1, 2);
+        parent::__construct($message,1);
     }
 
 }

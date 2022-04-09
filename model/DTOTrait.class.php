@@ -4,10 +4,13 @@ namespace core\model;
 
 /**
  * A DTO Trait é uma trait que tem por função dar manipular de forma mais adequada
- * e de forma mais transparente todos atributos de um objeto DTO.
+ * e de forma mais transparente todos atributos de um objeto DTO. 
+ * 
+ * Essa trait implementa muitos comportamentos do DTOInterface. Deixando de forma 
+ * transparente a utilização dos objetos de manipulação do banco.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 2.0
+ * @version 3.0
  * @package core.model
  */
 trait DTOTrait
@@ -83,12 +86,16 @@ trait DTOTrait
     public function lazyLoad($classe, $condicao, $order = false, $limit = false, $key = false )
     {
         $var = '_' . $classe;
+        if(!isset($this->{$var})){
+            $this->{$var} = null;
+        }
+      
         if (is_null($this->{$var})) {
             $daoName = $classe . 'DAO';
             $dao = new $daoName();
-            $cond = is_int($condicao) ? 'id_'.$classe .  ' = ' .$condicao : $condicao;
+            $cond = is_numeric($condicao) ? $dao->getColunmID() . ' = ' .$condicao : $condicao;
             $lista = $dao->getList($cond, $order, $limit, $key);
-            if(sizeof($lista) > 1){
+            if(sizeof($lista) == 1){
                 $this->{$var} = $lista[0];
             }else{
                 $this->{$var} = $lista;
@@ -97,7 +104,6 @@ trait DTOTrait
         return $this->{$var};
     }
     
-
     /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
@@ -106,7 +112,7 @@ trait DTOTrait
      * 
      * @return Array - Array de dados para inserir 
      */
-    public function getArrayDados($ignoreID = true)
+    public function getDataArray($ignoreID = true)
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
@@ -118,6 +124,10 @@ trait DTOTrait
         return $campos;
     }
 
+    public function getArrayDados(){
+        return $this->getDataArray();
+    }
+
     /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
@@ -126,7 +136,7 @@ trait DTOTrait
      * 
      * @return Array - Array de dados para atualizar 
      */
-    public function getArrayAtualizar()
+    public function getUpdateArray()
     {
         $campos = array();
         foreach ($this as $chave => $valor) {
@@ -135,6 +145,17 @@ trait DTOTrait
             }
         }
         return $campos;
+    }
+
+    /**
+     * Undocumented function
+     *
+     * @deprecated version 3.0
+     * @return void
+     */
+    public function getArrayAtualizar()
+    {
+        return $this->getArrayUpdate();
     }
 
     /**

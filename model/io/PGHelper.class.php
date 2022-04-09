@@ -42,7 +42,7 @@ class PGHelper extends BDHelper
     {
         if (isset($extras['type']) && $extras['type'] == 'bytea') {
             //FIXME gerar código para  inserir como bytea
-        } else {//oid
+        } else { //oid
         }
     }
 
@@ -56,14 +56,14 @@ class PGHelper extends BDHelper
     {
         if ($type == 'bytea') {
             //FIXME gerar código para  inserir como bytea
-        } else {//oid
+        } else { //oid
             return $this->writeOID($file);
         }
     }
 
     /**
      * 
-     * @param type $file
+     * @param string $file
      * @return type
      * @throws SQLException
      */
@@ -102,12 +102,11 @@ class PGHelper extends BDHelper
     public function readFile($table, $colunm, $id, $extras = array())
     {
         $tableF = explode('.', $table);
-        $str = sizeof($tableF) > 1? $tableF[1]: $tableF[0];
-        $query = $this->queryTable($table, $colunm, 'id_'.$str . ' = ' . $id);
-        if($linha = $query->fetch()){
+        $str = sizeof($tableF) > 1 ? $tableF[1] : $tableF[0];
+        $query = $this->queryTable($table, $colunm, 'id_' . $str . ' = ' . $id);
+        if ($linha = $query->fetch()) {
             #FIXME verificar se é algo diferente de OID
             return $this->readOID($linha[$colunm]);
         }
     }
-
 }
