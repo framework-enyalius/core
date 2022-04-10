@@ -77,8 +77,8 @@ class SummernoteButton
     /**
      * Função que lê um arquivo JS e utiliza como corpo da função. 
      * 
-     * Utilizar a constante PUBLIC_DIR para acessar o path da pasta pública e JSs 
-     * do sistema. 
+     * Utiliza a constante PUBLIC_DIR para acessar o path da pasta pública e JSs 
+     * do sistema. Se quiser um caminho diferente use loadBaseClickScript
      * 
      * Lembrar: O escopo desse arquivo será uma função do evento click.
      *          Existe a variável context disponível para manipulação do summernote
@@ -88,7 +88,21 @@ class SummernoteButton
      */
     public function loadClickScript($file)
     {
-        $this->callback = file_get_contents($file);
+        $this->callback = file_get_contents(PUBLIC_DIR . 'js/' . $file);
+    }
+
+    /**
+     * Função que lê um arquivo JS de qualquer lugar inclusive CDN,
+     * 
+     * Lembrar: O escopo desse arquivo será uma função do evento click.
+     *          Existe a variável context disponível para manipulação do summernote
+     *
+     * @param string $file
+     * @return void
+     */
+    public function loadBaseClickScript($file)
+    {
+        $this->callback = file_get_contents( $file);
     }
 
     public function setClickScript($script)
