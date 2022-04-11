@@ -106,10 +106,7 @@ class HTMLEditor extends Componente
         }
         $this->view->addSelfScript($this->btnSelfScript, true);
 
-
         $this->view->addSelfScript('editor[' . self::$cont . '] =   $(("' . $this->id . '")).summernote( ' . $this->getObjConf()  . ');', true);
-        
-        
         self::$cont++;
     }
 
@@ -122,7 +119,8 @@ class HTMLEditor extends Componente
                 $ret .= $bt->getName() . ':' . $bt->getFunction();
             }
             $ret = rtrim($ret, ',');
-            $ret .= '}}'; 
+            $ret .= '},
+            dialogsInBody: true}'; 
         }
         return $ret;
     }

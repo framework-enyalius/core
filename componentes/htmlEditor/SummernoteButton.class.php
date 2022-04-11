@@ -118,8 +118,10 @@ class SummernoteButton
             var button = ui.button({
                 contents: "' . $this->getIcon() . '",
                 tooltip: "' . $this->tooltip . '",
-                click: function() {
+                click: function(e) {
+                    e.preventDefault();
                     ' . $this->callback . '
+                    return false;
                 }
             });
         
