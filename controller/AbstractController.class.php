@@ -42,6 +42,10 @@ abstract class AbstractController
         }
     }
 
+    public function getView(){
+        return $this->view;
+    }
+
     /**
      * Captura todos os argumentos extras passados para o método via URL
      * 
@@ -188,6 +192,11 @@ abstract class AbstractController
         exit();
     }
 
+    /**
+     * Coloca a view em modo renderizado
+     *
+     * @return void
+     */
     protected function setRenderizado()
     {
         if (isset($this->view) && !$this->view->isRender()) {

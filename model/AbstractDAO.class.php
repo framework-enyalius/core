@@ -89,6 +89,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Retorna um array com todos os objetos de acordo com a condição.
      *
+     * @deprecated 2.0 use getList
      * @return Array DTOInterface
      */
     public function getAllByCondition($condicao)
@@ -107,9 +108,10 @@ abstract class AbstractDAO extends AbstractModel
         return $this->getByID($object->getID());
     }
 
+
     /**
      *
-     * @param type $condicao
+     * @param string $condicao
      * @return DTOInterface
      */
     public function getOneByCondition($condicao)
@@ -154,8 +156,9 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     *
-     * @param Misc $id
+     * Retorna um objeto completo do DAO corrente
+     * 
+     * @param misc $id
      */
     public function getByID($id)
     {
@@ -293,9 +296,9 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Conta quantas linhas inseridas uma tabela possui.
      *
-     * @param type $table
-     * @param type $condition
-     * @return type
+     * @param string $table
+     * @param string $condition
+     * @return int
      */
     public function countRowsTable($table, $condition = false)
     {
@@ -305,6 +308,8 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      * Método que precisa ser sobscrito para cada um dos DAOS
+     * 
+     * @param misc $array
      */
     abstract protected function setDados($array); //Somente quando tiver todo o sistema testado
 
@@ -312,6 +317,7 @@ abstract class AbstractDAO extends AbstractModel
      * Método que retorna uma string montando o nome das colunas que devem ser buscadas
      * na tabela especifica
      *
+     * @return array
      */
     protected function getColunms()
     {

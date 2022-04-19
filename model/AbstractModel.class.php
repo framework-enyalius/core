@@ -60,9 +60,30 @@ abstract class AbstractModel
         return $this->erro;
     }
 
+    public function getSingleRow($sql)
+    {
+        $dados = $this->query($sql . ' LIMIT 1' );
+        return $dados->fetch();
+    }
+
     /**
+     * Retorna uma row de uma tabela 
      * 
-     * @param type $sql
+     * ATENÇÃO: retorna sempre uma linha apenas devido ao LIMIT.
+     *
+     * @param string $table
+     * @param string $condition
+     * @return []
+     */
+    public function getTableRow($table, $condition)
+    {
+        return $this->queryTable($table, '*', $condition, null, 1)->fetch();
+    }
+
+    /**
+     * Retora a consulta PDO do banco conectado
+     * 
+     * @param string $sql
      * @return PDOStatement
      */
     public function query($sql)
@@ -71,6 +92,7 @@ abstract class AbstractModel
     }
 
     /**
+     * Método que retorna o ponteiro para o banco de dados 
      * 
      * @return BDHelper
      */
@@ -80,12 +102,13 @@ abstract class AbstractModel
     }
 
     /**
+     * Método que executa o query table do objeto de banco de dados
      * 
-     * @param type $table
-     * @param type $fields
-     * @param type $condition
-     * @param type $order
-     * @param type $limit
+     * @param string $table - nome da tabela de busca
+     * @param misc $fields
+     * @param string $condition
+     * @param misc $order
+     * @param int $limit
      * @return PDOStatement
      */
     public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null)
