@@ -78,7 +78,7 @@ abstract class AbstractController
      */
     protected function putArg($value, $pos = false)
     {
-        if ($pos) {
+        if ($pos !== false) {
             $GLOBALS['ARGS'][$pos] = $value;
         } else {
             $GLOBALS['ARGS'][] = $value;
