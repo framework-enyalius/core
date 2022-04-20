@@ -1,7 +1,9 @@
 <?php
 
 /**
- * Classe permite 
+ * Classe permite fazer algumas validações dificultando o Injection.
+ * 
+ * É necessário estudar mais.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
@@ -9,15 +11,15 @@
  */
 abstract class ValidatorUtil
 {
-        
+
     /**
      *
      * @param mixed $var
      * @return String 
      */
-    public static function variavel($var) {
+    public static function variavel($var)
+    {
         $var = trim($var);
-        $var = filter_var($var, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         return preg_replace('[^aA-zZ/0-9çãõéíóáúêô_]', '', $var);
     }
 
@@ -27,11 +29,12 @@ abstract class ValidatorUtil
      * @param mixed $var
      * @return int 
      */
-    public static function variavelInt($var) {
+    public static function variavelInt($var)
+    {
         $var = filter_var($var, FILTER_SANITIZE_NUMBER_INT);
         return (int) $var;
     }
-    
+
     /**
      * Recebe um array e trata os dados o método é recursivo caso receba um 
      * array.
@@ -40,32 +43,37 @@ abstract class ValidatorUtil
      * @param Array $ignore
      * @return Array
      */
-    public static function trataArrayDados($array, $ignore = []) {
+    public static function trataArrayDados($array, $ignore = [])
+    {
+        $ignore = array_merge(...$ignore); //Caso tenha sido passado um array multidimensional achata o mesmo
         foreach ($array as $key => $value) {
-            if(in_array($key, $ignore)){
+            if (in_array($key, $ignore)) {
                 continue;
             }
-            if (is_array($value)){ 
-                $array[$key] = self::trataArrayDados($value, $ignore);                
-            }else if (is_int($value)){ 
-                $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_INT); 
-            } else if (is_float($value)){ 
-                $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_FLOAT,FILTER_FLAG_ALLOW_FRACTION);
-            } else if (is_string($value)){ 
-                $array[$key] = filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS);                 
+            if (is_array($value)) {
+                $array[$key] = self::trataArrayDados($value, $ignore);
+            } else if (is_int($value)) {
+                $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_INT);
+            } else if (is_float($value)) {
+                $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
+            } else if (is_string($value)) {
+                $array[$key] = strip_tags($value);
+                //$array[$key] = filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS);                 
             } else {
-                $array[$key] = filter_var($value, FILTER_DEFAULT); continue;
+                $array[$key] = filter_var($value, FILTER_DEFAULT);
+                continue;
             }
-        }        
+        }
         return $array;
     }
-    
+
     /**
      * 
      * @param misc $ignore
      * @return type
      */
-    public static function sanitizeForm(...$ignore){
+    public static function sanitizeForm(...$ignore)
+    {
         //ds($ignore);
         $dados = self::trataArrayDados($_POST, $ignore);
         return $dados;
