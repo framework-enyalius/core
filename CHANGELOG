@@ -15,7 +15,8 @@ Versão 3 - Adição do comando eny
  - Ver a documentação especifica para isso e a versão que se instala com o alias eny
 
 Versão 4 - Reescrito os models e o gerador de CRUD
- - O comando de getTable e getID passaram para o DAO deixando os DTO mais cleans.
+ - O comando de getTable e getID passaram para o DAO e para o DTOTrait deixando os DTO mais cleans.
  - Maior integração com o JavaScript implementando a classe JSONSerializable por padrão
  - Aumento de velocidade
+ - Padronização de alguns nomes e depreciados nomes estranhos em PT-BR
  -- Reaproveitamento de conexão igual aumento de 10% em cada chamada em média.

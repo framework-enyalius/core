@@ -15,9 +15,10 @@ namespace core\model;
  */
 trait DTOTrait
 {
-    private $ignoreFields = ['id', 'id'.__CLASS__];
+    private $ignoreFields = ['id', 'id' . __CLASS__];
+    private $table;
 
-     /**
+    /**
      * Utiliza como condição de seleção a chave primária
      *
      * @return String - Condição para selecionar um dado unico na tabela
@@ -27,6 +28,27 @@ trait DTOTrait
         $metodo = 'setId' . self::DAOClass();
         $this->{$metodo}($id);
         return $this;
+    }
+
+    /**
+     * Retorna o valor do ID do objeto 
+     *
+     * @return misc - valor da 
+     */
+    public function getID()
+    {
+        $metodo = 'getId' . self::DAOClass();
+        return $this->{$metodo}();
+    }
+
+    /**
+     * Retorna o valor da variável $tabela
+     *
+     * @return string - Tabela do SGBD
+     */
+    public function getTable()
+    {
+        return $this->table;
     }
 
     /**
@@ -48,12 +70,13 @@ trait DTOTrait
         }
     }
 
-   /**
+    /**
      * Campos que deverão ser removidos do vetor de campos ignorados
      * 
      * @param misc $values
      */
-    public function removeIgnored($values){
+    public function removeIgnored($values)
+    {
         $args = func_get_args();
         $fields = [];
         foreach ($args as $field) {
@@ -63,7 +86,7 @@ trait DTOTrait
                 $fields[] = $field;
             }
         }
-        $this->ignoreFields = array_diff($this->ignoreFields, $fields);        
+        $this->ignoreFields = array_diff($this->ignoreFields, $fields);
     }
 
     /**
@@ -82,28 +105,28 @@ trait DTOTrait
      * 
      * @param misc $classe - Classe ou objeto 
      * @param misc $condicao - Restricao do lazyLoad
-     */ 
-    public function lazyLoad($classe, $condicao, $order = false, $limit = false, $key = false )
+     */
+    public function lazyLoad($classe, $condicao, $order = false, $limit = false, $key = false)
     {
         $var = '_' . $classe;
-        if(!isset($this->{$var})){
+        if (!isset($this->{$var})) {
             $this->{$var} = null;
         }
-      
+
         if (is_null($this->{$var})) {
             $daoName = $classe . 'DAO';
             $dao = new $daoName();
-            $cond = is_numeric($condicao) ? $dao->getColunmID() . ' = ' .$condicao : $condicao;
+            $cond = is_numeric($condicao) ? $dao->getColunmID() . ' = ' . $condicao : $condicao;
             $lista = $dao->getList($cond, $order, $limit, $key);
-            if(sizeof($lista) == 1){
+            if (sizeof($lista) == 1) {
                 $this->{$var} = $lista[0];
-            }else{
+            } else {
                 $this->{$var} = $lista;
-            }            
+            }
         }
         return $this->{$var};
     }
-    
+
     /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
@@ -124,7 +147,8 @@ trait DTOTrait
         return $campos;
     }
 
-    public function getArrayDados(){
+    public function getArrayDados()
+    {
         return $this->getDataArray();
     }
 
@@ -292,13 +316,13 @@ trait DTOTrait
     {
         //TODO Fazer teste de performance memória x processamento (Aqui se deu preferencia por processamento). 
         //Ver de jogar para cima já que vai fazer o teste 
-        return ( ($chave != 'isValid') && 
-                 ($chave != 'table') && 
-                 ($chave != 'ignoreFields') && 
-                 ($chave[0] != '_') && 
-                 !is_array($valor) && 
-                 !in_array($chave, $this->ignoreFields)
-                );
+        return (($chave != 'isValid') &&
+            ($chave != 'table') &&
+            ($chave != 'ignoreFields') &&
+            ($chave[0] != '_') &&
+            !is_array($valor) &&
+            !in_array($chave, $this->ignoreFields)
+        );
     }
 
     /**
@@ -314,5 +338,4 @@ trait DTOTrait
         }
         return $class;
     }
-
 }

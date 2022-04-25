@@ -1,7 +1,8 @@
 #!/bin/bash
 # ENYalius
 
-# Versão 3.4: Removido a dependencia do container do composer. Agora utiliza o CI que fica compativel com o ambiente de deploy
+# Versão 4.0: Gooo RevisãoOnline
+# 3.4: Removido a dependencia do container do composer. Agora utiliza o CI que fica compativel com o ambiente de deploy
 # 3.3: Funcionando no ming e no cygwin
 # 3.2: Atualizado o gulp4
 # 3.1: Adicionada função requirejs para usar o yarn global
@@ -175,7 +176,7 @@ PUBLIC_DIR=$(public_dir_func)
 # $2 saida
 # $3 senha
 function crypt(){
-    openssl enc -k secretpassword123 -aes256 -base64 -e -in plain.txt -out cipher.txt
+    openssl enc -k $3 -aes256 -base64 -e -in $1 -out $2
 }
 
 function requestGit(){
