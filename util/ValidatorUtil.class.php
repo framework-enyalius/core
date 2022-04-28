@@ -45,7 +45,7 @@ abstract class ValidatorUtil
      */
     public static function trataArrayDados($array, $ignore = [])
     {
-        if(is_array($ignore)){
+        if(is_array($ignore) && sizeof($ignore) > 0){
             $ignore = array_merge(...$ignore); //Caso tenha sido passado um array multidimensional achata o mesmo
         }
         foreach ($array as $key => $value) {
