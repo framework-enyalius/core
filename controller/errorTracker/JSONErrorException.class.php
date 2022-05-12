@@ -67,11 +67,11 @@ class JSONErrorException extends Exception
         }
   
         ob_start();
-        print_r($valor);
+  //      print_r($valor);
         $result = ob_get_clean();
      
         _LOG::error('Erro ' . $erro . ' ao processar JSON ##' . $result);
-        ds($erro, $valor);
+//        ds($erro, $valor);
 
     }
 

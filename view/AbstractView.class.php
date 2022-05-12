@@ -307,15 +307,9 @@ abstract class AbstractView
     public function attValueJS($variavel, $valor)
     {
         if (is_array($valor) || is_object($valor)) {
-            $debugValor = $valor;
-  
-            $valor = json_encode($valor);
-            $error = json_last_error();
-            if ($error) {
-                throw new JSONErrorException($error, $debugValor);
-            }
+            $valor = JSON::encode($valor);
         } else if (!is_numeric($valor)) {
-            $valor = json_encode($valor);
+            $valor = JSON::encode($valor);
         }
         $this->varsJS .= 'var ' . $variavel . ' = ' . $valor . ';' . PHP_EOL;
     }

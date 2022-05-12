@@ -93,7 +93,7 @@ trait DTOTrait
      * Campos que deverão ser removidos do vetor de campos ignorados
      * 
      * @param misc $values
-     * @deprecated 2.0
+     * @deprecated 2.0 - use removeIgnored
      */
     public function considereField($values)
     {
