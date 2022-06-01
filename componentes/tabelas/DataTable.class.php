@@ -1,15 +1,11 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 /**
- * Description of DataTable
+ * Componente que permite adicionar o DataTable nos projetos no enyalius.
+ * 
+ * Doc padrão: https://datatables.net
  *
- * @author marci
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
 class DataTable extends Componente
 {
@@ -17,18 +13,23 @@ class DataTable extends Componente
     private static $cont = 0;
     private $lang = 'PT-BR';
     private $export = false;
+    private $confs = [];
 
-    
-    
+
+    /**
+     * Cria uma tabela a partir de um ID informado
+     *
+     * @param string $id
+     */
     public function __construct($id)
     {
         $this->id = $id;
 
-        if(defined('LANG')){
+        if (defined('LANG')) {
             $this->lang = strtoupper(LANG);
         }
     }
-    
+
     public function add()
     {
         if (!self::$adicionado) {
@@ -46,24 +47,32 @@ class DataTable extends Componente
         self::$cont++;
     }
 
-    public function allExport(){
+    public function addConf($conf, $value)
+    {
+        $this->confs[$conf] = $value;
+    }
+
+    public function allExport()
+    {
         $this->export = ['copy', 'csv', 'excel', 'print'];
     }
 
-    public function addExport($export){
+    public function addExport($export)
+    {
         $this->export[] = $export;
     }
 
-    private function makeExport(){
-        if($this->export){
+    private function makeExport()
+    {
+        if ($this->export) {
             $this->view->addAbsoluteJS('https://cdn.datatables.net/buttons/2.0.0/js/dataTables.buttons.min.js');
             $this->view->addAbsoluteJS('https://cdn.datatables.net/buttons/2.0.0/js/buttons.print.min.js');
             $this->view->addAbsoluteJS('https://cdn.datatables.net/buttons/2.0.0/js/buttons.html5.min.js');
             //Excel
             $this->view->addAbsoluteJS('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js');
             //pdf Não funciona ainda
-           // $this->view->addAbsoluteJS('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js');
-           // $this->view->addAbsoluteJS('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js');
+            // $this->view->addAbsoluteJS('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js');
+            // $this->view->addAbsoluteJS('https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js');
 
             //CSS
             $this->view->addAbsoluteCSS('https://cdn.datatables.net/buttons/2.0.0/css/buttons.dataTables.min.css');
@@ -73,28 +82,50 @@ class DataTable extends Componente
         }
     }
 
-    private function makeConfObject(){
-        $obj = 
-            '{'
-                . $this->getLanguage() 
-                . $this->makeExport()
-
-            . '}';
-
-    
-        return $obj;         
+    /**
+     * Método que processa o vetor de configurações e adiciona na tabela
+     *
+     * @return string - objeto de configurações que podem ser adicionadas em tempo de execução
+     */
+    private function processaConfs()
+    {
+        $return = ', ';
+        foreach($this->confs as $key =>$conf){
+            $return .= $key . ' : ' . json_encode($conf) . ', ';
+        }
+        
+        return rtrim($return, ', ');
     }
 
-    private function getLanguage(){
+    /**
+     * Método que monta o DataTable padrão do Eny
+     *
+     * @return string - String representando um objeto JavaScript
+     */
+    private function makeConfObject()
+    {
+        $obj =
+            '{'
+            . $this->getLanguage() 
+            . $this->makeExport()
+            . $this->processaConfs()        
+            . '}';
+
+
+        return $obj;
+    }
+
+    private function getLanguage()
+    {
         $lang = '//cdn.datatables.net/plug-ins/1.11.1/i18n/en-gb.json';
-        if($this->lang == 'PT' || $this->lang == 'PT-BR'){
+        if ($this->lang == 'PT' || $this->lang == 'PT-BR') {
             $lang = '//cdn.datatables.net/plug-ins/1.11.1/i18n/pt_br.json';
-        }else if($this->lang == 'ES'){
+        } else if ($this->lang == 'ES') {
             $lang = '//cdn.datatables.net/plug-ins/1.11.1/i18n/es_es.json';
         }
 
         return '"language": {
-            url: "'. $lang .'"
+            url: "' . $lang . '"
         }';
 
         ////cdn.datatables.net/plug-ins/1.11.1/i18n/es_es.json
@@ -106,7 +137,7 @@ class DataTable extends Componente
      * Set the value of lang
      *
      * @return  self
-     */ 
+     */
     public function setLang($lang)
     {
         $this->lang = $lang;
