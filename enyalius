@@ -38,13 +38,14 @@ Extras
   cript             Criptografa a pasta em ambientes debianlike.
   create            Cria um projeto padrão do enyalius.
   clon(e|g|ee)      Alias para o gitlab, para projetos do gtechedu e do próprio Framework.
+  gitconfig         Configura o usuario e o email do repositório.
   renew	            Limpa todos os container dockers.
   update	        Atualiza o script do enyalius.
-  verify	        Verifica as dependências do Enyalius e instala em ambientes ubuntu.
+  verify	        Verifica as dependências do Enyalius e instala em ambientes Ubuntu.
 "
 function _clear(){
     clear
-    echo '-__-___---___--_-_-____---'
+    echo -e '\E[01;32m . -. -.-- .- .-.. .. ..- ... -....- . .... -....- --- -....- -- . .-.. .... --- .-.\E[00;34m'
 }
 if which dialog >/dev/null 2>&1 ; then
     DIALOG=dialog   
@@ -278,10 +279,10 @@ function geraDadosRepositorio(){
        lname=$(sed -n 's/.*name *= *\([^ ]*.*\)/\1/p' < .git/config)
        lemail=$(sed -n 's/.*email *= *\([^ ]*.*\)/\1/p' < .git/config)     
        if [[ -z $lname || -z $lemail ]]; then
-         echo 'Algumas informações do GIT estão faltando não posso continuar'
+          echo 'Algumas informações do GIT estão faltando não posso continuar'
        else
-         echo "Repositório configurado para $lname e $lemail"         
-	 return 1;		
+          echo "Repositório configurado para $lname e $lemail"         
+	      return 1;		
        fi
     fi
    
@@ -290,6 +291,13 @@ function geraDadosRepositorio(){
         
     git config user.name $NOME
     git config user.email $EMAIL
+
+    echo -e  '\n'
+    echo -e '\E[01;31mAtenção: \E[00;32m - Não use isso em computadores públicos. \E[00;37m'
+
+    if _ask "Você quer salvar a senha para os próximos commits? ";  then
+        git config credential.helper cache
+    fi
 }
 
 function criptografaPasta(){
@@ -509,7 +517,7 @@ case "$1" in
 
     -y | -Y | --yarn | yarn)
         echo "DEPRECATED SINCE 3.1: Usar requirejs ou installjs"       
-        yarn $2 $3 $4 $5 $6 
+        yarn $@ 
         exit 0
     ;;
 
