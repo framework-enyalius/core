@@ -7,7 +7,7 @@
  * dos objetos filhos.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 2.2
+ * @version 2.2.1
  * @package core.model
  */
 abstract class AbstractDAO extends AbstractModel
@@ -177,8 +177,20 @@ abstract class AbstractDAO extends AbstractModel
      * na tabela do banco de dados
      *
      * @param DTOInterface Objeto data transfer
+     * @deprecated 2.2.1 use saveWithId
      */
     public function inserirEmTransacao(DTOInterface $obj)
+    {
+        return $this->saveWithId($obj);
+    }
+
+     /**
+     * Método que insere um objeto do tipo DTOInterface
+     * na tabela do banco de dados
+     *
+     * @param DTOInterface Objeto data transfer
+     */
+    public function saveWithId(DTOInterface $obj)
     {
         $this->DB()->begin();
         try {
@@ -190,7 +202,7 @@ abstract class AbstractDAO extends AbstractModel
                 return $id;
             }
         } catch (Exception $e) {
-            ds($e);
+            //ds($e);
             _LOG::error('Transação inválida: ', $this->DB()->getLogErrors());
         }
         $this->DB()->rollback();
@@ -221,7 +233,6 @@ abstract class AbstractDAO extends AbstractModel
      */
     public function getList($condition, $order = false, $limit = false, $key = false)
     {
-        $dados = array();
         $query = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order, $limit);
         return $this->listByQuery($query, $key);
     }

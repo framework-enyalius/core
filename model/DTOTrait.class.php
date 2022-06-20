@@ -217,11 +217,16 @@ trait DTOTrait
 
     /**
      * Método que atualiza ou salva o objeto 
+     * 
+     * @param bool $transaction - false - Permite 
      */
-    public function save()
+    public function save($transaction = false)
     {
         $daoName = self::DAOClass() . 'DAO';
         $dao = new $daoName();
+        if($transaction){
+            $dao->saveWithId($this);
+        }
         return $dao->save($this);
     }
 
