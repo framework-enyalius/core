@@ -397,7 +397,7 @@ function gulp_core(){
     	echo 'Baixando deps Gulp...'
     	docker run --rm -v "$ENYPWD/core/view/core_client":/app enyalius/ci yarn install
     fi
-    docker run -v "$ENYPWD/core/view/core_client":/app -v "$ENYPWD/$PUBLIC_DIR/js":/tmp/eny/js -v "$ENYPWD/$PUBLIC_DIR/css":/tmp/eny/css -v "$ENYPWD/$PUBLIC_DIR/debug":/tmp/eny/debug enyalius/gulp gulp $1
+    docker run -v "$ENYPWD/core/view/core_client":/app -v "$ENYPWD/$PUBLIC_DIR/js":/tmp/eny/js -v "$ENYPWD/$PUBLIC_DIR/css":/tmp/eny/css -v "$ENYPWD/$PUBLIC_DIR/debug":/tmp/eny/debug enyalius/ci gulp $1
 }
 
 function inicia_gulp(){
