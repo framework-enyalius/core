@@ -222,7 +222,7 @@ function init(){
 
 function yarn(){
     echo "----- yarn $@"
-    docker run --rm -v "$ENYPWD":/app enyalius/yarn yarn $@
+    docker run --rm -v "$ENYPWD":/app enyalius/ci yarn $@
 }
 
 function composer(){
@@ -395,7 +395,7 @@ function gulp_core(){
     if [ ! -f "core/view/core_client/node_modules/gulp/index.js" ]
     then
     	echo 'Baixando deps Gulp...'
-    	docker run --rm -v "$ENYPWD/core/view/core_client":/app enyalius/yarn yarn install
+    	docker run --rm -v "$ENYPWD/core/view/core_client":/app enyalius/ci yarn install
     fi
     docker run -v "$ENYPWD/core/view/core_client":/app -v "$ENYPWD/$PUBLIC_DIR/js":/tmp/eny/js -v "$ENYPWD/$PUBLIC_DIR/css":/tmp/eny/css -v "$ENYPWD/$PUBLIC_DIR/debug":/tmp/eny/debug enyalius/gulp gulp $1
 }
@@ -404,10 +404,10 @@ function inicia_gulp(){
     if [ ! -f "node_modules/gulp/index.js" ]
     then
     	echo "Instalando as dependencias do gulp"
-    	docker run --rm -v "$ENYPWD":/app enyalius/yarn yarn install 
+    	docker run --rm -v "$ENYPWD":/app enyalius/ci yarn install 
     fi
     echo "gulp $@ ===> IN $ENYPWD"
-    docker run -v "$ENYPWD":/app enyalius/gulp gulp $@
+    docker run -v "$ENYPWD":/app enyalius/ci gulp $@
 }
 
 function update(){
