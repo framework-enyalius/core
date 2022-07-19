@@ -35,7 +35,8 @@ module.exports = function() {
      */
     this.addComponente = function(componente) {
         var tmpComp = new PackJS('componentes/' + componente, ['js/componentes/' + componente + '/*']);
-        if (null !== arguments[1] && arguments[1] !== '') {
+        //console.log(arguments[1])
+        if (undefined !== arguments[1] && arguments[1] !== '') {
             tmpComp.mainFile = arguments[1] + '.js';
         }
         this.add(tmpComp);

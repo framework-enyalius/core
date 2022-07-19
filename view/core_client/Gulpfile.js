@@ -46,9 +46,7 @@ async function scripts() {
         return gulp.src(element.origens)
             .pipe(gulp.dest('/tmp/eny/debug' + element.getDebugFile()))
             .pipe(sourcemaps.init())
-            //.pipe(gulp.dest('/tmp/'))       //Seta o diretorio de trabalho
             .pipe(concat(element.mainFile)) //Une os arquivos
-            // .pipe(rename(element.mainFile)) //Renomeia o arquivo 
             .pipe(terser({}, terser.minify))
             .pipe(sourcemaps.write('../../debug/'))
             .pipe(gulp.dest('/tmp/eny/js/' + element.getDistFile()));

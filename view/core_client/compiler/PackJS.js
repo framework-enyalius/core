@@ -1,4 +1,4 @@
-//Sources para o concat e o uglify
+//Sources para o concat e o terser
 module.exports = function(local) {
 
     this.rootJS = '';
