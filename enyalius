@@ -599,9 +599,11 @@ case "$1" in
 
     --test | -t | --phpUnit | --phpunit | phpunit | t )
         _clear
-        echo 'ATENÇÃO: Vou rodar o phpUnit na VM server!'
+        #Pega um server que pode rodar o PHPUnit
+        server=`docker ps -f "ancestor=enyalius/fulldev" --format "{{.Names}}"`
+        echo "ATENÇÃO: Vou rodar o phpUnit na VM $server!"
         echo ''
-        docker container exec server sh -c "cd /app && /app/vendor/bin/phpunit $2 $3 $4 $5"
+        docker container exec $server sh -c "cd /app && /app/vendor/bin/phpunit $2 $3 $4 $5"
         exit 0
     ;;
     

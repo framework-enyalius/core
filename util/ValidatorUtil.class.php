@@ -39,9 +39,9 @@ abstract class ValidatorUtil
      * Recebe um array e trata os dados o método é recursivo caso receba um 
      * array.
      * 
-     * @param Array $array
-     * @param Array $ignore
-     * @return Array
+     * @param array $array
+     * @param array $ignore
+     * @return array
      */
     public static function trataArrayDados($array, $ignore = [])
     {
@@ -58,9 +58,10 @@ abstract class ValidatorUtil
                 $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_INT);
             } else if (is_float($value)) {
                 $array[$key] = filter_var($value, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
-            } else if (is_string($value)) {
-                $array[$key] = strip_tags($value);
-                //$array[$key] = filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS);                 
+            } else if (is_string($value)) {   
+                //https://stackoverflow.com/questions/69207368/constant-filter-sanitize-string-is-deprecated
+                $str = preg_replace('/\x00|<[^>]*>?/', '', $value);
+                $array[$key] = str_replace(["'", '"'], ['&#39;', '&#34;'], $str);              
             } else {
                 $array[$key] = filter_var($value, FILTER_DEFAULT);
                 continue;
