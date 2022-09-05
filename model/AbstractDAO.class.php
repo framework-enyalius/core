@@ -320,9 +320,22 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
+     * Método proxy
+     * 
+     * Depreciado na criação tem que repensar essa estrutura.
+     * 
+     * @deprecated Issue #
+     * @param array $array
+     * @return misc 
+     */
+    public function setDadosProxy($array){
+        return $this->setDados($array);
+    }
+
+    /**
      * Método que precisa ser sobscrito para cada um dos DAOS
      * 
-     * @param misc $array
+     * @param array $array
      */
     abstract protected function setDados($array); //Somente quando tiver todo o sistema testado
 

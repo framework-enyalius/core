@@ -271,7 +271,7 @@ trait DTOTrait
      * @param String [$order] Se informado aplica a ordenação do argumento
      * @param String [$limit] Se informado aplica o limite do argumento
      * @param String [$key] Se informado utiliza o campo como chave do array de retorno
-     * @return Array
+     * @return []
      */
     public static function getList($condition = false, $order = false, $limit = false, $key = false)
     {

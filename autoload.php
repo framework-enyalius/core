@@ -20,6 +20,7 @@ $loader->addClass('AbstractView', CORE . 'view/AbstractView');
 $loader->addClass('AbstractModel', CORE . 'model/AbstractModel');
 $loader->addClass('Model', CORE . 'model/Model');
 $loader->addClass('AbstractDAO', CORE . 'model/AbstractDAO');
+$loader->addClass('BDHelper', CORE . 'model/io/BDHelper');
 
 //Util
 $loader->addClass('JSON', CORE . 'util/JSON');
