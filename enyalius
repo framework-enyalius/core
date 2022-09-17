@@ -244,7 +244,7 @@ function start(){
     if [ -f "ambienteDev.sh" ]
     then
         docker pull enyalius/dev
-        ./ambienteDev.sh
+        ./ambienteDev.sh $@
     else
         if _ask "Você não está em um diretório do enyalius. Deseja criar?";  then
            create
@@ -506,7 +506,7 @@ case "$1" in
     ;;
 
     start)
-        start
+        start $@
         exit 0
     ;;
 
