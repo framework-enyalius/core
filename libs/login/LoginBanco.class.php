@@ -2,8 +2,11 @@
 
 namespace core\libs\login;
 
-#TODO implementar classe.
+use AbstractModel;
 
+/**
+ * Undocumented class
+ */
 class LoginBanco extends Login
 {
 
@@ -82,7 +85,8 @@ class LoginBanco extends Login
 
     private function montaCondicao($login)
     {
-        $login = strtolower($login);
+        $login = strtolower($login); //remover especial chars
+        $login = str_replace("'", '', $login);//Primeiro nível de injection (Migrar para prepared)
         $cond = '';
         foreach ($this->camposAceitosLogin as $campo) {
             $cond .= $campo . " ='" . $login . "' OR ";
@@ -92,6 +96,7 @@ class LoginBanco extends Login
 
     public function verificaLoginSenha($login, $senha)
     {
+        //$this->modelo->prepareMode();
         $consulta = $this->modelo->queryTable($this->tabelaLogin,
                 'senha, ' . $this->campoIdUsuario . $this->getCamposAdicionais(),
                 $this->montaCondicao($login));
@@ -107,7 +112,7 @@ class LoginBanco extends Login
                 return true; //Autenticação OK
             }
         } else if ($resultQtd > 1) {
-            throw new \SQLException("Query montada errada ou modelagem inconssistente");
+            throw new \SQLException("Query montada errada ou modelagem inconssistente", 'QUERY sup');
         }
         return false;
     }
@@ -129,25 +134,12 @@ class LoginBanco extends Login
                 'id_usuario = ' . $this->idUsuario);
     }
 
-    public function setModelo(Modelo $modelo)
+    public function setModelo(AbstractModel $modelo)
     {
         $this->modelo = $modelo;
     }
 
-    /**
-     * Método que prepara a tabela de l
-     */
-    public function gravarLogin()
-    {
-        $this->modelo->conecta(BANCO, USUARIO_BANCO, SENHA_BANCO);
-
-        $this->modelo->atualizar($this->tabelaLogin,
-                'sys_ultimo_login = now()',
-                $this->campoIdUsuario . ' = ' . $this->idUsuario);
-        $this->modelo->desconecta();
-    }
-
-    private function getCamposAdicionais()
+     private function getCamposAdicionais()
     {
         if (sizeof($this->camposAdicionais)) {
             return ', ' . implode(',', $this->camposAdicionais);
