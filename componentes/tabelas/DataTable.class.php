@@ -14,6 +14,7 @@ class DataTable extends Componente
     private $lang = 'PT-BR';
     private $export = false;
     private $confs = [];
+    private $id;
 
 
     /**
