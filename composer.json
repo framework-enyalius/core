@@ -1,5 +1,5 @@
 {
-    "name":"enyalius",
+    "name":"enyalius/core",
     "require": {
         "php": "^7.3|^8.0",
         "smarty/smarty": "^3.1",
