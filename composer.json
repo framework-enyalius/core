@@ -1,5 +1,8 @@
 {
     "name":"enyalius/core",
+    "type": "library",
+    "license": "Apache2.0",
+    "version": "4.0.0",
     "require": {
         "php": "^7.3|^8.0",
         "smarty/smarty": "^3.1",
