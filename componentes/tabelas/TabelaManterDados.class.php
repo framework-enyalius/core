@@ -1,7 +1,7 @@
 <?php
 
-Componente::carregaComponente('Tabela');
-Componente::carregaComponente('TabelaColuna');
+Componente::load('Tabela');
+Componente::load('TabelaColuna');
 
 /**
  * Classe responsável por criar a tabela para manter dados
@@ -32,6 +32,7 @@ class TabelaManterDados extends Tabela
 
     public function adicionaComponente(AbstractView $visualizador)
     {
+        parent::adicionaComponente($visualizador);
         $this->getBotoes();
 
         $visualizador->addSelfScript($this->script .

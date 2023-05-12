@@ -79,7 +79,8 @@ abstract class Tabela extends Componente {
         return $this->altura;
     }
 
-    public function setAltura($altura) {
+    public function setAltura($altura) 
+    {
         $this->altura = $altura;
     }
 

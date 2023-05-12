@@ -45,7 +45,6 @@ function ajustaAltura(){
     if(altura < 300){
         altura = alturaPaginaConteudo();
     }
-    console.log(altura)
     var alturaAjuste = isNull(tabelaManterDados.altura) ? 0 : tabelaManterDados.altura;
     var alturaFinal = altura - alturaAjuste;
     return alturaFinal > 350 ? alturaFinal: 350 ;
