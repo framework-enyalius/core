@@ -1,8 +1,12 @@
 {
-    "name":"enyalius",
+    "name":"enyalius/core",
+    "type": "library",
+    "license": "Apache-2.0",
+    "version": "4.0.0",
     "require": {
         "php": "^7.3|^8.0",
         "smarty/smarty": "^3.1",
-        "mpdf/mpdf": "^6.0"
+        "mpdf/mpdf": "^6.0",
+        "psr/log": "^1.1"
     }
 }

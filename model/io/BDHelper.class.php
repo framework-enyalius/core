@@ -19,6 +19,7 @@ class BDHelper
     private static $conexao = null;
     private $error = array();
     private static $debugGlobal = false; //Se ativar todas as quer
+    private $prepareMode = false;
 
     /**
      * 
@@ -152,7 +153,7 @@ class BDHelper
 
     /**
      * 
-     * @param type $sql
+     * @param String $sql
      * @return PDOStatement
      * @throws SQLException
      */
@@ -163,6 +164,9 @@ class BDHelper
             DebugUtil::showCode($sql);
         }
         try {
+            if($this->prepareMode){
+                return $this->database->prepare($sql);
+            }
             return $this->database->query($sql);
         } catch (PDOException $exception) {
             throw new SQLException($exception, $sql);

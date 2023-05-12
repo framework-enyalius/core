@@ -70,7 +70,11 @@ class Factory
             $controlador = new ControladorGeral();
         }
         if (method_exists($controlador, $this->acao)) {
-            return $controlador->{$this->acao}();
+            try{
+                return $controlador->{$this->acao}();
+            }catch(EntradaDeDadosException $e){
+                _LOG::error($e->getMessage(), $this->url);
+            }
         }
 
         return $controlador->paginaNaoEncontrada();

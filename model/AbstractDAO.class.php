@@ -184,7 +184,7 @@ abstract class AbstractDAO extends AbstractModel
         return $this->saveWithId($obj);
     }
 
-     /**
+    /**
      * Método que insere um objeto do tipo DTOInterface
      * na tabela do banco de dados
      *
@@ -248,7 +248,8 @@ abstract class AbstractDAO extends AbstractModel
         //Conta o número de linhas
         $nLinhas = $this->countRowsTable($this->getTable());
         //Monta query
-        $result = $this->queryTable($this->getTable() . ' ' . $tabela->getcondicao(),
+        $result = $this->queryTable(
+            $this->getTable() . ' ' . $tabela->getcondicao(),
             $this->getColunmsString()
         );
 
@@ -261,13 +262,13 @@ abstract class AbstractDAO extends AbstractModel
      * @param TabelaConsulta $queryTable
      * @param boolean $aditionalRestriction
      * @param boolean $aditionalTable
-     * @return void
+     * @return array - Array para JSON
      */
     public function getQueryTable(TabelaConsulta $queryTable, $aditionalRestriction = false, $aditionalTable = false)
-    {        
+    {
         $table = $this->getTable();
         //Monta nome da tabela caso de join
-        if($aditionalTable){
+        if ($aditionalTable) {
             $table .= ' NATURAL JOIN ' . $aditionalTable;
         }
         //Conta o número de linhas
@@ -276,7 +277,8 @@ abstract class AbstractDAO extends AbstractModel
             $queryTable->restricaoExtra($aditionalRestriction);
         }
         //Monta query
-        $result = $this->queryTable($table . ' ' . $queryTable->getcondicao(),
+        $result = $this->queryTable(
+            $table . ' ' . $queryTable->getcondicao(),
             $this->getColunmsString()
         );
 
@@ -318,9 +320,22 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
+     * Método proxy
+     * 
+     * Depreciado na criação tem que repensar essa estrutura.
+     * 
+     * @deprecated Issue #
+     * @param array $array
+     * @return misc 
+     */
+    public function setDadosProxy($array){
+        return $this->setDados($array);
+    }
+
+    /**
      * Método que precisa ser sobscrito para cada um dos DAOS
      * 
-     * @param misc $array
+     * @param array $array
      */
     abstract protected function setDados($array); //Somente quando tiver todo o sistema testado
 
@@ -338,7 +353,8 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Método util para gerar a consulta que deve ser realizada no banco de dados
      * facilita a manipulação interna sem necessidade de mudar vários trechos no código
-     * @return type
+     * 
+     * @return string
      */
     public function getColunmsString()
     {
@@ -388,7 +404,7 @@ abstract class AbstractDAO extends AbstractModel
      * @param [misc] $order
      * @param [misc] $limit
      * @param [misc] $key
-     * @return void
+     * @return array
      */
     public function listByTableView($view, $condition = false, $order = false, $limit = false, $key = false)
     {
@@ -396,7 +412,7 @@ abstract class AbstractDAO extends AbstractModel
         return $this->listByQuery($query, $key);
     }
 
-        /**
+    /**
      * Retorna todos os resultados mas com o ID como chave da lista
      *
      * @param misc $condition Description
@@ -454,6 +470,4 @@ abstract class AbstractDAO extends AbstractModel
     {
         return $this->colunmID;
     }
-
-
 }

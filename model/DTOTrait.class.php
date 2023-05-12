@@ -165,7 +165,7 @@ trait DTOTrait
         $campos = array();
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor;
+                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
             }
         }
         return $campos;
@@ -240,7 +240,7 @@ trait DTOTrait
         $obj = self::getOne($this->getID());
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $campos[\StringUtil::toUnderscore($chave)] = $valor === false ? '0' : $valor;
+                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
             }
         }
     }
@@ -271,7 +271,7 @@ trait DTOTrait
      * @param String [$order] Se informado aplica a ordenação do argumento
      * @param String [$limit] Se informado aplica o limite do argumento
      * @param String [$key] Se informado utiliza o campo como chave do array de retorno
-     * @return Array
+     * @return []
      */
     public static function getList($condition = false, $order = false, $limit = false, $key = false)
     {

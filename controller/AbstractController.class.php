@@ -42,7 +42,13 @@ abstract class AbstractController
         }
     }
 
-    public function getView(){
+    /**
+     * Retorna o objeto de view para proteger a troca.
+     *
+     * @return AbstractView
+     */
+    public function getView()
+    {
         return $this->view;
     }
 
@@ -61,7 +67,13 @@ abstract class AbstractController
         return '';
     }
 
-    protected function getArgs(){
+    /**
+     * Array com os argumentos passados na URL.
+     *
+     * @return array
+     */
+    protected function getArgs()
+    {
         if (isset($GLOBALS['ARGS'])) {
             return $GLOBALS['ARGS'];
         }
@@ -160,6 +172,17 @@ abstract class AbstractController
     {
         return filter_input(INPUT_GET, $indice, $filter);
     }
+
+    /**
+     * Método que verifica se o request é um POST.
+     *
+     * @return boolean
+     */
+    public final function isPost()
+    {
+        return ($_SERVER['REQUEST_METHOD'] == 'POST');
+    }
+
 
     /**
      * Método que retorna 400 
