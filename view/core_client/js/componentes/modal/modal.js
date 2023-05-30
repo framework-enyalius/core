@@ -1,5 +1,5 @@
 Eny.Modal = function(obj) {
-
+    obj.type = obj.type ? obj.type : 'AJAX'  
     //adiciona a modal ID
     let tpl = $('#EnyModalTPL').html();
     tpl = Eny.processaTPL(tpl, obj, 'data');
@@ -19,14 +19,15 @@ Eny.Modal = function(obj) {
         if(typeof arguments[0] != 'undefined' && typeof arguments[0] == 'function'){
             funcaoAdicional = arguments[0]; 
         }
-        if (obj.tipo == 'AJAX') {
+        if (obj.type == 'AJAX') {
             $('.' + obj.classLink).on('click', function(e) {
                 e.preventDefault();
-    
+                
                 var title = $(this).attr('title');
                 title = title ? title : obj.titulo;
                 $(ID + ' .modal-title').html(title);
                 var link = this;
+                console.log($(this).attr('href'));
                 $.get($(this).attr('href'), function(data, textStatus, jqXHR) {
                     $(`${ID} .modal-header`).html(data);
                     if(funcaoAdicional){                        
@@ -37,7 +38,7 @@ Eny.Modal = function(obj) {
                     
 
 
-
+                    
                 }).fail(function() {
                     alert( "Não foi possível encontrar a página!" );
                 });    
@@ -46,6 +47,7 @@ Eny.Modal = function(obj) {
             });
         }
     }
+    this.eventAppend();
 
     this.draggable  =  function(){
         $(ID).find('.modal-content')
@@ -83,8 +85,12 @@ Eny.Modal = function(obj) {
         }
     }
 
-    this.eventAppend();
-
+    this.addButton = function({ id, text, classes, fn }) {
+        const classStr = classes.join(' ')
+        const botao = `<button id="${id}" class="${classStr}">${text}</button>`
+        $(`${ID} .areaBotoes`).append(botao)
+        $(`${ID} #${id}`).on('click', fn)
+    }
 };
 
 /**
@@ -92,6 +98,3 @@ Eny.Modal = function(obj) {
  * 
  * Talves seria interessante reaplicar a todas as modais.
  */
-Eny.Modal.refresh = function(){
-    enyModal.modalGeral.eventAppend();
-};

@@ -10,7 +10,7 @@
                 <div class="modal-body">
                 </div>
                 <div class="modal-footer">
-                    <button id="botaoTutorialClose" data-dismiss="modal" class="btn btn-default" type="button">{{data.labelButtonDismiss}}</button>
+                    <div class="areaBotoes"></div>
                 </div>
             </div>
         </div>
