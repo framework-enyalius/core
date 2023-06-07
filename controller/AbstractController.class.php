@@ -59,7 +59,7 @@ abstract class AbstractController
      * @param CONST $filter Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
      * @return string
      */
-    protected function getArg($pos, $tipo = FILTER_SANITIZE_FULL_SPECIAL_CHARS)
+    protected function getArg($pos, $tipo = FILTER_UNSAFE_RAW)
     {
         if (isset($GLOBALS['ARGS'][$pos])) {
             return filter_var($GLOBALS['ARGS'][$pos], $tipo);
@@ -137,12 +137,14 @@ abstract class AbstractController
     /**
      * Trata o campo para não aceitar uma string maliciosa.
      * 
+     * O Ideal é sempre usar isso no Output e não no input.
+     * 
      * @param type $value
      * @return string
      */
     protected function trataString($value)
     {
-        return filter_var($value, FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        return ValidatorUtil::stringVar($value);
     }
 
     /**
@@ -154,7 +156,7 @@ abstract class AbstractController
      * @param CONST [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
      * @return misc Valor da variavel null no caso de não existir
      */
-    protected function trataPost($indice, $filter = FILTER_SANITIZE_FULL_SPECIAL_CHARS)
+    protected function trataPost($indice, $filter = FILTER_UNSAFE_RAW)
     {
         return filter_input(INPUT_POST, $indice, $filter);
     }
@@ -168,7 +170,7 @@ abstract class AbstractController
      * @param CONST [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
      * @return misc Valor da variavel null no caso de não existir
      */
-    protected function trataGet($indice, $filter = FILTER_SANITIZE_FULL_SPECIAL_CHARS)
+    protected function trataGet($indice, $filter = FILTER_UNSAFE_RAW)
     {
         return filter_input(INPUT_GET, $indice, $filter);
     }

@@ -36,6 +36,20 @@ abstract class ValidatorUtil
     }
 
     /**
+     * Método que deixa uma string safe para evitar ataques com strings maliciosas.
+     * 
+     * Basicamente remove todo o HTML do texto não usar quando se quer utilizar HTML
+     * 
+     * @param mixed $var
+     * @return string 
+     */
+    public static function stringVar($var)
+    {
+        $str = preg_replace('/\x00|<[^>]*>?/', '', $var);
+        return $str;
+    }
+
+    /**
      * Recebe um array e trata os dados o método é recursivo caso receba um 
      * array.
      * 
