@@ -2,6 +2,8 @@
 
 namespace core\model;
 
+use StringUtil;
+
 /**
  * A DTO Trait é uma trait que tem por função dar manipular de forma mais adequada
  * e de forma mais transparente todos atributos de um objeto DTO. 
@@ -17,6 +19,14 @@ trait DTOTrait
 {
     private $ignoreFields = ['id', 'id' . __CLASS__];
     private $table;
+    /**
+     * Vetor que armazena os erros ao tentar setar dados via métodos 
+     * de builder.
+     *
+     * @var array
+     */
+    private $_ERROS_BUILDER = [];
+    private $_notSetAlowed = [];
 
     /**
      * Utiliza como condição de seleção a chave primária
@@ -127,13 +137,55 @@ trait DTOTrait
         return $this->{$var};
     }
 
+    public function __get($name)
+    {
+        //Se existir getObjeto
+        $method = 'get' . ucfirst($name);
+        if(method_exists($this, $method)){
+            return $this->{$method}();
+        }
+        
+        if (isset($this->{$name})) {
+            return $this->{$name};
+        }
+        $trace = debug_backtrace();
+        trigger_error(
+            'Undefined property via __get(): ' . $name .
+                ' in ' . $trace[0]['file'] .
+                ' on line ' . $trace[0]['line'],
+            E_USER_NOTICE
+        );
+        return null;
+    }
+
+    public function __set($name, $value)
+    {
+        $realPrivate = $this->_notSetAlowed;
+        if(!in_array($name, $realPrivate)){
+            $metodoName = 'set' . ucfirst($name);
+            if(method_exists($this, $metodoName)){
+                $this->{$metodoName}($value);
+            }
+            $this->{$name} = $value;
+            return $this;
+        }
+            $trace = debug_backtrace();
+            trigger_error(
+                'Undefined property via __get(): ' . $name .
+                    ' in ' . $trace[0]['file'] .
+                    ' on line ' . $trace[0]['line'],
+                E_USER_NOTICE
+            );
+        
+    }
+
     /**
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
      * 
      * para inserir no banco
      * 
-     * @return Array - Array de dados para inserir 
+     * @return array - Array de dados para inserir 
      */
     public function getDataArray($ignoreID = true)
     {
@@ -145,6 +197,44 @@ trait DTOTrait
             }
         }
         return $campos;
+    }
+
+    /**  
+     * Método que recebe o array de dados do banco e popula. 
+     * O objeto sera preenchido com apenas os dados do array.
+     * 
+     * O padrão do banco atributo_composto é mapeado para atributoComposto
+     * Caso tiver dados a mais o objeto armazenará 
+     *
+     * @param array $array
+     * @return self
+     */
+    public static function builderData($array)
+    {
+        $classe = __CLASS__;
+        $obj = new $classe();
+        $obj->setDataArray($array);
+        return $obj;
+    }
+
+    /**
+     * Método que recebe o array de dados do banco e popula. 
+     * O objeto sera preenchido com apenas os dados do array.
+     * 
+     * O padrão do banco atributo_composto é mapeado para atributoComposto
+     * Caso tiver dados a mais o objeto armazenará um novo campo
+     *
+     * @param array $array
+     */
+    public function setDataArray($array)
+    {
+        foreach($array as $attr => $value){
+            if(is_int($attr)){
+                continue;
+            }
+            //ver de usar os get e sets
+            $this->{StringUtil::toCamelCase($attr)} = $value;
+        }
     }
 
     public function getArrayDados()
@@ -185,11 +275,13 @@ trait DTOTrait
     /**
      * Popula o objeto recebendo um array no formato
      * "nomeCampo" => "valor" 
+     * 
+     * #TODO criar vetor de erros.
      *
-     * @param Array $array - Array de 
-     * @return Integer - número de erros encontrados
+     * @param array $array - Array de 
+     * @return int - número de erros encontrados
      */
-    public function setArrayDados($array)
+    public function setArrayDados(array $array)
     {
         $erros = 0;
         foreach ($array as $campo => $valor) {

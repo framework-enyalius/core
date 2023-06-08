@@ -1,21 +1,22 @@
 <?php
 
 /**
- * Classe permite fazer algumas validações dificultando o Injection.
+ * Classe permite fazer algumas validações dificultando Injection e XSS
  * 
- * É necessário estudar mais.
+ * #TODO análisar mais possíveis melhorias
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
- * @package 
+ * @package core.util 
  */
 abstract class ValidatorUtil
 {
 
     /**
-     *
+     * Método que valida se o nome pode ser uma variável
+     * 
      * @param mixed $var
-     * @return String 
+     * @return string 
      */
     public static function variavel($var)
     {
@@ -51,7 +52,10 @@ abstract class ValidatorUtil
 
     /**
      * Recebe um array e trata os dados o método é recursivo caso receba um 
-     * array.
+     * array.  
+     * 
+     * Lembre-se que é melhor tratar a saída e não a entrada. 
+     * A entrada é mais perigosa para o banco. 
      * 
      * @param array $array
      * @param array $ignore
@@ -87,7 +91,7 @@ abstract class ValidatorUtil
     /**
      * 
      * @param misc $ignore
-     * @return type
+     * @return array
      */
     public static function sanitizeForm(...$ignore)
     {

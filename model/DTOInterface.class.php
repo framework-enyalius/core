@@ -15,7 +15,7 @@ interface DTOInterface //extends JsonSerializable
     /**
      * Método que retorna o ID do banco daquele objeto em especifico.
      *
-     * @return void
+     * @return int|misc
      */
     public function getID();
 
@@ -28,7 +28,10 @@ interface DTOInterface //extends JsonSerializable
     public function getTable();//Talvez deixe de existir na versão 5
     
     /**
-     * @return String condição para ser executada no banco e identificar um objeto
+     * Retorna uma string com uma condição para selecionar um item para ser usado 
+     * em chaves primárias compostas.
+     * 
+     * @return string condição para ser executada no banco e identificar um objeto
      */
     public function getCondition(); 
     
@@ -37,7 +40,7 @@ interface DTOInterface //extends JsonSerializable
      * 
      * Isso vai mudar em algum momento em todos os sistemas.
      * 
-     * @return Array dados que serão exibidos na tabela 
+     * @return array dados que serão exibidos na tabela 
      */
     public function getArrayJson();
     
