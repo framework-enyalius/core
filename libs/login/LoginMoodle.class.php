@@ -38,7 +38,7 @@ class LoginMoodle extends Login
         $user->addExtra('nome', $userMoodle->fullname);
         
         $url = str_replace('pluginfile.php', 'webservice/pluginfile.php', $userMoodle->profileimageurl);
-        $user->addExtra('foto', $url . '&token=' . $token);
+        $user->addExtra('foto', $url . '&token=');
            
         $user->addExtra('moodleToken', $token);
         $user->addExtra('moodleID', $userMoodle->id);
