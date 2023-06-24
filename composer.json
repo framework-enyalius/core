@@ -3,8 +3,9 @@
     "type": "library",
     "license": "Apache-2.0",
     "version": "4.0.0",
-    "description": "Complete development tool for apps with automatic autoload, routes and crud mainpulation.",
-    "keywords": ["pln","maps", "openlayers", "sobek", "freeling"],
+    "minimum-stability": "dev",
+    "description": "Complete development tool for apps with automatic autoload, routes and crud manipulation.",
+    "keywords": ["pln","maps","openlayers", "sobek","freeling","orm", "mor"],
     "homepage": "https://gitlab.com/enyalius/core",
     "authors": [
         {
