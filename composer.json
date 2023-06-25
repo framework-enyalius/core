@@ -18,7 +18,6 @@
     "require": {
         "php": "^7.3|^8.0",
         "smarty/smarty": "^3.1|^4.1",
-        "mpdf/mpdf": "^6.0",
         "psr/log": "^1.1"
     }
 }
