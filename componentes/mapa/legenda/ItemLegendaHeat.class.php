@@ -83,7 +83,6 @@ class ItemLegendaHeat implements \JsonSerializable
      */
     public function setMaximo($maximo)
     {
-        $maximo = trim($maximo);
         $this->maximo = $maximo;
         return true;
     }
@@ -105,7 +104,6 @@ class ItemLegendaHeat implements \JsonSerializable
      */
     public function setCor($cor)
     {
-        $cor = trim($cor);
         $this->cor = $cor;
         return true;
     }
@@ -127,7 +125,6 @@ class ItemLegendaHeat implements \JsonSerializable
      */
     public function setNome($nome)
     {
-        $nome = trim($nome);
         $this->nome = $nome;
         return $this;
     }
@@ -137,7 +134,7 @@ class ItemLegendaHeat implements \JsonSerializable
      * 
      * @return Array
      */
-    public function jsonSerialize()
+    public function jsonSerialize():mixed
     {
         return get_object_vars($this);
     }

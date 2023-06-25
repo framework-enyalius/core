@@ -68,7 +68,7 @@ class FramePost extends Componente Implements JsonSerializable
         return $this;
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize():mixed
     {
         return array(
             'url' => $this->url,

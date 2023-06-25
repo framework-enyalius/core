@@ -19,7 +19,7 @@ class DateUtil
     /**
      * 
      * 
-     * @param Data $data
+     * @param string $data
      * @param bool $obrigatorio 
      * @return boolean|string
      */
@@ -31,9 +31,9 @@ class DateUtil
 
         $dataTeste = explode('-', $data);
         if (sizeof($dataTeste) == 3 && $dataTeste[0] > 1850) {
-            $ano = trim($dataTeste[0]);
-            $mes = trim($dataTeste[1]);
-            $dia = trim($dataTeste[2]);
+            $ano = trim($dataTeste[0]??'');
+            $mes = trim($dataTeste[1]??'');
+            $dia = trim($dataTeste[2]??'');
             return $ano . '-' . $mes . '-' . $dia;
         }
 
@@ -52,9 +52,9 @@ class DateUtil
         } else {
             return false;
         }
-        $ano = trim($data[2]);
-        $mes = trim($data[1]);
-        $dia = trim($data[0]);
+        $ano = trim($data[2]??'');
+        $mes = trim($data[1]??'');
+        $dia = trim($data[0]??'');
         $data = $ano . '-' . $mes . '-' . $dia;
         return $data;
     }

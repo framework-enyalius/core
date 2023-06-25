@@ -83,8 +83,8 @@ class JSON
         if (!is_string($jsonString) || !$jsonString)
             return '';
 
-        $jsonString = trim($jsonString);
-        $jsonString=preg_replace('/\s+/', ' ', $jsonString);
+        $jsonString = trim( (string) $jsonString);
+        $jsonString = preg_replace('/\s+/', ' ', $jsonString);
         $jsonString = stripslashes($jsonString);
         
         return $jsonString;

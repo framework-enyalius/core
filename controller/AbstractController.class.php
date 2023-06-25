@@ -7,6 +7,7 @@
  * @version 1.1
  * @package core.controller 
  */
+#[AllowDynamicProperties]
 abstract class AbstractController
 {
 

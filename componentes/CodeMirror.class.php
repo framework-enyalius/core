@@ -1,9 +1,8 @@
 <?php
 
 /**
- * Componente que permite adicionar o DataTable nos projetos no enyalius.
+ * Componente que permite adicionar o CodeMirror nos projetos no enyalius.
  * 
- * Doc padrão: https://datatables.net
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
@@ -12,6 +11,9 @@ class CodeMirror extends Componente
     protected static $adicionado = false;
     private static $cont = 0;
     private $theme = 'monokai';
+    private $id;
+    private $lang;
+    private $confs;
 
     /**
      * Cria uma tabela a partir de um ID informado

@@ -46,7 +46,6 @@ abstract class Layer
      */
     public function setLabel($label)
     {
-        $label = trim($label);
         $this->label = $label;
         return true;
     }
@@ -68,7 +67,6 @@ abstract class Layer
      */
     public function setIcone($icone)
     {
-        $icone = trim($icone);
         $this->icone = $icone;
         return true;
     }

@@ -17,7 +17,7 @@ class TemplateEngine extends \Smarty
     {
         parent::__construct();
         $this->loadLocalPlugins();
-        $this->muteExpectedErrors();
+        //$this->muteExpectedErrors();
         $this->setTemplateDir(TEMPLATES);
         $this->setCompileDir(CACHE . 'templates_c/');
         $this->setConfigDir(CACHE . 'configs/');

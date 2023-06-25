@@ -39,9 +39,12 @@ class User implements \JsonSerializable
     }
 
     /**
+     * Criptografa a senha
      * 
-     * @param type $senha
-     * @return type
+     * #TODO ver de mudar para password_hash
+     * 
+     * @param string $senha
+     * @return string
      */
     public static function geraHashSenha($senha)
     {
@@ -148,12 +151,13 @@ class User implements \JsonSerializable
         return array('idUser', 'login', 'access', 'extras', 'pass', 'groups', 'autenticador');
     }
 
-    public function jsonSerialize()
+    public function jsonSerialize():mixed
     {
-        return array('id' => $this->idUser,
+        return ['id' => $this->idUser,
             'login' => $this->login,
             'autenticador' => $this->autenticador,
-            'data' => json_encode($this->extras));
+            'data' => json_encode($this->extras)
+        ];
     }
 
 }

@@ -20,7 +20,7 @@ abstract class ValidatorUtil
      */
     public static function variavel($var)
     {
-        $var = trim($var);
+        $var = trim($var??'');
         return preg_replace('[^aA-zZ/0-9çãõéíóáúêô_]', '', $var);
     }
 

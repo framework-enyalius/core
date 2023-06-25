@@ -44,7 +44,7 @@ class AvatarUtil
     public static function gravatar($email, $d = 'mp', $s = 35,  $r = 'g', $img = false, $atts = array())
     {
         $url = 'https://www.gravatar.com/avatar/';
-        $url .= md5(strtolower(trim($email)));
+        $url .= md5(strtolower(trim($email ?? '')));
         $url .= "?s=$s&d=$d&r=$r";
         if ($img) {
             $url = '<img src="' . $url . '"';

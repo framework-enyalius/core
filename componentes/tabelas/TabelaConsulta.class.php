@@ -169,7 +169,6 @@ class TabelaConsulta
      */
     public function setRealizarPesquisa($realizarPesquisa)
     {
-        $realizarPesquisa = trim($realizarPesquisa);
         if ($realizarPesquisa == 'false') {
             $this->realizarPesquisa = false;
         } else {
@@ -229,7 +228,7 @@ class TabelaConsulta
             } else if ($this->pesquisaCampoTipo == 'time' || $this->pesquisaCampoTipo == 'timestamp') {
                 $consulta = ' WHERE (' . $this->pesquisaCampo . "= '" . strtotime($this->pesquisa) . "')";
             } else if ($this->pesquisaCampoTipo == 'bool') {
-                $pes = trim($this->pesquisa);
+                $pes = trim($this->pesquisa ?? '');
                 $pes = strtolower($pes);
                 if ($pes == 'true' || $pes == 'verdadeiro' || $pes == 'existe') {
                     $pes = 'T';
@@ -265,11 +264,11 @@ class TabelaConsulta
 
     /**
      *
-     * @param type $campo
-     * @param type $valor
-     * @param type $tipo
-     * @param type $operador
-     * @return String Condição de pesquisa
+     * @param string $campo
+     * @param misc $valor
+     * @param string $tipo
+     * @param string $operador
+     * @return string Condição de pesquisa
      */
     private function consulta($campo, $valor, $tipo = 'string', $operador = 'eq')
     {
@@ -282,9 +281,9 @@ class TabelaConsulta
             $operador = $this->operador($operador);
             return '(' . $campo . $operador . $valor . ')';
         } else if ($tipo == 'time' || $tipo == 'timestamp') {
-            return '(' . $campo . "= '" . strtotime($valor) . "')";
+            return '(' . $campo . "= '" . strtotime((string) $valor) . "')";
         } else if ($tipo == 'bool' || $tipo == 'boolean') {
-            $pes = trim($valor);
+            $pes = trim($valor ?? '');
             $pes = strtolower($pes);
             if ($pes == 'true' || $pes == 'verdadeiro' || $pes == 'existe') {
                 $pes = 'T';

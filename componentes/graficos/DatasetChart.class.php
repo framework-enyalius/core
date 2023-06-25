@@ -8,7 +8,8 @@ class DatasetChart implements JsonSerializable{
     private $especialColor = false;
     
 
-    public function jsonSerialize(){
+    public function jsonSerialize():mixed
+    {
         return [
             'label' => $this->title,
             'data' => $this->data,

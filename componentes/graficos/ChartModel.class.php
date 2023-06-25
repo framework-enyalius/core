@@ -12,7 +12,8 @@ class ChartModel implements JsonSerializable{
         $this->idChart = $seletor;
     }
 
-    public function jsonSerialize(){
+    public function jsonSerialize():mixed
+    {
         return [
             'seletor' => $this->getIdChart(),
             'tipo' => $this->getTipo(),

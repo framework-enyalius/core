@@ -33,7 +33,6 @@ class LDAP extends Login {
      * @param String $server - Valor da variável server
      */
     public function setServer($server) {
-        $server = trim($server);
         $this->server = $server;
         return true;
     }

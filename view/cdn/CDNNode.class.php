@@ -36,7 +36,7 @@ class CDNNode
      * @param [type] $name
      * @param [type] $local
      * @param [type] $cdn
-     * @return void
+     * @return CDNNode
      */
     public static function makeSimpleNode($name, $local, $adress)
     {

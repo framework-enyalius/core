@@ -66,7 +66,6 @@ class Usuario implements DTOInterface
      */
     public function setIdUsuario($idUsuario)
     {
-        $idUsuario = trim($idUsuario);
         if (empty($idUsuario)) {
             $GLOBALS['ERROS'][] = 'O valor informado em Id usuário não pode ser nulo!';
             return false;
@@ -96,7 +95,6 @@ class Usuario implements DTOInterface
      */
     public function setEmail($email)
     {
-        $email = trim($email);
         if (empty($email)) {
             $GLOBALS['ERROS'][] = 'O valor informado em Email não pode ser nulo!';
             return false;
@@ -122,7 +120,6 @@ class Usuario implements DTOInterface
      */
     public function setNome($nome)
     {
-        $nome = trim($nome);
         $this->nome = $nome;
         return true;
     }
@@ -144,7 +141,6 @@ class Usuario implements DTOInterface
      */
     public function setSenha($senha)
     {
-        $senha = trim($senha);
         $this->senha = $senha;
         return true;
     }
@@ -175,7 +171,6 @@ class Usuario implements DTOInterface
      */
     public function setFoto($foto)
     {
-        $foto = trim($foto);
         $this->foto = $foto;
         return true;
     }
@@ -232,7 +227,6 @@ class Usuario implements DTOInterface
      */
     public function setDataNascimento($dataNascimento)
     {
-        $dataNascimento = trim($dataNascimento);
         $this->dataNascimento = DateUtil::preparaData($dataNascimento);
         return true;
     }
@@ -260,7 +254,7 @@ class Usuario implements DTOInterface
      */
     public function getArrayJSON()
     {
-        return array(
+        return [
             '<a href="/admin/usuario/modoOdin?idUser=' . $this->idUsuario . '">' .$this->idUsuario .'</a>',
             $this->email,
             $this->nome,
@@ -268,7 +262,7 @@ class Usuario implements DTOInterface
             $this->foto,
             $this->sexo,
             $this->dataNascimento
-        );
+        ];
     }
 
     /**

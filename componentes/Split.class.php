@@ -21,6 +21,7 @@ class Split extends Componente
     private $confs = [];
     private $sizes = [50, 50];
     private $direction = 'horizontal';
+    private $defaultClassLink;
 
     /**
      * Divs que serão redirecionadas
