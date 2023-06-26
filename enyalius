@@ -228,7 +228,7 @@ function yarn(){
 function composer(){
     _clear
     echo "composer $@"
-    docker run --rm -v "$ENYPWD":/app enyalius/ci composer $@
+    docker run --rm -v "$ENYPWD":/app enyalius/composer composer $@
 }
 
 function require(){
