@@ -39,7 +39,7 @@ Extras
   create            Cria um projeto padrão do enyalius.
   clon(e|g|ee)      Alias para o gitlab, para projetos do gtechedu e do próprio Framework.
   gitconfig         Configura o usuario e o email do repositório.
-  renew	            Limpa todos os container dockers.
+  renew	| stopall    Limpa todos os container dockers.
   update	        Atualiza o script do enyalius.
   verify	        Verifica as dependências do Enyalius e instala em ambientes Ubuntu.
 "
@@ -53,7 +53,12 @@ else
     DIALOG=MyRead
 fi
 
-#testar se estiver no windows usar o 192 senao localhost
+function _echo(){
+    echo -e '\E[01;30m'
+    echo $@
+    echo -e '\E[01;32m'
+}
+
 HOST=localhost
 
 ########## Funções Genéricas ##########
@@ -79,7 +84,6 @@ function so(){
         echo "CYGWIN"
         ;;
     esac
-
 }
 
 #
@@ -227,7 +231,7 @@ function yarn(){
 
 function composer(){
     _clear
-    echo "composer $@"
+    _eny "composer $@"
     docker run --rm -v "$ENYPWD":/app enyalius/composer composer $@
 }
 
@@ -391,13 +395,28 @@ function localInstall(){
     source ~/.bashrc
 }
 
+
+
 function gulp_core(){
-    if [ ! -f "core/view/core_client/node_modules/gulp/index.js" ]
+    _clear
+    _PATH=core/view/core_client
+    if [ -f "$_PATH/Gulpfile.js" ]
+    then
+        _echo 'Modo ENY DEV'
+        CORE_CLIENT=$ENYPWD/$_PATH
+    else
+        _echo 'Compilando vendor'
+        CORE_CLIENT=$ENYPWD/vendor/enyalius/$_PATH
+    fi
+
+    if [ ! -f "$CORE_CLIENT/node_modules/gulp/index.js" ]
     then
     	echo 'Baixando deps Gulp...'
-    	docker run --rm -v "$ENYPWD/core/view/core_client":/app enyalius/ci yarn install
+    	docker run --rm -v "$CORE_CLIENT":/app enyalius/ci yarn install --update
     fi
-    docker run -v "$ENYPWD/core/view/core_client":/app -v "$ENYPWD/$PUBLIC_DIR/js":/tmp/eny/js -v "$ENYPWD/$PUBLIC_DIR/css":/tmp/eny/css -v "$ENYPWD/$PUBLIC_DIR/debug":/tmp/eny/debug enyalius/ci gulp $1
+
+
+    docker run -v "$CORE_CLIENT":/app -v "$ENYPWD/$PUBLIC_DIR/js":/tmp/eny/js -v "$ENYPWD/$PUBLIC_DIR/css":/tmp/eny/css -v "$ENYPWD/$PUBLIC_DIR/debug":/tmp/eny/debug enyalius/ci gulp $1
 }
 
 function inicia_gulp(){
@@ -562,12 +581,14 @@ case "$1" in
         exit 0
     ;;
 
-    -renew)
-        docker stop $(docker ps -a -q)
+    renew | stopall)
+    	_echo "Stopando tudo"
+	docker stop $(docker ps -a -q)
         docker rm $(docker ps -a -q)
     ;;
     
     --stopallgulp)
+	_echo "Stopando gulps"
      	docker stop $(docker ps --filter ancestor=enyalius/gulp -q)
         docker rm $(docker ps --filter ancestor=enyalius/gulp -q)
     ;;

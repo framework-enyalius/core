@@ -31,10 +31,8 @@ concatLibs.add(tabelaRelatorio);
 // Aqui nós carregamos o gulp e os plugins através da função `require` do nodejs
 const gulp = require('gulp');
 const concat = require('gulp-concat');
-const rename = require('gulp-rename');
-const sourcemaps = require('gulp-sourcemaps');
 const merge = require('merge-stream');
-const sass = require('gulp-sass');
+const sass = require('gulp-sass')(require('sass'));
 const cleanCSS = require('gulp-clean-css');
 const terser = require('gulp-terser');
 
@@ -43,13 +41,11 @@ async function scripts() {
     console.log('--- Executando JSCompiller')
     var tasks = concatLibs.getList().map(function(element) {
         console.log("Gerando Lib " + element.src);
-        return gulp.src(element.origens)
+        return gulp.src(element.origens, { sourcemaps: true })
             .pipe(gulp.dest('/tmp/eny/debug' + element.getDebugFile()))
-            .pipe(sourcemaps.init())
             .pipe(concat(element.mainFile)) //Une os arquivos
             .pipe(terser({}, terser.minify))
-            .pipe(sourcemaps.write('../../debug/'))
-            .pipe(gulp.dest('/tmp/eny/js/' + element.getDistFile()));
+            .pipe(gulp.dest('/tmp/eny/js/' + element.getDistFile(), { sourcemaps: '/tmp/eny/js/maps/' }));
     });
 
     return merge(tasks);
