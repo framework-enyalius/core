@@ -61,6 +61,18 @@ trait DTOTrait
         return $this->table;
     }
 
+
+    /**
+     * Retorna o nome da tabela no SGBD de forma estática
+     *
+     * @return string - Tabela do SGBD
+     */
+    public static function table(){
+        $classe = __CLASS__;
+        $obj = new $classe();
+        $obj->getTable();
+    }
+
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
      * 
