@@ -138,7 +138,7 @@ class TabelaConsulta
     public function setPesquisaCampo($pesquisaCampo)
     {
         $campo = ValidatorUtil::variavel($pesquisaCampo);
-        $campos = explode('#', $pesquisaCampo);
+        $campos = explode('#', $campo);
         $this->pesquisaCampo = $campos[0];
         if (isset($campos[1])) {
             $this->pesquisaCampoTipo = $campos[1];
