@@ -22,21 +22,29 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
      * 3 - Salvo como large object
      * @var int 
      */
-    private $_system = 3;
+    private $_system = 1;
     private $id = false;
     private $extensao = false;
 
     public function __construct($arquivo)
     {
-        if (is_file($arquivo['tmp_name'])) {
-            $this->endServidor = $arquivo['tmp_name'];
-            $this->erro = $arquivo['error'];
-            $this->tamanho = $arquivo['size'];
-            $this->tipo = $arquivo['type'];
-            $this->nome = $arquivo['name'];
-        } else {
+        
+        if (isset($arquivo['tmp_name']) && is_file($arquivo['tmp_name'])) {
+            $this->processFile($arquivo);
+        } else if(is_string($arquivo) && isset($_FILES[$arquivo]) && is_file($_FILES[$arquivo]['tmp_name'])){
+            $this->processFile($_FILES[$arquivo]);
+        }else {
+            //Lançar exceção??
             $this->erro = 4;
         }
+    }
+
+    private function processFile($arquivo){
+        $this->endServidor = $arquivo['tmp_name'];
+        $this->erro = $arquivo['error'];
+        $this->tamanho = $arquivo['size'];
+        $this->tipo = $arquivo['type'];
+        $this->nome = $arquivo['name'];
     }
 
     /**
@@ -67,7 +75,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
 
     /**
      * 
-     * @return type
+     * @return string
      */
     public function getArquivo()
     {
@@ -117,7 +125,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
      */
     public function mover($diretorio, $nome = false)
     {
-        $nome = $this->slugNome();
+        $nome = !$nome ? $this->nomePorId() : $nome;
         return move_uploaded_file($this->endServidor, $diretorio . '/' . $nome);
     }
 
