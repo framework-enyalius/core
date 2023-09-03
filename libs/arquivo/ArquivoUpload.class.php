@@ -39,6 +39,12 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
         }
     }
 
+    /**
+     * Função que mapeia os campos para o objeto
+     *
+     * @param [type] $arquivo
+     * @return void
+     */
     private function processFile($arquivo){
         $this->endServidor = $arquivo['tmp_name'];
         $this->erro = $arquivo['error'];
@@ -95,7 +101,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     /**
      * Retorna o mime/type do arquivo
      * 
-     * @return String Mime do arquivo
+     * @return string Mime do arquivo
      */
     public function getTipo()
     {
@@ -120,11 +126,14 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     /**
      * Método que move o arquivo enviado para um determinado diretório.
      * 
-     * @param type $diretorio - diretorio para onde será movido o arquivo
-     * @param type $nome - nome do arquivo
+     * @param string $diretorio - diretorio para onde será movido o arquivo
+     * @param string $nome - nome do arquivo
      */
     public function mover($diretorio, $nome = false)
     {
+        if(!$this->isValid()){
+            throw new ErrorException("Arquivo com problemas: " . $this->getErrorMessage());
+        }
         $nome = !$nome ? $this->nomePorId() : $nome;
         return move_uploaded_file($this->endServidor, $diretorio . '/' . $nome);
     }
@@ -139,7 +148,9 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
         if ($this->_system == 3) {
             return $this->oid;
         } elseif ($this->_system == 2) {
-            return $this->bytes;
+            $tamanhoImg = filesize($this->endServidor); 
+            $file = addslashes(fread(fopen($this->endServidor, "r"), $tamanhoImg));  
+            return $file;
         } else {
             return $this->getNome();
         }
@@ -159,10 +170,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     public function nomePorValor($nome = false)
     {
         $nomeTmp = $nome == false ? $this->nome : $nome;
-        $sluger = new Slug\Slugifier();
-        $sluger->setLowercase(true);
-        $sluger->setTransliterate(true);
-        $nomeFinal = $sluger->slugify($nomeTmp);
+        $nomeFinal = StringUtil::slugify($nomeTmp);
 
         return $nomeFinal . '.' . $this->getExtensao();
     }
@@ -172,7 +180,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
      * o nome do arquivo com um id, caso contrário gera u nome único para salvar 
      * em uma pasta
      * 
-     * @return String nomeUnico.ext
+     * @return string nomeUnico.ext
      */
     public function nomePorId()
     {
