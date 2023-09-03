@@ -58,6 +58,20 @@ trait DTOTrait
         return $this->id;
     }
 
+    public static function getAtributes()
+    {
+        $colunas = [];
+        $classe = __CLASS__;
+        $obj = new $classe();
+        $ignore = array_merge($obj->ignoreFields, ['table', 'ignoreFields', 'isValid']);
+        foreach (get_object_vars($obj) as $key => $value) {
+            if (!in_array($key, $ignore) && $key[0] != '_' ) {
+                $colunas[] = $key;
+            }
+        }
+        return $colunas;
+    }
+
     /**
      * Retorna o valor da variável $tabela
      *
@@ -203,7 +217,7 @@ trait DTOTrait
         if (!in_array($name, $realPrivate) &&  $name[0] != '_') {
             $metodoName = 'set' . ucfirst($name);
             if (method_exists($this, $metodoName)) {
-                $this->{$metodoName}($value);
+                return $this->{$metodoName}($value);
             }
             $this->{$name} = $value;
             return $this;

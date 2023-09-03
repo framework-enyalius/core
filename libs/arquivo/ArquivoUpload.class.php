@@ -15,6 +15,7 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     private $tipo;
     private $nome;
     private $oid;
+    private $movido = false;
 
     /**
      * 1 - Salvo em diretorio
@@ -85,6 +86,9 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
      */
     public function getArquivo()
     {
+        if($this->movido){
+            return $this->movido;
+        }
         return $this->endServidor;
     }
 
@@ -135,7 +139,12 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
             throw new ErrorException("Arquivo com problemas: " . $this->getErrorMessage());
         }
         $nome = !$nome ? $this->nomePorId() : $nome;
-        return move_uploaded_file($this->endServidor, $diretorio . '/' . $nome);
+        $this->nome = $nome;
+        $movido = move_uploaded_file($this->endServidor, $diretorio . '/' . $nome);
+        if($movido){
+            $this->movido = $diretorio . '/' . $nome;
+        }
+        return $movido;
     }
 
     public function __toString()
