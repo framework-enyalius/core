@@ -431,7 +431,7 @@ trait DTOTrait
      */
     public static function getOneByCondition($condition)
     {
-        return self::DAO()->getByCondition($condition);
+        return self::DAO()->getOneByCondition($condition);
     }
 
 

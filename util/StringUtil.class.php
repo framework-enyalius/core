@@ -132,13 +132,14 @@ abstract class StringUtil
         if ($first_char_caps == true) {
             $input[0] = strtoupper($input[0]);
         }
-        return preg_replace_callback(
+        $string= preg_replace_callback(
             '/ ([a-z0-9])/',
             function ($c) {
                 return strtoupper($c[1]);
             },
             $input
         );
+        return str_replace(' ', '', $string);
     }
 
     /**

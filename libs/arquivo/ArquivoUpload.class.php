@@ -30,9 +30,9 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
     public function __construct($arquivo)
     {
         
-        if (isset($arquivo['tmp_name']) && is_file($arquivo['tmp_name'])) {
+        if (isset($arquivo['name'])) {
             $this->processFile($arquivo);
-        } else if(is_string($arquivo) && isset($_FILES[$arquivo]) && is_file($_FILES[$arquivo]['tmp_name'])){
+        } else if(is_string($arquivo) && isset($_FILES[$arquivo])){
             $this->processFile($_FILES[$arquivo]);
         }else {
             //Lançar exceção??
@@ -46,7 +46,9 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
      * @param [type] $arquivo
      * @return void
      */
-    private function processFile($arquivo){
+    private function processFile($arquivo)
+    {
+
         $this->endServidor = $arquivo['tmp_name'];
         $this->erro = $arquivo['error'];
         $this->tamanho = $arquivo['size'];
@@ -74,7 +76,9 @@ class ArquivoUpload implements \core\model\io\ObjetoInsercao
             return 'Não houve erro ao carregar arquivo';
         } else if ($this->erro == UPLOAD_ERR_NO_FILE) {
             return 'Você deve enviar ao menos um arquivo';
-        } else {
+        } else if ($this->erro == UPLOAD_ERR_INI_SIZE) {
+            return 'O arquivo enviado é muito grande!';
+        }  else  {
             #FIXME criar outras mensagens de erro
             return 'Erro ao carregar arquivo';
         }
