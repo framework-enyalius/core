@@ -21,19 +21,25 @@ class HTMLEditor extends Componente
     private $confs = [];
     private $btnSelfScript = '';
     private $botoes = [];
+    private $imagem;
 
-    public function __construct($id)
+    public function __construct($id, $completo = false)
     {
         $this->id = $id;
-        $this->confs = ['toolbar' => [
-            ["style", []],                                        //0
-            ["font", ["bold", "underline", "italic", "clear"]],   //1
-            ["color", ["color"]],                                 //2
-            ["para", ["ul", "ol", "paragraph"]],                  //3
-            ["table", []],                                        //4
-            ["insert", ["link"]],                                 //5
-            ["view", ["help"]]                                    //6
-        ]];
+        if ($completo){
+            $this->confs = ['height' => 400];
+        }else{
+            $this->confs = ['toolbar' => [
+                ["style", []],                                        //0
+                ["font", ["bold", "underline", "italic", "clear"]],   //1
+                ["color", ["color"]],                                 //2
+                ["para", ["ul", "ol", "paragraph"]],                  //3
+                ["table", []],                                        //4
+                ["insert", ["link"]],                                 //5
+                ["view", ["help"]]                                    //6
+            ]];
+        }
+  
     }
 
     public function addBotao(SummernoteButton $bt){
@@ -58,14 +64,14 @@ class HTMLEditor extends Componente
     public function addVideo()
     {
         // ds($this->confs['toolbar']);
-        if (!in_array('video', $this->confs['toolbar'][5][1])) { //previne duplicação de icone
+        if (isset($this->confs['toolbar']) && !in_array('video', $this->confs['toolbar'][5][1])) { //previne duplicação de icone
             $this->confs['toolbar'][5][1][] = 'video';
         }
     }
 
     public function addCodeView()
     {
-        if (!in_array('video', $this->confs[6][1])) {
+        if (!in_array('codeview', $this->confs[6][1])) {
             $this->confs['toolbar'][6][1] = 'codeview';
         }
     }
@@ -120,8 +126,19 @@ class HTMLEditor extends Componente
             }
             $ret = rtrim($ret, ',');
             $ret .= '},
-            dialogsInBody: true}'; 
+            dialogsInBody: true,
+         
+        }'; 
+        }
+        ds($ret);
+        if ($this->imagem){
+
         }
         return $ret;
+    }
+
+    public function addFotoServer($url = '/enviarImagem')
+    {
+
     }
 }

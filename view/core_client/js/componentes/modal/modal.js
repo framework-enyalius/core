@@ -91,6 +91,10 @@ Eny.Modal = function(obj) {
         $(`${ID} .areaBotoes`).append(botao)
         $(`${ID} #${id}`).on('click', fn)
     }
+
+    this.refresh = function(){
+        //manter retrocompatibilidade
+    }
 };
 
 /**
