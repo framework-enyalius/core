@@ -160,7 +160,7 @@ class BDHelper
     public function query($sql)
     {
         $this->lastQuery = $sql;
-        if ($this->debug) {
+        if ($this->debug || self::$debugGlobal) {
             DebugUtil::showCode($sql);
         }
         try {
@@ -294,6 +294,7 @@ class BDHelper
     }
 
     /**
+     * Método que executa um prepared statment no banco
      * 
      * @param String $sql
      * @param Array $data
@@ -303,7 +304,7 @@ class BDHelper
     private function execute($sql, $data)
     {
         try {
-            if ($this->debug) {
+            if ($this->debug || self::$debugGlobal) {
                 DebugUtil::showCode($sql);
                 DebugUtil::show($data);
             }
@@ -311,7 +312,7 @@ class BDHelper
             $stmt = $this->database->prepare($sql);
             return $stmt->execute(array_values($data));
         } catch (PDOException $exception) {
-            if ($this->debug) {
+            if ($this->debug || self::$debugGlobal) {
                 ds($exception->getMessage());
                 throw new SQLException($exception, $sql, array_values($data));
             }
@@ -330,13 +331,13 @@ class BDHelper
     public function exec($sql)
     {
         try {
-            if ($this->debug) {
+            if ($this->debug || self::$debugGlobal) {
                 DebugUtil::showCode($sql);
             }
             $this->lastQuery = $sql;
             return $this->database->exec($sql);
         } catch (PDOException $exception) {
-            if ($this->debug) {
+            if ($this->debug || self::$debugGlobal) {
                 throw new SQLException($exception, $sql);
             }
             $this->error[] = [$exception, $sql];

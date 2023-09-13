@@ -17,51 +17,40 @@ class DateUtil
     }
 
     /**
+     * Método que pega uma data em formatos típicos do Brasil 
+     * e converte para o formato YYYY-m-d
      * 
-     * 
-     * @param string $data
+     * @param string $date
      * @param bool $obrigatorio 
      * @return boolean|string
      */
-    public static function preparaData($data, $obrigatorio = true)
+    public static function preparaData($date, $obrigatorio = true)
     {
-        if (empty($data) && !$obrigatorio) {
-            return '';
+        if (empty($date) && !$obrigatorio) {
+            return null;
         }
 
-        $dataTeste = explode('-', $data);
-        if (sizeof($dataTeste) == 3 && $dataTeste[0] > 1850) {
-            $ano = trim($dataTeste[0]??'');
-            $mes = trim($dataTeste[1]??'');
-            $dia = trim($dataTeste[2]??'');
-            return $ano . '-' . $mes . '-' . $dia;
+        $dateTest = DateTime::createFromFormat('Y-m-d', $date);
+        if ($dateTest) {
+            return (string) $dateTest->format('Y-m-d');
         }
 
-        $data = str_replace('.', '/', $data);
-        $data = str_replace('-', '/', $data);
-
-        $data = explode('/', $data);
-        if (isset($data[2])) {
-            if ($data[2] < 1000) {
-                if ($data[2] < 70) {
-                    $data[2] += 2000;
-                } else {
-                    $data[2] += 1900;
-                }
-            }
-        } else {
-            return false;
+        $dateTest = DateTime::createFromFormat('d/m/Y', $date);
+        if ($dateTest) {
+            return $dateTest->format('Y-m-d');
         }
-        $ano = trim($data[2]??'');
-        $mes = trim($data[1]??'');
-        $dia = trim($data[0]??'');
-        $data = $ano . '-' . $mes . '-' . $dia;
-        return $data;
+
+        $dateTest = DateTime::createFromFormat('d/m/y', $date); //padrão do date com ano em 2 digitos
+        if ($dateTest) {
+            return $dateTest->format('Y-m-d');
+        }
+        return false;
     }
 
     public static function getMeses()
     {
-        return array(1 => 'Janeiro',
+        return array(
+            1 => 'Janeiro',
             2 => 'Fevereiro',
             3 => 'Março',
             4 => 'Abril',
@@ -78,7 +67,8 @@ class DateUtil
 
     public static function getDiasSemana()
     {
-        return array(0 => 'Domingo',
+        return array(
+            0 => 'Domingo',
             1 => 'Segunda-feira',
             2 => 'Terça-feira',
             3 => 'Quarta-feira',
@@ -153,15 +143,15 @@ class DateUtil
      */
     public static function formataDataExtenso($dataOriginal, $comHora = false)
     {
-        
+
         $parts = explode(' ', $dataOriginal);
-        $data = isset($parts[0])? $parts[0]: '';
-        $hora = isset($parts[1])? $parts[1]: '';
+        $data = isset($parts[0]) ? $parts[0] : '';
+        $hora = isset($parts[1]) ? $parts[1] : '';
         $data = explode('-', $data);
-        if(!isset($data[2])){
+        if (!isset($data[2])) {
             return $dataOriginal;
         }
-        
+
         $data = $data[2] . ' de ' . self::getMes($data[1]) . ' de ' . $data[0];
         if ($hora != '00:00:00' && $comHora) {
             $hora = explode(':', $hora);
@@ -171,5 +161,4 @@ class DateUtil
             return $data;
         }
     }
-
 }
