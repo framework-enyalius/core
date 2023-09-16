@@ -404,7 +404,7 @@ trait DTOTrait
         $erros = 0;
         foreach ($array as $campo => $valor) {
             $metodo = 'set' . ucfirst($campo);
-            if (method_exists($this, $metodo) && !$this->{$metodo}($this->trataValor($valor))) {
+            if (property_exists($this, $campo) && !$this->{$metodo}($this->trataValor($valor))) {
                 $erros++;
                 $this->isValid = false;
             }
