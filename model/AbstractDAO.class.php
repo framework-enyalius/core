@@ -363,6 +363,14 @@ abstract class AbstractDAO extends AbstractModel
         return $string;
     }
 
+    public function getColunmTable($property)
+    {
+        if(isset($this->colunms[$property])){
+            return $this->colunms[$property];
+        }
+        return StringUtil::toUnderscore($property);
+    }
+
     /**
      * Retorna uma lista de objetos podendo ser indexados pela chave primária ou não
      * 

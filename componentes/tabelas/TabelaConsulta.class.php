@@ -16,6 +16,13 @@ class TabelaConsulta
     private $restricaoExtra;
     private $realizarPesquisa; //Tabela manter dados adicionando busca
 
+    /**
+     * Objeto DAO que será usado para a manipulação da tabela.
+     *
+     * @var AbstractDAO
+     */
+    private $dao;
+
     public function __construct($ordenarCampo, $ordem = 'ASC')
     {
 
@@ -29,18 +36,12 @@ class TabelaConsulta
         $this->restricaoExtra = '';
     }
 
+    public function setDao(AbstractDAO $dao){
+
+    }
+
     public function recebeDados($post)
     {
-//        if (isset($_POST['rows'])) {;
-//            $this->setRePaginar($_POST['rows']);
-//            $this->setOrdem($_POST['sord']);
-//            $this->setRealizarPesquisa($_POST['_search']);
-//        } else {
-//            $this->setRePaginar($_POST['rp']);
-//            $this->setOrdem($_POST['sortorder']);
-//            $this->setPesquisa($_POST['query']);
-//            $this->setPesquisaCampo($_POST['qtype']);
-//        }
         $this->setRePaginar($_POST['rows']);
         $this->setOrdem($_POST['sord']);
         $this->setRealizarPesquisa($_POST['_search']);
@@ -185,6 +186,7 @@ class TabelaConsulta
      */
     public function getcondicao()
     {
+        //ds($this);
 
         $ordenacao = ' ORDER BY ' . $this->ordenarCampo . ' ' . $this->ordem;
         $inicio = (($this->pagina - 1) * $this->rePaginar);
@@ -196,6 +198,7 @@ class TabelaConsulta
             $consulta .= ' WHERE ';
             if (isset($_POST['filters'])) {
                 $filtros = json_decode($_POST['filters']);
+                //ds($filtros);
                 $agrup = $filtros->groupOp;
                 $flag = 0;
                 foreach ($filtros->rules as $campo) {
@@ -308,6 +311,13 @@ class TabelaConsulta
         }
     }
 
+    /**
+     * Undocumented function
+     *
+     * @param [type] $op
+     * @param string $valor
+     * @return void
+     */
     private function operador($op, $valor = '')
     {
         switch ($op) {
@@ -321,6 +331,13 @@ class TabelaConsulta
             case 'ew': return '%' . $valor;
             case 'cn': return '%' . $valor . '%';
         }
+    }
+
+    private function converteColuna($propriedade){
+        if($this->dao){
+            return $this->dao->getColunmTable($propriedade);
+        }
+        return $propriedade;
     }
 
 }
