@@ -1,5 +1,5 @@
 <?php
-use Mpdf/Mpdf;
+use Mpdf\Mpdf;
 /**
  * Description of PDF
  *
