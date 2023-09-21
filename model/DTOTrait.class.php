@@ -35,8 +35,12 @@ trait DTOTrait
      */
     public function setID($id)
     {
-        $metodo = 'setId' . self::DAOClass();
-        $this->{$metodo}($id);
+        if (!property_exists($this, 'id')) {
+            $metodo = 'setId' . self::DTOClass();
+            $this->{$metodo}($id);
+        } else {
+            $this->id = $id;
+        }
         return $this;
     }
 
@@ -47,8 +51,25 @@ trait DTOTrait
      */
     public function getID()
     {
-        $metodo = 'getId' . self::DAOClass();
-        return $this->{$metodo}();
+        if (!property_exists($this, 'id')) {
+            $metodo = 'getId' . self::DTOClass();
+            return $this->{$metodo}();
+        }
+        return $this->id;
+    }
+
+    public static function getAtributes()
+    {
+        $colunas = [];
+        $classe = __CLASS__;
+        $obj = new $classe();
+        $ignore = array_merge($obj->ignoreFields, ['table', 'ignoreFields', 'isValid']);
+        foreach (get_object_vars($obj) as $key => $value) {
+            if (!in_array($key, $ignore) && $key[0] != '_' ) {
+                $colunas[] = $key;
+            }
+        }
+        return $colunas;
     }
 
     /**
@@ -61,16 +82,16 @@ trait DTOTrait
         return $this->table;
     }
 
-
     /**
      * Retorna o nome da tabela no SGBD de forma estática
      *
      * @return string - Tabela do SGBD
      */
-    public static function table(){
+    public static function table()
+    {
         $classe = __CLASS__;
         $obj = new $classe();
-        $obj->getTable();
+        return $obj->getTable();
     }
 
     /**
@@ -149,15 +170,25 @@ trait DTOTrait
         return $this->{$var};
     }
 
+    /**
+     * Método mágico get que permite acesso direto a uma propriedade do objeto 
+     * 
+     * OBS: São super protegidas propriedades que começarem pelo underscore $_propriedade
+     * 
+     * OBS2: Caso tenha um método getPropriedade() a mesma será usada para acesso a propriedade
+     *
+     * @param [type] $name
+     * @return void
+     */
     public function __get($name)
     {
         //Se existir getObjeto
         $method = 'get' . ucfirst($name);
-        if(method_exists($this, $method)){
+        if (method_exists($this, $method)) {
             return $this->{$method}();
         }
-        
-        if (isset($this->{$name})) {
+
+        if (isset($this->{$name}) && $name[0] != '_') {
             return $this->{$name};
         }
         $trace = debug_backtrace();
@@ -165,30 +196,97 @@ trait DTOTrait
             'Undefined property via __get(): ' . $name .
                 ' in ' . $trace[0]['file'] .
                 ' on line ' . $trace[0]['line'],
-            E_USER_NOTICE
+            E_USER_WARNING
         );
         return null;
     }
 
+    /**
+     * Set mágico que permite acesso direto a uma propriedade do objeto 
+     * 
+     * OBS: São super protegidas propriedades que começarem pelo underscore $_propriedade
+     * 
+     * OBS2: Caso tenha um método setPropriedade() a mesma será usada para acesso a propriedade
+     *
+     * @param [type] $name
+     * @param [type] $value
+     */
     public function __set($name, $value)
     {
         $realPrivate = $this->_notSetAlowed;
-        if(!in_array($name, $realPrivate)){
+        if (!in_array($name, $realPrivate) &&  $name[0] != '_') {
             $metodoName = 'set' . ucfirst($name);
-            if(method_exists($this, $metodoName)){
-                $this->{$metodoName}($value);
+            if (method_exists($this, $metodoName)) {
+                return $this->{$metodoName}($value);
             }
             $this->{$name} = $value;
             return $this;
         }
-            $trace = debug_backtrace();
-            trigger_error(
-                'Undefined property via __get(): ' . $name .
-                    ' in ' . $trace[0]['file'] .
-                    ' on line ' . $trace[0]['line'],
-                E_USER_NOTICE
-            );
-        
+        $trace = debug_backtrace();
+        trigger_error(
+            'Undefined property via __get(): ' . $name .
+                ' in ' . $trace[0]['file'] .
+                ' on line ' . $trace[0]['line'],
+            E_USER_WARNING
+        );
+    }
+
+    /**
+     * Método que permite usar get e set mágico mesmo 
+     * usando sintaxe de get e set do Javinha
+     *
+     * @param [type] $metodo
+     * @param [type] $args
+     * @return void
+     */
+    public function __call($metodo, $args)
+    {
+        if (strpos($metodo, 'set') === 0) {
+            $prop = lcfirst(str_replace('set', '', $metodo));
+            if (property_exists($this, $prop)  && $prop[0] != '_') {
+                $this->{$prop} = $args[0];
+                return $this;
+            }
+        }
+        if (strpos($metodo, 'get') === 0) {
+            $prop = lcfirst(str_replace('get', '', $metodo));
+            if (property_exists($this, $prop) && $prop[0] != '_') {
+                return $this->{$prop};
+            }
+        }
+
+        $trace = debug_backtrace();
+        trigger_error(
+            'Undefined method via __call(): ' . $metodo .
+                ' in ' . $trace[0]['file'] .
+                ' on line ' . $trace[0]['line'],
+            E_USER_WARNING
+        );
+    }
+
+    /**
+     * Alias para manter a retrocompantibilidade
+     *
+     * @return void
+     */
+    public function getArrayJSON()
+    {
+        return $this->jsonSerialize();
+    }
+
+    /**
+     * Método padrão para serializar um objeto em JSON 
+     * basta implementa a interface na classe
+     *
+     * @return []
+     */
+    public function jsonSerialize(): mixed
+    {
+        $data = [];
+        foreach ($this as $prop => $value) {
+            $data[$prop] = $value;
+        }
+        return $data;
     }
 
     /**
@@ -201,11 +299,13 @@ trait DTOTrait
      */
     public function getDataArray($ignoreID = true)
     {
-        $campos = array();
+        $campos = [];
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor, $ignoreID)) {
+                $mapa = self::DAO()->getColunms();
+                $indice =  isset($mapa[$chave]) ?  $mapa[$chave] : \StringUtil::underscoreNumber($chave);
                 //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
-                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
+                $campos[$indice] = $valor === false ? '0' : $valor;
             }
         }
         return $campos;
@@ -240,8 +340,8 @@ trait DTOTrait
      */
     public function setDataArray($array)
     {
-        foreach($array as $attr => $value){
-            if(is_int($attr)){
+        foreach ($array as $attr => $value) {
+            if (is_int($attr)) {
                 continue;
             }
             //ver de usar os get e sets
@@ -249,6 +349,12 @@ trait DTOTrait
         }
     }
 
+    /**
+     * Alias para getDataArray
+     * 
+     * @deprecated 1.2.0 use getDataArray
+     * @return array
+     */
     public function getArrayDados()
     {
         return $this->getDataArray();
@@ -260,11 +366,11 @@ trait DTOTrait
      * 
      * para atualizar tupla em uma tabela no banco
      * 
-     * @return Array - Array de dados para atualizar 
+     * @return array - Array de dados para atualizar 
      */
     public function getUpdateArray()
     {
-        $campos = array();
+        $campos = [];
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
                 $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
@@ -276,12 +382,12 @@ trait DTOTrait
     /**
      * Undocumented function
      *
-     * @deprecated version 3.0
+     * @deprecated version 1.2.0 use getUpdateArray
      * @return void
      */
     public function getArrayAtualizar()
     {
-        return $this->getArrayUpdate();
+        return $this->getUpdateArray();
     }
 
     /**
@@ -298,7 +404,7 @@ trait DTOTrait
         $erros = 0;
         foreach ($array as $campo => $valor) {
             $metodo = 'set' . ucfirst($campo);
-            if (method_exists($this, $metodo) && !$this->{$metodo}($this->trataValor($valor))) {
+            if (property_exists($this, $campo) && !$this->{$metodo}($this->trataValor($valor))) {
                 $erros++;
                 $this->isValid = false;
             }
@@ -309,15 +415,25 @@ trait DTOTrait
     /**
      * Retorna apenas um objeto da classe Repassada
      * 
-     * @param type $id
+     * @param int $id
      * @return Object
      */
     public static function getOne($id)
     {
-        $daoName = self::DAOClass() . 'DAO';
-        $dao = new $daoName();
-        return $dao->getById($id);
+        return self::DAO()->getById($id);
     }
+
+    /**
+     * Retorna apenas um objeto da classe Repassada
+     * 
+     * @param string $condition
+     * @return Object
+     */
+    public static function getOneByCondition($condition)
+    {
+        return self::DAO()->getOneByCondition($condition);
+    }
+
 
     /**
      * Método que atualiza ou salva o objeto 
@@ -326,26 +442,28 @@ trait DTOTrait
      */
     public function save($transaction = false)
     {
-        $daoName = self::DAOClass() . 'DAO';
-        $dao = new $daoName();
-        if($transaction){
+        $dao = self::DAO();
+        if ($transaction) {
             $dao->saveWithId($this);
         }
         return $dao->save($this);
     }
 
+    public function create()
+    {
+        return self::DAO()->create($this);
+    }
+
     /**
      * Carrega dados da linha da tabela para um objeto em especifico.
      * 
-     * @param type $id
+     * @param int $id
      */
     public function load($id)
     {
         $obj = self::getOne($this->getID());
         foreach ($this as $chave => $valor) {
-            if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
-            }
+            $this->{$chave} = $obj->{$chave};
         }
     }
 
@@ -360,10 +478,7 @@ trait DTOTrait
      */
     public static function getAll($condition = false, $order = false)
     {
-
-        $daoName = self::DAOClass() . 'DAO';
-        $dao = new $daoName();
-        return $dao->getList($condition, $order);
+        return self::DAO()->getList($condition, $order);
     }
 
     /**
@@ -371,17 +486,15 @@ trait DTOTrait
      * Método mais completo que permite ordenação e limit.
      *
      *
-     * @param Misc $condition
-     * @param String [$order] Se informado aplica a ordenação do argumento
-     * @param String [$limit] Se informado aplica o limite do argumento
-     * @param String [$key] Se informado utiliza o campo como chave do array de retorno
+     * @param misc $condition
+     * @param string [$order] Se informado aplica a ordenação do argumento
+     * @param string [$limit] Se informado aplica o limite do argumento
+     * @param string [$key] Se informado utiliza o campo como chave do array de retorno
      * @return []
      */
     public static function getList($condition = false, $order = false, $limit = false, $key = false)
     {
-        $daoName = self::DAOClass() . 'DAO';
-        $dao = new $daoName();
-        return $dao->getList($condition, $order, $limit, $key);
+        return self::DAO()->getList($condition, $order, $limit, $key);
     }
 
     /**
@@ -392,10 +505,7 @@ trait DTOTrait
      */
     public static function getMap($condition = false, $order = false)
     {
-
-        $daoName = self::DAOClass() . 'DAO';
-        $dao = new $daoName();
-        return $dao->getListWithID($condition, $order);
+        return self::DAO()->getListWithID($condition, $order);
     }
 
     /**
@@ -439,12 +549,23 @@ trait DTOTrait
      * 
      * @return String
      */
-    private static function DAOClass()
+    private static function DTOClass()
     {
         $class = __CLASS__;
         if (strrpos($class, '\\') !== false) {
             $class = substr(__CLASS__, strrpos(__CLASS__, '\\') + 1);
         }
         return $class;
+    }
+
+    /**
+     * Retorna o nome da classe DTO para usar o respectivo DAO.
+     * 
+     * @return AbstractDao
+     */
+    public static function DAO()
+    {
+        $classe = self::DTOClass() . 'DAO';
+        return new $classe();
     }
 }

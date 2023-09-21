@@ -345,7 +345,7 @@ abstract class AbstractDAO extends AbstractModel
      *
      * @return array
      */
-    protected function getColunms()
+    public function getColunms()
     {
         return $this->colunms;
     }
