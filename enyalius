@@ -583,12 +583,17 @@ case "$1" in
 
     renew | stopall)
     	_echo "Stopando tudo"
-	docker stop $(docker ps -a -q)
+	    docker stop $(docker ps -a -q)
         docker rm $(docker ps -a -q)
+    ;;
+
+    -ci | --ci | ci | testci)       
+        docker run -it -v $PWD:/app enyalius/ci
+        exit 0
     ;;
     
     --stopallgulp)
-	_echo "Stopando gulps"
+	    _echo "Stopando gulps"
      	docker stop $(docker ps --filter ancestor=enyalius/gulp -q)
         docker rm $(docker ps --filter ancestor=enyalius/gulp -q)
     ;;
