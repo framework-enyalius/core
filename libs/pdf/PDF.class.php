@@ -1,5 +1,5 @@
 <?php
-
+use Mpdf\Mpdf;
 /**
  * Description of PDF
  *
@@ -7,7 +7,7 @@
  * @version 1.0
  * @package 
  */
-class PDF extends mPDF
+class PDF extends Mpdf
 {
 
     public function __construct()
