@@ -284,7 +284,9 @@ trait DTOTrait
     {
         $data = [];
         foreach ($this as $prop => $value) {
-            $data[$prop] = $value;
+            if ($this->verificaCampo($prop, $value)) {
+                $data[$prop] = $value;
+            }
         }
         return $data;
     }

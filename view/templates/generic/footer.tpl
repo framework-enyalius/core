@@ -17,11 +17,11 @@ var BASE_URL = "{$BASE_URL}";
 {/foreach}
 
 {foreach $scripts as $scriptJavaScript}
-<script type="text/javascript" src="/js/{$scriptJavaScript}.js"></script>
+<script type="text/javascript" src="{$scriptJavaScript}"></script>
 {/foreach}
 
 {foreach $modules as $moduleJavaScript}
-<script type="module" src="/js/{$moduleJavaScript}.js"></script>
+<script type="module" src="{$moduleJavaScript}"></script>
 {/foreach}
 
 {if $selfScript}

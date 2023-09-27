@@ -268,7 +268,8 @@ abstract class AbstractView
     public function addJS($js)
     {
         $path = DEBUG ? '' : 'dist/';
-        $this->filesJS[$js] = $path . $js;
+        $js = rtrim($js, '.js');
+        $this->filesJS[$js] = $path . '/js/' . $js . '.js';
     }
 
     public function addMJS($js)
@@ -278,6 +279,19 @@ abstract class AbstractView
     }
 
     /**
+     * Método que permita adicionar um js por caminho absoluto.
+     *
+     * Útil para adicionar CDNs não padronizados, ou libs não padrões pelo sistema.
+     *
+     * @param string $src
+     */
+    public function addAbsoluteModuleJS($src)
+    {
+        $js = rtrim($src, '.js');
+        $this->modulesJS[$src] =  $js . '.js';
+    }
+
+       /**
      * Método que permita adicionar um js por caminho absoluto.
      *
      * Útil para adicionar CDNs não padronizados, ou libs não padrões pelo sistema.
