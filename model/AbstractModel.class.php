@@ -39,6 +39,10 @@ abstract class AbstractModel
         }
     }
 
+    public function pdo(){
+        return $this->db->pdo();
+    }
+
     /**
      * Método que retorna os erros ao tentar realizar operaçoes no banco. 
      *

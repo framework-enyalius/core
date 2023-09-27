@@ -43,6 +43,10 @@ class BDHelper
         }
     }
 
+    public function pdo(){
+        return $this->database;
+    }
+
     public static function debugALL($status = true)
     {
         self::$debugGlobal = $status;
