@@ -212,8 +212,8 @@ abstract class AbstractDAO extends AbstractModel
     /**
      *
      * @deprecated since version 3.0 Usar getList mantido para retrocompatibilidade.
-     * @param Misc $condicao
-     * @return Array
+     * @param misc $condicao
+     * @return array
      */
     public function getLista($condicao)
     {
@@ -226,10 +226,10 @@ abstract class AbstractDAO extends AbstractModel
      * Método mais completo que permite ordenação e limit.
      *
      *
-     * @param Misc $condition
-     * @param String [$order] Se informado aplica a ordenação do argumento
-     * @param String [$limit] Se informado aplica o limite do argumento
-     * @return Array
+     * @param misc $condition
+     * @param string [$order] Se informado aplica a ordenação do argumento
+     * @param string [$limit] Se informado aplica o limite do argumento
+     * @return array
      */
     public function getList($condition, $order = false, $limit = false, $key = false)
     {
@@ -241,7 +241,7 @@ abstract class AbstractDAO extends AbstractModel
      * Retorna um array com a tabela dos dados para o componente de tabela
      *
      * @deprecated 2.2 - Usar getQueryTable permite join e restricoes
-     * @return Array tabela de dados
+     * @return array tabela de dados
      */
     public function getTabela(TabelaConsulta $tabela)
     {
@@ -294,7 +294,7 @@ abstract class AbstractDAO extends AbstractModel
             'records' => $countRows,
         ];
         foreach ($result as $linhaBanco) {
-            $row = $row2 = array();
+            $row = [];
             $objeto = $this->setDados($linhaBanco);
             $id = $objeto->getID();
             $row['id'] = $id;

@@ -247,7 +247,6 @@ function require(){
 function start(){
     if [ -f "ambienteDev.sh" ]
     then
-        docker pull enyalius/dev
         ./ambienteDev.sh $@
     else
         if _ask "Você não está em um diretório do enyalius. Deseja criar?";  then

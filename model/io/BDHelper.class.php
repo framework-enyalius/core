@@ -182,19 +182,16 @@ class BDHelper
      * 
      * @param type $table
      * @param type [$fields]
-     * @param misc [$condition] Se String aplica a condição caso, for um array usa Prepared
+     * @param Prepared|string [$condition] Se String aplica a condição caso, for um array usa Prepared
      * @param type [$order]
      * @param type [$limit]
      * @return SQLPointer
      */
-    public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null)
+    public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null, $offset = null)
     {
         $sql = 'SELECT ' . $fields . ' FROM ' . $table;
 
-        if (isset($condition) && $condition) {
-            if (is_array($condition)) {
-                //ver de montar o prepared
-            }
+        if (! empty($condition)) {
             $sql .= ' WHERE ' . $condition;
         }
 
@@ -205,7 +202,35 @@ class BDHelper
         if (!empty($limit)) {
             $sql .= ' LIMIT ' . $limit;
         }
+
+        if (!empty($offset)) {
+            $sql .= ' OFFSET ' . $offset;
+        }
+
+        if (is_object($condition)) {
+            return $this->executePreparedQuery($sql, $condition->getData());
+        }
         return $this->query($sql);
+    }
+
+    public function executePreparedQuery($sql, $data){
+        try {
+            if ($this->debug || self::$debugGlobal) {
+                DebugUtil::showCode($sql);
+                DebugUtil::show($data);
+            }
+            $this->lastQuery = $sql;
+            $stmt = $this->database->prepare($sql);
+            $stmt->execute($data);
+            return $stmt->fetchAll();
+        } catch (PDOException $exception) {
+            if ($this->debug || self::$debugGlobal) {
+                ds($exception->getMessage());
+                throw new SQLException($exception, $sql, $data);
+            }
+            $this->error[] = [$exception, $sql, $data];
+            return false;
+        }
     }
 
     private function geraStringDeInsercao(&$data, $key, $value)
@@ -301,7 +326,7 @@ class BDHelper
      * Método que executa um prepared statment no banco
      * 
      * @param String $sql
-     * @param Array $data
+     * @param array $data
      * @return bool <b>TRUE</b> no caso de sucesso ou <b>FALSE</b> caso ocora alguma falha.
      * @throws SQLException
      */

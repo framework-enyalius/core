@@ -3,8 +3,8 @@
 namespace core\libs\login;
 
 /**
- * Classe responsável por ser um DTO padronizado para manter o enyalius logado em todas
- * as páginas
+ * Classe responsável por ser um DTO padronizado para manter o enyalius 
+ * logado em todas as páginas
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 2.0.0
@@ -18,11 +18,12 @@ class User implements \JsonSerializable
     private $groups = [];
 
     /**
-     * Pack no padrão chave=>valor para adicionar propriedades no objeto de login
+     * Pack no padrão chave=>valor para adicionar propriedades no objeto
+     *  de login
      * 
      * @var array 
      */
-    private $extras = array();
+    private $extras = [];
     private $autenticador = 'LoginBD';
 
     /**
@@ -78,11 +79,15 @@ class User implements \JsonSerializable
     public function addExtra($key, $value)
     {
         $this->extras[$key] = $value;
+        $this->serialize();
     }
 
-    public function getExtra($key)
+    public function getExtra($key, $default = null)
     {
         if (!isset($this->extras[$key])) {
+            if(!is_null($default)){
+                $this->addExtra($key, $default);
+            }
             return '';
         }
         return $this->extras[$key];
@@ -148,7 +153,11 @@ class User implements \JsonSerializable
 
     public function __sleep()
     {
-        return array('idUser', 'login', 'access', 'extras', 'pass', 'groups', 'autenticador');
+        return['idUser',
+         'login', 'access',
+         'extras' ,
+         'pass',  
+         'autenticador'];
     }
 
     public function jsonSerialize():mixed

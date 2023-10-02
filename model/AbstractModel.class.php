@@ -108,16 +108,20 @@ abstract class AbstractModel
     /**
      * Método que executa o query table do objeto de banco de dados
      * 
+     * Atenção uma string pode conter sql injection uma alternativa é usar Prepared statement
+     * para isso utilize Prepared::condition('condicao = ?', [...])
+     * 
      * @param string $table - nome da tabela de busca
      * @param misc $fields
-     * @param string $condition
+     * @param string|array $condition
      * @param misc $order
      * @param int $limit
+     * @param int $offset
      * @return PDOStatement
      */
-    public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null)
+    public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null, $offset = null)
     {
-        return $this->db->queryTable($table, $fields, $condition, $order, $limit);
+        return $this->db->queryTable($table, $fields, $condition, $order, $limit, $offset);
     }
 
     /**
