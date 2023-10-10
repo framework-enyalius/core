@@ -436,7 +436,6 @@ trait DTOTrait
         return self::DAO()->getOneByCondition($condition);
     }
 
-
     /**
      * Método que atualiza ou salva o objeto 
      * 
@@ -446,7 +445,7 @@ trait DTOTrait
     {
         $dao = self::DAO();
         if ($transaction) {
-            $dao->saveWithId($this);
+            return $dao->saveWithId($this);
         }
         return $dao->save($this);
     }
