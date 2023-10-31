@@ -468,6 +468,11 @@ trait DTOTrait
         }
     }
 
+    public function delete()
+    {
+        return self::DAO()->delete($this);
+    }
+
     /**
      * Retorna uma lista de todos os objetos da tabela
      * 
