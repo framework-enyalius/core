@@ -158,9 +158,11 @@ class MailUtil
         if(is_null(self::$smtpSecureMode)){
             if (defined('MAIL_SECURE')) {
                 self::$smtpSecureMode = MAIL_SECURE;
+            } else {
+                self::$smtpSecureMode = 'tls';
             }
         }
-        return 'tls';
+        return self::$smtpSecureMode;
     }
     
     /**
