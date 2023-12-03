@@ -167,11 +167,13 @@ abstract class AbstractView
     /**
      * Verifica que se existe um template na lingua setada no sistema senão retorna template padrão
      * 
-     * @param type $template
-     * @return type
+     * @param string $template
+     * @return string
      */
     protected function verifyTemplate($template)
     {
+        $template = preg_replace('/\.tpl$/', '', $template);
+
         if (!empty($this->lang)) {
             if (is_file(TEMPLATES . $template . '_' . $this->lang . '.tpl')) {
                 return $template . '_' . $this->lang . '.tpl';
@@ -256,11 +258,13 @@ abstract class AbstractView
     /**
      * Método que adiciona um recurso de css a view atual. 
      * 
-     * @param type $css
+     * @param string $css
      * @param [String $media] Midia type accepted por exemplo print
      */
     public function addCSS($css, $media = '')
     {
+        $css = preg_replace('/\.css$/', '', $css);
+
         $src = '/css/' . $css . '.css';
         $this->addAbsoluteCSS($src, $media);
     }
@@ -268,7 +272,7 @@ abstract class AbstractView
     public function addJS($js)
     {
         $path = DEBUG ? '' : 'dist/';
-        $js = rtrim($js, '.js');
+        $js = preg_replace('/\.js$/', '', $js);
         $this->filesJS[$js] = $path . '/js/' . $js . '.js';
     }
 
@@ -287,7 +291,7 @@ abstract class AbstractView
      */
     public function addAbsoluteModuleJS($src)
     {
-        $js = rtrim($src, '.js');
+        $js = preg_replace('/\.js$/', '', $src);
         $this->modulesJS[$src] =  $js . '.js';
     }
 
@@ -300,7 +304,9 @@ abstract class AbstractView
      */
     public function addAbsoluteJS($src)
     {
-        $this->libJS[$src] = rtrim($src, '.js');
+        $js = preg_replace('/\.js$/', '', $src);
+
+        $this->libJS[$src] = $js;
     }
 
 
