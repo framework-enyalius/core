@@ -13,7 +13,7 @@ var BASE_URL = "{$BASE_URL}";
 {/foreach}
 
 {foreach $libsJS as $scriptJavaScript}
-<script type="text/javascript" src="{$scriptJavaScript}.js"></script>
+<script type="text/javascript" src="{$scriptJavaScript}"></script>
 {/foreach}
 
 {foreach $scripts as $scriptJavaScript}
