@@ -33,15 +33,18 @@ Funções PHP / Server Side
   composer          Executa composer com 2 args podendo ser install ou require.
 
 Extras
-  bash              Inicia o bash da imagem docker. Use: eny bash server.
   --make_tools      Cria no projeto corrente a funcionalidade de tools. 
   cript             Criptografa a pasta em ambientes debianlike.
   create            Cria um projeto padrão do enyalius.
   clon(e|g|ee)      Alias para o gitlab, para projetos do gtechedu e do próprio Framework.
   gitconfig         Configura o usuario e o email do repositório.
-  renew	| stopall    Limpa todos os container dockers.
   update	        Atualiza o script do enyalius.
   verify	        Verifica as dependências do Enyalius e instala em ambientes Ubuntu.
+
+Docker
+  bash              Inicia o bash da imagem docker. Use: eny bash server.
+  renew	| stopall    Limpa todos os container dockers.
+
 "
 function _clear(){
     clear

@@ -39,7 +39,10 @@ $loader->addClass('_LOG', CORE . 'libs/log/_LOG');
 
 
 //add Libs common
+$loader->addClass('Arquivo', CORE . 'libs/arquivo/Arquivo');
 $loader->addClass('ArquivoUpload', CORE . 'libs/arquivo/ArquivoUpload');
+$loader->addClass('ArquivoOnline', CORE . 'libs/arquivo/ArquivoOnline');
+
 $loader->addClass('Redimensionador', CORE . 'libs/imagem/Redimensionador');
 $loader->addClass('Browser', CORE . 'libs/browser/Browser');
 $loader->addClass('PDF', CORE . 'libs/pdf/PDF');

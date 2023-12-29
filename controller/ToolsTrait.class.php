@@ -19,10 +19,18 @@ trait ToolsTrait
      */
     public function tool()
     {
-        $this->view->setRenderizado();
         if (!(isset($GLOBALS['ARGS']['0']) && !empty($GLOBALS['ARGS']['0']) && $this->carregaTool($GLOBALS['ARGS']['0']))) {
-            echo '<pre> :(   tool Inexistente. Verifique em <a href="http://gitlab.com/enyalius/tools">http://gitlab.com/enyalius/tools</a></pre>';
+            $this->eny();
         }
+    }
+
+    public function eny()
+    {
+
+        if(DEVEL){
+            return $this->carregaTool('GeradorDeCrud');
+        } 
+        $this->paginaNaoEncontrada();
     }
 
     private function carregaTool($class)
@@ -31,6 +39,8 @@ trait ToolsTrait
             return false;
         }
         if (DEBUG) {
+            $this->view->setRenderizado();
+
             require_once(CORE . '../tools/' . $class . '.class.php');
             new $class();
             return true;

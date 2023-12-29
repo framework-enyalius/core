@@ -18,14 +18,14 @@ class CsvFileIterator implements Iterator
         fclose($this->file);
     }
 
-    public function rewind()
+    public function rewind():void
     {
         rewind($this->file);
         $this->current = fgetcsv($this->file);
         $this->key = 0;
     }
 
-    public function valid()
+    public function valid():bool    
     {
         return !feof($this->file);
     }
@@ -40,7 +40,7 @@ class CsvFileIterator implements Iterator
         return $this->current;
     }
 
-    public function next()
+    public function next():void
     {
         $this->current = fgetcsv($this->file);
         $this->key++;

@@ -6,24 +6,14 @@
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0.0 - 22/05/2011
  */
-class ArquivoUpload implements \core\model\io\ObjetoInsercao
+class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
 {
 
     private $endServidor;
     private $erro;
     private $tamanho;
     private $tipo;
-    private $nome;
     private $oid;
-    private $movido = false;
-
-    /**
-     * 1 - Salvo em diretorio
-     * 2 - Salvo em Bytes
-     * 3 - Salvo como large object
-     * @var int 
-     */
-    private $_system = 1;
     private $id = false;
     private $extensao = false;
 
