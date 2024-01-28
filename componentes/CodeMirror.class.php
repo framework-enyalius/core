@@ -2,27 +2,32 @@
 
 /**
  * Componente que permite adicionar o CodeMirror nos projetos no enyalius.
+ * Ele recebe um seletor Jquery e aplica a todos os textaareas que ele recebe
  * 
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
 class CodeMirror extends Componente
 {
+    use MagicData;
+
     protected static $adicionado = false;
     private static $cont = 0;
-    private $theme = 'monokai';
-    private $id;
+    private $seletor;
     private $lang;
     private $confs;
 
+    private $theme = 'monokai';
+    private $readOnly = false;
+    private $mode = 'xml';
+
     /**
-     * Cria uma tabela a partir de um ID informado
-     *
-     * @param string $id
+     * Cria uma tabela a partir de um seletor
+     * @param string $seletor
      */
-    public function __construct($id)
+    public function __construct($seletor)
     {
-        $this->id = $id;
+        $this->seletor = $seletor;
 
         if (defined('LANG')) {
             $this->lang = strtoupper(LANG);
@@ -32,17 +37,40 @@ class CodeMirror extends Componente
     public function add()
     {
         if (!self::$adicionado) {
-            $this->view->addLibJS('codemirror', '/vendor/codemirror/src/');
+            $this->view->addLibJS('codemirror', '/vendor/codemirror/lib/');
+            $this->view->addLibJS($this->mode, '/vendor/codemirror/mode/' . $this->mode . '/');
 
+
+            $this->view->addAbsoluteCSS('/vendor/codemirror/lib/codemirror.css');
             $this->view->addAbsoluteCSS('/vendor/codemirror/theme/' . $this->theme . '.css');
 
 
+
             self::$adicionado = true;
-            $this->view->addSelfScript('var codeMirror = new Array();', true);
+            $this->view->addSelfScript('var _codeMirrors = new Array();', true);
+
         }
-        $this->view->addSelfScript('codeMirror[' . self::$cont . '] =  CodeMirror.fromTextArea("' . $this->id . '").DataTable();
-        $("' . $this->id . '").addClass("table-bordered");
-        ', true);
+
+
+        $this->view->addSelfScript('
+            if ($("' . $this->seletor . '").length > 1 ) {
+                _codeMirrors[' . self::$cont . '] = [];
+                for( let i = 0; i < $("' . $this->seletor . '").length; i++){
+                    _codeMirrors[' . self::$cont . '].push(CodeMirror.fromTextArea($("' . $this->seletor . '").get(i) , {
+                                                                                    lineNumbers: true, 
+                                                                                    mode: "' . $this->mode . '", 
+                                                                                    lineWrapping: true, 
+                                                                                    theme: "' . $this->theme . '",
+                                                                                    readOnly: ' .  ($this->readOnly ? 'true' : 'false' ) . ', 
+                                                                                }));
+                }
+            }else{
+                _codeMirrors[' . self::$cont . '] =  CodeMirror.fromTextArea($("' . $this->seletor . '").get(0) , {
+                    lineNumbers: true
+                }); 
+            }
+          
+          ', true);
         self::$cont++;
     }
 

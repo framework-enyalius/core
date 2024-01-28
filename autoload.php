@@ -58,6 +58,8 @@ $loader->addClass('DTOInterface', CORE . 'model/DTOInterface');
 $loader->addClass('ObjetoInsercao', CORE . 'model/io/ObjetoInsercao');
 $loader->addClass('FileTupleTrait', CORE . 'model/io/FileTupleTrait');
 $loader->addClass('KeyValueTrait', CORE . 'model/io/KeyValueTrait');
+$loader->addClass('MagicData', CORE . 'MagicData');
+
 
 
 
