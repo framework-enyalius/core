@@ -24,6 +24,7 @@ class Factory
     private $path = 'control';
     private $protocolo = 'http';
     private $porta;
+    private $args;
 
     public function __construct()
     {
@@ -71,7 +72,8 @@ class Factory
         }
         if (method_exists($controlador, $this->acao)) {
             try{
-                return $controlador->{$this->acao}();
+
+                return $controlador->{$this->acao}( ...$GLOBALS['ARGS']);
             }catch(EntradaDeDadosException $e){
                 _LOG::error($e->getMessage(), $this->url);
             }
