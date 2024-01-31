@@ -72,8 +72,8 @@ class Factory
         }
         if (method_exists($controlador, $this->acao)) {
             try{
-
-                return $controlador->{$this->acao}( ...$GLOBALS['ARGS']);
+                $args = $GLOBALS['ARGS']?? [];
+                return $controlador->{$this->acao}( ...$args);
             }catch(EntradaDeDadosException $e){
                 _LOG::error($e->getMessage(), $this->url);
             }
