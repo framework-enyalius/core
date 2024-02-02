@@ -230,6 +230,30 @@ abstract class AbstractController
         }
     }
 
+    /**
+    * Verifica se é um insert em cascade ou seja se é necessário voltar 
+    * para um insert em andamento.
+    * 
+    * #TODO refazer com session e mensagens
+    */
+    protected function insertCascade()
+    {
+        if (!isset($_GET['redirect'])) {
+            $routePattern = '/^[a-zA-Z0-9\/]+$/';
+            if (preg_match($routePattern, $_GET['redirect'])) {
+                $this->redirect('/' . $this->getArg(0) . '/criarNovo');
+            }
+        }
+    }
+
+    protected function redirectIfNoData($data, $redirect = '/')
+    {
+        if(!isset($_REQUEST[$data])){
+            $this->redirect($redirect);
+        }
+    }
+
+
     public function __destruct()
     {
         if (isset($this->view) && !$this->view->isRender()) {

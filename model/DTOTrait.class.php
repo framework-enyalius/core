@@ -284,7 +284,13 @@ trait DTOTrait
         $campos = [];
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $campos[\StringUtil::underscoreNumber($chave)] = $valor === false ? '0' : $valor;
+                $finalvalue = $valor;
+                if( $valor === false){
+                    $finalvalue = 0;
+                }else if(empty($valor)){
+                    $finalvalue = null;
+                }
+                $campos[\StringUtil::underscoreNumber($chave)] = $finalvalue;
             }
         }
         return $campos;
@@ -472,6 +478,23 @@ trait DTOTrait
         }
         return $class;
     }
+
+    /**
+     * Método padrão que imprime objetos DTO
+     * 
+     * Formato JSON
+     */
+    public function __toString()
+    {
+        $string = '{';
+        foreach($this as $campo => $valor){
+            if($this->verificaCampo($campo, $valor)){
+                $string .= '"' . $campo . '" => "' . $valor . '", ';
+            }
+        }
+        return $string . '}';
+    }
+
 
     /**
      * Retorna o nome da classe DTO para usar o respectivo DAO.
