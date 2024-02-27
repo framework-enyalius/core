@@ -4,6 +4,8 @@
  * A implementação da classe AES é baseada na documentação oficial disponibilizada em 
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 2.0.0
+ * 
  */
 class Aes
 {
@@ -14,7 +16,6 @@ class Aes
     public function __construct($key = LOGIN_CHAVE)
     {
         $this->key = hash('md5', $key);
-        ds($this->key);
         $this->crypto = defined('CRYPTO') ? CRYPTO : "AES-256-CBC"; 
     }
     
@@ -32,9 +33,10 @@ class Aes
     }
 
     /**
+     * Criptografa um dados utilizando o algoritmo AES 256 CBC
      * 
      * @param string $valor
-     * @return string base64
+     * @return string base64 Dado e IV criptografado
      */
     public function encrypt($valor){
         $iv = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
