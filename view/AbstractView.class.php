@@ -308,7 +308,7 @@ abstract class AbstractView
     {
         $js = preg_replace('/\.js$/', '', $src);
 
-        $this->libJS[$src] = $js;
+        $this->libJS[$src] = $js . '.js';
     }
 
 

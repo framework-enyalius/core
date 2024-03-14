@@ -24,9 +24,7 @@ class Lang
         $file = TEMPLATES . '/i18n/' . strtolower(self::$lang) . '/STRINGS.ini';
         if (file_exists($file)) {
             self::$palavras = parse_ini_file($file, true);
-        } else {
-            \_LOG::warning('Arquivo de Strings: ' . $file . ' de ' . self::$lang . ' não definido.');
-        }
+        } 
     }
 
     /**
@@ -45,14 +43,14 @@ class Lang
     }
 
     /**
-     * Retorna a string na lingua se disponível senão retorna a própria string
+     * Adiciona a string no mapa de traduções
      *
      * @param String $key Chave para adicionar
      * @return String
      */
     public static function put($key, $value)
     {
-        self::$palavras[$chave] = $valor;
+        self::$palavras[$key] = $value;
     }
 
 }

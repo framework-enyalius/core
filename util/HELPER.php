@@ -1,4 +1,7 @@
 <?php
+
+use core\view\Lang;
+
 $phpVersion = (float)phpversion();
 
 
@@ -31,4 +34,8 @@ if ($phpVersion >= 5.6) {
  */
 function dbd(){
     BDHelper::debugALL();
+}
+
+function _($texto){
+    return Lang::get($texto);
 }
