@@ -1,5 +1,10 @@
 <?php 
-
+/**
+ * Trait com gets e sets mágicos para os DTOs
+ * 
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @version 1.0.0
+ */
 trait MagicData{
     private $_notSetAlowed = [];
 
@@ -10,7 +15,7 @@ trait MagicData{
      * 
      * OBS2: Caso tenha um método getPropriedade() a mesma será usada para acesso a propriedade
      *
-     * @param [type] $name
+     * @param string $name
      * @return void
      */
     public function __get($name)
@@ -41,8 +46,8 @@ trait MagicData{
      * 
      * OBS2: Caso tenha um método setPropriedade() a mesma será usada para acesso a propriedade
      *
-     * @param [type] $name
-     * @param [type] $value
+     * @param string $name
+     * @param misc $value
      */
     public function __set($name, $value)
     {
@@ -68,15 +73,15 @@ trait MagicData{
      * Método que permite usar get e set mágico mesmo 
      * usando sintaxe de get e set do Javinha
      *
-     * @param [type] $metodo
-     * @param [type] $args
+     * @param string $metodo
+     * @param misc $args
      * @return void
      */
     public function __call($metodo, $args)
     {
         if (strpos($metodo, 'set') === 0) {
             $prop = lcfirst(str_replace('set', '', $metodo));
-            if (property_exists($this, $prop)  && $prop[0] != '_') {
+            if (property_exists($this, $prop) && $prop[0] != '_') {
                 $this->{$prop} = $args[0];
                 return $this;
             }

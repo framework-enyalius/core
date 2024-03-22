@@ -36,6 +36,14 @@ function dbd(){
     BDHelper::debugALL();
 }
 
-function _($texto){
+/**
+ * Helper para usar a tradução do Enyalius. 
+ * 
+ * Explorar a utilização do gettext
+ *
+ * @param string $texto
+ * @return void
+ */
+function __($texto){
     return Lang::get($texto);
 }

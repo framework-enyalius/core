@@ -1,4 +1,6 @@
-Sugira algo pode mandar um e-mail <a href="mailto:incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com">incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com </a> 
+Sugira algo pode mandar um e-mail <a href="mailto:incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com">incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com </a> ou em nosso canal do discord
+
+<a href="https://discord.gg/aCEQ7Pkvg6"> https://discord.gg/aCEQ7Pkvg6</a>
 
 # ROAD MAP...
 * [Como instalar](doc/install.md)

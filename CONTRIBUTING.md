@@ -48,4 +48,7 @@ Se queres chamar alguém na sua commit message, não tenha vergonha :kissing:
 
 <code>Basta chamar com @USER_NAME.</code>
 
+Também temos um canal no discord para discussões 
+https://discord.gg/aCEQ7Pkvg6
+
 
