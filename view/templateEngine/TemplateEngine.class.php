@@ -17,6 +17,8 @@ class TemplateEngine extends \Smarty
     {
         parent::__construct();
         $this->loadLocalPlugins();
+        $this->loadClassicFunctions();
+
         //$this->muteExpectedErrors();
         $this->setTemplateDir(TEMPLATES);
         $this->setCompileDir(CACHE . 'templates_c/');
@@ -55,7 +57,14 @@ class TemplateEngine extends \Smarty
             $this->registerPlugin('function', $name, $func);
         }
         $diretorio->close();
+
     }
+
+    private function loadClassicFunctions(){
+        $this->registerPlugin('modifier', 'sizeof', 'sizeof');
+    }
+
+
 
     public function ativaDebug()
     {

@@ -107,6 +107,7 @@ abstract class AbstractView
         return $this;
     }
 
+
     /**
      * Método que verifica se tem alguma configuração de sistema que define a 
      * linguagem padrão
@@ -431,6 +432,16 @@ abstract class AbstractView
             }
         }
         return $strResult;
+    }
+
+    /**
+     * Undocumented function
+     *
+     * @return TemplateEngine
+     */
+    public function getRenderEngine()
+    {
+        return $this->renderEngine;
     }
 
     /**
