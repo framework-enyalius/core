@@ -2,7 +2,7 @@
     "name":"enyalius/core",
     "type": "library",
     "license": "Apache-2.0",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "minimum-stability": "dev",
     "description": "Complete development tool for apps with automatic autoload, routes and crud manipulation.",
     "keywords": ["pln","maps","openlayers", "sobek","freeling","orm", "mor"],
@@ -11,7 +11,7 @@
         {
             "name": "Marcio Bigolin",
             "email": "marcio.bigolin@canoas.ifrs.edu.br",
-            "homepage": "https://integra.ifrs.edu.br/portfolio/pessoas/marcio-bigolin",
+            "homepage": "https://integra.ifrs.edu.br/p/marcio-bigolin",
             "role": "Developer"
         }
     ],

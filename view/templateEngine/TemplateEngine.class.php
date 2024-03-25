@@ -53,8 +53,10 @@ class TemplateEngine extends \Smarty
             if(function_exists($func)){
                 continue;
             }
-            require $path .  $arquivo;
+            require $path . $arquivo;
             $this->registerPlugin('function', $name, $func);
+
+
         }
         $diretorio->close();
 
@@ -62,6 +64,11 @@ class TemplateEngine extends \Smarty
 
     private function loadClassicFunctions(){
         $this->registerPlugin('modifier', 'sizeof', 'sizeof');
+        $this->registerPlugin('modifier', '_', '__');
+        $this->registerPlugin('modifier', '__', '__');
+        $this->registerPlugin('modifier', 't', '__');
+        $this->registerPlugin('modifier', 'date', 'date');
+
     }
 
 
