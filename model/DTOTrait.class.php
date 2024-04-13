@@ -359,7 +359,8 @@ trait DTOTrait
     public function save($transaction = false)
     {
         $dao = self::DAO();
-        if ($transaction) {
+        //Somente utiliza o saveWithId caso for uma inserção se for update pula essa parte
+        if ($transaction && empty($this->getID())) {
             return $dao->saveWithId($this);
         }
         return $dao->save($this);
