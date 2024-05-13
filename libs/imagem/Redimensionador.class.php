@@ -56,8 +56,8 @@ class Redimensionador {
     public function redimencionarAltura($arquivo, $arquivoNovo, $max) {
         list($largura, $altura, $tipo) = getimagesize($arquivo);
         $percent = $this->calculoPorcentagem($max, $altura);
-        $newwidth = $largura * $percent;
-        $newheight = $altura * $percent;
+        $newwidth = intval($largura * $percent);
+        $newheight = intval($altura * $percent);
         // Load
         $thumb = imagecreatetruecolor($newwidth, $newheight);        
         $source = self::getTipoArquivo($tipo, $arquivo);
@@ -73,16 +73,16 @@ class Redimensionador {
 
     /**
      * 
-     * @param type $arquivo
-     * @param type $arquivoNovo
-     * @param type $max
+     * @param string $arquivo
+     * @param string $arquivoNovo
+     * @param int $max
      * @return boolean
      */
     public function redimencionarLargura($arquivo, $arquivoNovo, $max) {
         list($largura, $altura, $tipo) = getimagesize($arquivo);
         $percent = $this->calculoPorcentagem($max, $largura);
-        $newwidth = $largura * $percent;
-        $newheight = $altura * $percent;
+        $newwidth = intval($largura * $percent);
+        $newheight = intval($altura * $percent);
         // Load
         $thumb = imagecreatetruecolor($newwidth, $newheight);
         $source = self::getTipoArquivo($tipo, $arquivo);
@@ -96,11 +96,11 @@ class Redimensionador {
     }
     
     
-     /**
+   /**
      * 
-     * @param type $end - Endereço do arquivo
-     * @param type $largura - Largura nova
-     * @param type $altura - Altura nova
+     * @param string $end - Endereço do arquivo
+     * @param int $largura - Largura nova
+     * @param int $altura - Altura nova
      */
     public static function redimensionarTransparente($end, $largura, $altura) {
         list($larguraIni, $alturaIni, $tipo) = getimagesize($end);
@@ -119,9 +119,9 @@ class Redimensionador {
 
     /**
      * 
-     * @param type $end - Endereço do arquivo
-     * @param type $largura - Largura nova
-     * @param type $altura - Altura nova
+     * @param string $end - Endereço do arquivo
+     * @param int $largura - Largura nova
+     * @param int $altura - Altura nova
      */
     public static function redimensionarTransparente8($end, $largura, $altura) {
         list($larguraIni, $alturaIni, $tipo) = getimagesize($end);
@@ -137,9 +137,9 @@ class Redimensionador {
 
     /**
      * 
-     * @param type $end - Endereço do arquivo
-     * @param type $largura - Largura nova
-     * @param type $altura - Altura nova
+     * @param string $end - Endereço do arquivo
+     * @param int $largura - Largura nova
+     * @param int $altura - Altura nova
      */
     public static function redimensionar($end, $largura, $altura){
         list($larguraIni, $alturaIni, $tipo) = getimagesize($end);
