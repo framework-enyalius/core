@@ -118,11 +118,11 @@ class DataTable extends Componente
 
     private function getLanguage()
     {
-        $lang = '//cdn.datatables.net/plug-ins/1.11.1/i18n/en-gb.json';
+        $lang = 'https://cdn.datatables.net/plug-ins/1.11.1/i18n/en-gb.json';
         if ($this->lang == 'PT' || $this->lang == 'PT-BR') {
-            $lang = '//cdn.datatables.net/plug-ins/1.11.1/i18n/pt_br.json';
+            $lang = 'https://cdn.datatables.net/plug-ins/1.11.1/i18n/pt_br.json';
         } else if ($this->lang == 'ES') {
-            $lang = '//cdn.datatables.net/plug-ins/1.11.1/i18n/es_es.json';
+            $lang = 'https://cdn.datatables.net/plug-ins/1.11.1/i18n/es_es.json';
         }
 
         return '"language": {
