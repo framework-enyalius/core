@@ -54,7 +54,14 @@ abstract class Tabela extends Componente {
 
     }
 
-    public function setOrdenavel($ordenavel) {
+    /**
+     * Determina se a coluna é ordenavel ou não 
+     * 
+     * @param bool $ordenavel
+     * @return void
+     */
+    public function setOrdenavel(bool $ordenavel) 
+    {
         if ($ordenavel) {
             $this->ordenavel = $this->variavel . '.ordenavel = true;';
         } else {
@@ -62,12 +69,14 @@ abstract class Tabela extends Componente {
         }
     }
 
-    public function addColuna(TabelaColuna $coluna) {
+    public function addColuna(TabelaColuna $coluna) 
+    {
         $this->colunas .= $this->variavel . '.colunas.push({' . $coluna . '}); '. PHP_EOL;;
         $this->labelColunas .= $this->variavel . '.labelsColunas.push("' . $coluna->getLabel() . '"); ' . PHP_EOL;
     }
 
-    public function setDados($dados) {
+    public function setDados($dados) 
+    {
         $this->script .= $this->variavel . '.dados = "' . $dados . '";';
     }
 
@@ -84,7 +93,8 @@ abstract class Tabela extends Componente {
         $this->altura = $altura;
     }
 
-    public function adicionaComponente(AbstractView $visualizador) {
+    public function adicionaComponente(AbstractView $visualizador) 
+    {
         $this->script .= $this->variavel . '.altura = "' . $this->altura . '";';
     }
 

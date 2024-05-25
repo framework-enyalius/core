@@ -266,7 +266,8 @@ class TabelaColuna
         $tipo = trim($buscaTipo);
         $this->buscaTipo = $tipo;
         $this->busca = true;
-        $_SESSION['coluna' . $this->nomeColunaBD] = $tipo;
+        $key = StringUtil::toCamelCase($this->nomeColunaBD);
+        $_SESSION['coluna' . $key] = [$this->nomeColunaBD, $tipo];
         $this->modificaPorTipo($buscaTipo);
         return true;
     }
@@ -333,7 +334,7 @@ class TabelaColuna
     public function __toString()
     {
         $string = 'display: "' . $this->label . '", ';
-        $string .= 'name: "' . $this->nomeColunaBD . '", ';
+        $string .= 'name: "' . StringUtil::toCamelCase($this->nomeColunaBD) . '", ';
         $string .= 'id: "' . $this->nomeColunaBD . '", ';
         $string .= 'width: ' . $this->largura . ', fixed: true, ';
         $string .= 'align: "' . $this->alinhamento . '", ';

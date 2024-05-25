@@ -42,11 +42,11 @@ function smarty_function_html_toogle($params, $template)
     extract($params);
     $_checked = isset($checked) && $checked? 'checked="checked"' : ''; 
 
-    return '<label>
-        <span class="enySwitch">
-     <input type="checkbox" name="'.$name.'" id="' . $name. '" value="' . $value . '" ' . $_checked . '/> 
-     <span class="enySlider"></span> </span> ' . $label . '
-   </label>';
+    return '<label id="' . $name. '">
+               <span class="enySwitch">
+               <input type="checkbox" name="'.$name.'"  value="' . $value . '" ' . $_checked . '/> 
+               <span class="enySlider"></span> </span> ' . $label . '
+            </label>';
 }
 
 

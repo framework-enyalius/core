@@ -191,7 +191,10 @@ trait DTOTrait
      */
     public function jsonSerialize(): mixed
     {
-        $data = [];
+        $data = [
+            'id' => $this->getID()
+        ];
+        
         foreach ($this as $prop => $value) {
             if ($this->verificaCampo($prop, $value)) {
                 $data[$prop] = $value;
@@ -420,14 +423,30 @@ trait DTOTrait
     }
 
     /**
-     * Retorna um mapa (id =>valor) de todos os objetos que atendem uma condição
+     * Retorna um mapa (id =>Objeto) de todos os objetos que atendem uma condição
      * 
-     * @param type $condition
-     * @return type
+     * @param Prepared | string - $condition
+     * @return array
      */
     public static function getMap($condition = false, $order = false)
     {
         return self::DAO()->getListWithID($condition, $order);
+    }
+
+    /**
+     * Retorna um mapa (id =>valor) de todos os objetos que atendem uma condição
+     * 
+     * @param string $label nome da coluna que servirá como label
+     * @param Prepared | string $condition
+     * @param string $order
+     * @return type
+     */
+    public static function getSimpleMap($label, $condition = false, $order = false)
+    {
+        $dao = self::DAO();
+        $table = $dao->getTable();
+        $query = $dao->queryTable($table, '*',  $condition, $order);
+        return $dao->getMapaSimplesDados($query, $dao->getColunmID(), $label);
     }
 
     /**

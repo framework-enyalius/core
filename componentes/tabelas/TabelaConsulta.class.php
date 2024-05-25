@@ -202,7 +202,9 @@ class TabelaConsulta
                 $agrup = $filtros->groupOp;
                 $flag = 0;
                 foreach ($filtros->rules as $campo) {
-                    $campo->type = $_SESSION['coluna' . $campo->field];
+
+
+                    list($campo->field, $campo->type) = $_SESSION['coluna' . $campo->field];
                     //ds($campo);
                     if (!$flag) {
                         $consulta .= $this->consulta($campo->field, $campo->data,
