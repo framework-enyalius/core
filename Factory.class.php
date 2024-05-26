@@ -120,6 +120,7 @@ class Factory
 
     private function baseUrl()
     {
+
         $host = filter_input(INPUT_SERVER, 'SERVER_NAME');
         if(isset($_SERVER['HTTP_X_FORWARDED_HOST'])){
             $host = filter_input(INPUT_SERVER, 'HTTP_X_FORWARDED_HOST');
@@ -127,14 +128,15 @@ class Factory
         if(empty($host)){
             $host = filter_var($_SERVER['SERVER_NAME']);
         }
-        $porta =  $this->porta != 80 || $this->porta != 443 ?  ':' . $this->porta :'';  
+        $porta =  $this->porta != 80 && $this->porta != 443 ?  ':' . $this->porta :'';  
         $urlBase = $this->getProtocolo() . '://' . $host . $porta;
         if (!defined('BASE_URL')) {
             define('BASE_URL', $urlBase);
         }
     }
 
-    private function getProtocolo(){
+    private function getProtocolo()
+    {
         return $this->porta == 443 ? 'https' : 'http';
     }
 
