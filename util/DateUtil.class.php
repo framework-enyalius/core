@@ -30,7 +30,7 @@ class DateUtil
      */
     public static function preparaData($date, $obrigatorio = true)
     {
-        if ((mpty($date) && !$obrigatorio) {
+        if (empty($date) && !$obrigatorio) {
             return null;
         }
 
