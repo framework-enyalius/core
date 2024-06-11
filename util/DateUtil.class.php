@@ -4,7 +4,7 @@
  * Classe com métodos 
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
- * @version 1.0
+ * @version 1.0.1
  * @package util
  */
 class DateUtil
@@ -12,6 +12,10 @@ class DateUtil
 
     public static function monthYear($input, $format = 'Y-m-d')
     {
+        if (empty($input)) {
+            return false;
+        }
+
         $date = DateTime::createFromFormat($format, $input);
         return $date->format('m/Y');
     }
@@ -26,8 +30,12 @@ class DateUtil
      */
     public static function preparaData($date, $obrigatorio = true)
     {
-        if (empty($date) && !$obrigatorio) {
+        if ((mpty($date) && !$obrigatorio) {
             return null;
+        }
+
+        if (empty($date) && $obrigatorio) {
+            return false;
         }
 
         $dateTest = DateTime::createFromFormat('Y-m-d', $date);
