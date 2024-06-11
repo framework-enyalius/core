@@ -64,6 +64,8 @@ class TemplateEngine extends \Smarty
 
     private function loadClassicFunctions(){
         $this->registerPlugin('modifier', 'sizeof', 'sizeof');
+        $this->registerPlugin('modifier', 'count', 'count');
+        $this->registerPlugin('modifier', 'tplSelector','tplSelector');
         $this->registerPlugin('modifier', '_', '__');
         $this->registerPlugin('modifier', '__', '__');
         $this->registerPlugin('modifier', 't', '__');

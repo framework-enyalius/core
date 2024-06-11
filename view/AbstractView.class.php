@@ -38,9 +38,9 @@ abstract class AbstractView
     protected $page;
 
     /**
-     * @var String linguagem do sistema padrão nenhuma. 
+     * @var String linguagem do sistema padrão pt-br. 
      */
-    protected $lang = '';
+    protected $lang = 'pt-br';
 
     /**
      *
@@ -101,6 +101,11 @@ abstract class AbstractView
         return $this->title;
     }
 
+    /**
+     * Seta o título da página para o navegador e para o 
+     * 
+     * @param mixed $title 
+     */
     public function setTitle($title)
     {
         $this->title = Lang::get($title);
@@ -435,7 +440,11 @@ abstract class AbstractView
     }
 
     /**
-     * Undocumented function
+     * [DANGER] 
+     * Retorna o objeto gerenciador de templates para modificar a biblioteca diretamente.
+     * 
+     * Verificar se existe algum método que atenda a sua necessidade e talvez uma contribuição com
+     * o querido Eny vai bem.
      *
      * @return TemplateEngine
      */
@@ -514,7 +523,8 @@ abstract class AbstractView
 
     public function setDescription($description)
     {
-        $this->description = $description;
+        $this->description = Lang::get($description);
+        $this->addMetaTag('twitter:description', $this->description); 
         return $this;
     }
 
@@ -600,6 +610,24 @@ abstract class AbstractView
         }
     }
 
+    private function processaExtraMetatags()
+    {
+        if(is_file(ROOT . 'view/metatags.ini')){
+            $iniFile = parse_ini_file(ROOT . 'view/metatags.ini', true);
+            #todo metatags exclusivas??
+            foreach($iniFile as $name => $content){
+                $this->addMetaTag($name, $content);
+            }
+        }
+    }
+
+    private function processaCanonical(){
+        if(defined('CANONICAL')){
+            $end = $GLOBALS['URL'];
+            $this->attValue('CANONICAL', CANONICAL . $end);
+        }
+    }
+
     private function attDefault()
     {
         $this->attValue('TITLE', $this->title);
@@ -608,7 +636,15 @@ abstract class AbstractView
         $this->attValue('OPENGRAPH', $this->og);
         $this->attValue('FAVICON', $this->favicon);
         $this->attValue('PAGE', $this->page);
+
+        $this->processaExtraMetatags();
+
         $this->attValue('METATAGS', $this->metaTags);
+
+        //setCanonical
+        $this->processaCanonical();
+        //setLang
+        $this->attValue('LANGUAGE', $this->getLang());
 
         $this->attCDN();
         $this->attCSS();

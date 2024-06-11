@@ -27,6 +27,14 @@ class Lang
         } 
     }
 
+    public static function getName(){
+        if (strtolower(self::$lang) == 'pt'){
+            return 'pt-br';
+        }else{
+            return strtolower(self::$lang);
+        }
+    }
+
     /**
      * Retorna a string na lingua se disponível senão retorna a própria string
      *
