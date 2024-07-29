@@ -590,6 +590,10 @@ case "$1" in
         docker rm $(docker ps -a -q)
     ;;
 
+    clean )
+	docker rmi $(docker images -f "dangling=true" -q)
+    ;;
+
     -ci | --ci | ci | testci)       
         docker run -it -v $PWD:/app enyalius/ci
         exit 0
