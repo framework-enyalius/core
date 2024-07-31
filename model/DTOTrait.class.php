@@ -60,6 +60,16 @@ trait DTOTrait
         return $this->id;
     }
 
+    public function clearID(){
+        if (!property_exists($this, 'id')) {
+            $propriedade = 'id' . self::DTOClass();
+            $this->$propriedade = 0;
+        }else {
+            $this->id = null;
+        }
+        return $this;
+    }
+
     public static function getAtributes()
     {
         $colunas = [];
