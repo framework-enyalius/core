@@ -11,7 +11,7 @@ use core\view\Lang;
  * uma mensagem de sucesso e etc. Além disso ela armazena as mensagens que 
  * irão aparecer inclusive um array de erros.
  * 
- * @author Marcio Bigolin
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @package core.view
  * @version 11/05/2010
  */
@@ -21,6 +21,8 @@ class MensagemSistema
     
     private $ativa = false;
     private $lista = array();
+    private $listaAlertas = array();
+
     private $tipoMensagem = 'alert-info';
     private $mensagem = '';
     private $template;
@@ -101,7 +103,18 @@ class MensagemSistema
     }
     
     public function getContent(){
-        $str = '<p>' . $this->getMensagem() . '</p>';
+        $mensagem  = $this->getMensagem();
+        if(is_array($mensagem)){       
+            $msg = '';
+            foreach($mensagem as $sn){
+                //imprime apenas 1 nível de array
+                if(!is_array($sn)){
+                    $msg .= Lang::get($sn);
+                }
+            }
+            $mensagem = $msg;
+        }
+        $str = '<p>' . $mensagem. '</p>';
         if (sizeof($this->lista)) {
             $str .= '<ul>';
             foreach ($this->lista as $erro) {

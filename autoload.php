@@ -56,9 +56,13 @@ $loader->addClass('MenuItem', CORE .'view/menu/MenuItem');
 //interfaces
 $loader->addClass('DTOInterface', CORE . 'model/DTOInterface');
 $loader->addClass('ObjetoInsercao', CORE . 'model/io/ObjetoInsercao');
+
+//traits
 $loader->addClass('FileTupleTrait', CORE . 'model/io/FileTupleTrait');
 $loader->addClass('KeyValueTrait', CORE . 'model/io/KeyValueTrait');
 $loader->addClass('MagicData', CORE . 'MagicData');
+$loader->addClass('SimpleCache', CORE . 'libs/cache/SimpleCache');
+
 
 
 

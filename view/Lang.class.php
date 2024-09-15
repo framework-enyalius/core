@@ -44,7 +44,10 @@ class Lang
     public static function get($stringOriginal)
     {
         try {
-            // Tentativa de conversão para string
+            if(is_array($stringOriginal)){
+                return $stringOriginal;
+            }
+            // Tentativa de conversão para string se for objeto
             $stringOriginal = (string) $stringOriginal;   
             $string = str_replace('!', '', $stringOriginal);
             if (isset(self::$palavras[$string])) {

@@ -10,10 +10,10 @@ class JSON
 
     /**
      * 
-     * @param type $value
-     * @param type $options
-     * @param type $depth
-     * @param type $utfErrorFlag
+     * @param mysc $value
+     * @param int $options
+     * @param int $depth
+     * @param boolean $utfErrorFlag
      * @return string
      */
     public static function encode($value, $options = 0, $depth = 1024, $utfErrorFlag = false)
