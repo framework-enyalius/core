@@ -71,6 +71,7 @@ class TemplateEngine extends \Smarty
         $this->registerPlugin('modifier', 't', '__');
         $this->registerPlugin('modifier', 'date', 'date');
         $this->registerPlugin('modifier', 'explode', 'explode');
+        $this->registerPlugin('modifier', 'implode', 'implode');
 
 
     }

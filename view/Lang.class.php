@@ -43,11 +43,18 @@ class Lang
      */
     public static function get($stringOriginal)
     {
-        $string = str_replace('!', '', $stringOriginal);
-        if (isset(self::$palavras[$string])) {
-            return str_replace(  $string, self::$palavras[$string], $stringOriginal);
+        try {
+            // Tentativa de conversão para string
+            $stringOriginal = (string) $stringOriginal;   
+            $string = str_replace('!', '', $stringOriginal);
+            if (isset(self::$palavras[$string])) {
+                return str_replace(  $string, self::$palavras[$string], $stringOriginal);
+            }
+            return $stringOriginal;
+        } catch (\Exception $e) {
+            return $stringOriginal;
         }
-        return $stringOriginal;
+     
     }
 
     /**

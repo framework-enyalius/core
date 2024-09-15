@@ -211,7 +211,7 @@ abstract class AbstractController
         $this->setRenderizado();
         http_response_code($code);
         if (is_array($content) || is_object($content)) {
-            echo json_encode($content);
+            echo JSON::encode($content);
         } else {
             echo $content;
         }
