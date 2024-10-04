@@ -188,7 +188,7 @@ class TabelaConsulta
     {
         //ds($this);
 
-        $ordenacao = ' ORDER BY ' . $this->ordenarCampo . ' ' . $this->ordem;
+        $ordenacao = ' ORDER BY ' . $this->colunaBanco($this->ordenarCampo) . ' ' . $this->ordem;
         $inicio = (($this->pagina - 1) * $this->rePaginar);
 
         $limite = ' LIMIT ' . $this->rePaginar . ' OFFSET ' . $inicio;
@@ -340,6 +340,14 @@ class TabelaConsulta
             return $this->dao->getColunmTable($propriedade);
         }
         return $propriedade;
+    }
+
+
+    private function colunaBanco(string $propriedade){
+        if($propriedade == 'principal'){
+            return 'principal';
+        }
+        return $_SESSION['coluna'.$propriedade][0];
     }
 
 }

@@ -320,6 +320,23 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
+     * Undocumented function
+     *
+     * @param [type] $objeto
+     * @param [type] $data
+     * @return void
+     */
+    public function dataBuilder($objeto, $data){
+        foreach($this->colunms as $valor){
+            $prop = StringUtil::toCamelCase($valor);
+            if(property_exists($objeto, $prop)){
+                $objeto->$prop = $data[$valor];
+            }
+        }
+        return $objeto;
+    }
+
+    /**
      * Método proxy
      * 
      * Depreciado na criação tem que repensar essa estrutura.
