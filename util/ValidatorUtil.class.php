@@ -90,7 +90,7 @@ abstract class ValidatorUtil
 
     /**
      * 
-     * @param misc $ignore
+     * @param mixed $ignore
      * @return array
      */
     public static function sanitizeForm(...$ignore)

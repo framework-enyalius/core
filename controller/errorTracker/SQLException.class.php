@@ -12,7 +12,7 @@ class SQLException extends Exception
 
     /**
      *
-     * @var String SQL que deveria ser executada 
+     * @var string SQL que deveria ser executada 
      */
     private $query;
 
@@ -25,8 +25,8 @@ class SQLException extends Exception
     /**
      * 
      * @param Exception/String $e
-     * @param String $query
-     * @param Array $prepared
+     * @param string $query
+     * @param array $prepared
      */
     public function __construct($e, $query, $prepared = null)
     {

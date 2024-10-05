@@ -17,17 +17,17 @@ class BDHelper
     protected static $inTransaction = false;
     private static $strConexao = '';
     private static $conexao = null;
-    private $error = array();
+    private $error = [];
     private static $debugGlobal = false; //Se ativar todas as quer
     private $prepareMode = false;
 
     /**
      * 
-     * @param type $dbName
-     * @param type $databaseType
-     * @param type $dbServer
-     * @param type $user
-     * @param type $password
+     * @param string $dbName
+     * @param string $databaseType
+     * @param string $dbServer
+     * @param string $user
+     * @param string $password
      */
     public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
@@ -113,8 +113,9 @@ class BDHelper
     /**
      * Método que prepara o LargeObject ou o array de bytes para salvar em coluna
      * 
-     * @param type $file
-     * @param type [$type] Tipo do salvamento em coluna byte ou largeObject - Padrão lo
+     * @param Arquivo $file
+     * @param string [lo] Tipo do salvamento em coluna byte ou largeObject - Padrão lo
+     * @return mixed
      */
     public function saveFileInColunm($file, $type = 'lo')
     {
@@ -127,10 +128,10 @@ class BDHelper
      * @param string $table - nome da tabela
      * @param string $colunm
      * @param int $id - seletor
-     * @param type $extras - Opções extras que podem ser usados 
+     * @param array $extras - Opções extras que podem ser usados 
      * @throws ProgramacaoException
      */
-    public function readFile($table, $colunm, $file, $extras = array())
+    public function readFile($table, $colunm, $file, $extras = [])
     {
         throw new ProgramacaoException('Código não implementado para o SGBD em uso');
     }
@@ -145,8 +146,8 @@ class BDHelper
 
     public function queryAsArray($sql)
     {
-        $return = array();
-        $data = array();
+        $return = [];
+        $data = [];
 
         foreach ($this->database->query($sql) as $return) {
             array_push($data, $return);
@@ -157,7 +158,7 @@ class BDHelper
 
     /**
      * 
-     * @param String $sql
+     * @param string $sql
      * @return PDOStatement
      * @throws SQLException
      */
@@ -180,12 +181,12 @@ class BDHelper
     /**
      * Método que monta uma query SQL 
      * 
-     * @param type $table
-     * @param type [$fields]
+     * @param mixed $table
+     * @param mixed [$fields]
      * @param Prepared|string [$condition] Se String aplica a condição caso, for um array usa Prepared
-     * @param type [$order]
-     * @param type [$limit]
-     * @return SQLPointer
+     * @param mixed [$order]
+     * @param mixed [$limit]
+     * @return PDOStatement
      */
     public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null, $offset = null)
     {
@@ -213,6 +214,14 @@ class BDHelper
         return $this->query($sql);
     }
 
+    /**
+     * Summary of executePreparedQuery
+     * 
+     * @param mixed $sql
+     * @param mixed $data
+     * @throws \SQLException
+     * @return PDOStatement|array|bool
+     */
     public function executePreparedQuery($sql, $data){
         try {
             if ($this->debug || self::$debugGlobal) {
@@ -229,8 +238,8 @@ class BDHelper
                 throw new SQLException($exception, $sql, $data);
             }
             $this->error[] = [$exception, $sql, $data];
-            return false;
         }
+        return false;
     }
 
     private function geraStringDeInsercao(&$data, $key, $value)
@@ -247,8 +256,8 @@ class BDHelper
     /**
      * Realiza um insert no banco de dados.
      * 
-     * @param String $table
-     * @param misc $data
+     * @param string $table
+     * @param mixed $data
      * @return boolean
      */
     public function insert($table, $data)
@@ -325,7 +334,7 @@ class BDHelper
     /**
      * Método que executa um prepared statment no banco
      * 
-     * @param String $sql
+     * @param string $sql
      * @param array $data
      * @return bool <b>TRUE</b> no caso de sucesso ou <b>FALSE</b> caso ocora alguma falha.
      * @throws SQLException
@@ -376,8 +385,8 @@ class BDHelper
 
     /**
      * 
-     * @param String $name sequence_name ou tabela
-     * @return type
+     * @param string $name sequence_name ou tabela
+     * @return int
      */
     public function lastInsertId($name)
     {

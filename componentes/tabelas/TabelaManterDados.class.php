@@ -51,14 +51,14 @@ class TabelaManterDados extends Tabela
         $visualizador->addLibJS('jquery.jqgrid.min', '/vendor/free-jqgrid/dist/');
         $visualizador->addLibJS('componentes/tabela/tabela_manter_dados');
      
-        $visualizador->addTemplate(CORE . 'view/templates/componentes/tabelas/tabela_manter_dados', true);
+        $visualizador->addTemplate(CORE . 'view/templates/componentes/tabelas/tabela_manter_dados');
         $visualizador->attValue('ID_TABELA', 'ManterDados');
     }
 
     /**
      * Método para adicionar titula a tabela para manter os dados
      *
-     * @param String $titulo
+     * @param string $titulo
      */
     public function setTitulo($titulo)
     {
@@ -70,7 +70,7 @@ class TabelaManterDados extends Tabela
      * um dado.
      *
      *
-     * @param URL $acao
+     * @param string $acao
      */
     public function addAcaoDeletar($acao)
     {

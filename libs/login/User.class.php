@@ -9,6 +9,7 @@ namespace core\libs\login;
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 2.0.0
  */
+##[AllowDynamicProperties]
 class User implements \JsonSerializable
 {
 
@@ -28,7 +29,7 @@ class User implements \JsonSerializable
 
     /**
      * @deprecated since 2.0.0
-     * @var type 
+     * @var int 
      */
     private $access = 1000;
     private $aes;

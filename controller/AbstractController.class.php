@@ -57,8 +57,8 @@ abstract class AbstractController
      * Captura todos os argumentos extras passados para o método via URL
      * 
      * @param int $pos posição do argumento extra começa com 0
-     * @param CONST $filter Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
-     * @return string
+     * @param int $filter Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
+     * @return mixed
      */
     protected function getArg($pos, $tipo = FILTER_UNSAFE_RAW)
     {
@@ -85,7 +85,7 @@ abstract class AbstractController
      * Método que permite adicionar um argumento para demais métodos. 
      * Útil em redirects
      *
-     * @param misc $value
+     * @param mixed $value
      * @param [int] $pos
      * @return void
      */
@@ -127,7 +127,7 @@ abstract class AbstractController
     /**
      * Garante o retorno de um Int.
      * 
-     * @param misc $value
+     * @param mixed $value
      * @return int
      */
     protected function trataInt($value)
@@ -140,7 +140,7 @@ abstract class AbstractController
      * 
      * O Ideal é sempre usar isso no Output e não no input.
      * 
-     * @param type $value
+     * @param mixed $value
      * @return string
      */
     protected function trataString($value)
@@ -153,9 +153,9 @@ abstract class AbstractController
      * 
      * Atenção: Caso queira usar valores HTML é necessário mudar a variável opcional FILTER 
      * 
-     * @param String $indice
-     * @param CONST [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
-     * @return misc Valor da variavel null no caso de não existir
+     * @param string $indice
+     * @param int [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
+     * @return mixed Valor da variavel null no caso de não existir
      */
     protected function trataPost($indice, $filter = FILTER_UNSAFE_RAW)
     {
@@ -167,9 +167,9 @@ abstract class AbstractController
      * 
      * Atenção: Caso queira usar valores HTML é necessário verificar a variável de outra maneira 
      * 
-     * @param String $indice
-     * @param CONST [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
-     * @return misc Valor da variavel null no caso de não existir
+     * @param string $indice
+     * @param int [$filter] Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
+     * @return mixed Valor da variavel null no caso de não existir
      */
     protected function trataGet($indice, $filter = FILTER_UNSAFE_RAW)
     {
@@ -190,7 +190,7 @@ abstract class AbstractController
     /**
      * Método que retorna 400 
      * 
-     * @param String $content
+     * @param mixed $content
      */
     protected function error400($content)
     {
@@ -199,7 +199,7 @@ abstract class AbstractController
 
     /**
      * 
-     * @param String $content
+     * @param mixed $content
      */
     protected function response200($content)
     {
@@ -270,8 +270,7 @@ abstract class AbstractController
     public function logoEny()
     {
         $this->view->setRenderizado();
-
-        //header('Content-type: image/svg+xml');
+        header('Content-type: image/svg+xml');
         echo file_get_contents(CORE . 'doc/Logotipia/eny.svg');
     }
 

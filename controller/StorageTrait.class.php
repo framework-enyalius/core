@@ -16,8 +16,8 @@ trait StorageTrait
     /**
      * Adiciona um dado na sessão 
      * 
-     * @param String $key
-     * @param misc $value
+     * @param string $key
+     * @param mixed $value
      */
     public function add($key, $value)
     {
@@ -29,9 +29,9 @@ trait StorageTrait
      * 
      * Retorna nulo em caso de não existencia
      * 
-     * @param String $key
-     * @param misc $default valor a retornar caso não encontre o dado
-     * @return misc
+     * @param string $key
+     * @param mixed $default valor a retornar caso não encontre o dado
+     * @return mixed
      */
     public function get($key, $default = null)
     {

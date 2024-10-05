@@ -19,7 +19,7 @@ class PGHelper extends BDHelper
      * Retorna o próximo valor da tabela e registra esse numero para 
      * a operação garantindo a consistência dos dados e a normalização dos mesmos.
      *
-     * @param String  $tabela = Nome da tabela que fornecerá o próximo valor
+     * @param string  $tabela = Nome da tabela que fornecerá o próximo valor
      * @return Integer $proximoValor = Valor do próximo valor auto-incrementável.
      */
     public function nextValue($tabela)

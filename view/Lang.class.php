@@ -38,8 +38,8 @@ class Lang
     /**
      * Retorna a string na lingua se disponível senão retorna a própria string
      *
-     * @param String $stringOriginal
-     * @return String
+     * @param string $stringOriginal
+     * @return string
      */
     public static function get($stringOriginal)
     {
@@ -63,7 +63,7 @@ class Lang
     /**
      * Adiciona a string no mapa de traduções
      *
-     * @param String $key Chave para adicionar
+     * @param string $key Chave para adicionar
      * @return String
      */
     public static function put($key, $value)

@@ -19,11 +19,10 @@ abstract class AbstractModel
 
     /**
      * 
-     * @param String $dbName nome do banco de dados
-     * @param type $helper
-     * @param type $server
-     * @param type $user
-     * @param type $pass
+     * @param string $dbName nome do banco de dados
+     * @param string $server
+     * @param string $user
+     * @param string $pass
      */
     public function __construct(
         $dbName = DB_NAME,
@@ -54,9 +53,9 @@ abstract class AbstractModel
     }
 
     /**
-     * Método que processa o erro do 
+     * Método que processa o erro do banco e retorna como string
      *
-     * @return void
+     * @return string
      */
     public function getErro()
     {
@@ -66,7 +65,7 @@ abstract class AbstractModel
 
     public function getSingleRow($sql)
     {
-        $dados = $this->query($sql . ' LIMIT 1' );
+        $dados = $this->query("{$sql} LIMIT 1");
         return $dados->fetch();
     }
 
@@ -112,9 +111,9 @@ abstract class AbstractModel
      * para isso utilize Prepared::condition('condicao = ?', [...])
      * 
      * @param string $table - nome da tabela de busca
-     * @param misc $fields
+     * @param mixed $fields
      * @param string|array $condition
-     * @param misc $order
+     * @param mixed $order
      * @param int $limit
      * @param int $offset
      * @return PDOStatement
@@ -130,8 +129,8 @@ abstract class AbstractModel
      * foreach($consulta as $linha)
      * 
      * @deprecated since version 1.0
-     * @param type $result
-     * @return type
+     * @param PDOStatement $result
+     * @return PDORow|array
      */
     public function resultAssoc(PDOStatement $result)
     {
@@ -148,14 +147,14 @@ abstract class AbstractModel
      * Cria um mapa de dados simples para se utilizar em campos de
      * seleção e etc. O modelo do mapa é $mapa['INDICE_DO_DADO'] = 'VALOR_DO_DADO'
      *
-     * @param Resource $consulta
+     * @param PDORow|PDOStatement $consulta
      * @param string $indice
-     * @param String $valor
+     * @param string $valor
      * @return array Mapa com os dados
      */
     public function getMapaSimplesDados($consulta, $indice, $valor)
     {
-        $array = array();
+        $array = [];
         if ($consulta) {
             foreach ($consulta as $linha) {
                 $array[$linha[$indice]] = $linha[$valor];
@@ -167,9 +166,6 @@ abstract class AbstractModel
 
     private function registerRequires()
     {
-        /**
-         * @var AutoLoader
-         */
         $loader = $GLOBALS['loader'];
         $loader->addClass('PGHelper', CORE . 'model/io/PGHelper');
         $loader->addClass('BDHelper', CORE . 'model/io/BDHelper');

@@ -20,7 +20,7 @@ class Mapa extends Componente{
     
     /**
      * 
-     * @param String $idMaoa Id do componente HTML do mapa
+     * @param string $idMaoa Id do componente HTML do mapa
      * @param Boolean $proJS Se irá usar a biblioteca proj4JS - Padrão não utilizar 
      */
     public function __construct($idMapa, $proj4JS = false){

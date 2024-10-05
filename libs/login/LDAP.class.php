@@ -21,7 +21,7 @@ class LDAP extends Login {
     /**
      * Retorna o valor da variável server
      *
-     * @return String - Valor da variável server
+     * @return string - Valor da variável server
      */
     public function getServer() {
         return $this->server;
@@ -30,7 +30,7 @@ class LDAP extends Login {
     /**
      * Método que seta o valor da variável server
      *
-     * @param String $server - Valor da variável server
+     * @param string $server - Valor da variável server
      */
     public function setServer($server) {
         $this->server = $server;
@@ -42,8 +42,8 @@ class LDAP extends Login {
      * 
      * TODO fazer testes do impacto.
      * 
-     * @param String $login
-     * @param String $senha
+     * @param string $login
+     * @param string $senha
      */
     public function fakeLogin($login, $senha){
     	if(!DEBUG){

@@ -24,7 +24,7 @@ abstract class Tabela extends Componente {
     /**
      * Construtor da Classe Tabela
      *
-     * @param String $variavel - Variável para o script Java Script
+     * @param string $variavel - Variável para o script Java Script
      */
     public function __construct($variavel) {
         $this->variavel = $variavel;

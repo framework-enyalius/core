@@ -32,8 +32,8 @@ class TabelaColuna
     /**
      * Construtor da classe que cria as colunas do componente de tabela do Enyalius
      *
-     * @param String $label - nome da coluna
-     * @param String $id - identificador da coluna
+     * @param string $label - nome da coluna
+     * @param string $id - identificador da coluna
      */
     public function __construct($label, $id)
     {
@@ -51,7 +51,7 @@ class TabelaColuna
     /**
      * Retorna o nome da coluna.
      *
-     * @return String
+     * @return string
      */
     public function getLabel()
     {
@@ -82,7 +82,7 @@ class TabelaColuna
     /**
      * Método que seta o nome da coluna na consulta do banco de dados
      *
-     * @param type $nome
+     * @param string $nome
      */
     public function setNome($nome)
     {
@@ -122,7 +122,7 @@ class TabelaColuna
     /**
      * Método que gera um link para todos os itens da coluna
      *
-     * @param String $link Url base para todas as colunas
+     * @param string $link Url base para todas as colunas
      */
     public function addLink($link)
     {
@@ -131,8 +131,8 @@ class TabelaColuna
 
     /**
      *
-     * @param String $nomeFuncao
-     * @param String $options
+     * @param string $nomeFuncao
+     * @param string $options
      */
     public function setFormatter($nomeFuncao, $options = null)
     {
@@ -167,7 +167,7 @@ class TabelaColuna
     /**
      * Recupera o alinhamento do conteúdo na coluna
      *
-     * @return alinhamento
+     * @return mixed alinhamento
      */
     public function getAlinhamento()
     {
@@ -249,7 +249,7 @@ class TabelaColuna
     /**
      * Retorna o valor da variável buscaTipo
      *
-     * @return String - Valor da variável buscaTipo
+     * @return string - Valor da variável buscaTipo
      */
     public function getBuscaTipo()
     {
@@ -259,7 +259,7 @@ class TabelaColuna
     /**
      * Método que seta o valor da variável buscaTipo
      *
-     * @param String $buscaTipo - Valor da variável buscaTipo
+     * @param string $buscaTipo - Valor da variável buscaTipo
      */
     public function setBuscaTipo($buscaTipo)
     {
@@ -274,7 +274,7 @@ class TabelaColuna
 
     /**
      *
-     * @param type $tipo
+     * @param string $tipo
      */
     private function modificaPorTipo($tipo)
     {
@@ -296,7 +296,7 @@ class TabelaColuna
     /**
      * Retorna o valor da variável busca
      *
-     * @return String - Valor da variável busca
+     * @return string - Valor da variável busca
      */
     public function getBusca()
     {
@@ -310,7 +310,7 @@ class TabelaColuna
     /**
      * Seta o valor da variável busca
      *
-     * @param String $busca - Valor da variável busca
+     * @param string $busca - Valor da variável busca
      */
     public function setBusca($busca)
     {

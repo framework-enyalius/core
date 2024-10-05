@@ -2,6 +2,7 @@
 
 namespace core\model;
 
+use DTOInterface;
 use MagicData;
 use StringUtil;
 
@@ -33,7 +34,7 @@ trait DTOTrait
     /**
      * Utiliza como condição de seleção a chave primária
      *
-     * @return String - Condição para selecionar um dado unico na tabela
+     * @return string - Condição para selecionar um dado unico na tabela
      */
     public function setID($id)
     {
@@ -49,7 +50,7 @@ trait DTOTrait
     /**
      * Retorna o valor do ID do objeto 
      *
-     * @return misc - valor da 
+     * @return mixed - valor da 
      */
     public function getID()
     {
@@ -109,7 +110,7 @@ trait DTOTrait
     /**
      * Adiciona em tempo de execução um campo para ser ignorado. 
      * 
-     * @param String $field nome do campo a ser ignorado
+     * @param string $field nome do campo a ser ignorado
      */
     public function ignoreField($fields)
     {
@@ -128,7 +129,7 @@ trait DTOTrait
     /**
      * Campos que deverão ser removidos do vetor de campos ignorados
      * 
-     * @param misc $values
+     * @param mixed $values
      */
     public function removeIgnored($values)
     {
@@ -147,7 +148,7 @@ trait DTOTrait
     /**
      * Campos que deverão ser removidos do vetor de campos ignorados
      * 
-     * @param misc $values
+     * @param mixed $values
      * @deprecated 2.0 - use removeIgnored
      */
     public function considereField($values)
@@ -158,8 +159,8 @@ trait DTOTrait
     /**
      *  Método que realiza um lazyLoad de um ou vários objetos
      * 
-     * @param misc $classe - Classe ou objeto 
-     * @param misc $condicao - Restricao do lazyLoad
+     * @param mixed $classe - Classe ou objeto 
+     * @param mixed $condicao - Restricao do lazyLoad
      */
     public function lazyLoad($classe, $condicao, $order = false, $limit = false, $key = false)
     {
@@ -186,7 +187,7 @@ trait DTOTrait
     /**
      * Alias para manter a retrocompantibilidade
      *
-     * @return void
+     * @return array
      */
     public function getArrayJSON()
     {
@@ -225,7 +226,7 @@ trait DTOTrait
     {
         $campos = [];
         foreach ($this as $chave => $valor) {
-            if ($this->verificaCampo($chave, $valor, $ignoreID)) {
+            if ($this->verificaCampo($chave, $valor)) {
                 $mapa = self::DAO()->getColunms();
                 $indice =  isset($mapa[$chave]) ?  $mapa[$chave] : \StringUtil::underscoreNumber($chave);
                 //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
@@ -310,10 +311,10 @@ trait DTOTrait
     }
 
     /**
-     * Undocumented function
+     * Retrocompatibilidade com getUpdateArray
      *
      * @deprecated version 1.2.0 use getUpdateArray
-     * @return void
+     * @return array
      */
     public function getArrayAtualizar()
     {
@@ -346,7 +347,7 @@ trait DTOTrait
      * Retorna apenas um objeto da classe Repassada
      * 
      * @param int $id
-     * @return Object
+     * @return DTOInterface
      */
     public static function getOne($id)
     {
@@ -357,7 +358,7 @@ trait DTOTrait
      * Retorna apenas um objeto da classe Repassada
      * 
      * @param string $condition
-     * @return Object
+     * @return DTOInterface
      */
     public static function getOneByCondition($condition)
     {
@@ -408,7 +409,7 @@ trait DTOTrait
      * A condição deve ser usada para restrições do sistema (ex.  apenas objetos de um id_user específico)
      * para listas complexas usar o getList
      * 
-     * @param misc $condition
+     * @param mixed $condition
      * @return []
      */
     public static function getAll($condition = false, $order = false)
@@ -421,7 +422,7 @@ trait DTOTrait
      * Método mais completo que permite ordenação e limit.
      *
      *
-     * @param misc $condition
+     * @param mixed $condition
      * @param string [$order] Se informado aplica a ordenação do argumento
      * @param string [$limit] Se informado aplica o limite do argumento
      * @param string [$key] Se informado utiliza o campo como chave do array de retorno
@@ -435,7 +436,7 @@ trait DTOTrait
     /**
      * Retorna um mapa (id =>Objeto) de todos os objetos que atendem uma condição
      * 
-     * @param Prepared | string - $condition
+     * @param \Prepared | string - $condition
      * @return array
      */
     public static function getMap($condition = false, $order = false)
@@ -447,9 +448,9 @@ trait DTOTrait
      * Retorna um mapa (id =>valor) de todos os objetos que atendem uma condição
      * 
      * @param string $label nome da coluna que servirá como label
-     * @param Prepared | string $condition
+     * @param \Prepared | string $condition
      * @param string $order
-     * @return type
+     * @return mixed
      */
     public static function getSimpleMap($label, $condition = false, $order = false)
     {
@@ -463,8 +464,8 @@ trait DTOTrait
      * Recebe valores através de variável valor e caso necessário
      * faz o parser dos objetos como o caso de objetos geográficos ou arquivos.
      * 
-     * @param misc $valor
-     * @return misc pode ser o próprio valor ou um objeto.
+     * @param mixed $valor
+     * @return mixed pode ser o próprio valor ou um objeto.
      */
     private function trataValor($valor)
     {
@@ -479,7 +480,7 @@ trait DTOTrait
      * mapeamento objeto relacional. 
      *       
      * @param string $chave
-     * @param misc $valor
+     * @param mixed $valor
      * @return boolean
      */
     private function verificaCampo($chave, $valor)
@@ -498,7 +499,7 @@ trait DTOTrait
     /**
      * Retorna o nome da classe DTO para usar o respectivo DAO.
      * 
-     * @return String
+     * @return string
      */
     private static function DTOClass()
     {

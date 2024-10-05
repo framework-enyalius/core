@@ -45,7 +45,7 @@ class MensagemSistema
         
     /**
      * 
-     * @param String $erro Mensagem de erro
+     * @param string $erro Mensagem de erro
      */
     public function addErro($erro)
     {
@@ -56,7 +56,7 @@ class MensagemSistema
 
     /**
      * 
-     * @param Array $lista
+     * @param array $lista
      */
     public function addListaErro($lista)
     {

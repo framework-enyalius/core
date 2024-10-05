@@ -48,7 +48,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Retorna o valor da variável minimo
      *
-     * @return String - Valor da variável minimo
+     * @return string - Valor da variável minimo
      */
     public function getMinimo()
     {
@@ -58,7 +58,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Seta o valor da variável minimo
      *
-     * @param String $minimo - Valor da variável minimo
+     * @param string $minimo - Valor da variável minimo
      */
     public function setMinimo($minimo)
     {
@@ -69,7 +69,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Retorna o valor da variável maximo
      *
-     * @return String - Valor da variável maximo
+     * @return string - Valor da variável maximo
      */
     public function getMaximo()
     {
@@ -79,7 +79,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Seta o valor da variável maximo
      *
-     * @param String $maximo - Valor da variável maximo
+     * @param string $maximo - Valor da variável maximo
      */
     public function setMaximo($maximo)
     {
@@ -90,7 +90,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Retorna o valor da variável cor
      *
-     * @return String - Valor da variável cor
+     * @return string - Valor da variável cor
      */
     public function getCor()
     {
@@ -100,7 +100,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Seta o valor da variável cor
      *
-     * @param String $cor - Valor da variável cor
+     * @param string $cor - Valor da variável cor
      */
     public function setCor($cor)
     {
@@ -111,7 +111,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Retorna o valor da variável nome
      *
-     * @return String - Valor da variável nome
+     * @return string - Valor da variável nome
      */
     public function getNome()
     {
@@ -121,7 +121,7 @@ class ItemLegendaHeat implements \JsonSerializable
     /**
      * Seta o valor da variável nome
      *
-     * @param String $nome - Valor da variável nome
+     * @param string $nome - Valor da variável nome
      */
     public function setNome($nome)
     {

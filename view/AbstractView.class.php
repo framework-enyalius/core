@@ -38,7 +38,7 @@ abstract class AbstractView
     protected $page;
 
     /**
-     * @var String linguagem do sistema padrão pt-br. 
+     * @var string linguagem do sistema padrão pt-br. 
      */
     protected $lang = 'pt-br';
 
@@ -50,7 +50,7 @@ abstract class AbstractView
 
     /**
      *
-     * @var String título da página 
+     * @var string título da página 
      */
     private $title;
     private $description;
@@ -78,7 +78,7 @@ abstract class AbstractView
 
     /**
      *
-     * @var \core\libs\templateEngine\TemplateEngine
+     * @var \core\view\templateEngine\TemplateEngine
      */
     private $renderEngine;
 
@@ -163,7 +163,7 @@ abstract class AbstractView
      * 
      * OBS: extensão do template é inserida automaticamente
      * 
-     * @param String $template caminho do template a partir da pasta de templates
+     * @param string $template caminho do template a partir da pasta de templates
      */
     public function addTemplate($template)
     {
@@ -214,8 +214,8 @@ abstract class AbstractView
     /**
      * Adiciona um script na página através de PHP útil para scripts gerados automaticamente
      * 
-     * @param type $script
-     * @param type $posLibs
+     * @param string $script
+     * @param boolean $posLibs
      */
     public function addSelfScript($script, $posLibs = false)
     {
@@ -231,7 +231,7 @@ abstract class AbstractView
      * Usar addCSS se for lib a mesma deve ser carregada pelo gerenciador do 
      * CDN do enyalius
      * 
-     * @param type $css
+     * @param string $css
      * @deprecated since version 2.0
      */
     public function addLibCSS($css)
@@ -254,8 +254,8 @@ abstract class AbstractView
      * 
      * Útil para adicionar CDNs não padronizados, ou css gerado pelo sistema.
      * 
-     * @param type $src
-     * @param [String $media] Midia type accepted por exemplo print
+     * @param string $src
+     * @param string $media Midia type accepted por exemplo print
      */
     public function addAbsoluteCSS($src, $media = '')
     {
@@ -273,7 +273,7 @@ abstract class AbstractView
     {
         $css = preg_replace('/\.css$/', '', $css);
 
-        $src = '/css/' . $css . '.css';
+        $src = "/css/{$css}.css";
         $this->addAbsoluteCSS($src, $media);
     }
 
@@ -321,8 +321,8 @@ abstract class AbstractView
     /**
      * Seta os valores das variaveis do Template a ser carregado pelo visualizador.
      *
-     * @param String  $variavel = Nome da variavel que será setada
-     * @param "object"  $valor = Valor para setar variável.     *
+     * @param string  $variavel = Nome da variavel que será setada
+     * @param mixed  $valor = Valor para setar variável.     *
      */
     public function attValue($variavel, $valor)
     {
@@ -334,8 +334,8 @@ abstract class AbstractView
      * for um array ou um objeto transforma esse em um objeto JavaScript e atribui
      * para a váriavel definida como argumento 1.
      *
-     * @param String  $variavel  Nome da variável que será setada
-     * @param misc  $valor  Valor para setar variável.
+     * @param string  $variavel  Nome da variável que será setada
+     * @param mixed  $valor  Valor para setar variável.
      */
     public function attValueJS($variavel, $valor)
     {
@@ -410,7 +410,7 @@ abstract class AbstractView
     /**
      * Método que mostra na tela o template adicionado em endereço
      *
-     * @param String  $endereco = Endereco fisico do arquivo a ser aberto.
+     * @param string  $endereco = Endereco fisico do arquivo a ser aberto.
      */
     public function show($endereco)
     {
@@ -426,7 +426,7 @@ abstract class AbstractView
     /**
      * Retorna uma string com o resultado dos templates processados.
      * 
-     * @return String página com as variáveis processadas
+     * @return string página com as variáveis processadas
      */
     public function resultAsString()
     {
@@ -446,7 +446,7 @@ abstract class AbstractView
      * Verificar se existe algum método que atenda a sua necessidade e talvez uma contribuição com
      * o querido Eny vai bem.
      *
-     * @return TemplateEngine
+     * @return \core\view\templateEngine\TemplateEngine
      */
     public function getRenderEngine()
     {
@@ -492,8 +492,8 @@ abstract class AbstractView
     /**
      * Método que adiciona uma meta tag ao visualizador
      *
-     * @param [string] $name
-     * @param [misc] $content
+     * @param string $name
+     * @param mixed $content
      * @return void
      */
     public function addMetaTag($name, $content)
@@ -504,7 +504,7 @@ abstract class AbstractView
 
     /**
      * 
-     * @return type
+     * @return string
      */
     public function getDescription()
     {
@@ -559,7 +559,7 @@ abstract class AbstractView
 
     /**
      * 
-     * @param unknown $erro
+     * @param mixed $erro
      */
     public function addErro($erro)
     {
@@ -576,7 +576,7 @@ abstract class AbstractView
      * Adiciona um array com erros para ser mostrado na tela. 
      * Caso seja passado apenas uma string adiciona o erro na pilha de erros.
      * 
-     * @param Misc $erro
+     * @param mixed $erro
      */
     public function addErros($erro)
     {

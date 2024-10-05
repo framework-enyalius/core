@@ -173,7 +173,7 @@ class TabelaRelatorio extends Tabela
     /**
      * Retorna o valor da variável editar
      *
-     * @return String - Valor da variável editar
+     * @return string - Valor da variável editar
      */
     public function getEditar()
     {
@@ -183,7 +183,7 @@ class TabelaRelatorio extends Tabela
     /**
      * Método que seta o valor da variável editar
      *
-     * @param String $editar - Valor da variável editar
+     * @param string $editar - Valor da variável editar
      */
     public function setEditar($editar)
     {
@@ -194,7 +194,7 @@ class TabelaRelatorio extends Tabela
     /**
      * Retorna o valor da variável Deletar
      *
-     * @return String - Valor da variável Deletar
+     * @return string - Valor da variável Deletar
      */
     public function getDeletar()
     {
@@ -204,7 +204,7 @@ class TabelaRelatorio extends Tabela
     /**
      * Método que seta o valor da variável editar
      *
-     * @param String $deletar - Valor da variável editar
+     * @param string $deletar - Valor da variável editar
      */
     public function setDeletar($deletar)
     {

@@ -12,7 +12,7 @@ namespace core\model\io;
 interface ObjetoInsercao {
     
     /**
-     * @return String - código que deve ser passado no campo de insercao do sql
+     * @return string - código que deve ser passado no campo de insercao do sql
      */
     public function codigoInsercao();
 }

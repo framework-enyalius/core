@@ -3,14 +3,14 @@
 /**
  * Classe que permite uma codificação em JSON realizando alguns testes e exibindo as mensagens de texto correto.
  * 
- * @author Marcio Bigolin
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
 class JSON
 {
 
     /**
      * 
-     * @param mysc $value
+     * @param mixed $value
      * @param int $options
      * @param int $depth
      * @param boolean $utfErrorFlag
@@ -64,7 +64,7 @@ class JSON
 
         // Define the errors.
         $constants = \get_defined_constants(TRUE);
-        $errorStrings = array();
+        $errorStrings = [];
 
         foreach ($constants["json"] as $name => $value)
             if (!strncmp($name, "JSON_ERROR_", 11))

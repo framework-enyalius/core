@@ -38,7 +38,7 @@ class AvatarUtil
      * @param string $r Maximum rating (inclusive) [ g | pg | r | x ]
      * @param boole $img True to return a complete IMG tag False for just the URL
      * @param array $atts Optional, additional key/value attributes to include in the IMG tag
-     * @return String containing either just a URL or a complete image tag
+     * @return string containing either just a URL or a complete image tag
      * @source https://gravatar.com/site/implement/images/php/
      */
     public static function gravatar($email, $d = 'mp', $s = 35,  $r = 'g', $img = false, $atts = array())

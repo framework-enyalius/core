@@ -104,7 +104,7 @@ class CDNManager
     /**
      *
      * @param type $libName
-     * @return String URI CDN de uma biblioteca
+     * @return string URI CDN de uma biblioteca
      */
     private function getCDN($libName, $type = 'js')
     {

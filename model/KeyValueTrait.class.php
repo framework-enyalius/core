@@ -16,8 +16,8 @@ trait KeyValueTrait
     /**
      * Adiciona um dado na sessão 
      * 
-     * @param String $key
-     * @param misc $value
+     * @param string $key
+     * @param mixed $value
      */
     public function add($key, $value = null)
     {
@@ -32,8 +32,8 @@ trait KeyValueTrait
      * 
      * Retorna nulo em caso de não existencia
      * 
-     * @param String $key
-     * @return misc
+     * @param string $key
+     * @return mixed
      */
     public function get($key)
     {
@@ -51,7 +51,7 @@ trait KeyValueTrait
     /**
      * Deleta o campo da sessão
      * 
-     * @param String $key
+     * @param string $key
      */
     public function del($key)
     {

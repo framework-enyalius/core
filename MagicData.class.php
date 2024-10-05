@@ -47,7 +47,7 @@ trait MagicData{
      * OBS2: Caso tenha um método setPropriedade() a mesma será usada para acesso a propriedade
      *
      * @param string $name
-     * @param misc $value
+     * @param mixed $value
      */
     public function __set($name, $value)
     {
@@ -74,7 +74,7 @@ trait MagicData{
      * usando sintaxe de get e set do Javinha
      *
      * @param string $metodo
-     * @param misc $args
+     * @param mixed $args
      * @return void
      */
     public function __call($metodo, $args)

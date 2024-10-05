@@ -162,7 +162,7 @@ abstract class StringUtil
      * Função que remove acentuação das palavras exemplo.
      * função => funcao
      * 
-     * @param String $string
+     * @param string $string
      * @return String
      */
     public static function removeAcentuacao($string)

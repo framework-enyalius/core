@@ -70,7 +70,7 @@ class TabelaConsulta
     /**
      * Quantidade de itens necessários para realizar a quebra de página.
      * 
-     * @param Int $rePaginar
+     * @param int $rePaginar
      */
     public function setRePaginar($rePaginar)
     {
@@ -123,7 +123,7 @@ class TabelaConsulta
 
     /**
      * 
-     * @param type $pesquisa - valor para realizar a pesquisa
+     * @param string $pesquisa - valor para realizar a pesquisa
      */
     public function setPesquisa($pesquisa)
     {
@@ -156,7 +156,7 @@ class TabelaConsulta
     /**
      * Retorna o valor da variável realizarPesquisa
      *
-     * @return String - Valor da variável realizarPesquisa
+     * @return string - Valor da variável realizarPesquisa
      */
     public function getRealizarPesquisa()
     {
@@ -166,7 +166,7 @@ class TabelaConsulta
     /**
      * Método que seta o valor da variável realizarPesquisa
      *
-     * @param String $realizarPesquisa - Valor da variável realizarPesquisa
+     * @param string $realizarPesquisa - Valor da variável realizarPesquisa
      */
     public function setRealizarPesquisa($realizarPesquisa)
     {
@@ -182,7 +182,7 @@ class TabelaConsulta
      * Método que monta a condição da query como restrição, oredenação quantidade
      * de resultados
      * 
-     * @return String - Condição para a query
+     * @return string - Condição para a query
      */
     public function getcondicao()
     {
@@ -270,7 +270,7 @@ class TabelaConsulta
     /**
      *
      * @param string $campo
-     * @param misc $valor
+     * @param mixed $valor
      * @param string $tipo
      * @param string $operador
      * @return string Condição de pesquisa
@@ -314,11 +314,11 @@ class TabelaConsulta
     }
 
     /**
-     * Undocumented function
+     * Método que converte o nome do operador do componente para o operador do SQL
      *
-     * @param [type] $op
+     * @param string $op
      * @param string $valor
-     * @return void
+     * @return string
      */
     private function operador($op, $valor = '')
     {
@@ -333,6 +333,7 @@ class TabelaConsulta
             case 'ew': return '%' . $valor;
             case 'cn': return '%' . $valor . '%';
         }
+        return $op;
     }
 
     private function converteColuna($propriedade){

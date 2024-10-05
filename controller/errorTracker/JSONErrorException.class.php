@@ -38,7 +38,7 @@ class JSONErrorException extends Exception
     /**
      * 
      * @param  $e JsonError
-     * @param misc $valor
+     * @param mixed $valor
      */
     public function __construct($e, $valor)
     {

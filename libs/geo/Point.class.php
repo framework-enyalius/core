@@ -19,9 +19,9 @@ class Point extends GeoType{
 
     /**
      * 
-     * @param type $x
-     * @param type $y
-     * @param type $srid
+     * @param mixed $x
+     * @param mixed $y
+     * @param numeric $srid
      */
     public function __construct($x, $y = false, $srid = 29182) {     
         if ($y === false) {
@@ -40,7 +40,7 @@ class Point extends GeoType{
     /**
      * Retorna a coordenada do ponto.
      * 
-     * @return float - Coordenada x do ponto
+     * @return mixed - Coordenada x do ponto
      */
     public function getX() {
         return $this->x;
@@ -72,10 +72,12 @@ class Point extends GeoType{
 
     /**
      * 
-     * @return Array
+     * @return array
      */
     public function retornaXY() {
-        return array('lat' => $this->x, 'lon' => $this->y);
+        return [    'lat' => $this->x, 
+                    'lon' => $this->y
+                ];
     }
 
     public function codigoInsercao() {

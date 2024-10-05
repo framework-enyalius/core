@@ -25,8 +25,8 @@ class LoginBanco extends Login
      * Construtor que determina qual vai ser a chave criptográfica
      * e qual vai ser a tabela para verificar login e senha
      * 
-     * @param String $chave - Chave criptográfica para salgar algoritmo
-     * @param String $tabelaLogin
+     * @param string $chave - Chave criptográfica para salgar algoritmo
+     * @param string $tabelaLogin
      */
     public function __construct($chave, \AbstractModel $model, $tabelaLogin = 'usuario')
     {
@@ -50,7 +50,7 @@ class LoginBanco extends Login
     /**
      * Retorna o valor da variável campoIdUsuario
      *
-     * @return String - Valor da variável campoIdUsuario
+     * @return string - Valor da variável campoIdUsuario
      */
     public function getCampoIdUsuario()
     {
@@ -60,7 +60,7 @@ class LoginBanco extends Login
     /**
      * Método que seta o valor da variável campoIdUsuario
      *
-     * @param String $campoIdUsuario - Valor da variável campoIdUsuario
+     * @param string $campoIdUsuario - Valor da variável campoIdUsuario
      */
     public function setCampoIdUsuario($campoIdUsuario)
     {
@@ -71,7 +71,7 @@ class LoginBanco extends Login
 
     /**
      * 
-     * @return String nome de usuário no banco de dados
+     * @return string nome de usuário no banco de dados
      */
     public function getUsuario()
     {
@@ -125,7 +125,7 @@ class LoginBanco extends Login
     /**
      * Método genérico que recupera o usuario pelo seu id
      * 
-     * @param String $usuario
+     * @param string $usuario
      * @param \AbstractModel $modelo
      */
     public function recuperaUsuario($usuario, \AbstractModel $modelo)

@@ -13,8 +13,8 @@ abstract class StorageUtil
     /**
      * Adiciona um dado na sessão 
      * 
-     * @param String $key
-     * @param misc $value
+     * @param string $key
+     * @param mixed $value
      */
     public static function add($key, $value)
     {
@@ -32,9 +32,9 @@ abstract class StorageUtil
      * 
      * Retorna nulo em caso de não existencia
      * 
-     * @param String $key
-     * @param misc $default valor a retornar caso não encontre o dado
-     * @return misc
+     * @param string $key
+     * @param mixed $default valor a retornar caso não encontre o dado
+     * @return mixed
      */
     public static function get($key, $default = null)
     {

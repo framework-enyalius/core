@@ -69,7 +69,7 @@ abstract class AbstractDAO extends AbstractModel
      * foi corretamente sobreescrito.
      *
      * @param DTOInterface $object
-     * @return type
+     * @return mixed
      */
     public function update(DTOInterface $object)
     {
@@ -79,7 +79,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Retorna um array com todos os objetos.
      *
-     * @return Array DTOInterface
+     * @return array DTOInterface
      */
     public function getAll($condicao = false)
     {
@@ -90,7 +90,7 @@ abstract class AbstractDAO extends AbstractModel
      * Retorna um array com todos os objetos de acordo com a condição.
      *
      * @deprecated 2.0 use getList
-     * @return Array DTOInterface
+     * @return array DTOInterface
      */
     public function getAllByCondition($condicao)
     {
@@ -101,7 +101,7 @@ abstract class AbstractDAO extends AbstractModel
      * Alias para getById pode ser sobscrito para se utilizar o comparable.
      *
      * @param DTOInterface $object
-     * @return type
+     * @return mixed
      */
     public function getOne(DTOInterface $object)
     {
@@ -112,7 +112,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      *
      * @param string $condicao
-     * @return DTOInterface
+     * @return DTOInterface|boolean
      */
     public function getOneByCondition($condicao)
     {
@@ -127,6 +127,7 @@ abstract class AbstractDAO extends AbstractModel
             ds('LastQuery: ' . $this->DB()->getLastQuery());
             echo $e->getTraceAsString();
         }
+        return false;
     }
 
     /**
@@ -134,9 +135,9 @@ abstract class AbstractDAO extends AbstractModel
      * Depreciado pois foi implementado no gerador de CRUD o método especifico que
      * retorna um array de objetos com a chava como ID.
      *
-     * @param type $coluna
+     * @param string $coluna - nome da coluna de id
      * @param DTOInterface $object
-     * @return type
+     * @return array
      * @deprecated since version 2.0
      */
     public function getMapa($coluna, DTOInterface $object)
@@ -158,7 +159,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Retorna um objeto completo do DAO corrente
      * 
-     * @param misc $id
+     * @param mixed $id
      */
     public function getByID($id)
     {
@@ -189,6 +190,7 @@ abstract class AbstractDAO extends AbstractModel
      * na tabela do banco de dados
      *
      * @param DTOInterface Objeto data transfer
+     * @return mixed
      */
     public function saveWithId(DTOInterface $obj)
     {
@@ -212,7 +214,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      *
      * @deprecated since version 3.0 Usar getList mantido para retrocompatibilidade.
-     * @param misc $condicao
+     * @param mixed $condicao
      * @return array
      */
     public function getLista($condicao)
@@ -226,7 +228,7 @@ abstract class AbstractDAO extends AbstractModel
      * Método mais completo que permite ordenação e limit.
      *
      *
-     * @param misc $condition
+     * @param mixed $condition
      * @param string [$order] Se informado aplica a ordenação do argumento
      * @param string [$limit] Se informado aplica o limite do argumento
      * @return array
@@ -343,7 +345,7 @@ abstract class AbstractDAO extends AbstractModel
      * 
      * @deprecated Issue #
      * @param array $array
-     * @return misc 
+     * @return mixed 
      */
     public function setDadosProxy($array){
         return $this->setDados($array);
@@ -395,11 +397,11 @@ abstract class AbstractDAO extends AbstractModel
      * 
      * @param PDOStatement $query
      * @param bool $key
-     * @return type
+     * @return array
      */
     public function listByQuery($query, $key = false)
     {
-        $dados = array();
+        $dados = [];
         if ($query) {
             foreach ($query as $linhaBanco) {
                 $objeto = $this->setDados($linhaBanco);
@@ -425,10 +427,10 @@ abstract class AbstractDAO extends AbstractModel
      * coluna denominada principal que deve ser uma chave única.
      *
      * @param [String] $view
-     * @param [misc] $condition
-     * @param [misc] $order
-     * @param [misc] $limit
-     * @param [misc] $key
+     * @param [mixed] $condition
+     * @param [mixed] $order
+     * @param [mixed] $limit
+     * @param [mixed] $key
      * @return array
      */
     public function listByTableView($view, $condition = false, $order = false, $limit = false, $key = false)
@@ -440,7 +442,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Retorna todos os resultados mas com o ID como chave da lista
      *
-     * @param misc $condition Description
+     * @param mixed $condition Description
      * @deprecated since version 2.1
      */
     public function getAllWithID($condition = false)
@@ -451,11 +453,11 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Retorna todos os resultados mas com o ID como chave da lista
      *
-     * @param misc $condition Description
+     * @param mixed $condition Description
      */
     public function getListWithID($condition = false, $order = false)
     {
-        $dados = array();
+        $dados = [];
         $result = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order);
         if ($result) {
             foreach ($result as $linhaBanco) {
@@ -469,7 +471,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Seta qual a tabela deverá ser mapeada pelo objeto DAO.
      *
-     * @param String $table
+     * @param string $table
      */
     public function setTable($table)
     {
@@ -480,7 +482,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      * Nome da tabela
      *
-     * @return String
+     * @return string
      */
     public function getTable()
     {
@@ -489,7 +491,7 @@ abstract class AbstractDAO extends AbstractModel
 
     /**
      *
-     * @return nome da coluna ou colunas que reprensentam o ID da tabela
+     * @return string nome da coluna ou colunas que reprensentam o ID da tabela
      */
     public function getColunmID()
     {

@@ -32,7 +32,7 @@ abstract class Layer
     /**
      * Retorna o valor da variável label
      *
-     * @return String - Valor da variável label
+     * @return string - Valor da variável label
      */
     public function getLabel()
     {
@@ -42,7 +42,7 @@ abstract class Layer
     /**
      * Seta o valor da variável label
      *
-     * @param String $label - Valor da variável label
+     * @param string $label - Valor da variável label
      */
     public function setLabel($label)
     {
@@ -53,7 +53,7 @@ abstract class Layer
     /**
      * Retorna o valor da variável icone
      *
-     * @return String - Valor da variável icone
+     * @return string - Valor da variável icone
      */
     public function getIcone()
     {
@@ -63,7 +63,7 @@ abstract class Layer
     /**
      * Seta o valor da variável icone
      *
-     * @param String $icone - Valor da variável icone
+     * @param string $icone - Valor da variável icone
      */
     public function setIcone($icone)
     {

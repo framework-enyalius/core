@@ -18,8 +18,8 @@ class TabelaCampoPesquisa
     /**
      * Construtor da classe
      *
-     * @param String $nome
-     * @param String $label
+     * @param string $nome
+     * @param string $label
      * @param Boolean $padrao
      */
     public function __construct($label, $nome, $padrao = false)

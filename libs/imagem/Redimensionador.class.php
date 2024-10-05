@@ -16,8 +16,8 @@ class Redimensionador {
     /**
      * Construtor da classe recebe os parâmetros para redimencionar a Imagem
      *
-     * @param String $endAtual - Endereço do arquivo a ser redimencionado.
-     * @param String $endNovo - Endereço onde será salvo o arquivo novo.
+     * @param string $endAtual - Endereço do arquivo a ser redimencionado.
+     * @param string $endNovo - Endereço onde será salvo o arquivo novo.
      * @param int $largura - Largura máxima que a imagem poderá obter - Se for 0 a largura será ignorada.
      * @param int $altura - Altura máxima que a imagem poderá obter - Se for 0 a altura será ignorada.
      */
@@ -46,12 +46,12 @@ class Redimensionador {
     /**
      * Realiza o redimencionamento
      *
-     * @param String $arquivo - Endereço do arquivo a ser redimencionado.
-     * @param String $arquivoNovo - Endereço onde será salvo o arquivo novo.
+     * @param string $arquivo - Endereço do arquivo a ser redimencionado.
+     * @param string $arquivoNovo - Endereço onde será salvo o arquivo novo.
      * @param int $max - dimensão máxima que pode atingir imagem
      * @param int $sel - se 1 o $max redimensiona pela largura senão redireciona 
      *                      pela altura
-     * @return Bool retorna false se a imagem não for de um tipo aceito
+     * @return bool retorna false se a imagem não for de um tipo aceito
      */
     public function redimencionarAltura($arquivo, $arquivoNovo, $max) {
         list($largura, $altura, $tipo) = getimagesize($arquivo);

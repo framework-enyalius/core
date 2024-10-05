@@ -32,7 +32,7 @@ class Usuario implements DTOInterface
      * Método Construtor da classe responsável por setar a tabela 
      * e inicializar outras variáveis
      *
-     * @param String $table -  Nome da tabela no banco de dados
+     * @param string $table -  Nome da tabela no banco de dados
      */
     public function __construct($table = 'public.usuario')
     {
@@ -81,7 +81,7 @@ class Usuario implements DTOInterface
     /**
      * Retorna o valor da variável email
      *
-     * @return String - Valor da variável email
+     * @return string - Valor da variável email
      */
     public function getEmail()
     {
@@ -91,7 +91,7 @@ class Usuario implements DTOInterface
     /**
      * Método que seta o valor da variável email
      *
-     * @param String $email - Valor da variável email
+     * @param string $email - Valor da variável email
      */
     public function setEmail($email)
     {
@@ -106,7 +106,7 @@ class Usuario implements DTOInterface
     /**
      * Retorna o valor da variável nome
      *
-     * @return String - Valor da variável nome
+     * @return string - Valor da variável nome
      */
     public function getNome()
     {
@@ -116,7 +116,7 @@ class Usuario implements DTOInterface
     /**
      * Método que seta o valor da variável nome
      *
-     * @param String $nome - Valor da variável nome
+     * @param string $nome - Valor da variável nome
      */
     public function setNome($nome)
     {
@@ -127,7 +127,7 @@ class Usuario implements DTOInterface
     /**
      * Retorna o valor da variável senha
      *
-     * @return String - Valor da variável senha
+     * @return string - Valor da variável senha
      */
     public function getSenha()
     {
@@ -137,7 +137,7 @@ class Usuario implements DTOInterface
     /**
      * Método que seta o valor da variável senha
      *
-     * @param String $senha - Valor da variável senha
+     * @param string $senha - Valor da variável senha
      */
     public function setSenha($senha)
     {
@@ -148,7 +148,7 @@ class Usuario implements DTOInterface
     /**
      * Retorna o valor da variável foto
      *
-     * @return String - Valor da variável foto
+     * @return string - Valor da variável foto
      */
     public function getFoto()
     {
@@ -167,7 +167,7 @@ class Usuario implements DTOInterface
     /**
      * Método que seta o valor da variável foto
      *
-     * @param String $foto - Valor da variável foto
+     * @param string $foto - Valor da variável foto
      */
     public function setFoto($foto)
     {
@@ -203,7 +203,7 @@ class Usuario implements DTOInterface
     /**
      * Retorna o valor da variável dataNascimento
      *
-     * @return String - Valor da variável dataNascimento
+     * @return string - Valor da variável dataNascimento
      */
     public function getDataNascimento()
     {
@@ -213,7 +213,7 @@ class Usuario implements DTOInterface
     /**
      * Retorna o valor da variável dataNascimento formatada 
      *
-     * @return String - Valor da variável dataNascimento formatada 
+     * @return string - Valor da variável dataNascimento formatada 
      */
     public function getDataNascimentoFormatada($extenco = true)
     {
@@ -223,7 +223,7 @@ class Usuario implements DTOInterface
     /**
      * Método que seta o valor da variável dataNascimento
      *
-     * @param String $dataNascimento - Valor da variável dataNascimento
+     * @param string $dataNascimento - Valor da variável dataNascimento
      */
     public function setDataNascimento($dataNascimento)
     {
@@ -234,7 +234,7 @@ class Usuario implements DTOInterface
     /**
      * Retorna o valor da variável $tabela 
      *
-     * @return String - Tabela do SGBD
+     * @return string - Tabela do SGBD
      */
     public function getTable()
     {
@@ -268,7 +268,7 @@ class Usuario implements DTOInterface
     /**
      * Método utilizado como condição de seleção de chave primária
      *
-     * @return String - Condição para selecionar um dado unico na tabela
+     * @return string - Condição para selecionar um dado unico na tabela
      */
     public function getID()
     {
@@ -278,7 +278,7 @@ class Usuario implements DTOInterface
     /**
      * Método utilizado como condição de seleção de chave primária
      *
-     * @return String - Condição para selecionar um dado unico na tabela
+     * @return string - Condição para selecionar um dado unico na tabela
      */
     public function getCondition()
     {

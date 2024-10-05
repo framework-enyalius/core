@@ -56,7 +56,7 @@ class MoodleUtil
     /**
      * 
      * 
-     * @param String $servico
+     * @param string $servico
      * @param Array(optional) $extras
      * @param String(optional) $token 
      * @return stdObject Objeto de retorno do serviço

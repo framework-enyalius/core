@@ -27,7 +27,7 @@ abstract class Login
      * Construtor que determina qual vai ser a chave criptográfica
      * e qual vai ser a tabela para verificar login e senha
      * 
-     * @param String $chave - Chave criptográfica para salgar algoritmo
+     * @param string $chave - Chave criptográfica para salgar algoritmo
      */
     public function __construct($chave)
     {
@@ -142,7 +142,7 @@ abstract class Login
 
     /**
      * 
-     * @param String $senha
+     * @param string $senha
      * @return String
      * @deprecated since version 1.2
      */
