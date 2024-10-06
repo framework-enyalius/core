@@ -22,7 +22,7 @@ class HTMLEditor extends Componente
     private $btnSelfScript = '';
     private $botoes = [];
 
-    public function __construct($id)
+    public function __construct($id, $extras = [])
     {
         $this->id = $id;
         $this->confs = ['toolbar' => [
@@ -34,6 +34,16 @@ class HTMLEditor extends Componente
             ["insert", ["link"]],                                 //5
             ["view", ["help"]]                                    //6
         ]];
+
+        if(in_array("video", $extras)){
+            $this->addVideo();
+        }
+        if(in_array("codeview", $extras)){
+            $this->addCodeView();
+        }
+        if(in_array("imagem", $extras)){
+            $this->addImagem();
+        }
     }
 
     public function addBotao(SummernoteButton $bt){
@@ -53,7 +63,6 @@ class HTMLEditor extends Componente
     /**
      * Método que adiciona o editor de vídeo.
      *
-     * @return void
      */
     public function addVideo()
     {
@@ -61,6 +70,18 @@ class HTMLEditor extends Componente
         if (!in_array('video', $this->confs['toolbar'][5][1])) { //previne duplicação de icone
             $this->confs['toolbar'][5][1][] = 'video';
         }
+    }
+
+        /**
+     * Método que adiciona o editor de vídeo.
+     *
+     */
+    public function addImagem()
+    {
+        if (!in_array('picture', $this->confs['toolbar'][5][1])) { //previne duplicação de icone
+            $this->confs['toolbar'][5][1][] = 'picture';
+        }
+        //ds($this->confs['toolbar']);
     }
 
     public function addCodeView()
@@ -112,6 +133,34 @@ class HTMLEditor extends Componente
 
     private function getObjConf(){
         $ret = json_encode($this->confs);
+        //ds($ret);
+        if(defined('IMAGE_UPLOAD_SERVICE')){
+            $ret = rtrim($ret, '}');
+            $ret .= ', callbacks: { 
+                            onImageUpload :function(files, editor, welEditable) {
+               
+                                var data = new FormData();
+                                data.append("imagem", files[0]);
+                                $.ajax({
+                                    url: "' .  IMAGE_UPLOAD_SERVICE. '",
+                                    cache: false,
+                                    contentType: false,
+                                    processData: false,
+                                    data: data,
+                                    type: "post",
+                                    success: function(url) {
+                                        var image = $("<img>").attr("src", "/" + url);
+                                        $("' . $this->id . '").summernote("insertNode", image[0]);
+                                    },
+                                    error: function(data) {
+                                        console.log(data);
+                                    }
+                                });
+                            }
+                        }
+                    }';
+            //ds($ret);
+        }
         if(count($this->botoes)){
             $ret = rtrim($ret, '}');
             $ret .= ', buttons:{';
