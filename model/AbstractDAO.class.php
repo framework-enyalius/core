@@ -322,13 +322,16 @@ abstract class AbstractDAO extends AbstractModel
     }
 
     /**
-     * Undocumented function
+     * Método que constrói o setData no objeto DAO
      *
-     * @param [type] $objeto
-     * @param [type] $data
-     * @return void
+     * @param DTOInterface $objeto
+     * @param array $data
+     * @return DTOInterface
      */
     public function dataBuilder($objeto, $data){
+        if(isset($data['principal'])){
+            $objeto->setID($data['principal']);
+        }
         foreach($this->colunms as $valor){
             $prop = StringUtil::toCamelCase($valor);
             if(property_exists($objeto, $prop)){
