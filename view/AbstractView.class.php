@@ -281,7 +281,7 @@ abstract class AbstractView
     {
         $path = DEBUG ? '' : 'dist/';
         $js = preg_replace('/\.js$/', '', $js);
-        $this->filesJS[$js] = $path . '/js/' . $js . '.js';
+        $this->filesJS[$js] = "/js/{$path}{$js}.js";
     }
 
     public function addMJS($js)

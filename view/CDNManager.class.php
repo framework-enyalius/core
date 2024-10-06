@@ -13,10 +13,10 @@ namespace core\view;
 class CDNManager
 {
 
-    private $css = array();
-    private $js = array();
+    private $css = [];
+    private $js = [];
     private $json = false;
-    private $libVerify = array();
+    private $libVerify = [];
     private $offline = false;
 
     public function __construct()
@@ -32,6 +32,9 @@ class CDNManager
             $file = $this->defineCaminho();
         }
         $this->json = json_decode(file_get_contents($file), true);
+        $this->js = [];
+        $this->css = [];
+        $this->libVerify = [];
     }
 
     public function getCSS()
@@ -103,7 +106,7 @@ class CDNManager
 
     /**
      *
-     * @param type $libName
+     * @param string $libName
      * @return string URI CDN de uma biblioteca
      */
     private function getCDN($libName, $type = 'js')
@@ -128,8 +131,8 @@ class CDNManager
     /**
      * Retorna o endereço da Lib gerenciada pelo Yarn.
      *
-     * @param [type] $lib
-     * @return void
+     * @param mixed $lib
+     * @return cdn\CDNNode
      */
     private function getOfflineScript($lib){
         return new cdn\CDNNode( '/vendor/' . $lib['alternative']);
@@ -141,15 +144,5 @@ class CDNManager
         return new cdn\CDNNode( '/'. $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
     }
     
-    /**
-     * Retorna o endereço do arquivo respeitando o tipo de conexão HTTP ou HTTPS
-     *
-     * @return void
-     */
-    private function getServerName(){
-        return '/';
-        $pt = $_SERVER['SERVER_PORT'] == 443 ? 'https' : 'http';
-        return  $pt . '://' . $_SERVER['SERVER_NAME'] . '/';
-    }
-
+  
 }
