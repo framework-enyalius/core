@@ -24,6 +24,17 @@ abstract class ValidatorUtil
         return preg_replace('[^aA-zZ/0-9çãõéíóáúêô_]', '', $var);
     }
 
+    public static function sanitizeAndDecodeJsonInput()
+    {
+        // Lê o corpo da requisição
+        $payload = file_get_contents('php://input');
+
+        // Converte o JSON em um array associativo (defina 'true' para array, ou 'false' para objeto)
+        return JSON::decode($payload, true);
+
+       
+    }
+
     /**
      * Método que utiliza o filter sanitize para tratar uma variavel do tipo int
      * 

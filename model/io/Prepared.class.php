@@ -26,7 +26,11 @@ class Prepared{
      */ 
     public function getData()
     {
-        return $this->data;
+        if(is_array($this->data)){
+            return $this->data;
+        }else{
+            return [$this->data];
+        }
     }
 
     public function __toString()
