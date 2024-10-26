@@ -20,6 +20,12 @@ class _LOG
         }
     }
     
+    /**
+     * Log Message in file and send mail
+     * 
+     * @param mixed $message
+     * @return void
+     */
     public static function fatalError($message){
         self::iniciaLogger();
         self::$logger->error($message);

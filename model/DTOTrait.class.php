@@ -347,7 +347,7 @@ trait DTOTrait
      * Retorna apenas um objeto da classe Repassada
      * 
      * @param int $id
-     * @return DTOInterface
+     * @return DTOInterface|mixed
      */
     public static function getOne($id)
     {

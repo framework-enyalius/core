@@ -19,10 +19,10 @@ class MailUtil
 
     /**
      * 
-     * @param type $from
-     * @param type $dest
-     * @param type $title
-     * @param type $message
+     * @param string $from
+     * @param string $dest
+     * @param string $title
+     * @param string $message
      * @param boolean $mail [false] - Usar a função mail ao invés de SMTP
      * @return boolean
      */
