@@ -262,8 +262,8 @@ abstract class AbstractDAO extends AbstractModel
      * Tabela opcional de join e restrição opcional
      *
      * @param TabelaConsulta $queryTable
-     * @param boolean $aditionalRestriction
-     * @param boolean $aditionalTable
+     * @param boolean|string|Prepared $aditionalRestriction
+     * @param boolean|string $aditionalTable
      * @return array - Array para JSON
      */
     public function getQueryTable(TabelaConsulta $queryTable, $aditionalRestriction = false, $aditionalTable = false)

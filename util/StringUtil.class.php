@@ -147,7 +147,7 @@ abstract class StringUtil
      *
      * @param [type] $string
      * @param [type] $dicionario
-     * @return void
+     * @return string
      */
     public static function replaceByDictionary($string, $dicionario)
     {
@@ -163,7 +163,7 @@ abstract class StringUtil
      * função => funcao
      * 
      * @param string $string
-     * @return String
+     * @return string
      */
     public static function removeAcentuacao($string)
     {
@@ -184,9 +184,10 @@ abstract class StringUtil
      *
      * @param [type] $string
      * @param string $lang
-     * @return void
+     * @return string
      */
     public static function singular($string, $lang = 'pt-br')
     {
+       return rtrim(preg_replace('/(ões|ães|s|es)$/', '', $string));
     }
 }
