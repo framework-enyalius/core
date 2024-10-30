@@ -63,7 +63,7 @@ class MailUtil
      * 
      * 
      * @param string $from
-     * @param string $dest
+     * @param string|array $dest
      * @param string $title
      * @param string $message
      * @return boolean

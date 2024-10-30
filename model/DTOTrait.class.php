@@ -301,7 +301,7 @@ trait DTOTrait
                 $finalvalue = $valor;
                 if( $valor === false){
                     $finalvalue = 0;
-                }else if(empty($valor)){
+                }else if(!is_int($valor) && empty($valor)) {
                     $finalvalue = null;
                 }
                 $campos[\StringUtil::underscoreNumber($chave)] = $finalvalue;
