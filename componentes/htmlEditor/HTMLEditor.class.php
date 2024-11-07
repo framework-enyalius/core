@@ -72,7 +72,7 @@ class HTMLEditor extends Componente
         }
     }
 
-        /**
+    /**
      * Método que adiciona o editor de vídeo.
      *
      */
@@ -86,8 +86,8 @@ class HTMLEditor extends Componente
 
     public function addCodeView()
     {
-        if (!in_array('video', $this->confs[6][1])) {
-            $this->confs['toolbar'][6][1] = 'codeview';
+        if (!in_array('codeview', $this->confs['toolbar'][6][1])) {
+            $this->confs['toolbar'][6][1][] = 'codeview';
         }
     }
 
@@ -123,7 +123,7 @@ class HTMLEditor extends Componente
             $this->view->addAbsoluteCSS('/vendor/summernote/dist/summernote-bs4.min.css');
 
             self::$adicionado = true;
-            $this->view->addSelfScript('var editor = new Array();', true);        
+            $this->view->addSelfScript('let editor = new Array();', true);        
         }
         $this->view->addSelfScript($this->btnSelfScript, true);
 
@@ -137,23 +137,21 @@ class HTMLEditor extends Componente
         if(defined('IMAGE_UPLOAD_SERVICE')){
             $ret = rtrim($ret, '}');
             $ret .= ', callbacks: { 
-                            onImageUpload :function(files, editor, welEditable) {
-               
-                                var data = new FormData();
+                            onImageUpload :function(files) {
+                                let $editor = $(this);
+                                let data = new FormData();
                                 data.append("imagem", files[0]);
                                 $.ajax({
                                     url: "' .  IMAGE_UPLOAD_SERVICE. '",
-                                    cache: false,
-                                    contentType: false,
-                                    processData: false,
                                     data: data,
+                                    cache: false, contentType: false, processData: false,
                                     type: "post",
                                     success: function(url) {
-                                        var image = $("<img>").attr("src", "/" + url);
-                                        $("' . $this->id . '").summernote("insertNode", image[0]);
+                                        let image = $("<img>").attr("src", "/" + url);
+                                        $editor.summernote("insertNode", image[0]);
                                     },
-                                    error: function(data) {
-                                        console.log(data);
+                                    error: function (jqXHR, textStatus, errorThrown) {
+                                        console.error(textStatus + " " + errorThrown);
                                     }
                                 });
                             }

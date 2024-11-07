@@ -29,7 +29,7 @@ O PHP tem alguns métodos que facilitam a criação da modal sem necessidade alt
     $modal->addConf('conf', 'valor'); //Usado para adicionar alguma configuração na modal ver documentação do Bootstrap.
 ```
 
-#JS#
+## JS ##
 No JS cada modal recebe um ID (o id padrão é modalGeral).
 
 No exemplo anterior para acessa a modal pode ser usado o comando para mostrar em um evento especifico que não um link.

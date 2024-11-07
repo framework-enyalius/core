@@ -87,7 +87,6 @@ abstract class AbstractController
      *
      * @param mixed $value
      * @param [int] $pos
-     * @return void
      */
     protected function putArg($value, $pos = false)
     {
@@ -102,7 +101,6 @@ abstract class AbstractController
      * Método que remove algum arg para passar de um método para outro.
      *
      * @param [type] $pos
-     * @return void
      */
     protected function unsetArg($pos)
     {
@@ -239,7 +237,8 @@ abstract class AbstractController
     */
     protected function insertCascade()
     {
-        if (!isset($_GET['redirect'])) {
+        $redirect = false;
+        if (!isset($_REQUEST['redirect'])) {
             $routePattern = '/^[a-zA-Z0-9\/]+$/';
             if (preg_match($routePattern, $_GET['redirect'])) {
                 $this->redirect('/' . $this->getArg(0) . '/criarNovo');
@@ -282,10 +281,15 @@ abstract class AbstractController
     public function aboutEny()
     {
         if (DEBUG) {
-            $string = file_get_contents(CORE . 'enyalius');
-            $inicio = strpos($string, '# Versão');
-            echo 'Versão: ' . substr($string, $inicio + 10, 3);
+            $string = file_get_contents(CORE . 'composer.json');
+            $data = JSON::decode($string, true);
+            echo 'Versão: ' . $data['version'];
+            echo '<br> ';
+            echo 'Description: ' . $data['description'];
+            echo '<br> '; echo '<br> ';
+            
             echo '<br> Mais informações: <a href="https://gitlab.com/enyalius">https://gitlab.com/enyalius</a>';
+            echo '<br><img src="/logoEny" height="200" width="300" /> ' ;
             $this->view->setRenderizado();
         }
     }
