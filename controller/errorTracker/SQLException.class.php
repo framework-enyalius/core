@@ -24,7 +24,7 @@ class SQLException extends Exception
 
     /**
      * 
-     * @param Exception/String $e
+     * @param Exception | string $e
      * @param string $query
      * @param array $prepared
      */

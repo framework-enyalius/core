@@ -101,8 +101,8 @@ abstract class Login
 
     /**
      * 
-     * @param type $senhaUsuario
-     * @param type $senhaBanco
+     * @param string $senhaUsuario
+     * @param string $senhaBanco
      * @return boolean
      */
     protected function verificaSenha($senhaUsuario, $senhaBanco)
@@ -143,7 +143,7 @@ abstract class Login
     /**
      * 
      * @param string $senha
-     * @return String
+     * @return string
      * @deprecated since version 1.2
      */
     public function criptografaSenha($senha)
@@ -166,7 +166,11 @@ abstract class Login
     }
 
     /**
-     * Método que permite salvar um redirect em caso de login.
+     * Método que permite salvar um redirect em caso de login
+     * 
+     * Quando uma página que necessita de login for acessada,
+     * o sistema irá redirecionar para a página de login,
+     * após o login, o sistema irá redirecionar para a página
      *
      * @return void
      */
@@ -180,14 +184,14 @@ abstract class Login
      * redirect automatico
      * 
      * @param \AbstractController $c
-     * @param type $redirect
+     * @param string $redirect
      */
     public function redirect(\AbstractController $c, $redirect)
     {
 
         if (isset($_SESSION['LOGIN_REDIRECTION'])) {
             $r = $_SESSION['LOGIN_REDIRECTION'];
-            unset($_SESSION['LOGIN_REDIRECTION']);
+            unset($_SESSION['LOGIN_REDIRECTION']);//Consome o redirect
             
             $redirect = $r;
         }

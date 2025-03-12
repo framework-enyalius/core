@@ -12,7 +12,7 @@ class MoodleUtil
     /**
      * Token que permite sucessivas consultas ao web service do moodle
      * 
-     * @var String
+     * @var string
      */
     public static $token = false;
     public static $debug = false;
@@ -20,7 +20,7 @@ class MoodleUtil
 
     /**
      *
-     * @var String 
+     * @var string 
      */
     public static $site = 'https://moodle.canoas.ifrs.edu.br';
 
@@ -57,9 +57,9 @@ class MoodleUtil
      * 
      * 
      * @param string $servico
-     * @param Array(optional) $extras
-     * @param String(optional) $token 
-     * @return stdObject Objeto de retorno do serviço
+     * @param array(optional) $extras
+     * @param string(optional) $token 
+     * @return stdClass Objeto de retorno do serviço
      */
     public static function requisita($servico, $extras = '', $token = false)
     {

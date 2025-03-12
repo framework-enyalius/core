@@ -40,6 +40,7 @@ abstract class AbstractController
     {
         if (!empty($url)) {
             header('Location: ' . $url);
+            exit();
         }
     }
 

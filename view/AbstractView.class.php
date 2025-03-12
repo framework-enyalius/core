@@ -377,7 +377,7 @@ abstract class AbstractView
      */
     public function resetTemplates()
     {
-        $this->templates = array();
+        $this->templates = [];
     }
 
     /**

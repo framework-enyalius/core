@@ -65,6 +65,7 @@ class TemplateEngine extends \Smarty
     private function loadClassicFunctions(){
         $this->registerPlugin('modifier', 'sizeof', 'sizeof');
         $this->registerPlugin('modifier', 'count', 'count');
+        
         $this->registerPlugin('modifier', 'tplSelector','tplSelector');
         $this->registerPlugin('modifier', '_', '__');
         $this->registerPlugin('modifier', '__', '__');
@@ -72,7 +73,9 @@ class TemplateEngine extends \Smarty
         $this->registerPlugin('modifier', 'date', 'date');
         $this->registerPlugin('modifier', 'explode', 'explode');
         $this->registerPlugin('modifier', 'implode', 'implode');
-
+        
+        //Eny
+        $this->registerPlugin('modifier', 'ds', 'ds');
 
     }
 

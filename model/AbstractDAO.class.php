@@ -112,7 +112,7 @@ abstract class AbstractDAO extends AbstractModel
     /**
      *
      * @param string $condicao
-     * @return DTOInterface|boolean
+     * @return DTOInterface | boolean | mixed
      */
     public function getOneByCondition($condicao)
     {
@@ -399,7 +399,7 @@ abstract class AbstractDAO extends AbstractModel
      * Para retornar com a chave primário o argumento opcional deve estar setado como true.
      * 
      * @param PDOStatement $query
-     * @param bool $key
+     * @param bool|string $key
      * @return array
      */
     public function listByQuery($query, $key = false)

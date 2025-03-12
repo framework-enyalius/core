@@ -129,19 +129,26 @@ trait DTOTrait
     /**
      * Campos que deverão ser removidos do vetor de campos ignorados
      * 
-     * @param mixed $values
+     * @param ...mixed $values
      */
-    public function removeIgnored($values)
+    public function removeIgnored()
     {
-        $args = func_get_args();
+        $args = func_get_args();//Pega todo os argumentos passados para a função
         $fields = [];
-        foreach ($args as $field) {
-            if (is_array($field)) {
-                $fields = array_merge($fields, $field);
-            } else {
-                $fields[] = $field;
+   
+            foreach ($args as $field) {
+                if (is_array($field)) {
+                    $fields = array_merge($fields, $field);
+                } else {
+                    $pieces = explode(',', $field);
+                    if (sizeof($pieces) > 1) {
+                        $fields = array_merge($fields, $pieces);
+                    } else {
+                        $fields[] = $field;
+                    }
+                }
             }
-        }
+        
         $this->ignoreFields = array_diff($this->ignoreFields, $fields);
     }
 
@@ -358,7 +365,7 @@ trait DTOTrait
      * Retorna apenas um objeto da classe Repassada
      * 
      * @param string $condition
-     * @return DTOInterface
+     * @return DTOInterface | mixed
      */
     public static function getOneByCondition($condition)
     {

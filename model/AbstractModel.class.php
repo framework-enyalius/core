@@ -116,7 +116,7 @@ abstract class AbstractModel
      * @param mixed $order
      * @param int $limit
      * @param int $offset
-     * @return PDOStatement|boolean
+     * @return PDOStatement|boolean|PDORow|array
      */
     public function queryTable($table, $fields = '*', $condition = null, $order = null, $limit = null, $offset = null)
     {

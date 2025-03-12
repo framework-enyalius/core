@@ -20,7 +20,7 @@ class PGHelper extends BDHelper
      * a operação garantindo a consistência dos dados e a normalização dos mesmos.
      *
      * @param string  $tabela = Nome da tabela que fornecerá o próximo valor
-     * @return Integer $proximoValor = Valor do próximo valor auto-incrementável.
+     * @return int $proximoValor = Valor do próximo valor auto-incrementável.
      */
     public function nextValue($tabela)
     {
@@ -49,8 +49,8 @@ class PGHelper extends BDHelper
     /**
      * Método que prepara o LargeObject ou o array de bytes para salvar em coluna
      * 
-     * @param type $file
-     * @param type [$type] Tipo do salvamento em coluna byte ou largeObject - Padrão lo
+     * @param mixed $file
+     * @param string Tipo do salvamento em coluna byte ou largeObject - Padrão lo
      */
     public function saveFileInColunm($file, $type = 'lo')
     {
@@ -64,7 +64,7 @@ class PGHelper extends BDHelper
     /**
      * 
      * @param string $file
-     * @return type
+     * @return int
      * @throws SQLException
      */
     private function writeOID($file)
@@ -96,10 +96,10 @@ class PGHelper extends BDHelper
      * @param string $table - nome da tabela
      * @param string $colunm
      * @param int $id - seletor
-     * @param type $extras - Opções extras que podem ser usados 
+     * @param array $extras - Opções extras que podem ser usados 
      * @throws ProgramacaoException
      */
-    public function readFile($table, $colunm, $id, $extras = array())
+    public function readFile($table, $colunm, $id, $extras = [])
     {
         $tableF = explode('.', $table);
         $str = sizeof($tableF) > 1 ? $tableF[1] : $tableF[0];

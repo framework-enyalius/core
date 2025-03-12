@@ -1,6 +1,7 @@
 #!/bin/bash
 # ENYalius
 
+# 1.7.4: Padronizando com a versão do framework
 # Versão 4.0: Gooo RevisãoOnline
 # 3.4: Removido a dependencia do container do composer. Agora utiliza o CI que fica compativel com o ambiente de deploy
 # 3.3: Funcionando no ming e no cygwin
@@ -43,7 +44,8 @@ Extras
 
 Docker
   bash              Inicia o bash da imagem docker. Use: eny bash server.
-  renew	| stopall    Limpa todos os container dockers.
+  renew	| stopall   Limpa todos os container dockers.
+  docker-clean      Remove coisas desnecessárias do docker para liberar espaço no disco.
 
 "
 function _clear(){
@@ -233,13 +235,13 @@ function yarn(){
     docker run --rm -v "$ENYPWD":/app enyalius/ci yarn $@
 }
 
-function composer(){
+composer(){
     _clear
     _echo "composer $@"
     docker run --rm -v "$ENYPWD":/app enyalius/composer composer $@
 }
 
-function require(){
+require(){
     if [ -f ".composer.lock" ]
     then
         composer require $1
@@ -248,7 +250,7 @@ function require(){
     fi
 }
 
-function start(){
+start(){
     if [ -f "ambienteDev.sh" ]
     then
         ./ambienteDev.sh $@
@@ -262,12 +264,12 @@ function start(){
     fi
 }
 
-function pgAdmin(){
+pgAdmin(){
     mkdir -p /home/$USER/.eny/pgAdmin
     docker run -d -p 5050:5050 -e UID=$(id -u) -e GID=$(id -u) -e SERVER_MODE=false -v /home/$USER/.eny/pgAdmin:/data chorss/docker-pgadmin4
 }
 
-function inicia_browsersync(){
+inicia_browsersync(){
 	docker stop browser-sync
 	docker rm browser-sync
 	
@@ -281,7 +283,7 @@ function inicia_browsersync(){
            start --proxy "$1" --files "./$PUBLIC_DIR/css/*.css" "app" "./$PUBLIC_DIR/js/*.js" $2 $3 $4 $5	
 }
 
-function geraDadosRepositorio(){
+geraDadosRepositorio(){
     if [[ -n $2 && $2 == '--noforce' ]]; then
        lname=$(sed -n 's/.*name *= *\([^ ]*.*\)/\1/p' < .git/config)
        lemail=$(sed -n 's/.*email *= *\([^ ]*.*\)/\1/p' < .git/config)     
@@ -432,7 +434,7 @@ function inicia_gulp(){
     docker run -v "$ENYPWD":/app enyalius/ci gulp $@
 }
 
-function update(){
+update(){
     so=$(so)
     cd /tmp && curl https://gitlab.com/enyalius/core/raw/master/enyalius -O
     case "$so" in
@@ -449,11 +451,38 @@ function update(){
     version
 }
 
-function version(){
+version(){
     echo '-------------------'
 	echo -n $(basename "$0")
 	grep '^# Versão ' "$0" | tail -1 | cut -d : -f 1 | tr -d \#  	# Extrai a versão diretamente dos cabeçalhos do programa
     echo '-------------------'
+}
+
+get_free_space() {
+  # Obtém o espaço livre em kilobytes da partição raiz (/)
+  local free_space=$(df --output=avail / | tail -n 1 | tr -d ' ')
+
+  # Verifica se conseguiu capturar o espaço livre
+  if [[ -z "$free_space" || ! "$free_space" =~ ^[0-9]+$ ]]; then
+    echo "Error getting free space" >&2
+    return 1
+  fi
+
+  # Retorna o espaço livre
+  echo "$free_space"
+}
+
+docker_clean(){
+    free_space_ini=$(get_free_space)
+    echo "limpando imagens"
+
+    docker rmi $(docker images -f "dangling=true" -q)
+
+    docker builder prune -f
+    free_space_fim=$(get_free_space)
+
+    _clear
+    echo "Espaço liberado: $(((free_space_fim - free_space_ini)/1000000)) GB"
 }
 
 ############################## Tratamento das opções de linha de comando
@@ -527,6 +556,13 @@ case "$1" in
         exit 0
     ;;
 
+    --docker-clean | clean)
+        _clear
+        echo "Iniciando o processo de limpeza"
+        docker_clean
+
+    ;;
+
     start)
         start $@
         exit 0
@@ -590,9 +626,6 @@ case "$1" in
         docker rm $(docker ps -a -q)
     ;;
 
-    clean )
-	docker rmi $(docker images -f "dangling=true" -q)
-    ;;
 
     -ci | --ci | ci | testci)       
         docker run -it -v $PWD:/app enyalius/ci

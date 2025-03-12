@@ -5,7 +5,19 @@ namespace core\libs\login;
 use AbstractModel;
 
 /**
- * Undocumented class
+ * Classe que permite fazer login utilizando tabelas no banco de dados
+ * -------------------------------------------------------------------
+ * 
+ * Ela utiliza 3 campos no banco de dados:
+ *
+ * - email
+ * - senha
+ * - ativo
+ *
+ * O campo ativo é utilizado para verificar se o usuário está ativo ou não.
+ *
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
+ * @package core\libs\login
  */
 class LoginBanco extends Login
 {
@@ -14,12 +26,14 @@ class LoginBanco extends Login
 
     /**
      * Modelo de conexão ao banco de dados
-     * @var \AbstractModel 
+     * @var AbstractModel 
      */
     private $modelo;
     private $campoIdUsuario;
-    private $camposAceitosLogin = array('email');
-    private $camposAdicionais = array();
+    private $camposAceitosLogin = ['email'];
+    private $camposAdicionais = [];
+
+    private $email;
 
     /**
      * Construtor que determina qual vai ser a chave criptográfica
@@ -28,7 +42,7 @@ class LoginBanco extends Login
      * @param string $chave - Chave criptográfica para salgar algoritmo
      * @param string $tabelaLogin
      */
-    public function __construct($chave, \AbstractModel $model, $tabelaLogin = 'usuario')
+    public function __construct($chave, AbstractModel $model, $tabelaLogin = 'usuario')
     {
         $this->tabelaLogin = $tabelaLogin;
         $this->chave = $chave;
@@ -96,7 +110,6 @@ class LoginBanco extends Login
 
     public function verificaLoginSenha($login, $senha)
     {
-        //$this->modelo->prepareMode();
         $consulta = $this->modelo->queryTable($this->tabelaLogin,
                 'senha, ' . $this->campoIdUsuario . $this->getCamposAdicionais(),
                 $this->montaCondicao($login));
@@ -125,13 +138,13 @@ class LoginBanco extends Login
     /**
      * Método genérico que recupera o usuario pelo seu id
      * 
-     * @param string $usuario
-     * @param \AbstractModel $modelo
+     * @param int $usuarioID
+     * @param AbstractModel $modelo
      */
-    public function recuperaUsuario($usuario, \AbstractModel $modelo)
+    public function recuperaUsuario($usuarioID, AbstractModel $modelo)
     {
         $consulta = $modelo->queryTable($this->tabelaLogin, 'usuario',
-                'id_usuario = ' . $this->idUsuario);
+                'id_usuario = ' . $usuarioID);
     }
 
     public function setModelo(AbstractModel $modelo)

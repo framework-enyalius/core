@@ -33,19 +33,19 @@ class AvatarUtil
      * Get either a Gravatar URL or complete image tag for a specified email address.
      *
      * @param string $email The email address
-     * @param string $d Default imageset to use [ 404 | mp | identicon | monsterid | wavatar ]
-     * @param string $s Size in pixels, defaults to 35px [ 1 - 2048 ]
+     * @param string $default Default imageset to use [ 404 | mp | identicon | monsterid | wavatar ]
+     * @param string $s Size in pixels, defaults to 64px [ 1 - 2048 ]
      * @param string $r Maximum rating (inclusive) [ g | pg | r | x ]
-     * @param boole $img True to return a complete IMG tag False for just the URL
+     * @param boolean $img True to return a complete IMG tag False for just the URL
      * @param array $atts Optional, additional key/value attributes to include in the IMG tag
      * @return string containing either just a URL or a complete image tag
      * @source https://gravatar.com/site/implement/images/php/
      */
-    public static function gravatar($email, $d = 'mp', $s = 35,  $r = 'g', $img = false, $atts = array())
+    public static function gravatar($email, $default = 'mp', $s = 64,  $r = 'g', $img = false, $atts = array())
     {
         $url = 'https://www.gravatar.com/avatar/';
-        $url .= md5(strtolower(trim($email ?? '')));
-        $url .= "?s=$s&d=$d&r=$r";
+        $url .= hash( 'sha256', strtolower(trim($email ?? '')));
+        $url .= "?s=$s&d=" . urlencode($default) ."&r=$r";
         if ($img) {
             $url = '<img src="' . $url . '"';
             foreach ($atts as $key => $val)
