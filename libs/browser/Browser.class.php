@@ -2,6 +2,8 @@
 
 namespace core\libs\browser;
 
+use ProgramacaoException;
+
 /**
  * Classe que permite navegar em outros sistemas.
  * 
@@ -12,7 +14,9 @@ abstract class Browser
 {
 
     /**
-     * @var CurlResourse
+     * @var \CurlHandle
+     * @access protected
+     * @link http://php.net/manual/pt_BR/class.curl.php
      */
     protected $ch;
     protected $options;
@@ -21,14 +25,15 @@ abstract class Browser
     private $result = null;
     private $body;
     private $cookieFile;
-    private $cookies = array();
+    private $cookies = [];
     protected $url = false;
     private $debug = false;
 
     /**
+     * Construtor da classe que inicializa o cURL e define o arquivo de cookies.
      * 
-     * @param EnderecoCookieFile $cookieFile
-     * @throws Exception
+     * @param string $cookieFile
+     * @throws ProgramacaoException
      */
     public function __construct($cookieFile = false)
     {
@@ -37,7 +42,7 @@ abstract class Browser
         $this->ch = curl_init();
 
         if (FALSE === $this->ch) {
-            throw new \ProgramacaoException('failed to initialize');
+            throw new ProgramacaoException('failed to initialize');
         }
         $this->options();
     }
@@ -45,8 +50,8 @@ abstract class Browser
     /**
      * Realiza a requisição propiamente dita. Caso tenha sido setada 
      * 
-     * @param type $url
-     * @throws Exception
+     * @param string $url
+     * @throws ProgramacaoException
      */
     public function requisita($url = false)
     {
@@ -57,9 +62,9 @@ abstract class Browser
         curl_setopt_array($this->ch, $this->options);
         $result = curl_exec($this->ch);
         if (FALSE === $result) {
-            throw new \ProgramacaoException(curl_error($this->ch), curl_errno($this->ch));
+            throw new ProgramacaoException(curl_error($this->ch), curl_errno($this->ch));
         }
-        $result = utf8_decode($result);
+        $result = mb_convert_encoding($result, 'ISO-8859-1', 'UTF-8');
         $headerSize = curl_getinfo($this->ch, CURLINFO_HEADER_SIZE);
         $this->header = substr($result, 0, $headerSize);
         $this->result = substr($result, $headerSize, strlen($result) - $headerSize);
@@ -78,7 +83,7 @@ abstract class Browser
     /**
      * Array chave valor de variaveis do tipo post.
      * 
-     * @param Array $array
+     * @param array $array
      */
     public function setRequestArray($array)
     {
@@ -90,7 +95,7 @@ abstract class Browser
     public function setUrl($url)
     {
         if (!($url == filter_var($url, FILTER_SANITIZE_URL))) {
-            throw new \ProgramacaoException("URL Inválida" . $url, 1);
+            throw new ProgramacaoException("URL Inválida $url", 1);
         }
         $this->url = $url;
         $this->options[CURLOPT_URL] = $url;
@@ -113,15 +118,16 @@ abstract class Browser
     }
 
     /**
-     * Retorna uma string com 
-     * @return String
+     * Retorna uma string com o resultado do corpo da requisição.
+     *  
+     * @return string
      */
     public function getResult()
     {
         if (is_null($this->result)) {
             $this->requisita();
         }
-        return utf8_encode($this->result);
+        return mb_convert_encoding($this->result, 'UTF-8', mb_list_encodings());
     }
 
     public function imprimeHeader($fonte = true)
