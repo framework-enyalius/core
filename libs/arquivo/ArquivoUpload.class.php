@@ -15,7 +15,8 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
     private $tipo;
     private $oid;
     private $id = false;
-    private $extensao = false;
+    private $extensao = false; 
+
 
     public function __construct($arquivo)
     {
@@ -122,6 +123,15 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
     }
 
     /**
+     * Retorna o hash md5 do arquivo
+     * 
+     * @return string - hash md5 do arquivo
+     */
+    public function getMd5(){
+        return md5_file($this->endServidor);
+    }
+
+    /**
      * Método que move o arquivo enviado para um determinado diretório.
      * 
      * @param string $diretorio - diretorio para onde será movido o arquivo
@@ -170,6 +180,12 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
         }
     }
 
+    /**
+     * Gera um nome com slugs a partir do nome do arquivo
+     * 
+     * @param mixed $nome
+     * @return string
+     */
     public function nomePorValor($nome = false)
     {
         $nomeTmp = $nome == false ? $this->nome : $nome;
@@ -194,6 +210,12 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
         }
         return $nome . '.' . $this->getExtensao();
     }
+
+    public function nomePorMd5()
+    {
+        return $this->getMd5() . '.' . $this->getExtensao();
+    }
+
 
     public function getExtensao()
     {
