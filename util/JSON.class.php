@@ -48,7 +48,7 @@ class JSON
         array_walk_recursive($array, function(&$item, $key) {
             if(is_string($item)){
                 if (!mb_detect_encoding($item, 'utf-8', true)) {
-                    $item = utf8_encode($item);
+                    $item = mb_convert_encoding($item, 'UTF-8', 'ISO-8859-1');
                 }
             }
         });
@@ -92,24 +92,27 @@ class JSON
 
     public static function decode($jsonString, $asArray = false, $depth = 512, $options = JSON_BIGINT_AS_STRING)
     {
-        if (!is_string($jsonString) || !$jsonString)
-            return NULL;
+        if (!is_string($jsonString) || !$jsonString){
+            if((is_array($jsonString) && $asArray) || (is_object($jsonString) && !$asArray)){
+                return $jsonString;
+            }
+            return null;
+        }
    
-
         $result = \json_decode($jsonString, $asArray, $depth, $options);
 
-        if ($result === NULL)
+        if ($result === null)
             switch (self::getLastError()) {
                 case JSON_ERROR_SYNTAX :
                     // Try to clean json string if syntax error occured
-                    $jsonString = self::clean($jsonString);
-                   
-
+                    $jsonString = self::clean($jsonString);        
                     $result = \json_decode($jsonString, $asArray, $depth, $options);
                     break;
 
                 default:
-                
+                    $jsonLimpo = preg_replace('/[\x00-\x1F\x7F-\xFF]/', '', $jsonString); // Remove caracteres de controle e estendidos
+                    $result = \json_decode($jsonLimpo, $asArray, $depth, $options);
+
             }
             
         return $result;
