@@ -667,9 +667,20 @@ case "$1" in
         _clear
         #Pega um server que pode rodar o PHPUnit
         server=`docker ps -f "ancestor=enyalius/fulldev" --format "{{.Names}}"`
+
+        if [ -z "$server" ]; then
+            server=`docker ps -f "ancestor=enyalius/fulldev:php8-0" --format "{{.Names}}"`
+        fi
+
+        if [ -z "$server" ]; then
+            echo "Nenhum container do Enyalius encontrado. Inicie o ambiente de desenvolvimento com o comando: eny start"
+            exit 1
+        fi
+
         echo "ATENÇÃO: Vou rodar o phpUnit na VM $server!"
         echo ''
-        docker container exec $server sh -c "cd /app && /app/vendor/bin/phpunit $2 $3 $4 $5"
+        ESCAPED=$(echo "$2 $3 $4 $5 $6 $7 $8 $9" | sed 's/(/\\(/g; s/)/\\)/g; s/ /\\ /g')        echo "Rodando o phpUnit com os seguintes parâmetros: $ESCAPED"    
+        docker container exec $server sh -c "cd /app && /app/vendor/bin/phpunit $ESCAPED"
         exit 0
     ;;
     
