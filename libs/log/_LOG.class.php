@@ -2,12 +2,11 @@
 
 use core\libs\log\EnyLOG;
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * Classe util para os principais logs no sistema
+ * 
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
-
 class _LOG
 {
 
@@ -29,7 +28,6 @@ class _LOG
     public static function fatalError($message){
         self::iniciaLogger();
         self::$logger->error($message);
-        MailUtil::send(MAIL_USER, MAIL_USER, '[fatal error]', $message);
     }
 
     public static function error($message, ...$extras)

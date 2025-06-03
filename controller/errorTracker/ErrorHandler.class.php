@@ -44,7 +44,8 @@ class ErrorHandler {
     }
 
     /**
-    * Envia um email para os programadores do sistema e caso a variável esteja indefinida manda para o e-mail DEV marcio.
+    * Envia um email para os programadores do sistema e caso a variável 
+    * esteja indefinida manda para o e-mail DEV marcio.
     * #TODO ver esse troço
     */
     public static function mandarEmail($e, $severidade) {

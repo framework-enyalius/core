@@ -4,24 +4,31 @@ namespace core\libs\log;
 
 use Psr\Log\AbstractLogger;
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * Summary of EnyLOG
+ * 
+ * 
  */
-
 class EnyLOG extends AbstractLogger
 {
 
-    private $file = ROOT . '../z_data/ENY_LOG.log';
-    private $fileError = ROOT . '../z_data/ENY_ERROR_LOG.log';
+    private $file;
+    private $fileError;
 
-    public function log($level, $message, array $context = array()): void
+    public function __construct()
+    {
+        $date = date('Y-m-d');
+        $this->file = ROOT . '../z_data/logs/ENY_LOG_' . $date . '.log';
+        $this->fileError = ROOT . '../z_data/logs/ENY_ERROR_LOG_' . $date . '.log';
+
+    }
+
+    public function log($level, $message, array $context = []): void
     {
         $this->escreveNoArquivo($message, $level, $this->file);
     }
 
-    public function error($message, array $context = array())
+    public function error($message, array $context = [])
     {
         $this->escreveNoArquivo($message . ']#[Detalhes]' . $this->getDetalhes(), \Psr\Log\LogLevel::ERROR, $this->fileError);
     }
