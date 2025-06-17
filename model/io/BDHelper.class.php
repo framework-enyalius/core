@@ -167,6 +167,13 @@ class BDHelper
         $this->lastQuery = $sql;
         if ($this->debug || self::$debugGlobal) {
             DebugUtil::showCode($sql);
+            $trace = debug_backtrace();
+            foreach ($trace as $entry) {
+                if (isset($entry['file'], $entry['line'])) {
+                    echo "Arquivo: " . $entry['file'] . " | Linha: " . $entry['line'] . "<br>";
+                }
+            }
+
         }
         try {
             if($this->prepareMode){
