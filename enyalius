@@ -345,14 +345,12 @@ function create(){
     geraDadosRepositorio
     
     git clone https://gitlab.com/enyalius/base.git /tmp/base
-    git submodule add https://gitlab.com/enyalius/core.git
 
     cp -r /tmp/base/* .
 
 
     mkdir -p z_data/templates_c
     
-    git submodule add https://gitlab.com/enyalius/core.git
 
     senha=`dbus-uuidgen`
 
