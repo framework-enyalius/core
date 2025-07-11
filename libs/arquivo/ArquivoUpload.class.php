@@ -8,11 +8,11 @@
  */
 class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
 {
+    use MagicData;
 
     private $endServidor;
     private $erro;
     private $tamanho;
-    private $tipo;
     private $oid;
     private $id = false;
     private $extensao = false; 
@@ -43,7 +43,7 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
         $this->endServidor = $arquivo['tmp_name'];
         $this->erro = $arquivo['error'];
         $this->tamanho = $arquivo['size'];
-        $this->tipo = $arquivo['type'];
+        $this->setTipo($arquivo['type']);
         $this->nome = $arquivo['name'];
     }
 
@@ -75,6 +75,8 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
         }
     }
 
+
+
     /**
      * 
      * @return string
@@ -97,15 +99,7 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
         return $this->tamanho;
     }
 
-    /**
-     * Retorna o mime/type do arquivo
-     * 
-     * @return string Mime do arquivo
-     */
-    public function getTipo()
-    {
-        return $this->tipo;
-    }
+   
 
     public function getNome()
     {

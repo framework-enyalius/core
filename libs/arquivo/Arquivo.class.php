@@ -1,8 +1,11 @@
 <?php
 
 abstract class Arquivo{
+    use MagicData;
     protected $movido = false;
     protected $nome;
+
+    protected $tipo;
 
     /**
      * 1 - Salvo em diretorio
@@ -22,6 +25,26 @@ abstract class Arquivo{
 
     public function getNome(){
         return $this->nome;
+    }
+
+    public function gerarBase64()
+    {
+        $conteudo = file_get_contents($this->getArquivo());
+        return base64_encode($conteudo);
+    }
+
+     /**
+     * Retorna o mime/type do arquivo
+     * 
+     * @return string Mime do arquivo
+     */
+    public function getTipo()
+    {
+        return $this->tipo;
+    }
+
+    public function getMimeType(){
+        return $this->getTipo();
     }
 
 }
