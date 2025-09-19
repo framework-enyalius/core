@@ -34,6 +34,7 @@ class ErrorHandler {
         if (DEBUG == true) {
             $this->errosSistema = $this->geraHtml($e, $severidade);
         } else {
+            _LOG::error($e);
             $this->mandarEmail($e, $severidade);
         }
         if($sair && DEBUG){                     
