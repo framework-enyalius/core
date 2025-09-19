@@ -90,7 +90,7 @@ abstract class ValidatorUtil
             } else if (is_string($value)) {   
                 //https://stackoverflow.com/questions/69207368/constant-filter-sanitize-string-is-deprecated
                 $str = preg_replace('/\x00|<[^>]*>?/', '', $value);
-                $array[$key] = str_replace(["'", '"'], ['&#39;', '&#34;'], $str);              
+                $array[$key] = trim(str_replace(["'", '"'], ['&#39;', '&#34;'], $str));              
             } else {
                 $array[$key] = filter_var($value, FILTER_DEFAULT);
                 continue;

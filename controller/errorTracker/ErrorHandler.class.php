@@ -41,6 +41,7 @@ class ErrorHandler {
         }else if($sair){
             header('Location: '. ERROR_PAGE);
         }     
+        throw $e;
     }
 
     /**
