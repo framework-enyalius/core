@@ -361,6 +361,10 @@ trait DTOTrait
         return self::DAO()->getById($id);
     }
 
+    public static function getById($id){
+        return self::getOne($id);
+    }
+
     /**
      * Retorna apenas um objeto da classe Repassada
      * 
