@@ -107,7 +107,9 @@ abstract class Login
      */
     protected function verificaSenha($senhaUsuario, $senhaBanco)
     {
-        if (strcmp($this->criptografaSenha($senhaUsuario), $senhaBanco) === 0) {
+        $senhaCriptografada = (string)$this->criptografaSenha($senhaUsuario);
+        $senhaBanco = (string)$senhaBanco;
+        if (strcmp($senhaCriptografada, $senhaBanco) === 0) {
             return true;
         } else {
             return false;
