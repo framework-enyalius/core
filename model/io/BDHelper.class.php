@@ -146,14 +146,9 @@ class BDHelper
 
     public function queryAsArray($sql)
     {
-        $return = [];
-        $data = [];
-
-        foreach ($this->database->query($sql) as $return) {
-            array_push($data, $return);
-        }
-
-        return $data;
+        // Executa a query e busca todos os resultados como um array associativo.
+        $stmt = $this->query($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     /**
