@@ -29,7 +29,7 @@ Eny.Modal = function(obj) {
                 var link = this;
                 console.log($(this).attr('href'));
                 $.get($(this).attr('href'), function(data, textStatus, jqXHR) {
-                    $(`${ID} .modal-header`).html(data);
+                    $(`${ID} .modal-body`).html(data);
                     if(funcaoAdicional){                        
                         funcaoAdicional(link, obj)
                     }
