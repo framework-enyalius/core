@@ -210,7 +210,7 @@ abstract class AbstractController
         $this->setRenderizado();
         http_response_code($code);
         if (is_array($content) || is_object($content)) {
-            //header('Content-Type: application/json; charset=utf-8'); #precisa repassar varias funções no revisão para evitar erro no cliente
+            header('Content-Type: application/json; charset=utf-8'); #precisa repassar varias funções no revisão para evitar erro no cliente
             echo JSON::encode($content);
         } else {
             echo $content;
