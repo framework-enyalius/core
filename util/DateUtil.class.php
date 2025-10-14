@@ -151,7 +151,9 @@ class DateUtil
      */
     public static function formataDataExtenso($dataOriginal, $comHora = false)
     {
-
+        if(empty($dataOriginal)){
+            return 'Data indisponível';
+        }
         $parts = explode(' ', $dataOriginal);
         $data = isset($parts[0]) ? $parts[0] : '';
         $hora = isset($parts[1]) ? $parts[1] : '';
