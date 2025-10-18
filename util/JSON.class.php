@@ -120,15 +120,18 @@ class JSON
    
         $result = \json_decode($jsonString, $asArray, $depth, $options);
 
-        if ($result === null)
-            switch (self::getLastError()) {
-                case JSON_ERROR_SYNTAX :
-                    // Try to clean json string if syntax error occured
-                    $jsonString = self::clean($jsonString);        
-                    $result = \json_decode($jsonString, $asArray, $depth, $options);
-                    break;
+        if ($result === null){
+            // switch (self::getLastError()) {
+            //     case JSON_ERROR_SYNTAX :
+            //         // Try to clean json string if syntax error occured
+            //         $jsonString = self::clean($jsonString);     
+                     
+            //         $jsonString = self::repair_unescaped_quotes($jsonString);      
+                    
+            //         $result = \json_decode($jsonString, $asArray, $depth, $options);
+            //         break;
 
-                default:
+            //     default:
                     return self::extract_and_decode_json($jsonString, $asArray);
             }
             
@@ -201,10 +204,12 @@ class JSON
         $json = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F]/u', '', $json);
         $json = self::escape_control_chars_in_strings($json);
 
-        $json = self::repair_unescaped_quotes($json);   
-
+        
         $obj = @json_decode($json, $assoc ? true : false);
         if ($obj === null) {
+            $json = self::repair_unescaped_quotes($json); //Tenta reparar aspas não-escapadas
+            $obj = @json_decode($json, $assoc ? true : false);
+  
             _LOG::error("err: " . json_last_error_msg() . "\n\nRAW:\n" . $json);
         }
         return $obj;
@@ -247,57 +252,61 @@ class JSON
 
 
     private static function repair_unescaped_quotes(string $s): string {
+        $out = '';
         $len = strlen($s);
         $inString = false;
         $escape = false;
-        $out = '';
+
         for ($i = 0; $i < $len; $i++) {
             $ch = $s[$i];
 
-            if (!$inString) {
-                // possível início de string: " após : , [ ou { (ignorando espaços)
-                if ($ch === '"') {
-                    $j = $i - 1;
-                    while ($j >= 0 && ctype_space($s[$j])) $j--;
-                    $prev = $j >= 0 ? $s[$j] : '';
-                    if ($prev === ':' || $prev === ',' || $prev === '[' || $prev === '{') {
-                        $inString = true;
-                    }
-                }
-                $out .= $ch;
-                continue;
-            }
-
-            // dentro de string
-            if ($escape) {
-                $out .= $ch;
-                $escape = false;
-                continue;
-            }
-
-            if ($ch === '\\') {
-                $out .= $ch;
-                $escape = true;
-                continue;
-            }
-
-            if ($ch === '"') {
-                // se for fechamento de string (seguido por espaço e , } ] ), fecha; senão, escapa
-                $k = $i + 1;
-                while ($k < $len && ctype_space($s[$k])) $k++;
-                $next = $k < $len ? $s[$k] : '';
-                if ($next === ',' || $next === '}' || $next === ']' ) {
-                    $inString = false;
+            if ($inString) {
+                if ($escape) {
                     $out .= $ch;
+                    $escape = false;
                     continue;
                 }
-                // caso contrário, é uma aspa literal não-escapada: escape-a
-                $out .= '\\"';
+
+                if ($ch === '\\') {
+                    $out .= $ch;
+                    $escape = true;
+                    continue;
+                }
+
+                if ($ch === '"') {
+                    // lookahead: next non-space char
+                    $k = $i + 1;
+                    while ($k < $len && ctype_space($s[$k])) $k++;
+                    $next = $k < $len ? $s[$k] : '';
+
+                    // se for fechamento provável, fecha; caso contrário trata como aspa literal e escapa
+                    if ($next === ',' || $next === '}' || $next === ']' ) {
+                        $inString = false;
+                        $out .= $ch;
+                        continue;
+                    }
+
+                    // aspa literal não-escapada dentro da string -> escape-a
+                    $out .= '\\"';
+                    continue;
+                }
+
+                // caractere normal dentro da string
+                $out .= $ch;
+                continue;
+            }
+
+            // não está em string
+            if ($ch === '"') {
+                // início de string (não considerar escapes aqui, pois fora de string não há escape ativo)
+                $inString = true;
+                $out .= $ch;
                 continue;
             }
 
             $out .= $ch;
         }
+
         return $out;
     }
 
