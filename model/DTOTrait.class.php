@@ -280,7 +280,10 @@ trait DTOTrait
                 continue;
             }
             //ver de usar os get e sets
-            $this->{StringUtil::toCamelCase($attr)} = $value;
+            $atributo = StringUtil::toCamelCase($attr);
+            if(property_exists($this, $atributo)){
+                $this->{StringUtil::toCamelCase($attr)} = $value;
+            } 
         }
     }
 
