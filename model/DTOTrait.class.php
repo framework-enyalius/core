@@ -308,6 +308,8 @@ trait DTOTrait
      */
     public function getUpdateArray()
     {
+        $mapa = self::DAO()->getColunms();
+        
         $campos = [];
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
@@ -317,7 +319,8 @@ trait DTOTrait
                 }else if(!is_int($valor) && empty($valor)) {
                     $finalvalue = null;
                 }
-                $campos[\StringUtil::underscoreNumber($chave)] = $finalvalue;
+                $indice =  isset($mapa[$chave]) ?  $mapa[$chave] : \StringUtil::underscoreNumber($chave);
+                $campos[$indice] = $finalvalue;
             }
         }
         return $campos;
