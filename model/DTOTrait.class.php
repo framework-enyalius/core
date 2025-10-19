@@ -40,7 +40,9 @@ trait DTOTrait
     {
         if (!property_exists($this, 'id')) {
             $metodo = 'setId' . self::DTOClass();
-            $this->{$metodo}($id);
+            if(method_exists($this, $metodo)){
+                $this->{$metodo}($id);
+            }
         } else {
             $this->id = $id;
         }

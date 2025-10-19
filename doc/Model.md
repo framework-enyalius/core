@@ -1,6 +1,6 @@
 ##Model
 
-O model no Enyalius normalmente é composto por 2 classes a Classe [DTO](doc/model/dto.md) e a classe [DAO](doc/model/dto.md).
+O model no Enyalius normalmente é composto por 2 classes a Classe [DTO](/doc/model/dto.md) e a classe [DAO](/doc/model/dao.md).
 
 Usuario.class.php
 ```
