@@ -34,15 +34,16 @@ trait DTOTrait
     /**
      * Utiliza como condição de seleção a chave primária
      *
-     * @return string - Condição para selecionar um dado unico na tabela
+     * @return mixed - Condição para selecionar um dado unico na tabela
      */
     public function setID($id)
     {
         if (!property_exists($this, 'id')) {
             $metodo = 'setId' . self::DTOClass();
-            if(method_exists($this, $metodo)){
-                $this->{$metodo}($id);
+            if(property_exists($this, 'id' . self::DTOClass())){
+                $this->{$metodo}($id);         
             }
+            
         } else {
             $this->id = $id;
         }

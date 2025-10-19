@@ -56,8 +56,8 @@ class EnyLOG extends AbstractLogger
             'backtrace' => json_encode(debug_backtrace()),
             'POST' => json_encode($_POST),
             'SESSION' => json_encode($session),
-            'userAgent' => $_SERVER['HTTP_USER_AGENT'],
-            'url' => $_SERVER['REQUEST_URI'],
+            'userAgent' => $_SERVER['HTTP_USER_AGENT']??'CURL',
+            'url' => $_SERVER['REQUEST_URI']??'\0/',
         ];
         return json_encode($dados);
     }
