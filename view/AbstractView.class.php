@@ -524,7 +524,6 @@ abstract class AbstractView
     public function setDescription($description)
     {
         $this->description = Lang::get($description);
-        $this->addMetaTag('twitter:description', $this->description); 
         return $this;
     }
 

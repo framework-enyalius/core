@@ -7,11 +7,15 @@
 
 namespace core\view;
 
+use AllowDynamicProperties;
+
 /**
  * Description of OpenGraph
  *
- * @author marci
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  */
+//alow dynamic properties in this class for backward compatibility with older PHP versions
+#[AllowDynamicProperties]
 class OpenGraph
 {
     private $view;
