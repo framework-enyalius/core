@@ -1,6 +1,7 @@
 <?php
 
 namespace core\view\templateEngine;
+use Smarty\Smarty;
 
 /**
  * Classe que gerencia a biblioteca de templates no caso o Smarty.
@@ -10,7 +11,7 @@ namespace core\view\templateEngine;
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 2.0.0
  */
-class TemplateEngine extends \Smarty
+class TemplateEngine extends Smarty
 {
 
     public function __construct($cache = false)
