@@ -73,7 +73,21 @@ class EnyLOG extends AbstractLogger
         // 4o: usuário
         // 3o: a mensagem propriamente dita
         // 5o: uma quebra de linha
-        $message = preg_replace( "/\r|\n/", "", $message);
+        // Normalize non-string inputs (arrays/objects) to JSON so we don't lose structure
+        if (is_array($message) || is_object($message)) {
+            $message = json_encode($message, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        } else {
+            // Force to string to avoid warnings
+            $message = (string) $message;
+        }
+
+        // Remove any kind of newline/line-separator characters so logs remain single-line.
+        // This covers CR/LF, vertical tab, form feed and Unicode line separators U+2028/U+2029.
+        $message = preg_replace('/\r\n|\r|\n|\x0B|\f|\x{2028}|\x{2029}/u', ' ', $message);
+
+        // Collapse multiple whitespace characters into single space and trim edges
+        $message = preg_replace('/[\s\t]+/u', ' ', $message);
+        $message = trim($message);
         $msg = sprintf("[%s]#[%s]#[%s]#[MESSAGE: %s]%s", $date, $level, $this->getUsuario(), $message, PHP_EOL);
 
         // escreve o log no arquivo
