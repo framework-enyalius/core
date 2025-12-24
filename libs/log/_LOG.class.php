@@ -48,4 +48,9 @@ class _LOG
         self::$logger->put($message, $file);
     }
 
+    public static function getErros($contexto= 'frontend'){ //Repensar se tem contextos diferentes
+        self::iniciaLogger();
+        return self::$logger->getFrontEndErrors();
+    }
+
 }

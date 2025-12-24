@@ -29,14 +29,9 @@ trait MagicData{
         if (isset($this->{$name}) && $name[0] != '_') {
             return $this->{$name};
         }
-        $trace = debug_backtrace();
-        trigger_error(
-            'Undefined property via __get(): ' . $name .
-                ' in ' . $trace[0]['file'] .
-                ' on line ' . $trace[0]['line'],
-            E_USER_WARNING
+        throw new \Error(
+            'Undefined property via __get(): ' . $name 
         );
-        return null;
     }
 
     /**
@@ -60,12 +55,8 @@ trait MagicData{
             $this->{$name} = $value;
             return $this;
         }
-        $trace = debug_backtrace();
-        trigger_error(
-            'Undefined property via __get(): ' . $name .
-                ' in ' . $trace[0]['file'] .
-                ' on line ' . $trace[0]['line'],
-            E_USER_WARNING
+        throw new \Error(
+            'Undefined property via __set(): ' . $name 
         );
     }
 
@@ -93,12 +84,9 @@ trait MagicData{
             }
         }
 
-        $trace = debug_backtrace();
-        trigger_error(
-            'Undefined method via __call(): ' . $metodo .
-                ' in ' . $trace[0]['file'] .
-                ' on line ' . $trace[0]['line'],
-            E_USER_WARNING
+    
+        throw new \BadMethodCallException(
+            'Undefined method via __call(): ' . $metodo 
         );
     }
 }

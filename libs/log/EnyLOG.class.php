@@ -14,6 +14,8 @@ class EnyLOG extends AbstractLogger
 
     private $file;
     private $fileError;
+    private $frontEndErrors = [];
+    
 
     public function __construct()
     {
@@ -23,6 +25,10 @@ class EnyLOG extends AbstractLogger
 
     }
 
+    public function getFrontEndErrors(){
+        return $this->frontEndErrors;
+    }
+
     public function log($level, $message, array $context = []): void
     {
         $this->escreveNoArquivo($message, $level, $this->file);
@@ -30,6 +36,7 @@ class EnyLOG extends AbstractLogger
 
     public function error($message, array $context = [])
     {
+        $this->frontEndErrors[] = $message;
         $this->escreveNoArquivo($message . ']#[Detalhes]' . $this->getDetalhes(), \Psr\Log\LogLevel::ERROR, $this->fileError);
     }
 

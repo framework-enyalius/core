@@ -33,3 +33,4 @@ Versão 2.0
 
 Features
 - Add RestController suporte a um contraldor RestFull para facilitar a implementação de SPA
+- Sistema de erro em modo debug enviando em JSON em caso de estar trabalhando com requisições REST
