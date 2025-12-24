@@ -14,6 +14,8 @@ $loader->addNamespace('core', CORE );
 
 
 $loader->addClass('AbstractController', CORE . 'controller/AbstractController');
+$loader->addClass('RestController', CORE . 'controller/RestController');
+
 $loader->addClass('AbstractView', CORE . 'view/AbstractView');
 
 //Model

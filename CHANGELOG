@@ -24,3 +24,12 @@ Versão 1.6
  - A lingua agora muda da geração de páginas
  - Metags globais podem ser adicionadas em um arquivo .ini na pasta view do app
  - A constante 
+
+ --------------------------
+Versão 2.0
+
+- Compatível apenas com Smarty 5 e superiores
+- Compatível apenas com PHP 8 e superior
+
+Features
+- Add RestController suporte a um contraldor RestFull para facilitar a implementação de SPA

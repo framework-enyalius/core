@@ -70,6 +70,7 @@ class Factory
             $GLOBALS['CONTROLER'] = $this->control;
             $controlador = new ControladorGeral();
         }
+        $controlador->method = $this->acao;
         if (method_exists($controlador, $this->acao)) {
             try{
                 $args = $GLOBALS['ARGS']?? [];
