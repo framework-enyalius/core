@@ -41,6 +41,7 @@ Extras
   gitconfig         Configura o usuario e o email do repositório.
   update	        Atualiza o script do enyalius.
   verify	        Verifica as dependências do Enyalius e instala em ambientes Ubuntu.
+  logs              Visualiza os logs de erro do sistema em tempo real (tail -f).
 
 Docker
   bash              Inicia o bash da imagem docker. Use: eny bash server.
@@ -690,6 +691,19 @@ case "$1" in
         echo ''
         ESCAPED=$(echo "$2 $3 $4 $5 $6 $7 $8 $9" | sed 's/(/\\(/g; s/)/\\)/g; s/ /\\ /g')        echo "Rodando o phpUnit com os seguintes parâmetros: $ESCAPED"    
         docker container exec $server sh -c "cd /app && /app/vendor/bin/phpunit $ESCAPED"
+        exit 0
+    ;;
+
+    logs)
+        DATAHOJE=$(date +%Y-%m-%d)
+        ARQUIVO_LOG="$ENYPWD/z_data/logs/ENY_ERROR_LOG_$DATAHOJE.log"
+        if [ -f "$ARQUIVO_LOG" ]; then
+            _echo "Visualizando logs de: $ARQUIVO_LOG"
+            tail -f "$ARQUIVO_LOG"
+        else
+            echo "Arquivo de log não encontrado: $ARQUIVO_LOG"
+            exit 1
+        fi
         exit 0
     ;;
     
