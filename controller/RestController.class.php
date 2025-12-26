@@ -19,6 +19,9 @@ abstract class RestController extends AbstractController
     /** @var Usuario Instância do usuário logado */
     protected $user;
 
+    /** @var array|null Dados injetados para teste unitário */
+    protected $testInput = null;
+
     /**
      * Construtor do RestController.
      * 
@@ -53,7 +56,40 @@ abstract class RestController extends AbstractController
         if ($technicalDetails && DEBUG) {
             $response['detalhes'] = $technicalDetails;
         }
-        $this->response($response, $code);
+        return $this->response($response, $code);
+    }
+
+    /**
+     * Resposta de sucesso (200 OK).
+     */
+    protected function response200($content)
+    {
+        return $this->response($content, 200);
+    }
+
+    /**
+     * Resposta padronizada para API REST.
+     * Sobrescreve a versão original para ser testável (não dar exit() em testes).
+     * 
+     * @param mixed $content Conteúdo da resposta
+     * @param int $code Código HTTP
+     * @return mixed
+     */
+    protected function response($content, $code = 200)
+    {
+        $this->setRenderizado();
+        if (!headers_sent()) {
+            http_response_code($code);
+        }
+
+        $json = (is_array($content) || is_object($content)) ? JSON::encode($content) : $content;
+
+        if ($this->testInput !== null) {
+            return $json;
+        }
+
+        echo $json;
+        exit();
     }
 
     /**
@@ -66,9 +102,24 @@ abstract class RestController extends AbstractController
      */
     public function paginaNaoEncontrada()
     {
-        if ($this->metodoRequisicao() == 'GET' && is_numeric($this->method)) {
-            return $this->_load($this->method);
+        // Se o method for numérico, pode ser uma rota REST com ID
+        if (is_numeric($this->method)) {
+            // Verifica se há args adicionais (ex: /projeto/22/equipe)
+            $args = $GLOBALS['ARGS'] ?? [];
+
+            // Se houver args e o primeiro for um nome de método válido
+            if (!empty($args) && method_exists($this, $args[0])) {
+                $subResource = array_shift($args); // Remove o nome do método dos args
+                $id = (int) $this->method;
+
+                // Chama o método de sub-recurso passando o ID
+                return $this->{$subResource}($id, ...$args);
+            }
+
+            // Caso contrário, tenta carregar o recurso pelo ID
+            return $this->index();
         }
+
         $this->response('Página não encontrada', 404);
     }
 
@@ -79,7 +130,29 @@ abstract class RestController extends AbstractController
      */
     protected function dadosEntrada()
     {
+        if ($this->testInput !== null) {
+            return $this->testInput;
+        }
         return JSON::decode(file_get_contents('php://input'), true);
+    }
+
+    /**
+     * Injeta dados para simular a entrada em testes unitários.
+     */
+    public function setTestInput(array $dados)
+    {
+        $this->testInput = $dados;
+    }
+
+    /**
+     * Retorna o ID do recurso extraído da URL.
+     * No framework, este valor é populado em $this->method quando a rota é numérica.
+     * 
+     * @return int|null
+     */
+    protected function getId()
+    {
+        return is_numeric($this->method) ? (int) $this->method : null;
     }
 
     /**
@@ -89,16 +162,22 @@ abstract class RestController extends AbstractController
      */
     public function index()
     {
-        if ($this->metodoRequisicao() == 'GET') {
-            $this->_get();
-        } elseif ($this->metodoRequisicao() == 'POST') {
-            $this->_post();
-        } elseif ($this->metodoRequisicao() == 'PUT') {
-            $this->_put();
-        } elseif ($this->metodoRequisicao() == 'DELETE') {
-            $this->_delete();
+        $method = $this->metodoRequisicao();
+        $id = $this->getId();
+
+        if ($method == 'GET') {
+            if ($id !== null) {
+                return $this->_load($id);
+            }
+            return $this->_get();
+        } elseif ($method == 'POST') {
+            return $this->_post();
+        } elseif ($method == 'PUT') {
+            return $this->_put($id);
+        } elseif ($method == 'DELETE') {
+            return $this->_delete($id);
         }
-        dd('cai aqui');
+        return $this->response('Método não permitido', 400);
     }
 
     /**
@@ -139,9 +218,10 @@ abstract class RestController extends AbstractController
      * Manipulador para requisições PUT.
      * Deve ser sobrescrito pelas subclasses.
      * 
+     * @param int|null $id
      * @return void
      */
-    protected function _put()
+    protected function _put($id = null)
     {
         $this->response('Método não permitido', 400);
     }
@@ -150,11 +230,12 @@ abstract class RestController extends AbstractController
      * Manipulador para requisições DELETE.
      * Deve ser sobrescrito pelas subclasses.
      * 
+     * @param int|null $id
      * @return void
      */
-    protected function _delete()
+    protected function _delete($id = null)
     {
-        JSON::decode(file_get_contents('php://input'), true);
+        $this->response('Método não permitido', 400);
     }
 
     /**

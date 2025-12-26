@@ -10,11 +10,13 @@ $loader = new AutoLoader();
 
 $loader->register();
 
-$loader->addNamespace('core', CORE );
+$loader->addNamespace('core', CORE);
 
 
 $loader->addClass('AbstractController', CORE . 'controller/AbstractController');
 $loader->addClass('RestController', CORE . 'controller/RestController');
+$loader->addClass('CRUDRestController', CORE . 'controller/CRUDRestController');
+
 
 $loader->addClass('AbstractView', CORE . 'view/AbstractView');
 
@@ -23,7 +25,7 @@ $loader->addClass('AbstractModel', CORE . 'model/AbstractModel');
 $loader->addClass('Model', CORE . 'model/Model');
 $loader->addClass('AbstractDAO', CORE . 'model/AbstractDAO');
 $loader->addClass('BDHelper', CORE . 'model/io/BDHelper');
-$loader->addClass('Prepared',  CORE . 'model/io/Prepared');
+$loader->addClass('Prepared', CORE . 'model/io/Prepared');
 
 //Util
 $loader->addClass('JSON', CORE . 'util/JSON');
@@ -52,8 +54,8 @@ $loader->addClass('Aes', CORE . 'libs/crypto/Aes');
 
 
 //View
-$loader->addClass('Menu', CORE .'view/menu/Menu');
-$loader->addClass('MenuItem', CORE .'view/menu/MenuItem');
+$loader->addClass('Menu', CORE . 'view/menu/Menu');
+$loader->addClass('MenuItem', CORE . 'view/menu/MenuItem');
 
 //interfaces
 $loader->addClass('DTOInterface', CORE . 'model/DTOInterface');

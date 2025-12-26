@@ -40,10 +40,10 @@ trait DTOTrait
     {
         if (!property_exists($this, 'id')) {
             $metodo = 'setId' . self::DTOClass();
-            if(property_exists($this, 'id' . self::DTOClass())){
-                $this->{$metodo}($id);         
+            if (property_exists($this, 'id' . self::DTOClass())) {
+                $this->{$metodo}($id);
             }
-            
+
         } else {
             $this->id = $id;
         }
@@ -64,11 +64,12 @@ trait DTOTrait
         return $this->id;
     }
 
-    public function clearID(){
+    public function clearID()
+    {
         if (!property_exists($this, 'id')) {
             $propriedade = 'id' . self::DTOClass();
             $this->$propriedade = 0;
-        }else {
+        } else {
             $this->id = null;
         }
         return $this;
@@ -81,7 +82,7 @@ trait DTOTrait
         $obj = new $classe();
         $ignore = array_merge($obj->ignoreFields, ['table', 'ignoreFields', 'isValid']);
         foreach (get_object_vars($obj) as $key => $value) {
-            if (!in_array($key, $ignore) && $key[0] != '_' ) {
+            if (!in_array($key, $ignore) && $key[0] != '_') {
                 $colunas[] = $key;
             }
         }
@@ -138,20 +139,20 @@ trait DTOTrait
     {
         $args = func_get_args();//Pega todo os argumentos passados para a função
         $fields = [];
-   
-            foreach ($args as $field) {
-                if (is_array($field)) {
-                    $fields = array_merge($fields, $field);
+
+        foreach ($args as $field) {
+            if (is_array($field)) {
+                $fields = array_merge($fields, $field);
+            } else {
+                $pieces = explode(',', $field);
+                if (sizeof($pieces) > 1) {
+                    $fields = array_merge($fields, $pieces);
                 } else {
-                    $pieces = explode(',', $field);
-                    if (sizeof($pieces) > 1) {
-                        $fields = array_merge($fields, $pieces);
-                    } else {
-                        $fields[] = $field;
-                    }
+                    $fields[] = $field;
                 }
             }
-        
+        }
+
         $this->ignoreFields = array_diff($this->ignoreFields, $fields);
     }
 
@@ -215,7 +216,7 @@ trait DTOTrait
         $data = [
             'id' => $this->getID()
         ];
-        
+
         foreach ($this as $prop => $value) {
             if ($this->verificaCampo($prop, $value)) {
                 $data[$prop] = $value;
@@ -238,7 +239,7 @@ trait DTOTrait
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor)) {
                 $mapa = self::DAO()->getColunms();
-                $indice =  isset($mapa[$chave]) ?  $mapa[$chave] : \StringUtil::underscoreNumber($chave);
+                $indice = isset($mapa[$chave]) ? $mapa[$chave] : \StringUtil::underscoreNumber($chave);
                 //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
                 $campos[$indice] = $valor === false ? '0' : $valor;
             }
@@ -281,9 +282,9 @@ trait DTOTrait
             }
             //ver de usar os get e sets
             $atributo = StringUtil::toCamelCase($attr);
-            if(property_exists($this, $atributo)){
+            if (property_exists($this, $atributo)) {
                 $this->{StringUtil::toCamelCase($attr)} = $value;
-            } 
+            }
         }
     }
 
@@ -309,33 +310,24 @@ trait DTOTrait
     public function getUpdateArray()
     {
         $mapa = self::DAO()->getColunms();
-        
+
         $campos = [];
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor) && $valor !== null) {
                 $finalvalue = $valor;
-                if( $valor === false){
+                if ($valor === false) {
                     $finalvalue = 0;
-                }else if(!is_int($valor) && empty($valor)) {
+                } else if (!is_int($valor) && empty($valor)) {
                     $finalvalue = null;
                 }
-                $indice =  isset($mapa[$chave]) ?  $mapa[$chave] : \StringUtil::underscoreNumber($chave);
+                $indice = isset($mapa[$chave]) ? $mapa[$chave] : \StringUtil::underscoreNumber($chave);
                 $campos[$indice] = $finalvalue;
             }
         }
         return $campos;
     }
 
-    /**
-     * Retrocompatibilidade com getUpdateArray
-     *
-     * @deprecated version 1.2.0 use getUpdateArray
-     * @return array
-     */
-    public function getArrayAtualizar()
-    {
-        return $this->getUpdateArray();
-    }
+
 
     /**
      * Popula o objeto recebendo um array no formato
@@ -350,13 +342,26 @@ trait DTOTrait
     {
         $erros = 0;
         foreach ($array as $campo => $valor) {
-            $metodo = 'set' . ucfirst($campo);
-            if (property_exists($this, $campo) && !$this->{$metodo}($this->trataValor($valor))) {
-                $erros++;
-                $this->isValid = false;
+            if (property_exists($this, $campo)) { //Se o campo existir usa set Mágico ou método set sobreescrito
+                $metodoCamel = 'set' . ucfirst(StringUtil::toCamelCase($campo));
+                if ($this->{$metodoCamel}($this->trataValor($valor)) === false) {
+                    $erros++;
+                }
+                continue;
             }
         }
         return $erros;
+    }
+
+    /**
+     * Validação básica do objeto. 
+     * Implementações específicas devem sobrescrever este método.
+     * 
+     * @return bool
+     */
+    public function validar()
+    {
+        return true;
     }
 
     /**
@@ -370,7 +375,8 @@ trait DTOTrait
         return self::DAO()->getById($id);
     }
 
-    public static function getById($id){
+    public static function getById($id)
+    {
         return self::getOne($id);
     }
 
@@ -476,7 +482,7 @@ trait DTOTrait
     {
         $dao = self::DAO();
         $table = $dao->getTable();
-        $query = $dao->queryTable($table, '*',  $condition, $order);
+        $query = $dao->queryTable($table, '*', $condition, $order);
         return $dao->getMapaSimplesDados($query, $dao->getColunmID(), $label);
     }
 
@@ -491,6 +497,9 @@ trait DTOTrait
     {
         if (is_string($valor) && strpos($valor, 'POINT(') !== false) {
             return new \Point($valor);
+        }
+        if ($valor === '') {
+            return null;
         }
         return $valor;
     }
@@ -538,8 +547,8 @@ trait DTOTrait
     public function __toString()
     {
         $string = '{';
-        foreach($this as $campo => $valor){
-            if($this->verificaCampo($campo, $valor)){
+        foreach ($this as $campo => $valor) {
+            if ($this->verificaCampo($campo, $valor)) {
                 $string .= '"' . $campo . '" => "' . $valor . '", ';
             }
         }

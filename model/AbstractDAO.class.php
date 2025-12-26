@@ -328,16 +328,15 @@ abstract class AbstractDAO extends AbstractModel
      * @param array $data
      * @return DTOInterface
      */
-    public function dataBuilder($objeto, $data){
-        if(isset($data['principal'])){
+    public function dataBuilder($objeto, $data)
+    {
+        if (isset($data['principal'])) {
             $objeto->setID($data['principal']);
         }
-        foreach($this->colunms as $valor){
-            $prop = StringUtil::toCamelCase($valor);
-            if(property_exists($objeto, $prop)){
-                $objeto->$prop = $data[$valor];
-            }
-        }
+
+
+        $objeto->setArrayDados($data);
+
         return $objeto;
     }
 
@@ -350,7 +349,8 @@ abstract class AbstractDAO extends AbstractModel
      * @param array $array
      * @return mixed 
      */
-    public function setDadosProxy($array){
+    public function setDadosProxy($array)
+    {
         return $this->setDados($array);
     }
 
@@ -387,7 +387,7 @@ abstract class AbstractDAO extends AbstractModel
 
     public function getColunmTable($property)
     {
-        if(isset($this->colunms[$property])){
+        if (isset($this->colunms[$property])) {
             return $this->colunms[$property];
         }
         return StringUtil::toUnderscore($property);

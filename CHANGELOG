@@ -34,3 +34,8 @@ Versão 2.0
 Features
 - Add RestController suporte a um contraldor RestFull para facilitar a implementação de SPA
 - Sistema de erro em modo debug enviando em JSON em caso de estar trabalhando com requisições REST
+- Criação do CRUDRestController que automatiza a criação de um controlador CRUD para RestFull
+- Adição de um teste automatizado para o CRUDs. 
+
+Melhorias
+- DTOInterface define novos métodos obrigatórios da Trait para melhorar o uso pelas IDEs e redução de erros.
