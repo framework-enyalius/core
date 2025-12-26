@@ -330,20 +330,30 @@ trait DTOTrait
 
 
     /**
-     * Popula o objeto recebendo um array no formato
-     * "nomeCampo" => "valor" 
+     * Popula o objeto recebendo um array no formato "campo" => "valor".
      * 
-     * #TODO criar vetor de erros.
+     * Este método é responsável APENAS por popular os dados no objeto,
+     * convertendo automaticamente de snake_case para camelCase.
+     * 
+     * IMPORTANTE: Este método NÃO valida regras de negócio.
+     * Para validação, use o método validar() explicitamente antes de salvar.
+     * 
+     * Setters customizados podem retornar false para indicar erro de tipo/formato,
+     * mas validações de negócio (obrigatoriedade, ranges, etc) devem estar em validar().
      *
-     * @param array $array - Array de 
-     * @return int - número de erros encontrados
+     * @param array $array - Array associativo com os dados a serem populados
+     * @return int - Número de campos que falharam ao setar (erro de tipo/formato)
      */
     public function setArrayDados(array $array)
     {
         $erros = 0;
         foreach ($array as $campo => $valor) {
-            if (property_exists($this, $campo)) { //Se o campo existir usa set Mágico ou método set sobreescrito
+            // Verifica se a propriedade existe no objeto
+            if (property_exists($this, $campo)) {
+                // Converte para camelCase e chama o setter (mágico ou customizado)
                 $metodoCamel = 'set' . ucfirst(StringUtil::toCamelCase($campo));
+
+                // Se o setter retornar false, conta como erro de formato
                 if ($this->{$metodoCamel}($this->trataValor($valor)) === false) {
                     $erros++;
                 }
@@ -354,10 +364,18 @@ trait DTOTrait
     }
 
     /**
-     * Validação básica do objeto. 
-     * Implementações específicas devem sobrescrever este método.
+     * Validação de regras de negócio do objeto.
      * 
-     * @return bool
+     * Este método deve ser sobrescrito pelas classes concretas para implementar
+     * validações específicas como:
+     * - Campos obrigatórios
+     * - Ranges de valores
+     * - Formatos específicos
+     * - Regras de negócio complexas
+     * 
+     * Erros devem ser adicionados ao array global $GLOBALS['ERROS'].
+     * 
+     * @return bool - true se válido, false se houver erros de validação
      */
     public function validar()
     {
