@@ -6,6 +6,20 @@ use DTOInterface;
 use MagicData;
 use StringUtil;
 
+//microotimização
+use function is_int;
+use function sizeof;
+use function in_array;
+use function array_merge;
+use function array_diff;
+use function explode;
+use function func_get_args;
+use function property_exists;
+use function is_array;
+use function is_numeric;
+
+
+
 /**
  * A DTO Trait é uma trait que tem por função dar manipular de forma mais adequada
  * e de forma mais transparente todos atributos de um objeto DTO. 
@@ -23,6 +37,7 @@ trait DTOTrait
 
     private $ignoreFields = ['id', 'id' . __CLASS__];
     private $table;
+
     /**
      * Vetor que armazena os erros ao tentar setar dados via métodos 
      * de builder.
@@ -38,12 +53,12 @@ trait DTOTrait
      */
     public function setID($id)
     {
-        if (!property_exists($this, 'id')) {
+        if (
+            !property_exists($this, 'id') &&
+            property_exists($this, 'id' . self::DTOClass())
+        ) {
             $metodo = 'setId' . self::DTOClass();
-            if (property_exists($this, 'id' . self::DTOClass())) {
-                $this->{$metodo}($id);
-            }
-
+            $this->{$metodo}($id);
         } else {
             $this->id = $id;
         }
@@ -239,7 +254,7 @@ trait DTOTrait
         foreach ($this as $chave => $valor) {
             if ($this->verificaCampo($chave, $valor)) {
                 $mapa = self::DAO()->getColunms();
-                $indice = isset($mapa[$chave]) ? $mapa[$chave] : \StringUtil::underscoreNumber($chave);
+                $indice = isset($mapa[$chave]) ? $mapa[$chave] : StringUtil::underscoreNumber($chave);
                 //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
                 $campos[$indice] = $valor === false ? '0' : $valor;
             }
@@ -247,21 +262,25 @@ trait DTOTrait
         return $campos;
     }
 
+
     /**  
      * Método que recebe o array de dados do banco e popula. 
      * O objeto sera preenchido com apenas os dados do array.
      * 
      * O padrão do banco atributo_composto é mapeado para atributoComposto
-     * Caso tiver dados a mais o objeto armazenará 
+     * Caso tiver dados a mais o objeto armazenará pois os DTOs tem a flexibilidade de receber mais dados
+     * 
+     * Se passar um array de colunas ele irá preencher apenas essas colunas (filtro para segurança ou performance)
      *
      * @param array $array
+     * @param array $filtro = null
      * @return self
      */
-    public static function builderData($array)
+    public static function builderData($array, $filtro = null)
     {
         $classe = __CLASS__;
         $obj = new $classe();
-        $obj->setDataArray($array);
+        $obj->setDatabaseArray($array, $filtro);
         return $obj;
     }
 
@@ -269,22 +288,44 @@ trait DTOTrait
      * Método que recebe o array de dados do banco e popula. 
      * O objeto sera preenchido com apenas os dados do array.
      * 
-     * O padrão do banco atributo_composto é mapeado para atributoComposto
-     * Caso tiver dados a mais o objeto armazenará um novo campo
+     * O padrão do banco atributo_composto é mapeado para atributoComposto (caso ex)
+     * 
+     * Se passar um array de colunas ele irá preencher apenas essas 
+     * colunas (filtro para segurança ou performance)
+     * 
+     * ATENÇÃO: Esse método apenas copia os dados do array para o objeto 
+     * não deve ser usado pelo frontend apenas pelo backend (banco de dados)
+     * para o frontend
+     * 
      *
-     * @param array $array
+     * @param array $array - resultado do banco
+     * @param array $filtro = null 
      */
-    public function setDataArray($array)
+    public function setDatabaseArray($array, $filtro = null)
     {
-        foreach ($array as $attr => $value) {
-            if (is_int($attr)) {
-                continue;
+        if ($filtro) {
+            foreach ($filtro as $key => $colunm) {
+                if (!is_int($key)) {
+                    $this->{$key} = $array[$colunm];
+                } else {
+                    $this->atribuiAtributo($colunm, $array[$colunm]);
+                }
             }
-            //ver de usar os get e sets
-            $atributo = StringUtil::toCamelCase($attr);
-            if (property_exists($this, $atributo)) {
-                $this->{StringUtil::toCamelCase($attr)} = $value;
+        } else {
+            foreach ($array as $attr => $value) {
+                if (is_int($attr)) {
+                    continue;
+                }
+                $this->atribuiAtributo($attr, $value);
             }
+        }
+    }
+
+    private function atribuiAtributo($atributo, $valor)
+    {
+        $atributo = StringUtil::toCamelCase($atributo);
+        if (property_exists($this, $atributo)) {
+            $this->{$atributo} = $valor;
         }
     }
 
@@ -348,6 +389,7 @@ trait DTOTrait
     {
         $erros = 0;
         foreach ($array as $campo => $valor) {
+            $campo = StringUtil::toCamelCase($campo);
             // Verifica se a propriedade existe no objeto
             if (property_exists($this, $campo)) {
                 // Converte para camelCase e chama o setter (mágico ou customizado)

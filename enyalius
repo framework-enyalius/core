@@ -688,9 +688,10 @@ case "$1" in
         fi
 
         echo "ATENÇÃO: Vou rodar o phpUnit na VM $server!"
-        echo ''
-        ESCAPED=$(echo "$2 $3 $4 $5 $6 $7 $8 $9" | sed 's/(/\\(/g; s/)/\\)/g; s/ /\\ /g')        echo "Rodando o phpUnit com os seguintes parâmetros: $ESCAPED"    
-        docker container exec $server sh -c "cd /app && /app/vendor/bin/phpunit $ESCAPED"
+        shift
+        echo "Rodando: vendor/bin/phpunit $@"
+        
+        docker container exec -w /app $server ./vendor/bin/phpunit $@
         exit 0
     ;;
 

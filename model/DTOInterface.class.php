@@ -3,19 +3,20 @@
  * A Interface DTO determina quais métodos precisam ser implementados 
  * em um objeto para se comportar como DTO.
  * 
- * Muitos métodos estão implementados na Trait DTOTrait
+ * Muitos métodos estão implementados na Trait DTOTrait que é recomendada 
+ * ser usada em todos os DTOs.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
  * @package core.model
  */
-interface DTOInterface //extends JsonSerializable
+interface DTOInterface
 {
 
     /**
      * Método que retorna o ID do banco daquele objeto em especifico.
      *
-     * @return int|misc
+     * @return int|mixed
      */
     public function getID();
 
@@ -57,8 +58,10 @@ interface DTOInterface //extends JsonSerializable
     /** @return bool */
     public function delete();
 
-    public function setArrayDados(array $dados);
+    public function setDatabaseArray(array $dados); //Seta os dados a partir de um array do banco de dados (recomendado para fontes seguras)
+
+    public function setArrayDados(array $dados); //Seta os dados a partir de um array do frontend (recomendado para fontes não seguras)
 
     /** @return bool */
-    public function validar();
+    public function validar(); //Valida os dados do objeto (regras de negócio)
 }
