@@ -46,6 +46,11 @@ trait DTOTrait
      */
     private $_ERROS_BUILDER = [];
 
+    
+    public function getErros(){
+        return $this->_ERROS_BUILDER;
+    }
+    
     /**
      * Utiliza como condição de seleção a chave primária
      *
@@ -64,6 +69,8 @@ trait DTOTrait
         }
         return $this;
     }
+
+
 
     /**
      * Retorna o valor do ID do objeto 
