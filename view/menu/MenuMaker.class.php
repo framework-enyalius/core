@@ -1,24 +1,27 @@
 <?php
 
 /**
- * Description of Menu
+ * Geração de um menu com base em um JSON. 
+ * 
+ * O JSON deve conter dois vetores, um para o menu principal e 
+ * outro para o menu auxiliar.
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
- * @package 
+ * @package core.view.menu
  */
-class Menu
+class MenuMaker
 {
 
-    private $menuPrincipal = array();
-    private $menuAuxiliar = array();
+    private $menuPrincipal = [];
+    private $menuAuxiliar = [];
     private $logo;
 
     public function readerJson($file)
     {
         $root = json_decode($file);
-        if(empty($root)){
-            echo($file);
+        if (empty($root)) {
+            echo ($file);
             throw new ProgramacaoException("Problema ao fazer parser de JSON verifique o arquivo");
         }
         if (isset($root->menuPrincipal)) {
@@ -49,7 +52,7 @@ class Menu
     {
         return $this->menuPrincipal;
     }
-    
+
     public function getMenuAuxiliar()
     {
         return $this->menuAuxiliar;

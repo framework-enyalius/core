@@ -1,11 +1,11 @@
 <?php
 
 /**
- * Description of MenuItem
+ * Item do menu
  *
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0
- * @package 
+ * @package core.view.menu
  */
 class MenuItem
 {
@@ -13,13 +13,13 @@ class MenuItem
     private $action;
     private $type = 'html';
     private $function;
-    
+
     public function __construct($label, $action)
     {
         $this->setLabel($label);
         $this->setAction($action);
     }
-    
+
     public function getLabel()
     {
         return $this->label;
@@ -43,5 +43,5 @@ class MenuItem
     }
 
 
-    
+
 }

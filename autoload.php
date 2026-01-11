@@ -54,7 +54,7 @@ $loader->addClass('Aes', CORE . 'libs/crypto/Aes');
 
 
 //View
-$loader->addClass('Menu', CORE . 'view/menu/Menu');
+$loader->addClass('MenuMaker', CORE . 'view/menu/MenuMaker');
 $loader->addClass('MenuItem', CORE . 'view/menu/MenuItem');
 
 //interfaces
