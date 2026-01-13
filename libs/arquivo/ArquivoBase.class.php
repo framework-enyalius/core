@@ -1,6 +1,7 @@
 <?php
 
-abstract class Arquivo{
+abstract class ArquivoBase
+{
     use MagicData;
     protected $movido = false;
     protected $nome;
@@ -23,7 +24,8 @@ abstract class Arquivo{
      */
     public abstract function mover($diretorio, $nome = false);
 
-    public function getNome(){
+    public function getNome()
+    {
         return $this->nome;
     }
 
@@ -33,7 +35,7 @@ abstract class Arquivo{
         return base64_encode($conteudo);
     }
 
-     /**
+    /**
      * Retorna o mime/type do arquivo
      * 
      * @return string Mime do arquivo
@@ -43,7 +45,8 @@ abstract class Arquivo{
         return $this->tipo;
     }
 
-    public function getMimeType(){
+    public function getMimeType()
+    {
         return $this->getTipo();
     }
 

@@ -43,7 +43,7 @@ $loader->addClass('_LOG', CORE . 'libs/log/_LOG');
 
 
 //add Libs common
-$loader->addClass('Arquivo', CORE . 'libs/arquivo/Arquivo');
+$loader->addClass('ArquivoBase', CORE . 'libs/arquivo/Arquivo');
 $loader->addClass('ArquivoUpload', CORE . 'libs/arquivo/ArquivoUpload');
 $loader->addClass('ArquivoOnline', CORE . 'libs/arquivo/ArquivoOnline');
 

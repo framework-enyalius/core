@@ -6,7 +6,7 @@
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0.0 - 22/05/2011
  */
-class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
+class ArquivoUpload extends ArquivoBase implements \core\model\io\ObjetoInsercao
 {
     use MagicData;
 
@@ -15,17 +15,17 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
     private $tamanho;
     private $oid;
     private $id = false;
-    private $extensao = false; 
+    private $extensao = false;
 
 
     public function __construct($arquivo)
     {
-        
+
         if (isset($arquivo['name'])) {
             $this->processFile($arquivo);
-        } else if(is_string($arquivo) && isset($_FILES[$arquivo])){
+        } else if (is_string($arquivo) && isset($_FILES[$arquivo])) {
             $this->processFile($_FILES[$arquivo]);
-        }else {
+        } else {
             //Lançar exceção??
             $this->erro = 4;
         }
@@ -69,7 +69,7 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
             return 'Você deve enviar ao menos um arquivo';
         } else if ($this->erro == UPLOAD_ERR_INI_SIZE) {
             return 'O arquivo enviado é muito grande!';
-        }  else  {
+        } else {
             #FIXME criar outras mensagens de erro
             return 'Erro ao carregar arquivo';
         }
@@ -83,7 +83,7 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
      */
     public function getArquivo()
     {
-        if($this->movido){
+        if ($this->movido) {
             return $this->movido;
         }
         return $this->endServidor;
@@ -99,7 +99,7 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
         return $this->tamanho;
     }
 
-   
+
 
     public function getNome()
     {
@@ -121,7 +121,8 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
      * 
      * @return string - hash md5 do arquivo
      */
-    public function getMd5(){
+    public function getMd5()
+    {
         return md5_file($this->endServidor);
     }
 
@@ -133,13 +134,13 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
      */
     public function mover($diretorio, $nome = false)
     {
-        if(!$this->isValid()){
+        if (!$this->isValid()) {
             throw new ErrorException("Arquivo com problemas: " . $this->getErrorMessage());
         }
         $nome = !$nome ? $this->nomePorId() : $nome;
         $this->nome = $nome;
         $movido = move_uploaded_file($this->endServidor, $diretorio . '/' . $nome);
-        if($movido){
+        if ($movido) {
             $this->movido = $diretorio . '/' . $nome;
         }
         return $movido;
@@ -155,8 +156,8 @@ class ArquivoUpload extends Arquivo implements \core\model\io\ObjetoInsercao
         if ($this->_system == 3) {
             return $this->oid;
         } elseif ($this->_system == 2) {
-            $tamanhoImg = filesize($this->endServidor); 
-            $file = addslashes(fread(fopen($this->endServidor, "r"), $tamanhoImg));  
+            $tamanhoImg = filesize($this->endServidor);
+            $file = addslashes(fread(fopen($this->endServidor, "r"), $tamanhoImg));
             return $file;
         } else {
             return $this->getNome();

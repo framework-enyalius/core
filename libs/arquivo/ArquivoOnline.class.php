@@ -8,20 +8,21 @@
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0.0 - 28/12/2023
  */
-class ArquivoOnline extends Arquivo implements \core\model\io\ObjetoInsercao 
+class ArquivoOnline extends ArquivoBase implements \core\model\io\ObjetoInsercao
 {
 
     private $url;
     private $data = null;
- 
+
 
     public function __construct($url)
-    {        
+    {
         $this->url = $url;
     }
 
-    public function getDataFile(){
-        if(is_null($this->data)){
+    public function getDataFile()
+    {
+        if (is_null($this->data)) {
             $this->data = file_get_contents($this->url);
         }
         return $this->data;
@@ -29,10 +30,10 @@ class ArquivoOnline extends Arquivo implements \core\model\io\ObjetoInsercao
 
 
     public function mover($diretorio, $nome = false)
-    { 
-        $nome = !$nome ? md5(uniqid()): $nome;
+    {
+        $nome = !$nome ? md5(uniqid()) : $nome;
         $this->nome = $nome;
-        $this->movido = $diretorio . '/' .$nome;
+        $this->movido = $diretorio . '/' . $nome;
         file_put_contents($this->movido, $this->getDataFile());
         return $this->movido;
     }
@@ -43,7 +44,7 @@ class ArquivoOnline extends Arquivo implements \core\model\io\ObjetoInsercao
      */
     public function getArquivo()
     {
-        if($this->movido){
+        if ($this->movido) {
             return $this->movido;
         }
         return $this->data;
@@ -51,9 +52,9 @@ class ArquivoOnline extends Arquivo implements \core\model\io\ObjetoInsercao
 
     public function codigoInsercao()
     {
-              
+
         return $this->movido;
-        
+
     }
 
 }
