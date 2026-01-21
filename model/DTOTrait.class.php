@@ -4,6 +4,7 @@ namespace core\model;
 
 use DTOInterface;
 use MagicData;
+use ProgramacaoException;
 use StringUtil;
 
 //microotimização
@@ -38,6 +39,8 @@ trait DTOTrait
     private $ignoreFields = ['id', 'id' . __CLASS__];
     private $table;
 
+    private $_id;
+
     /**
      * Vetor que armazena os erros ao tentar setar dados via métodos 
      * de builder.
@@ -46,11 +49,12 @@ trait DTOTrait
      */
     private $_ERROS_BUILDER = [];
 
-    
-    public function getErros(){
+
+    public function getErros()
+    {
         return $this->_ERROS_BUILDER;
     }
-    
+
     /**
      * Utiliza como condição de seleção a chave primária
      *
@@ -64,8 +68,10 @@ trait DTOTrait
         ) {
             $metodo = 'setId' . self::DTOClass();
             $this->{$metodo}($id);
-        } else {
+        } else if (property_exists(self::DTOClass(), 'id')) {
             $this->id = $id;
+        } else {
+            throw new ProgramacaoException('Você deve implementar o método setID para a classe');
         }
         return $this;
     }
@@ -75,7 +81,7 @@ trait DTOTrait
     /**
      * Retorna o valor do ID do objeto 
      *
-     * @return mixed - valor da 
+     * @return mixed - valor da chave primaria 
      */
     public function getID()
     {

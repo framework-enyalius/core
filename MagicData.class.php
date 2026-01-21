@@ -1,11 +1,12 @@
-<?php 
+<?php
 /**
  * Trait com gets e sets mágicos para os DTOs
  * 
  * @author Marcio Bigolin <marcio.bigolinn@gmail.com>
  * @version 1.0.0
  */
-trait MagicData{
+trait MagicData
+{
     private $_notSetAlowed = [];
 
     /**
@@ -30,7 +31,7 @@ trait MagicData{
             return $this->{$name};
         }
         throw new \Error(
-            'Undefined property via __get(): ' . $name 
+            'Undefined property via __get(): ' . $name
         );
     }
 
@@ -47,17 +48,41 @@ trait MagicData{
     public function __set($name, $value)
     {
         $realPrivate = $this->_notSetAlowed;
-        if (!in_array($name, $realPrivate) &&  $name[0] != '_') {
+        if (!in_array($name, $realPrivate) && $name[0] != '_') {
             $metodoName = 'set' . ucfirst($name);
             if (method_exists($this, $metodoName)) {
                 return $this->{$metodoName}($value);
             }
-            $this->{$name} = $value;
+            if (
+                isset($this->{$name}) ||
+                $this->permitePropriedadesDinamicas($this)
+            ) {
+                $this->{$name} = $value;
+            }
             return $this;
         }
         throw new \Error(
-            'Undefined property via __set(): ' . $name 
+            'Undefined property via __set(): ' . $name
         );
+    }
+
+
+    private function permitePropriedadesDinamicas(object $objeto): bool
+    {
+        // stdClass sempre permite propriedades dinâmicas
+        if ($objeto instanceof stdClass) {
+            return true;
+        }
+
+        $reflexao = new ReflectionClass($objeto);
+
+        // Verifica se a classe tem o atributo #[AllowDynamicProperties]
+        if ($reflexao->getAttributes(AllowDynamicProperties::class)) {
+            return true;
+        }
+
+        // Em PHP >= 8.2, isso retornaria falso para classes normais.
+        return false;
     }
 
     /**
@@ -84,9 +109,9 @@ trait MagicData{
             }
         }
 
-    
+
         throw new \BadMethodCallException(
-            'Undefined method via __call(): ' . $metodo 
+            'Undefined method via __call(): ' . $metodo
         );
     }
 }
