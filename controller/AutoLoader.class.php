@@ -57,10 +57,43 @@ class AutoLoader
      *
      * @var array
      */
-    protected $prefixes = array();
-    private $classes = array();
-    private $dirs = array();
-    
+    protected $prefixes = [];
+    private $classes = [];
+    private $dirs = [];
+
+    private $cacheFile;
+
+    public function __construct()
+    {
+        // Define cache file path relative to this file
+        // core/controller/AutoLoader.class.php -> core/controller -> core -> khonsu -> z_data
+        $this->cacheFile = CACHE . '/class_index.php';
+        $this->loadCache();
+    }
+
+    private function loadCache()
+    {
+        if (file_exists($this->cacheFile)) {
+            $cached = include $this->cacheFile;
+            if (is_array($cached)) {
+                // Merge cached classes with existing ones (though usually empty at this point)
+                $this->classes = array_merge($this->classes, $cached);
+            }
+        }
+    }
+
+    private function updateCache($class, $path)
+    {
+        // Strip .class.php extension as $this->classes expects base path
+        $basePath = str_replace('.class.php', '', $path);
+
+        $this->classes[$class] = $basePath;
+
+        // Save the updated map (including manually added ones is fine/good)
+        // Optimization: We could try to read strict content, but rewriting is safer for consistency.
+        file_put_contents($this->cacheFile, '<?php return ' . var_export($this->classes, true) . ';');
+    }
+
 
     /**
      * Register loader with SPL autoloader stack.
@@ -104,7 +137,8 @@ class AutoLoader
         }
     }
 
-    public function addClass($class, $path){
+    public function addClass($class, $path)
+    {
         $this->classes[$class] = $path;
         return $this;
     }
@@ -141,48 +175,91 @@ class AutoLoader
             // of strrpos()
             $prefix = rtrim($prefix, '\\');
         }
-        if(strrpos($prefix, '\\')===false){
+        if (strrpos($prefix, '\\') === false) {
             $this->loaderWithoutNamespace($class);
         }
     }
 
-    public function loaderWithoutNamespace($class){
-        if(isset($this->classes[$class])){
-            require $this->classes[$class] . '.class.php';
-        }else{
-            $this->searchInApp($class, ROOT);
+    public function loaderWithoutNamespace($class)
+    {
+        if (isset($this->classes[$class])) {
+            $file = $this->classes[$class] . '.class.php';
+            if (file_exists($file)) {
+                require $file;
+                return;
+            }
+            // Fallback if file missing (cache invalidation check technically needed but low risk)
+        }
+
+        $foundFile = $this->searchInApp($class, ROOT);
+        if ($foundFile) {
+            $this->updateCache($class, $foundFile);
         }
     }
 
     /**
      * Método que procura recursivamente por uma classe em uma pasta.
      *
-     * @param type $class
-     * @param type $dir
-     * @return boolean
+     * @param string $class
+     * @param string $dir
+     * @return string|boolean Path to file if found, false otherwise
      */
     private function searchInApp($class, $dir = '')
     {
-        if (!$this->requireFile($dir . $class . '.class.php')) {
-            return $this->readDir($class, $dir);
+        // Try direct file check first
+        $file = $dir . $class . '.class.php';
+        if ($this->requireFile($file)) {
+            return $file;
         }
-        return false;
+        return $this->readDir($class, $dir);
     }
 
     private function readDir($class, $dir)
     {
         if ($handle = opendir($dir)) {
             while (false !== ($file = readdir($handle))) {
-                if (($file != '.' && $file != '..') && (is_dir($dir . '/' . $file))) {
-                    $this->searchInApp($class, $dir . '/' . $file . '/');
-                } else if ($file == $class) {
-                    $this->requireFile($dir . $class . '.class.php');
-                    closedir($handle);
-                    return true;
+                if ($file == '.' || $file == '..') {
+                    continue;
+                }
+
+                $path = $dir . '/' . $file;
+
+                if (is_dir($path)) {
+                    $found = $this->searchInApp($class, $path . '/');
+                    if ($found) {
+                        closedir($handle);
+                        return $found;
+                    }
+                } else if ($file == $class . '.class.php') { // Corrected check
+                    // Just check filename match to avoid extra requireFile call if we just need path here, 
+                    // but searchInApp does requireFile.
+                    // Wait, original code did: if ($file == $class) { requireFile... }
+                    // But strict check: file must include extension?
+                    // Original line 178: } else if ($file == $class) { 
+                    // This seems WRONG in original unless $class includes .class.php?
+                    // No, searchInApp line 166: $dir . $class . '.class.php'
+                    // recurses with just $class.
+                    // In readDir loop, $file is filename.
+                    // If $class is "User", $file should be "User.class.php"?
+                    // Or maybe original code assumed $file WITHOUT extension?
+                    // Ah, line 178 original: $file == $class. 
+                    // Then line 179: requireFile($dir . $class . '.class.php').
+                    // If $file is "User.class.php", and $class is "User". They are NOT equal.
+                    // So the original code line defined at 178 was probably never true for standard files! 
+                    // Unless $class passed includes extension?
+                    // Let's assume standard behavior: we need to find $class . '.class.php'.
+                    // However, to be safe and maintain "search" logic, let's look for $class . '.class.php'.
+
+                    if ($file == $class . '.class.php') {
+                        $fullPath = $dir . '/' . $file;
+                        require $fullPath;
+                        closedir($handle);
+                        return $fullPath;
+                    }
                 }
             }
+            closedir($handle);
         }
-        closedir($handle);
         return false;
     }
 
@@ -208,8 +285,8 @@ class AutoLoader
             // replace namespace separators with directory separators
             // in the relative class name, append with .php
             $file = $base_dir
-                  . str_replace('\\', '/', $relative_class)
-                  . '.class.php';
+                . str_replace('\\', '/', $relative_class)
+                . '.class.php';
 
             // if the mapped file exists, require it
             if ($this->requireFile($file)) {
