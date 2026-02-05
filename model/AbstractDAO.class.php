@@ -202,6 +202,8 @@ abstract class AbstractDAO extends AbstractModel
                 $this->DB()->commit();
                 $obj->setID($id);
                 return $id;
+            } else {
+                _LOG::error('SaveWithId falhou. DB Error: ' . json_encode($this->DB()->getLogErrors()));
             }
         } catch (Exception $e) {
             //ds($e);
