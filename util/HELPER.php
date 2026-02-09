@@ -2,29 +2,23 @@
 
 use core\view\Lang;
 
-$phpVersion = (float)phpversion();
 
-
-if ($phpVersion >= 5.6) {
-    require_once __DIR__. '/HELPER5_6.php';
-} else {
-    function ds($args) {
-        foreach ($args as $a) {
-            DebugUtil::show($a);
-        }
-        var_dump(debug_backtrace());
+function ds(...$args)
+{
+    foreach ($args as $a) {
+        DebugUtil::show($a);
     }
+}
 
-    /**
-     * 
-     */
-    function dd($args) {
-        foreach ($args as $a) {
-            DebugUtil::show($a);
-        }
-        var_dump(debug_backtrace());
-        exit();
-    }     
+/**
+ * 
+ */
+function dd(...$args)
+{
+    foreach ($args as $a) {
+        DebugUtil::show($a);
+    }
+    exit();
 }
 
 /**
@@ -32,7 +26,8 @@ if ($phpVersion >= 5.6) {
  *
  * @return void
  */
-function dbd(){
+function dbd()
+{
     BDHelper::debugALL();
 }
 
@@ -44,13 +39,15 @@ function dbd(){
  * @param string $texto
  * @return void
  */
-function __($texto){
+function __($texto)
+{
     return Lang::get($texto);
 }
 
-function tplSelector($tpl){
+function tplSelector($tpl)
+{
     $template = preg_replace('/\.tpl$/', '', $tpl);
-    $lang = Lang::$lang;    
+    $lang = Lang::$lang;
     if (!empty($lang)) {
         if (is_file(TEMPLATES . $template . '_' . $lang . '.tpl')) {
             return $template . '_' . $lang . '.tpl';
