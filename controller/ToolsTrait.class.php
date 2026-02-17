@@ -27,10 +27,16 @@ trait ToolsTrait
     public function eny()
     {
 
-        if(DEVEL){
+        if (DEVEL) {
             return $this->carregaTool('GeradorDeCrud');
-        } 
+        }
         $this->paginaNaoEncontrada();
+    }
+
+    public function testeAdHoc($teste)
+    {
+        $this->view->setRenderizado(true);
+        require_once(ROOT . '../testes/adhoc/' . $teste . '.php');
     }
 
     private function carregaTool($class)
@@ -48,5 +54,7 @@ trait ToolsTrait
             $this->paginaNaoEncontrada();
         }
     }
+
+
 
 }
