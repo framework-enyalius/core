@@ -3,10 +3,11 @@
 /**
  * Controlador base para operações de CRUD RESTful automáticas.
  * 
- * Ao herdar desta classe, o controlador ganha automaticamente as operações
- * de Listar, Carregar, Criar, Atualizar e Deletar baseadas no DTO informado.
+ * Ao herdar desta classe, o controlador ganha automaticamente as 
+ * operações de Listar, Carregar, Criar, Atualizar e Deletar 
+ * baseadas no DTO informado.
  * 
- * @author Antigravity
+ * @author Marcio Bigolin <marcio.bigolinn@gmail.com>, Antigravity
  * @package core.controller
  */
 abstract class CRUDRestController extends RestController
@@ -33,8 +34,7 @@ abstract class CRUDRestController extends RestController
      */
     protected function _get()
     {
-        $class = $this->dtoClass;
-        return $this->response200($class::getList());
+        return $this->read();
     }
 
     /**
@@ -43,8 +43,48 @@ abstract class CRUDRestController extends RestController
      */
     protected function _load(int $id)
     {
+        return $this->read($id);
+    }
+
+    /**
+     * POST /api/...
+     * Cria um novo registro
+     */
+    protected function _post()
+    {
+        return $this->create();
+    }
+
+    /**
+     * PUT /api/.../:id
+     * Atualiza um registro existente
+     */
+    protected function _put($id = null)
+    {
+        return $this->update($id);
+    }
+
+    /**
+     * DELETE /api/.../:id
+     * Remove um registro
+     */
+    protected function _delete($id = null)
+    {
+        return $this->delete($id);
+    }
+
+    /**
+     * CRUD: Read
+     * Implementa o carregamento de um ou todos os registros
+     */
+    public function read($id = null)
+    {
+        $class = $this->dtoClass;
+        if ($id === null) {
+            return $this->response200($class::getList());
+        }
+
         try {
-            $class = $this->dtoClass;
             $obj = $class::getOne($id);
             if (!$obj) {
                 return $this->responseError("{$this->entidadeNome} não encontrado(a)", 404);
@@ -56,10 +96,10 @@ abstract class CRUDRestController extends RestController
     }
 
     /**
-     * POST /api/...
-     * Cria um novo registro
+     * CRUD: Create
+     * Implementa a criação de um novo registro
      */
-    protected function _post()
+    public function create()
     {
         $dados = $this->dadosEntrada();
         try {
@@ -87,10 +127,10 @@ abstract class CRUDRestController extends RestController
     }
 
     /**
-     * PUT /api/.../:id
-     * Atualiza um registro existente
+     * CRUD: Update
+     * Implementa a atualização de um registro existente
      */
-    protected function _put($id = null)
+    public function update($id)
     {
         if (!$id) {
             return $this->responseError('ID não informado para atualização', 400);
@@ -104,7 +144,6 @@ abstract class CRUDRestController extends RestController
             if (!$obj) {
                 return $this->responseError("{$this->entidadeNome} não encontrado(a) para atualização", 404);
             }
-
 
             $obj->setArrayDados($this->dadosEntrada());
             $obj->validar();
@@ -124,10 +163,10 @@ abstract class CRUDRestController extends RestController
     }
 
     /**
-     * DELETE /api/.../:id
-     * Remove um registro
+     * CRUD: Delete
+     * Implementa a exclusão de um registro
      */
-    protected function _delete($id = null)
+    public function delete($id)
     {
         if (!$id) {
             return $this->responseError('ID não informado para exclusão', 400);
