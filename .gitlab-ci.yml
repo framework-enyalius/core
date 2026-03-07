@@ -1,0 +1,31 @@
+stages:
+  - build
+  - publish
+
+# Job de build para garantir que os assets estão compilando corretamente
+build-assets:
+  stage: build
+  image: node:20-alpine
+  script:
+    - cd view/core_client
+    - npm install
+    - npm run build
+  artifacts:
+    paths:
+      - view/core_client/dist/
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+
+# Job de publicação automática no NPM ao criar uma tag
+publish-npm:
+  stage: publish
+  image: node:20-alpine
+  script:
+    - cd view/core_client
+    - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > .npmrc
+    - npm publish --access public
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+/
+  dependencies:
+    - build-assets

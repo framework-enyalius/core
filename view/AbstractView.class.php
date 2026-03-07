@@ -86,7 +86,7 @@ abstract class AbstractView
     {
         $this->selfScript = '';
         $this->renderEngine = new core\view\templateEngine\TemplateEngine();
-        $this->CDN = new core\view\CDNManager();
+        $this->CDN = new core\view\CDNManager($this);
         $this->mensagemSystem();
         $this->CDN->build();
         $this->baseJs();
@@ -246,7 +246,9 @@ abstract class AbstractView
         if (is_null($path)) {
             $path = '/js/dist/';
         }
-        $this->libJS[$js] = $path . $js .'.js';
+        
+        $relativeFile = $path . $js . '.js';
+        $this->libJS[$js] = $this->resolveAssetPath($relativeFile);
     }
 
     /**
@@ -274,6 +276,7 @@ abstract class AbstractView
         $css = preg_replace('/\.css$/', '', $css);
 
         $src = "/css/{$css}.css";
+        $src = $this->resolveAssetPath($src);
         $this->addAbsoluteCSS($src, $media);
     }
 
@@ -317,6 +320,35 @@ abstract class AbstractView
         $this->libJS[$src] = $js . '.js';
     }
 
+    /**
+     * Resolve o caminho de um asset, verificando se ele existe na pasta pública
+     * ou no node_modules para suporte ao pacote NPM.
+     *
+     * @param string $relativeFile
+     * @return string
+     */
+    public function resolveAssetPath($relativeFile)
+    {
+        // Se já for um caminho absoluto ou URL, retorna ele mesmo
+        if (str_starts_with($relativeFile, 'http') || str_starts_with($relativeFile, '//')) {
+            return $relativeFile;
+        }
+
+        $cleanPath = ltrim($relativeFile, '/');
+        
+        // 1. Verifica no diretório público do projeto (venda legado ou customizado)
+        if (is_file(PUBLIC_DIR . '/' . $cleanPath)) {
+            return '/' . $cleanPath;
+        }
+
+        // 2. Verifica no pacote NPM @enyalius/core-assets se estiver instalado
+        $npmPath = 'node_modules/@enyalius/core-assets/dist/' . $cleanPath;
+        if (is_file(ROOT . $npmPath)) {
+            return '/' . $npmPath;
+        }
+
+        return $relativeFile;
+    }
 
     /**
      * Seta os valores das variaveis do Template a ser carregado pelo visualizador.

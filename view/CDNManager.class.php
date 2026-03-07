@@ -18,9 +18,12 @@ class CDNManager
     private $json = false;
     private $libVerify = [];
     private $offline = false;
+    /** @var AbstractView */
+    private $view;
 
-    public function __construct()
+    public function __construct(AbstractView $view = null)
     {
+        $this->view = $view;
         if (defined('OFFLINE')) {
             $this->offline = OFFLINE;
         }
@@ -141,7 +144,13 @@ class CDNManager
     private function cdnDebug($libName, $type = 'js')
     {
         $debug = $type == 'js' ? '/debug' : '/';
-        return new cdn\CDNNode( '/'. $type . $debug . '/' . $libName . '/' . $libName . '.' . $type);
+        $path = '/'. $type . $debug . '/' . $libName . '/' . $libName . '.' . $type;
+        
+        if ($this->view) {
+            $path = $this->view->resolveAssetPath($path);
+        }
+        
+        return new cdn\CDNNode($path);
     }
     
   
