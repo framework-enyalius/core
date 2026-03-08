@@ -3,6 +3,7 @@
 use core\view\MensagemSistema;
 use core\view\Lang;
 use core\view\OpenGraph;
+use core\view\CDNManager;
 
 
 /**
@@ -44,9 +45,9 @@ abstract class AbstractView
 
     /**
      *
-     * @var \core\view\CDNManager
+     * @var CDNManager
      */
-    protected $CDN;
+    protected CDNManager $CDN;
 
     /**
      *
@@ -86,7 +87,7 @@ abstract class AbstractView
     {
         $this->selfScript = '';
         $this->renderEngine = new core\view\templateEngine\TemplateEngine();
-        $this->CDN = new core\view\CDNManager($this);
+        $this->CDN = new CDNManager($this);
         $this->mensagemSystem();
         $this->CDN->build();
         $this->baseJs();
@@ -246,7 +247,7 @@ abstract class AbstractView
         if (is_null($path)) {
             $path = '/js/dist/';
         }
-        
+
         $relativeFile = $path . $js . '.js';
         $this->libJS[$js] = $this->resolveAssetPath($relativeFile);
     }
@@ -303,10 +304,10 @@ abstract class AbstractView
     public function addAbsoluteModuleJS($src)
     {
         $js = preg_replace('/\.js$/', '', $src);
-        $this->modulesJS[$src] =  $js . '.js';
+        $this->modulesJS[$src] = $js . '.js';
     }
 
-       /**
+    /**
      * Método que permita adicionar um js por caminho absoluto.
      *
      * Útil para adicionar CDNs não padronizados, ou libs não padrões pelo sistema.
@@ -335,7 +336,7 @@ abstract class AbstractView
         }
 
         $cleanPath = ltrim($relativeFile, '/');
-        
+
         // 1. Verifica no diretório público do projeto (venda legado ou customizado)
         if (is_file(PUBLIC_DIR . '/' . $cleanPath)) {
             return '/' . $cleanPath;
@@ -643,17 +644,18 @@ abstract class AbstractView
 
     private function processaExtraMetatags()
     {
-        if(is_file(ROOT . 'view/metatags.ini')){
+        if (is_file(ROOT . 'view/metatags.ini')) {
             $iniFile = parse_ini_file(ROOT . 'view/metatags.ini', true);
             #todo metatags exclusivas??
-            foreach($iniFile as $name => $content){
+            foreach ($iniFile as $name => $content) {
                 $this->addMetaTag($name, $content);
             }
         }
     }
 
-    private function processaCanonical(){
-        if(defined('CANONICAL')){
+    private function processaCanonical()
+    {
+        if (defined('CANONICAL')) {
             $end = $GLOBALS['URL'];
             $this->attValue('CANONICAL', CANONICAL . $end);
         }

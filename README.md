@@ -1,3 +1,6 @@
+
+ [![pipeline status](https://gitlab.com/enyalius/core/badges/master/pipeline.svg)](https://gitlab.com/enyalius/core/-/commits/master) 
+
 Sugira algo pode mandar um e-mail <a href="mailto:incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com">incoming+enyalius/core+czxzBjGgMzsCa8KnpyfY@gitlab.com </a> ou em nosso canal do discord
 
 <a href="https://discord.gg/aCEQ7Pkvg6"> https://discord.gg/aCEQ7Pkvg6</a>
@@ -13,9 +16,9 @@ O CORE é o núcleo de desenvolvimento em MVC do PHP. Esse núcleo é composto d
 classes que tem por função melhorar o desenvolvimento de aplicações web. As libs são instaladas a partir 
 do composer. 
 
-O core_client agora é parte integrante do CORE visto que os códigos são compilados pelo terser usando o gulp e colocados nas pastas do cliente. 
+A partir da versão 2.0 do Enyalius é possível usar o CORE_CLIENT como uma dependência do JS, facilitando o carregamento das mesmas. 
 
-Todos os comandos e utilização do enyalius pode ser encontrado no script `./enyalius` se quiser ver como usar ele em seu computador experimente.
+Todos os comandos e utilização do enyalius pode ser encontrado no script `./enyalius` se quiser ver como usar ele em seu computador experimente com os containers docker. 
 
 # Tools
 O pacote [tools](http://gitlab.com/enyalius/tool) extende as funcionalidades do 

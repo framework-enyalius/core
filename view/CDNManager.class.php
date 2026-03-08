@@ -18,10 +18,9 @@ class CDNManager
     private $json = false;
     private $libVerify = [];
     private $offline = false;
-    /** @var AbstractView */
-    private $view;
+    private \AbstractView $view;
 
-    public function __construct(AbstractView $view = null)
+    public function __construct(\AbstractView $view = null)
     {
         $this->view = $view;
         if (defined('OFFLINE')) {
@@ -49,7 +48,7 @@ class CDNManager
     {
         return $this->js;
     }
-    
+
     /**
      * Método que adiciona um endereço CDN ao gerenciador para ser usado no carregamento. 
      *
@@ -57,7 +56,8 @@ class CDNManager
      * @param string $type
      * @return void
      */
-    public function addExtra($extra, $type = 'js'){
+    public function addExtra($extra, $type = 'js')
+    {
         $this->addNode(new cdn\CDNNode($extra), $type);
     }
 
@@ -68,10 +68,11 @@ class CDNManager
      * @param string $type
      * @return void
      */
-    public function addNode(cdn\CDNNode $node, $type = 'js'){
-        if($type == 'js'){
+    public function addNode(cdn\CDNNode $node, $type = 'js')
+    {
+        if ($type == 'js') {
             $this->js[] = $node;
-        }else{
+        } else {
             $this->css[] = $node;
         }
     }
@@ -117,10 +118,10 @@ class CDNManager
         if (!$this->json) {
             $this->build();
         }
-        if (DEBUG){
-            if( isset($this->json[$type][$libName]['debug'])) {
+        if (DEBUG) {
+            if (isset($this->json[$type][$libName]['debug'])) {
                 return $this->cdnDebug($libName, $type);
-            }else if(isset($this->json[$type][$libName]['alternative'])){
+            } else if (isset($this->json[$type][$libName]['alternative'])) {
                 return $this->getOfflineScript($this->json[$type][$libName]);
             }
         }
@@ -130,28 +131,29 @@ class CDNManager
             return new cdn\CDNNode();
         }
     }
-    
+
     /**
      * Retorna o endereço da Lib gerenciada pelo Yarn.
      *
      * @param mixed $lib
      * @return cdn\CDNNode
      */
-    private function getOfflineScript($lib){
-        return new cdn\CDNNode( '/vendor/' . $lib['alternative']);
+    private function getOfflineScript($lib)
+    {
+        return new cdn\CDNNode('/vendor/' . $lib['alternative']);
     }
 
     private function cdnDebug($libName, $type = 'js')
     {
         $debug = $type == 'js' ? '/debug' : '/';
-        $path = '/'. $type . $debug . '/' . $libName . '/' . $libName . '.' . $type;
-        
+        $path = '/' . $type . $debug . '/' . $libName . '/' . $libName . '.' . $type;
+
         if ($this->view) {
             $path = $this->view->resolveAssetPath($path);
         }
-        
+
         return new cdn\CDNNode($path);
     }
-    
-  
+
+
 }
