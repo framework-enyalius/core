@@ -43,7 +43,8 @@ class BDHelper
         }
     }
 
-    public function pdo(){
+    public function pdo()
+    {
         return $this->database;
     }
 
@@ -78,11 +79,11 @@ class BDHelper
     }
 
     public function rollback()
-    {       
+    {
         if ($this->inTransaction()) {
             $this->database->rollBack();
         }
-        self::$inTransaction= false;
+        self::$inTransaction = false;
         return true;
     }
 
@@ -94,7 +95,7 @@ class BDHelper
     public function commit()
     {
         if ($this->inTransaction()) {
-            self::$inTransaction= false;
+            self::$inTransaction = false;
             return $this->database->commit();
         }
         return false;
@@ -171,7 +172,7 @@ class BDHelper
 
         }
         try {
-            if($this->prepareMode){
+            if ($this->prepareMode) {
                 return $this->database->prepare($sql);
             }
             return $this->database->query($sql);
@@ -194,7 +195,7 @@ class BDHelper
     {
         $sql = 'SELECT ' . $fields . ' FROM ' . $table;
 
-        if (! empty($condition)) {
+        if (!empty($condition)) {
             $sql .= ' WHERE ' . $condition;
         }
 
@@ -224,7 +225,8 @@ class BDHelper
      * @throws \SQLException
      * @return PDOStatement|array|bool
      */
-    public function executePreparedQuery($sql, $data){
+    public function executePreparedQuery($sql, $data)
+    {
         try {
             if ($this->debug || self::$debugGlobal) {
                 DebugUtil::showCode($sql);
@@ -357,6 +359,7 @@ class BDHelper
                 throw new SQLException($exception, $sql, array_values($data));
             }
             $this->error[] = [$exception, $sql, array_values($data)];
+            _LOG::error($exception, [$sql, $data]);
             return false;
         }
     }

@@ -253,29 +253,6 @@ trait DTOTrait
         return $data;
     }
 
-    /**
-     * Retorna um array com o formato 
-     *     "campo_tabela" => "valor" 
-     * 
-     * para inserir no banco
-     * 
-     * @return array - Array de dados para inserir 
-     */
-    public function getDataArray($ignoreID = true)
-    {
-        $campos = [];
-        foreach ($this as $chave => $valor) {
-            if ($this->verificaCampo($chave, $valor)) {
-                $mapa = self::DAO()->getColunms();
-                $indice = isset($mapa[$chave]) ? $mapa[$chave] : StringUtil::underscoreNumber($chave);
-                //Se for false o banco não faz conversão automatica de vazio para false por isso é necessário enviar um 0
-                $campos[$indice] = $valor === false ? '0' : $valor;
-            }
-        }
-        return $campos;
-    }
-
-
     /**  
      * Método que recebe o array de dados do banco e popula. 
      * O objeto sera preenchido com apenas os dados do array.
@@ -357,28 +334,60 @@ trait DTOTrait
      * Retorna um array com o formato 
      *     "campo_tabela" => "valor" 
      * 
+     * para inserir no banco
+     * 
+     * @return array - Array de dados para inserir 
+     */
+    public function getDataArray($ignoreID = true)
+    {
+        $campos = [];
+        $mapa = self::DAO()->getColunms();
+        foreach ($this as $chave => $valor) {
+            if ($this->verificaCampo($chave, $valor)) {
+                $indice = isset($mapa[$chave]) ? $mapa[$chave] : StringUtil::underscoreNumber($chave);
+                //Se for false o banco não faz conversão automatica 
+                // de vazio para false por isso é necessário enviar um 0
+                $campos[$indice] = $this->valorFinal($valor);
+            }
+        }
+        return $campos;
+    }
+
+    /**
+     * Retorna um array com o formato 
+     *     "campo_tabela" => "valor" 
+     * 
      * para atualizar tupla em uma tabela no banco
      * 
      * @return array - Array de dados para atualizar 
      */
     public function getUpdateArray()
     {
-        $mapa = self::DAO()->getColunms();
+        ///o IF do && $valor !== de null pode ser algo
 
-        $campos = [];
-        foreach ($this as $chave => $valor) {
-            if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-                $finalvalue = $valor;
-                if ($valor === false) {
-                    $finalvalue = 0;
-                } else if (!is_int($valor) && empty($valor)) {
-                    $finalvalue = null;
-                }
-                $indice = isset($mapa[$chave]) ? $mapa[$chave] : \StringUtil::underscoreNumber($chave);
-                $campos[$indice] = $finalvalue;
-            }
+        return $this->getDataArray();
+
+        // $mapa = self::DAO()->getColunms();
+
+        // $campos = [];
+        // foreach ($this as $chave => $valor) {
+        //     if ($this->verificaCampo($chave, $valor) && $valor !== null) {
+
+        //         $indice = isset($mapa[$chave]) ? $mapa[$chave] : \StringUtil::underscoreNumber($chave);
+        //         $campos[$indice] = $this->valorFinal($valor);
+        //     }
+        // }
+        // return $campos;
+    }
+
+    private function valorFinal($valor)
+    {
+        if ($valor === false) {
+            return 0;
+        } else if (!is_int($valor) && empty($valor)) {
+            $valor = null;
         }
-        return $campos;
+        return $valor;
     }
 
 
@@ -603,7 +612,7 @@ trait DTOTrait
      * 
      * @return string
      */
-    private static function DTOClass()
+    private static function DTOClass(): string
     {
         $class = __CLASS__;
         if (strrpos($class, '\\') !== false) {
@@ -632,7 +641,7 @@ trait DTOTrait
     /**
      * Retorna o nome da classe DTO para usar o respectivo DAO.
      * 
-     * @return AbstractDao
+     * @return \AbstractDao
      */
     public static function DAO()
     {

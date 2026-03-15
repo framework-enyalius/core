@@ -15,7 +15,7 @@ class EnyLOG extends AbstractLogger
     private $file;
     private $fileError;
     private $frontEndErrors = [];
-    
+
 
     public function __construct()
     {
@@ -25,7 +25,8 @@ class EnyLOG extends AbstractLogger
 
     }
 
-    public function getFrontEndErrors(){
+    public function getFrontEndErrors()
+    {
         return $this->frontEndErrors;
     }
 
@@ -58,13 +59,22 @@ class EnyLOG extends AbstractLogger
     {
         //remove user do log
         $session = $_SESSION;
-        unset($session['user']);
+        if (isset($session['user'])) {
+            unset($session['user']);
+        }
+
+        // Se a sessão for muito grande, pegamos apenas as chaves para evitar estouro de memória
+        $sessionStr = json_encode($session);
+        if (strlen($sessionStr) > 50000) {
+            $sessionStr = json_encode(array_keys($session)) . " [Sessão muito grande]";
+        }
+
         $dados = [
-            'backtrace' => json_encode(debug_backtrace()),
+            'backtrace' => json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 10)),
             'POST' => json_encode($_POST),
-            'SESSION' => json_encode($session),
-            'userAgent' => $_SERVER['HTTP_USER_AGENT']??'CURL',
-            'url' => $_SERVER['REQUEST_URI']??'\0/',
+            'SESSION' => $sessionStr,
+            'userAgent' => $_SERVER['HTTP_USER_AGENT'] ?? 'CURL',
+            'url' => $_SERVER['REQUEST_URI'] ?? '\0/',
         ];
         return json_encode($dados);
     }
