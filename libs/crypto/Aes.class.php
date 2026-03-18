@@ -46,8 +46,19 @@ class Aes
 
     public function decrypt($cript)
     {
+        if ($cript === null) {
+            return '';
+        }
         // To decrypt, split the encrypted data from our IV - our unique separator used was "::"
-        list($eData, $iv) = explode('::', base64_decode($cript), 2);
+        $decoded = base64_decode($cript);
+        if ($decoded === false || strpos($decoded, '::') === false) {
+             return '';
+        }
+
+        list($eData, $iv) = explode('::', $decoded, 2);
+        if (empty($iv)) {
+            return '';
+        }
         $decript = openssl_decrypt($eData, $this->crypto, $this->key, 0, $iv);
         return $decript; 
     }
