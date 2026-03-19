@@ -31,7 +31,7 @@ trait MagicData
             return $this->{$name};
         }
         throw new \Error(
-            'Undefined property via __get(): ' . $name
+            'Undefined property via __get(): ' . $name . ' in class ' . get_class($this)
         );
     }
 
@@ -62,7 +62,7 @@ trait MagicData
             return $this;
         }
         throw new \Error(
-            'Undefined property via __set(): ' . $name
+            'Undefined property via __set(): ' . $name . ' in class ' . get_class($this)
         );
     }
 
@@ -111,7 +111,7 @@ trait MagicData
 
 
         throw new \BadMethodCallException(
-            'Undefined method via __call(): ' . $metodo
+            'Undefined method via __call(): ' . $metodo . ' in class ' . get_class($this)
         );
     }
 }
