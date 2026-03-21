@@ -39,6 +39,9 @@ trait DTOTrait
     private $ignoreFields = ['id', 'id' . __CLASS__];
     private $table;
 
+    // Snapshot para Dirty Tracking (rastreamento de dados modificados)
+    protected $_snapshotData = null;
+
     private $_id;
 
     /**
@@ -309,6 +312,16 @@ trait DTOTrait
                 $this->atribuiAtributo($attr, $value);
             }
         }
+        $this->takeSnapshot();
+    }
+
+    /**
+     * Tira uma "fotografia" do estado atual do objeto após ser carregado do banco.
+     * Necessário para o Dirty Tracking (Apenas montar UPDATE das colunas modificadas).
+     */
+    public function takeSnapshot()
+    {
+        $this->_snapshotData = $this->getDataArray();
     }
 
     private function atribuiAtributo($atributo, $valor)
@@ -363,21 +376,43 @@ trait DTOTrait
      */
     public function getUpdateArray()
     {
-        ///o IF do && $valor !== de null pode ser algo
+        $campos = $this->getDataArray();
+        
+        // Se temos um snapshot (objeto veio do banco), apenas fazemos um diff
+        if (is_array($this->_snapshotData)) {
+            $updatedCampos = [];
+            foreach ($campos as $indice => $valor) {
+                // Compara estritamento porque getDataArray já formata ambos os dados com valorFinal()
+                if (!array_key_exists($indice, $this->_snapshotData) || $this->_snapshotData[$indice] !== $valor) {
+                    $updatedCampos[$indice] = $valor;
+                }
+            }
+            return $updatedCampos;
+        }
 
-        return $this->getDataArray();
-
-        // $mapa = self::DAO()->getColunms();
-
-        // $campos = [];
-        // foreach ($this as $chave => $valor) {
-        //     if ($this->verificaCampo($chave, $valor) && $valor !== null) {
-
-        //         $indice = isset($mapa[$chave]) ? $mapa[$chave] : \StringUtil::underscoreNumber($chave);
-        //         $campos[$indice] = $this->valorFinal($valor);
-        //     }
-        // }
-        // return $campos;
+        // Se objeto criado em memória sem select anterior: 
+        // Filtro combinando Watcher (modificados magicamente) E campos não-nulos (setters explícitos)
+        
+        $updatedCampos = [];
+        $temModificados = property_exists($this, '_modifiedFields') && is_array($this->_modifiedFields) && !empty($this->_modifiedFields);
+        $mapa = self::DAO()->getColunms();
+        
+        foreach ($campos as $indice => $valor) {
+            // Tenta achar a propriedade que gerou esta coluna
+            $propName = array_search($indice, $mapa);
+            if (!$propName) {
+                $propName = \StringUtil::toCamelCase($indice);
+            }
+            
+            $foiModificadoMagicamente = $temModificados && isset($this->_modifiedFields[$propName]);
+            
+            // Adiciona se foi modificado ou se contém valor (não nulo)
+            if ($foiModificadoMagicamente || $valor !== null) {
+                $updatedCampos[$indice] = $valor;
+            }
+        }
+        
+        return $updatedCampos;
     }
 
     private function valorFinal($valor)
