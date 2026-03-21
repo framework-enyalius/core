@@ -8,6 +8,7 @@
 trait MagicData
 {
     private $_notSetAlowed = [];
+    protected $_modifiedFields = [];
 
     /**
      * Método mágico get que permite acesso direto a uma propriedade do objeto 
@@ -51,13 +52,16 @@ trait MagicData
         if (!in_array($name, $realPrivate) && $name[0] != '_') {
             $metodoName = 'set' . ucfirst($name);
             if (method_exists($this, $metodoName)) {
-                return $this->{$metodoName}($value);
+                $ret = $this->{$metodoName}($value);
+                $this->_modifiedFields[$name] = true;
+                return $ret;
             }
             if (
                 isset($this->{$name}) ||
                 $this->permitePropriedadesDinamicas($this)
             ) {
                 $this->{$name} = $value;
+                $this->_modifiedFields[$name] = true;
             }
             return $this;
         }
@@ -99,6 +103,7 @@ trait MagicData
             $prop = lcfirst(str_replace('set', '', $metodo));
             if (property_exists($this, $prop) && $prop[0] != '_') {
                 $this->{$prop} = $args[0];
+                $this->_modifiedFields[$prop] = true;
                 return $this;
             }
         }
