@@ -249,7 +249,7 @@ trait DTOTrait
         ];
 
         foreach ($this as $prop => $value) {
-            if ($this->verificaCampo($prop, $value)) {
+            if ($this->verificaCampo($prop, $value, false)) {
                 $data[$prop] = $value;
             }
         }
@@ -377,7 +377,7 @@ trait DTOTrait
     public function getUpdateArray()
     {
         $campos = $this->getDataArray();
-        
+
         // Se temos um snapshot (objeto veio do banco), apenas fazemos um diff
         if (is_array($this->_snapshotData)) {
             $updatedCampos = [];
@@ -392,26 +392,26 @@ trait DTOTrait
 
         // Se objeto criado em memória sem select anterior: 
         // Filtro combinando Watcher (modificados magicamente) E campos não-nulos (setters explícitos)
-        
+
         $updatedCampos = [];
         $temModificados = property_exists($this, '_modifiedFields') && is_array($this->_modifiedFields) && !empty($this->_modifiedFields);
         $mapa = self::DAO()->getColunms();
-        
+
         foreach ($campos as $indice => $valor) {
             // Tenta achar a propriedade que gerou esta coluna
             $propName = array_search($indice, $mapa);
             if (!$propName) {
                 $propName = \StringUtil::toCamelCase($indice);
             }
-            
+
             $foiModificadoMagicamente = $temModificados && isset($this->_modifiedFields[$propName]);
-            
+
             // Adiciona se foi modificado ou se contém valor (não nulo)
             if ($foiModificadoMagicamente || $valor !== null) {
                 $updatedCampos[$indice] = $valor;
             }
         }
-        
+
         return $updatedCampos;
     }
 
@@ -629,7 +629,7 @@ trait DTOTrait
      * @param mixed $valor
      * @return boolean
      */
-    private function verificaCampo($chave, $valor)
+    private function verificaCampo($chave, $valor, $ignoreCheck = true)
     {
         //TODO Fazer teste de performance memória x processamento (Aqui se deu preferencia por processamento). 
         //Ver de jogar para cima já que vai fazer o teste 
@@ -638,7 +638,7 @@ trait DTOTrait
             ($chave != 'ignoreFields') &&
             ($chave[0] != '_') &&
             !is_array($valor) &&
-            !in_array($chave, $this->ignoreFields)
+            ($ignoreCheck ? !in_array($chave, $this->ignoreFields) : true)
         );
     }
 
