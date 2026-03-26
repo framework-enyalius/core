@@ -30,12 +30,12 @@ class EnyLOG extends AbstractLogger
         return $this->frontEndErrors;
     }
 
-    public function log($level, $message, array $context = []): void
+    public function log($level, string|\Stringable $message, array $context = []): void
     {
         $this->escreveNoArquivo($message, $level, $this->file);
     }
 
-    public function error($message, array $context = [])
+    public function error(string|\Stringable $message, array $context = []): void
     {
         $this->frontEndErrors[] = $message;
         $this->escreveNoArquivo($message . ']#[Detalhes]' . $this->getDetalhes(), \Psr\Log\LogLevel::ERROR, $this->fileError);
