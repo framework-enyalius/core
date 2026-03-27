@@ -99,21 +99,20 @@ trait MagicData
      */
     public function __call($metodo, $args)
     {
-        if (strpos($metodo, 'set') === 0) {
-            $prop = lcfirst(str_replace('set', '', $metodo));
-            if (property_exists($this, $prop) && $prop[0] != '_') {
-                $this->{$prop} = $args[0];
-                $this->_modifiedFields[$prop] = true;
-                return $this;
-            }
-        }
-        if (strpos($metodo, 'get') === 0) {
-            $prop = lcfirst(str_replace('get', '', $metodo));
-            if (property_exists($this, $prop) && $prop[0] != '_') {
-                return $this->{$prop};
-            }
-        }
+        if (preg_match('/^(set|get|is)([A-Z].*)$/', $metodo, $matches)) {
+            $prefix = $matches[1];
+            $prop = lcfirst($matches[2]);
 
+            if (property_exists($this, $prop) && $prop[0] != '_') {
+                if ($prefix === 'set') {
+                    $this->{$prop} = $args[0];
+                    $this->_modifiedFields[$prop] = true;
+                    return $this;
+                } else {
+                    return $this->{$prop};
+                }
+            }
+        }
 
         throw new \BadMethodCallException(
             'Undefined method via __call(): ' . $metodo . ' in class ' . get_class($this)
