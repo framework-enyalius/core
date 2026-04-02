@@ -1,59 +1,34 @@
 <?php
 
+
 class MinerModel
 {
+    use MagicData;
 
     private $server = 'http://localhost/';
     private $port = false;
     private $service = false;
     private $textField = 'text';
     private $confs = [];
+    private $file;
     private $options = [
         'http' => [
-            'header'  => "Content-type: application/x-www-form-urlencoded\r\n",
-            'method'  => 'POST',
+            'header' => "Content-type: application/x-www-form-urlencoded\r\n",
+            'headers_array' => [], // Array para facilitar a manipulação de cabeçalhos
+            'method' => 'POST',
         ]
     ];
-    private $file;
 
-    public function __set($name, $value)
+    public function __construct()
     {
-        $realPrivate = ['confs'];
-        if(!in_array($name, $realPrivate)){
-            $metodoName = 'set' . ucfirst($name);
-            if(method_exists($this, $metodoName)){
-                $this->{$metodoName}($value);
-            }
-            $this->{$name} = $value;
-            return $this;
-        }
-            $trace = debug_backtrace();
-            trigger_error(
-                'Undefined property via __get(): ' . $name .
-                    ' in ' . $trace[0]['file'] .
-                    ' on line ' . $trace[0]['line'],
-                E_USER_NOTICE
-            );
-        
+        $this->_notSetAlowed[] = 'confs';
     }
 
-    public function __get($name)
-    {
-        if (isset($this->{$name}) && !method_exists($this, 'get' . ucfirst($name))) {
-            return $this->{$name};
-        }
-        $trace = debug_backtrace();
-        trigger_error(
-            'Undefined property via __get(): ' . $name .
-                ' in ' . $trace[0]['file'] .
-                ' on line ' . $trace[0]['line'],
-            E_USER_NOTICE
-        );
-        return null;
-    }
 
-    public function addParam($param, $data){
-        $this->confs[$param] = $data; 
+
+    public function addParam($param, $data)
+    {
+        $this->confs[$param] = $data;
     }
 
     public function modifyOption($attr, $value)
@@ -61,10 +36,18 @@ class MinerModel
         $this->options['http'][$attr] = $value;
     }
 
-    public function getOptions($data){
-        if($this->options['http']['header'] == 'Content-type: application/json'){
-            $data = json_encode($data);
-        }else{
+    public function addHeader($header, $value)
+    {
+        // Adiciona ou substitui um cabeçalho HTTP
+        $this->options['http']['header'] .= "$header: $value\r\n";
+        $this->options['http']['headers_array'][$header] = $value;
+    }
+
+    public function processOptions($data)
+    {
+        if ($this->options['http']['header'] == 'Content-type: application/json') {
+            $data = JSON::encode($data);
+        } else {
             $data = http_build_query($data);
         }
         $this->options['http']['content'] = $data;
@@ -81,24 +64,54 @@ class MinerModel
     public function require($texto)
     {
 
-        $data = $this->confs; 
-        
-        $data[$this->textField] = $texto;       
-        
-        
-        $options = $this->getOptions($data);
 
-        $context  = stream_context_create($options);
+
+        $data = $this->confs;
+
+        $data[$this->textField] = $texto;
+
+
+        $options = $this->processOptions($data);
+        $url = $this->makeUrl();
+        $method = $this->options['http']['method'];
+        $headers = $this->options['http']['headers_array'];
+
+        $context = stream_context_create($options);
+        // Adiciona o Content-Type padrão se não foi sobrescrito
+        if (!isset($headers['Content-type'])) {
+            // Extrai o content-type da string de cabeçalho original
+            preg_match('/Content-type: (.*)/', $this->options['http']['header'], $matches);
+            if (isset($matches[1])) {
+                $headers['Content-type'] = trim($matches[1]);
+            }
+        }
+
         $response = file_get_contents($this->makeUrl(), false, $context);
 
+        // Delega a chamada para o ApiUtil
+        $response = ApiUtil::request($url, $method, $data, $headers);
+
         // Processar a resposta
-        if ($response !== false) {
-            ds($response);
+        if ($response !== false && !$this->possuiErros($response)) {
             // A requisição foi bem-sucedida, faça algo com a resposta
             return $response;
         } else {
             // A requisição falhou, trate o erro
             return false;
         }
+    }
+
+    private function possuiErros($texto)
+    {
+        $erros = [
+            'Erro do cURL:',
+            ' Failed to connect '
+        ];
+        foreach ($erros as $erro) {
+            if (str_contains($texto, $erro) !== false) {
+                return true;
+            }
+        }
+        return false;
     }
 }

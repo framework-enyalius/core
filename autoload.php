@@ -67,8 +67,9 @@ $loader->addClass('KeyValueTrait', CORE . 'model/io/KeyValueTrait');
 $loader->addClass('MagicData', CORE . 'MagicData');
 $loader->addClass('SimpleCache', CORE . 'libs/cache/SimpleCache');
 
-
-
+//Mineração
+$loader->addClass('MineracaoService', CORE . 'libs/mineracao/MineracaoService');
+$loader->addClass('MinerModel', CORE . 'libs/mineracao/MinerModel');
 
 
 //Componente
