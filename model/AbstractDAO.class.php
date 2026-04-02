@@ -239,9 +239,9 @@ abstract class AbstractDAO extends AbstractModel
      * @param string [$limit] Se informado aplica o limite do argumento
      * @return array
      */
-    public function getList($condition, $order = false, $limit = false, $key = false)
+    public function getList($condition = '1=1', $order = null, $limit = 0, $offset = false, $key = false)
     {
-        $query = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order, $limit);
+        $query = $this->queryTable($this->getTable(), $this->getColunmsString(), $condition, $order, $limit, $offset);
         return $this->listByQuery($query, $key);
     }
 

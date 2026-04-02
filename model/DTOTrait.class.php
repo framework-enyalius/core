@@ -215,7 +215,7 @@ trait DTOTrait
             $daoName = $classe . 'DAO';
             $dao = new $daoName();
             $cond = is_numeric($condicao) ? $dao->getColunmID() . ' = ' . $condicao : $condicao;
-            $lista = $dao->getList($cond, $order, $limit, $key);
+            $lista = $dao->getList($cond, $order, $limit, key: $key);
             if (sizeof($lista) == 1) {
                 $this->{$var} = $lista[0];
             } else {
@@ -573,7 +573,7 @@ trait DTOTrait
      */
     public static function getList($condition = false, $order = false, $limit = false, $key = false)
     {
-        return self::DAO()->getList($condition, $order, $limit, $key);
+        return self::DAO()->getList($condition, $order, $limit, key: $key);
     }
 
     /**
