@@ -97,23 +97,26 @@ class LoginBanco extends Login
         return $this->email;
     }
 
-    private function montaCondicao($login)
+    private function montaCondicao()
     {
-        $login = strtolower($login); //remover especial chars
-        $login = str_replace("'", '', $login);//Primeiro nível de injection (Migrar para prepared)
         $cond = '';
         foreach ($this->camposAceitosLogin as $campo) {
-            $cond .= $campo . " ='" . $login . "' OR ";
+            $cond .= $campo . " = ? OR ";
         }
         return rtrim($cond, ' OR ');
     }
 
     public function verificaLoginSenha($login, $senha)
     {
-        $consulta = $this->modelo->queryTable($this->tabelaLogin,
-                'senha, ' . $this->campoIdUsuario . $this->getCamposAdicionais(),
-                $this->montaCondicao($login));
-        $resultado = $consulta->fetchAll(\PDO::FETCH_ASSOC);
+        $login = strtolower($login);
+        $valores = array_fill(0, count($this->camposAceitosLogin), $login);
+        $condicao = \Prepared::condition($this->montaCondicao(), $valores);
+
+        $resultado = $this->modelo->queryTable(
+            $this->tabelaLogin,
+            'senha, ' . $this->campoIdUsuario . $this->getCamposAdicionais(),
+            $condicao
+        );
         $resultQtd = count($resultado);
 
         if ($resultQtd == 1) {
@@ -143,8 +146,9 @@ class LoginBanco extends Login
      */
     public function recuperaUsuario($usuarioID, AbstractModel $modelo)
     {
-        $consulta = $modelo->queryTable($this->tabelaLogin, 'usuario',
-                'id_usuario = ' . $usuarioID);
+        $condicao = \Prepared::condition('id_usuario = ?', [(int) $usuarioID]);
+        $consulta = $modelo->queryTable($this->tabelaLogin, 'usuario', $condicao);
+        return $consulta;
     }
 
     public function setModelo(AbstractModel $modelo)
@@ -152,7 +156,7 @@ class LoginBanco extends Login
         $this->modelo = $modelo;
     }
 
-     private function getCamposAdicionais()
+    private function getCamposAdicionais()
     {
         if (sizeof($this->camposAdicionais)) {
             return ', ' . implode(',', $this->camposAdicionais);
