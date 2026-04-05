@@ -86,6 +86,9 @@ abstract class BaseCRUDTest extends TestCase
     {
         // 1. CREATE
         $resCreate = $this->request('POST', null, $createData);
+        if (($resCreate['status'] ?? '') === 'erro') {
+            $this->fail("Erro no CREATE: " . ($resCreate['mensagem'] ?? json_encode($resCreate)));
+        }
         $this->assertEquals('sucesso', $resCreate['status'] ?? 'erro', "Erro ao criar: " . ($resCreate['mensagem'] ?? 'Sem mensagem'));
         $id = $resCreate['id'] ?? null;
         $this->assertNotEmpty($id);
@@ -106,11 +109,17 @@ abstract class BaseCRUDTest extends TestCase
 
         // 3. LOAD
         $resLoad = $this->request('GET', $id);
+        if (($resLoad['status'] ?? '') === 'erro') {
+            $this->fail("Erro no LOAD: " . ($resLoad['mensagem'] ?? JSON::encode($resLoad)));
+        }
         $loadId = is_array($resLoad) ? ($resLoad[$identifyField] ?? null) : $resLoad->getID();
         $this->assertEquals($id, $loadId);
 
         // 4. UPDATE
         $resPut = $this->request('PUT', $id, $updateData);
+        if (($resPut['status'] ?? '') === 'erro') {
+            $this->fail("Erro no UPDATE: " . ($resPut['mensagem'] ?? JSON::encode($resPut)));
+        }
         $this->assertEquals('sucesso', $resPut['status'] ?? 'erro');
 
         // 5. DELETE

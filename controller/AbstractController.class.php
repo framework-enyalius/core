@@ -14,7 +14,7 @@ abstract class AbstractController
     use \core\controller\StorageTrait;
     use \core\controller\ToolsTrait;
 
-    public  $method = 'index';
+    public $method = 'index';
 
     /**
      *
@@ -40,10 +40,19 @@ abstract class AbstractController
      */
     public function redirect($url)
     {
-        if (!empty($url)) {
-            header('Location: ' . $url);
-            exit();
+        if (empty($url)) {
+            // Agora, se estiver vazio, lançamos um erro que o PHPUnit consegue capturar
+            throw new \InvalidArgumentException("URL inválida");
         }
+
+        header('Location: ' . $url);
+        $this->terminate(); // Em vez de exit() direto
+    }
+
+    // Método que será "mockado" no teste
+    protected function terminate()
+    {
+        exit();
     }
 
     /**
@@ -118,7 +127,7 @@ abstract class AbstractController
      */
     protected function getIntArg($pos)
     {
-        $val =  $this->getArg($pos, FILTER_SANITIZE_NUMBER_INT);
+        $val = $this->getArg($pos, FILTER_SANITIZE_NUMBER_INT);
         if ($val === '') {
             return false;
         }
@@ -219,7 +228,8 @@ abstract class AbstractController
         exit();
     }
 
-    protected function responseJSON($content, $code = 200){
+    protected function responseJSON($content, $code = 200)
+    {
         header('Content-Type: application/json; charset=utf-8'); #precisa repassar varias funções no revisão para evitar erro no cliente
         return $this->response($content, $code);
     }
@@ -237,11 +247,11 @@ abstract class AbstractController
     }
 
     /**
-    * Verifica se é um insert em cascade ou seja se é necessário voltar 
-    * para um insert em andamento.
-    * 
-    * #TODO refazer com session e mensagens
-    */
+     * Verifica se é um insert em cascade ou seja se é necessário voltar 
+     * para um insert em andamento.
+     * 
+     * #TODO refazer com session e mensagens
+     */
     protected function insertCascade()
     {
         $redirect = false;
@@ -255,7 +265,7 @@ abstract class AbstractController
 
     protected function redirectIfNoData($data, $redirect = '/')
     {
-        if(!isset($_REQUEST[$data])){
+        if (!isset($_REQUEST[$data])) {
             $this->redirect($redirect);
         }
     }
@@ -293,10 +303,11 @@ abstract class AbstractController
             echo 'Versão: ' . $data['version'];
             echo '<br> ';
             echo 'Description: ' . $data['description'];
-            echo '<br> '; echo '<br> ';
-            
+            echo '<br> ';
+            echo '<br> ';
+
             echo '<br> Mais informações: <a href="https://gitlab.com/enyalius">https://gitlab.com/enyalius</a>';
-            echo '<br><img src="/logoEny" height="200" width="300" /> ' ;
+            echo '<br><img src="/logoEny" height="200" width="300" /> ';
             $this->view->setRenderizado();
         }
     }
