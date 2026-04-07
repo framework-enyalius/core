@@ -28,7 +28,7 @@ trait MagicData
             return $this->{$method}();
         }
 
-        if (isset($this->{$name}) && $name[0] != '_') {
+        if (property_exists($this, $name) && $name[0] != '_') {
             return $this->{$name};
         }
         throw new \Error(
@@ -57,7 +57,7 @@ trait MagicData
                 return $ret;
             }
             if (
-                isset($this->{$name}) ||
+                property_exists($this, $name) ||
                 $this->permitePropriedadesDinamicas($this)
             ) {
                 $this->{$name} = $value;
