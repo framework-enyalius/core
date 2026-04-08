@@ -41,7 +41,6 @@ abstract class AbstractController
     public function redirect($url)
     {
         if (empty($url)) {
-            // Agora, se estiver vazio, lançamos um erro que o PHPUnit consegue capturar
             throw new \InvalidArgumentException("URL inválida");
         }
 
@@ -69,13 +68,13 @@ abstract class AbstractController
      * Captura todos os argumentos extras passados para o método via URL
      * 
      * @param int $pos posição do argumento extra começa com 0
-     * @param int $filter Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
+     * @param int $filtro Filtro de Sanitize que pode ser utilizado por padrão Trata uma string
      * @return mixed
      */
-    protected function getArg($pos, $tipo = FILTER_UNSAFE_RAW)
+    protected function getArg($pos, $filtro = FILTER_UNSAFE_RAW)
     {
         if (isset($GLOBALS['ARGS'][$pos])) {
-            return filter_var($GLOBALS['ARGS'][$pos], $tipo);
+            return filter_var($GLOBALS['ARGS'][$pos], $filtro);
         }
         return '';
     }
