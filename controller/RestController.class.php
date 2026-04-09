@@ -243,8 +243,14 @@ abstract class RestController extends AbstractController
      * 
      * @return string O método da requisição (ex: 'GET', 'POST').
      */
-    private function metodoRequisicao()
+    protected function metodoRequisicao()
     {
+        // Se for um POST, verifica se há uma simulação de outro método (PUT ou DELETE)
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['_method'])) {
+            return strtoupper($_POST['_method']);
+        }
+
+        // Caso contrário, retorna o método real da requisição (GET, POST, etc.)
         return $_SERVER['REQUEST_METHOD'];
     }
 }
