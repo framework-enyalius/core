@@ -10,7 +10,7 @@
  * @param {type} dados
  * @returns {undefined}
  */
-function requireTpl(tpl, div, dados) {
+window.requireTpl = function(tpl, div, dados) {
     var tpl = _TPL_BASE + '/' + tpl + '.html';
     $.get(tpl,
         function(data) {
@@ -42,7 +42,7 @@ function requireTpl(tpl, div, dados) {
  * @param {type} url
  * @returns {data}
  */
-function requireServerTPL(url) {
+window.requireServerTPL = function(url) {
     var dataReturn;
     jQuery.ajaxSetup({ async: false });
     $.get(url,
@@ -64,7 +64,7 @@ function requireServerTPL(url) {
  * @param {function} callback - optional
  * @returns 
  */
-function requireAjaxTPL(elemento, url, callback) {
+window.requireAjaxTPL = function(elemento, url, callback) {
     var dataReturn;
     $.get(url,
         function(data) {
@@ -79,7 +79,7 @@ function requireAjaxTPL(elemento, url, callback) {
 }
 
 
-function getJson(item) {
+window.getJson = function(item) {
     item = typeof item !== "string" ?
         JSON.stringify(item) :
         item;
@@ -98,7 +98,7 @@ function getJson(item) {
 }
 
 
-function tpl(tpl, dados, objetoInicial) {
+window.tpl = function(tpl, dados, objetoInicial) {
     var str = tpl;
 
     processa(dados, objetoInicial);
@@ -122,7 +122,7 @@ function tpl(tpl, dados, objetoInicial) {
 }
 
 
-function requireJS(js) {
+window.requireJS = function(js) {
     $('body').prepend('<script src="' + js + '"> </script>')
 }
 

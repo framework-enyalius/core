@@ -4,9 +4,10 @@
     "license": "Apache-2.0",
     "version": "2.0.0",
     "minimum-stability": "dev",
-    "description": "Complete development tool for apps with automatic autoload, routes and crud manipulation.",
+    "description": "Complete development tool for apps with automatic autoload, routes and CRUD manipulation, suport to Large Language Models exploration.",
     "keywords": [
         "pln",
+        "Large Language Model",
         "maps",
         "openlayers",
         "sobek",

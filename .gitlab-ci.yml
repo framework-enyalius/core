@@ -5,7 +5,7 @@ stages:
 # Job de build para garantir que os assets estão compilando corretamente
 build-assets:
   stage: build
-  image: node:20-alpine
+  image: node:24-alpine
   script:
     - cd view/core_client
     - npm install
