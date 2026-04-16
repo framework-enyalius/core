@@ -70,6 +70,7 @@ $loader->addClass('SimpleCache', CORE . 'libs/cache/SimpleCache');
 //Mineração
 $loader->addClass('MineracaoService', CORE . 'libs/mineracao/MineracaoService');
 $loader->addClass('MinerModel', CORE . 'libs/mineracao/MinerModel');
+$loader->addClass('MineradoresPadraoTrait', CORE . 'libs/mineracao/MineradoresPadraoTrait');
 
 
 //Componente
