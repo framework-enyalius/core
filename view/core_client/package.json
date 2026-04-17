@@ -1,6 +1,6 @@
 {
     "name": "@enyalius-framework/core-assets",
-    "version": "2.0.1",
+    "version": "2.0.0",
     "description": "Premium frontend components for Enyalius framework",
     "main": "dist/js/main.js",
     "module": "dist/js/main.mjs",
