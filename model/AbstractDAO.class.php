@@ -385,7 +385,13 @@ abstract class AbstractDAO extends AbstractModel
      */
     public function getColunmsString()
     {
-        $string = $this->getColunmID() . ' as principal, ';
+        //Chave composta
+        if (is_array($this->getColunmID())) {
+            $id = "CONCAT(" . implode(", '-', ", $this->getColunmID()) . ")";
+        } else {
+            $id = $this->getColunmID();
+        }
+        $string = "$id as principal, ";
         $string .= rtrim(implode(', ', $this->getColunms()), ',');
         return $string;
     }
