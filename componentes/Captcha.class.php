@@ -17,12 +17,14 @@
  * @package sistema.controlador.componentes
  * @version 1.0.0 16/12/2022
  */
-class Captcha extends Componente{
+class Captcha extends Componente
+{
     private $id;
 
     private $clientKey;
 
-    public function __construct($clientKey = CAPTCHA_CLIENT_API, $id = 'formPrincipal'){
+    public function __construct($clientKey = CAPTCHA_CLIENT_API, $id = 'formPrincipal')
+    {
         $this->id = $id;
         $this->clientKey = $clientKey;
     }
@@ -33,45 +35,46 @@ class Captcha extends Componente{
      * @param string $apiKey - key do servidor utilizado para validar
      * @return void
      */
-    public static function verify($apiKey){
-        //Pego a validação do Captcha feita pelo usuário
-        $recaptcha_response = $_POST['g-recaptcha-response'];
+    public static function verify($apiKey)
+    {
+        // Pego a validação do Captcha feita pelo usuário
+        $recaptcha_response = $_POST['g-recaptcha-response'] ?? null;
 
         // Verifico se foi feita a postagem do Captcha 
-        if(isset($recaptcha_response)){
-            $answer = 
-                json_decode(
-                    file_get_contents(
-                        'https://www.google.com/recaptcha/api/siteverify?secret=' . $apiKey .
-                        '&response='.$_POST['g-recaptcha-response']
-                    )
-                );
-                if($answer->success) {
+        if ($recaptcha_response) {
+            $url = 'https://www.google.com/recaptcha/api/siteverify?secret=' . $apiKey . '&response=' . $recaptcha_response;
+            $response = @file_get_contents($url);
+            if ($response) {
+                $answer = json_decode($response);
+                if ($answer && !empty($answer->success)) {
                     return true;
                 }
             }
-            return false;
+        }
+        return false;
     }
-    
-    public function setLista($lista){
-        if(is_array($lista)){
-            
-        }else{
+
+    public function setLista($lista)
+    {
+        if (is_array($lista)) {
+
+        } else {
             throw new \ProgramacaoException('O argumento $lista deve ser uma lista');
         }
     }
-    
-    
-    public function add() {
-        if(!self::$adicionado){
+
+
+    public function add()
+    {
+        if (!self::$adicionado) {
             self::$adicionado = true;
-            $this->view->addAbsoluteJS('https://www.google.com/recaptcha/api.js');
+            $this->view->addAbsoluteJS('https://www.google.com/recaptcha/api.js?render=' . $this->clientKey);
         }
-        
+
         $this->view->attValue('CAPTCHA_API', $this->clientKey);
         $this->view->addSelfScript(' 
           function onSubmit(token) {
-            document.getElementById("' .$this->id. '").submit();
+            document.getElementById("' . $this->id . '").submit();
           }
        ');
 
