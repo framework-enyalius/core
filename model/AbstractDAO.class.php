@@ -334,7 +334,7 @@ abstract class AbstractDAO extends AbstractModel
      * @param array $data
      * @return DTOInterface
      */
-    public function dataBuilder($objeto, $data, $colunms = null)
+    public function dataBuilder(DTOInterface $objeto, array $data, $colunms = null)
     {
         if (isset($data['principal'])) {
             $objeto->setID($data['principal']);
