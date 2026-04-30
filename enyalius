@@ -24,9 +24,7 @@ Uso: $(basename "$0") [-h | -V | -i | -g | -gc ]
   -m                Cria o básico de um projeto sem necessidade de rodar um create.
 
 Funções JS/Client Side
-  -g | gulp         Inicia o gulp.
-  -gc | gulp-core   Inicia o gulp do enyalius.
-  -y | yarn         Executa o yarn com 2 args (depreciado 3.1).
+  -npm              Executa o npm.
   -requirejs        Executa o yarn de forma global colocando a pasta em vendor no diretorio $PUBLIC_DIR
 
 Funções PHP / Server Side
@@ -191,7 +189,7 @@ function crypt(){
     openssl enc -k $3 -aes256 -base64 -e -in $1 -out $2
 }
 
-function requestGit(){
+requestGit(){
     if which git >/dev/null 2>&1; then
         _echo "[OK] Git instalado."
     else
@@ -199,20 +197,20 @@ function requestGit(){
     fi
 }
 
-function verify(){
+verify(){
     
     echo "Verificando se você tem tudo que o enyalius precisa."
     if which docker >/dev/null; then
         echo "[OK] Docker instalado"
         #TODO Verificar se o docker está no grupo do usuario
     else
-        executaSudo apt install docker.io -yq   
+        #executaSudo 
         executaSudo usermod -aG docker $USER     
     fi
     requestGit
 }
 
-function enyServer(){
+enyServer(){
     if [ "$1" = '' ]; then
         PORTA="91"
     else
@@ -221,20 +219,26 @@ function enyServer(){
     docker run -e "WEBAPP_ROOT=." -v "$ENYPWD":/app -v /tmp/eny:/tmp/eny -e WEBAPP_USER_ID=$(id -u) -p $PORTA:80 enyalius/dev:latest
 }
 
-function init(){
+init(){
     verify
     mkdir -p z_data/templates_c
     chmod 777 z_data
     composer install
-    yarn --production=true --modules-folder=./$PUBLIC_DIR/vendor
-    gulp_core css
-    gulp_core distjs
+    npm install
 }
 
-function yarn(){
+yarn(){
+    _clear
     echo "----- yarn $@"
     docker run --rm -v "$ENYPWD":/app enyalius/ci yarn $@
 }
+
+npm(){
+    _clear
+    echo "----- npm $@"
+    docker run --rm -v "$ENYPWD":/app enyalius/ci npm $@
+}
+
 
 composer(){
     _clear
@@ -301,16 +305,10 @@ geraDadosRepositorio(){
         
     git config user.name $NOME
     git config user.email $EMAIL
-
-    echo -e  '\n'
-    echo -e '\E[01;31mAtenção: \E[00;32m - Não use isso em computadores públicos. \E[00;37m'
-
-    if _ask "Você quer salvar a senha para os próximos commits? ";  then
-        git config credential.helper cache
-    fi
+  
 }
 
-function criptografaPasta(){
+criptografaPasta(){
     echo "Atenção se possuir conteudo na pasta a mesma será excluida."
     PASTA=$( $DIALOG --stdout --inputbox 'Digite o nome da pasta' 0 100 "" )
     if which ecryptfs-setup-private >/dev/null; then
@@ -321,13 +319,13 @@ function criptografaPasta(){
     executaSudo mount -t ecryptfs $PASTA $PASTA
 }
 
-function docArquivos(){
+docArquivos(){
   sed -i "s/NOME/$NOME/" $1
   sed -i "s/EMAIL/$EMAIL/" $1
 }
 
-function create(){
-    echo "==== Criando Projeto ENYALIUS ===="
+create(){
+    _echo "==== Criando Projeto ENYALIUS ===="
     PROJETO=$( $DIALOG --stdout --inputbox 'Digite o nome do sistema/projeto' 8 100 )
     
     if _ask "Você quer usar banco de dados?";  then
@@ -380,17 +378,16 @@ function create(){
    ./ambienteDev.sh    
 }
 
-function inicia_docker(){
-    if which docker-compose >/dev/null; then
+inicia_docker(){
+    if which docker >/dev/null; then
         echo 'O docker composer está instalado'
     else
-        executaSudo apt update -yqq && executaSudo apt install docker-compose -y
+        install_docker
     fi
-    cd build
-    executaSudo docker-compose up --build 
+    executaSudo docker compose up --build 
 }
 
-function localInstall(){
+localInstall(){
     mkdir ~/.enyalius
     cd /tmp && curl https://gitlab.com/enyalius/core/raw/master/enyalius -O ~/.enyalius/enyalius
     chmod +x ~/.enyalius/enyalius
@@ -401,37 +398,6 @@ function localInstall(){
 
 
 
-function gulp_core(){
-    _clear
-    _PATH=core/view/core_client
-    if [ -f "$_PATH/Gulpfile.js" ]
-    then
-        _echo 'Modo ENY DEV'
-        CORE_CLIENT=$ENYPWD/$_PATH
-    else
-        _echo 'Compilando vendor'
-        CORE_CLIENT=$ENYPWD/vendor/enyalius/$_PATH
-    fi
-
-    if [ ! -f "$CORE_CLIENT/node_modules/gulp/index.js" ]
-    then
-    	echo 'Baixando deps Gulp...'
-    	docker run --rm -v "$CORE_CLIENT":/app enyalius/ci yarn install --update
-    fi
-
-
-    docker run -v "$CORE_CLIENT":/app -v "$ENYPWD/$PUBLIC_DIR/js":/tmp/eny/js -v "$ENYPWD/$PUBLIC_DIR/css":/tmp/eny/css -v "$ENYPWD/$PUBLIC_DIR/debug":/tmp/eny/debug enyalius/ci gulp $1
-}
-
-function inicia_gulp(){
-    if [ ! -f "node_modules/gulp/index.js" ]
-    then
-    	echo "Instalando as dependencias do gulp"
-    	docker run --rm -v "$ENYPWD":/app enyalius/ci yarn install 
-    fi
-    echo "gulp $@ ===> IN $ENYPWD"
-    docker run -v "$ENYPWD":/app enyalius/ci gulp $@
-}
 
 update(){
     so=$(so)
@@ -484,6 +450,44 @@ docker_clean(){
     echo "Espaço liberado: $(((free_space_fim - free_space_ini)/1000000)) GB"
 }
 
+install_antigravity(){
+    executaSudo mkdir -p /etc/apt/keyrings
+    curl -fsSL https://us-central1-apt.pkg.dev/doc/repo-signing-key.gpg | \
+    executaSudo gpg --dearmor --yes -o /etc/apt/keyrings/antigravity-repo-key.gpg
+    echo "deb [signed-by=/etc/apt/keyrings/antigravity-repo-key.gpg] https://us-central1-apt.pkg.dev/projects/antigravity-auto-updater-dev/ antigravity-debian main" | \
+    executaSudo tee /etc/apt/sources.list.d/antigravity.list > /dev/null
+    executaSudo apt update
+    executaSudo apt install antigravity
+}
+
+install_docker(){
+    if which docker >/dev/null; then
+        _echo 'O docker está instalado. Prosseguindo...'
+    else
+        #remove os anteriores
+        executaSudo apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
+        executaSudo apt update
+        executaSudo apt install ca-certificates curl
+        executaSudo install -m 0755 -d /etc/apt/keyrings
+        executaSudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+        executaSudo chmod a+r /etc/apt/keyrings/docker.asc
+
+        # Add the repository to Apt sources:
+        executaSudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+        Types: deb
+        URIs: https://download.docker.com/linux/ubuntu
+        Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+        Components: stable
+        Architectures: $(dpkg --print-architecture)
+        Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+        executaSudo apt update
+        executaSudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+        executaSudo usermod -aG docker $USER     
+    fi
+}
+
 ############################## Tratamento das opções de linha de comando
 while test -n "$1"
 do
@@ -527,12 +531,11 @@ case "$1" in
         exit 0
     ;;
 
-    -g | -G | --gulp | gulp)
-       shift
-       _clear
-       inicia_gulp $@
-       exit 0
+    antigravity)
+        install_antigravity
+	    exit 0
     ;;
+
 
     -p | -P | --pgadmin | pgadmin)
         pgAdmin
@@ -573,7 +576,7 @@ case "$1" in
     ;;
 
     -y | -Y | --yarn | yarn)
-        echo "DEPRECATED SINCE 3.1: Usar requirejs ou installjs"       
+        echo "DEPRECATED SINCE 3.1: Usar NPM"       
         yarn $2 $3 $4 $5 $6 $7 $6
         exit 0
     ;;
@@ -625,10 +628,6 @@ case "$1" in
         exit
     ;;
 
-    -gc | gulp-core)
-        gulp_core $2
-        exit 0
-    ;;
 
     renew | stopall)
     	_echo "Stopando tudo"
@@ -642,11 +641,6 @@ case "$1" in
         exit 0
     ;;
     
-    --stopallgulp)
-	    _echo "Stopando gulps"
-     	docker stop $(docker ps --filter ancestor=enyalius/gulp -q)
-        docker rm $(docker ps --filter ancestor=enyalius/gulp -q)
-    ;;
 
     clone)
         _clear
