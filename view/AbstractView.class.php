@@ -95,6 +95,7 @@ abstract class AbstractView
         $this->addCSS('eny');
         $this->gtag();
         $this->og = new OpenGraph($this);
+        $this->attValue('CSRF_TOKEN', SessionUtil::generateCSRF());
     }
 
     public function getTitle()
