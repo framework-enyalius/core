@@ -14,8 +14,10 @@ $loader->addNamespace('core', CORE);
 
 
 $loader->addClass('AbstractController', CORE . 'controller/AbstractController');
+$loader->addClass('APIController', CORE . 'controller/APIController');
 $loader->addClass('RestController', CORE . 'controller/RestController');
 $loader->addClass('CRUDRestController', CORE . 'controller/CRUDRestController');
+
 
 
 $loader->addClass('AbstractView', CORE . 'view/AbstractView');

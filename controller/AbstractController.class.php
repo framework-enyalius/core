@@ -22,13 +22,6 @@ abstract class AbstractController
      */
     protected $view;
 
-    public function __construct()
-    {
-        SessionUtil::generateCSRF();
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $this->validateCsrfToken($_POST['csrf_token'] ?? '');
-        }
-    }
 
     /**
      * Método padrão chamado para o controlador caso a ação não seja especificada
@@ -318,4 +311,6 @@ abstract class AbstractController
             $this->view->setRenderizado();
         }
     }
+
+
 }
