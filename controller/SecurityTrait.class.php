@@ -1,6 +1,6 @@
 <?php
 
-class SecurityTrait
+trait SecurityTrait
 {
 
     protected function generateCSRF()

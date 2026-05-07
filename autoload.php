@@ -70,6 +70,7 @@ $loader->addClass('FileTupleTrait', CORE . 'model/io/FileTupleTrait');
 $loader->addClass('KeyValueTrait', CORE . 'model/io/KeyValueTrait');
 $loader->addClass('MagicData', CORE . 'MagicData');
 $loader->addClass('SimpleCache', CORE . 'libs/cache/SimpleCache');
+$loader->addClass('SecurityTrait', CORE . 'controller/SecurityTrait');
 
 //Mineração
 $loader->addClass('MineracaoService', CORE . 'libs/mineracao/MineracaoService');
