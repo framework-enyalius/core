@@ -58,7 +58,7 @@ class EnyLOG extends AbstractLogger
     private function getDetalhes()
     {
         //remove user do log
-        $session = $_SESSION;
+        $session = isset($_SESSION) ? $_SESSION : [];
         if (isset($session['user'])) {
             unset($session['user']);
         }
@@ -73,8 +73,8 @@ class EnyLOG extends AbstractLogger
             'backtrace' => json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 10)),
             'POST' => json_encode($_POST),
             'SESSION' => $sessionStr,
-            'userAgent' => $_SERVER['HTTP_USER_AGENT'] ?? 'CURL',
-            'url' => $_SERVER['REQUEST_URI'] ?? '\0/',
+            'userAgent' => $_SERVER['HTTP_USER_AGENT'] ?? 'CLI/Worker',
+            'url' => $_SERVER['REQUEST_URI'] ?? 'CLI',
         ];
         return json_encode($dados);
     }
