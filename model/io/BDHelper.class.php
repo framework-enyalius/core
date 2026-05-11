@@ -32,7 +32,8 @@ class BDHelper
     public function __construct($dbName, $databaseType, $dbServer, $user, $password)
     {
         try {
-            $str = $databaseType . ':host=' . $dbServer . ';dbname=' . $dbName;
+            $port = defined('DB_PORT') ? ';port=' . DB_PORT : '';
+            $str = $databaseType . ':host=' . $dbServer . $port . ';dbname=' . $dbName;
             $this->database = $this->verificaConexao($str, $user, $password);
             $this->debugOn(self::$debugGlobal);
             $this->database->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

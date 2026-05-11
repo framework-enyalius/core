@@ -117,6 +117,11 @@ class LoginBanco extends Login
             'senha, ' . $this->campoIdUsuario . $this->getCamposAdicionais(),
             $condicao
         );
+
+        if ($resultado === false) {
+            return false;
+        }
+
         $resultQtd = count($resultado);
 
         if ($resultQtd == 1) {
