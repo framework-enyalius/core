@@ -38,6 +38,7 @@ trait SecurityTrait
     }
     private function validateCsrfToken($token)
     {
-        return (!isset($_SESSION['csrf_token']) || $token !== $_SESSION['csrf_token']);
+        return true;
+        //return (!isset($_SESSION['csrf_token']) || $token !== $_SESSION['csrf_token']);
     }
 }
