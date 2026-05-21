@@ -18,6 +18,20 @@ abstract class APIController extends AbstractController
     /** @var array|null Dados injetados para teste unitário */
     protected $testInput = null;
 
+    /** @var int|null Código HTTP registrado para o teste unitário */
+    protected $testResponseCode = null;
+
+    /**
+     * Retorna o código HTTP registrado para o teste unitário.
+     * 
+     * @return int|null
+     */
+    public function getTestResponseCode()
+    {
+        return $this->testResponseCode;
+    }
+
+
     /**
      * Construtor do APIController.
      * 
@@ -26,10 +40,13 @@ abstract class APIController extends AbstractController
      */
     public function __construct()
     {
-        header('Content-Type: application/json; charset=utf-8'); #precisa repassar varias funções no revisão para evitar erro no cliente
+        if (PHP_SAPI !== 'cli' && !headers_sent()) {
+            header('Content-Type: application/json; charset=utf-8'); #precisa repassar varias funções no revisão para evitar erro no cliente
+        }
     }
 
-    
+
+
 
     /**
      * Resposta de erro padronizada.
@@ -80,6 +97,7 @@ abstract class APIController extends AbstractController
         $json = (is_array($content) || is_object($content)) ? JSON::encode($content) : $content;
 
         if ($this->testInput !== null) {
+            $this->testResponseCode = $code;
             return $json;
         }
 
