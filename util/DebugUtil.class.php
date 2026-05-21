@@ -49,10 +49,13 @@ class DebugUtil
 
         // Caso 2: API (JSON) -> Saída de texto limpa para não quebrar o JSON parse
         if ($context === 'json') {
-            // Aqui você pode decidir entre fwrite no log ou um echo simples 
-            // (mas o echo pode quebrar o JSON se não for capturado pelo buffer)
             $out = " [DEBUG JSON] {$fileInfo} -> {$varName}: " . print_r($misc, true);
-            error_log($out); // Uma opção segura é mandar pro log do servidor
+            error_log($out);
+            $jsonSafeDump = JSON::encode(print_r($misc, true));
+            echo '{
+                "varName": "' . $varName . '",
+                "error": "' . $jsonSafeDump . '"
+            }';
             return;
         }
 

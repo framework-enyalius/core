@@ -16,14 +16,19 @@ class EnyLOG extends AbstractLogger
     private $fileError;
     private $frontEndErrors = [];
 
+    //Dados de sessão que não devem ser salvos nos arquivos de Log
+    private $blackList = ['CacheUtil', 'user', 'GEMINI_API_KEY', 'API_KEY'];
+
+
 
     public function __construct()
     {
         $date = date('Y-m-d');
         $this->file = ROOT . '../z_data/logs/ENY_LOG_' . $date . '.log';
         $this->fileError = ROOT . '../z_data/logs/ENY_ERROR_LOG_' . $date . '.log';
-
     }
+
+
 
     public function getFrontEndErrors()
     {
@@ -57,17 +62,36 @@ class EnyLOG extends AbstractLogger
 
     private function getDetalhes()
     {
-        //remove user do log
+        //remove dados sensiveis ou desnecessarios do log
         $session = isset($_SESSION) ? $_SESSION : [];
-        if (isset($session['user'])) {
-            unset($session['user']);
+        $sessionStr = '';
+        if (count($session)) {
+            // Se houver sessão, fazemos um dump em arquivo e salvamos o MD5 no log
+            $sessionStr = json_encode($session);
+            if (!empty($session)) {
+                $md5 = md5($sessionStr);
+                $sessionDir = ROOT . '../z_data/logs/sessions/';
+                if (!is_dir($sessionDir)) {
+                    @mkdir($sessionDir, 0777, true);
+                }
+                $sessionFile = $sessionDir . 'SESS_' . $md5 . '.json';
+                if (!file_exists($sessionFile)) {
+                    @file_put_contents($sessionFile, $sessionStr);
+                }
+                $sessionStr = "SESS_DUMP:" . $md5;
+            }
+
+            foreach ($this->blackList as $key) {
+                unset($session[$key]);
+            }
+            $sessionStrTmp = json_encode($session);
+            if (strlen($sessionStrTmp) > 500) {
+                $sessionStrTmp = json_encode(array_keys($session)) . " [Sessão muito grande]";
+            }
+            $sessionStr = "['MD5_SESSION_DUMP'] = $md5; DUMP => $sessionStrTmp";
         }
 
-        // Se a sessão for muito grande, pegamos apenas as chaves para evitar estouro de memória
-        $sessionStr = json_encode($session);
-        if (strlen($sessionStr) > 50000) {
-            $sessionStr = json_encode(array_keys($session)) . " [Sessão muito grande]";
-        }
+
 
         $dados = [
             'backtrace' => json_encode(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 10)),
