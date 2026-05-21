@@ -39,3 +39,4 @@ Features
 
 Melhorias
 - DTOInterface define novos métodos obrigatórios da Trait para melhorar o uso pelas IDEs e redução de erros.
+- Removido a dependencia do gulp
