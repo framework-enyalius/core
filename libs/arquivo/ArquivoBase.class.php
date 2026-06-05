@@ -4,6 +4,7 @@ abstract class ArquivoBase
 {
     use MagicData;
     protected $movido = false;
+    
     protected $nome;
 
     protected $tipo;
