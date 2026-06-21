@@ -36,12 +36,6 @@ abstract class BaseCRUDTest extends TestCase
             }");
         }
 
-        $this->controller = new $mockClassName();
-
-        // Importante: Inicializa como array vazio para ativar modo de teste no RestController
-        $this->controller->setTestInput([]);
-
-        // No core, usamos null para o usuário ou tentamos uma classe base se existir
         // O Usuario() do App será injetado nos testes específicos do app se necessário
         $user = null;
         if (class_exists('Usuario')) {
@@ -52,11 +46,29 @@ abstract class BaseCRUDTest extends TestCase
             }
         }
 
+        // Injeta o usuário mock no cache ANTES de instanciar o controller
+        // para que construtores que usam Usuario::logado() funcionem
+        if ($user && class_exists('CacheUtil')) {
+            CacheUtil::set("USUARIO-LOGADO", $user);
+        }
+
+        $this->controller = new $mockClassName();
+
+        // Importante: Inicializa como array vazio para ativar modo de teste no RestController
+        $this->controller->setTestInput([]);
+
         $reflector = new ReflectionObject($this->controller);
-        if ($reflector->hasProperty('user') && $user) {
-            $prop = $reflector->getProperty('user');
-            $prop->setAccessible(true);
-            $prop->setValue($this->controller, $user);
+        if ($user) {
+            if ($reflector->hasProperty('user')) {
+                $prop = $reflector->getProperty('user');
+                $prop->setAccessible(true);
+                $prop->setValue($this->controller, $user);
+            }
+            if ($reflector->hasProperty('usuario')) {
+                $prop = $reflector->getProperty('usuario');
+                $prop->setAccessible(true);
+                $prop->setValue($this->controller, $user);
+            }
         }
     }
 

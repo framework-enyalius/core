@@ -67,6 +67,9 @@ abstract class RestController extends AbstractController
         return $this->response($content, 200);
     }
 
+    /** @var int|null Código HTTP de resposta (usado para testes) */
+    protected $testResponseCode = null;
+
     /**
      * Resposta padronizada para API REST.
      * Sobrescreve a versão original para ser testável (não dar exit() em testes).
@@ -78,6 +81,8 @@ abstract class RestController extends AbstractController
     protected function response($content, $code = 200)
     {
         $this->setRenderizado();
+        $this->testResponseCode = $code;
+        
         if (!headers_sent()) {
             http_response_code($code);
         }
@@ -92,6 +97,14 @@ abstract class RestController extends AbstractController
         exit();
     }
 
+    /**
+     * Retorna o código de resposta HTTP gerado em modo de teste.
+     * @return int|null
+     */
+    public function getTestResponseCode()
+    {
+        return $this->testResponseCode;
+    }
     /**
      * Fallback para rotas não encontradas.
      * 
