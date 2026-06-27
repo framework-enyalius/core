@@ -31,6 +31,9 @@ abstract class BaseCRUDTest extends TestCase
         if (!class_exists($mockClassName)) {
             eval ("class $mockClassName extends $className { 
                 protected function verificaLogado() { 
+                    if (class_exists('Usuario') && property_exists(\$this, 'usuario')) {
+                        \$this->usuario = Usuario::logado();
+                    }
                     return true; 
                 } 
             }");
@@ -55,7 +58,9 @@ abstract class BaseCRUDTest extends TestCase
         $this->controller = new $mockClassName();
 
         // Importante: Inicializa como array vazio para ativar modo de teste no RestController
-        $this->controller->setTestInput([]);
+        if (method_exists($this->controller, 'setTestInput')) {
+            $this->controller->setTestInput([]);
+        }
 
         $reflector = new ReflectionObject($this->controller);
         if ($user) {
@@ -83,7 +88,9 @@ abstract class BaseCRUDTest extends TestCase
         }
 
         // Se data for null, usamos array vazio para manter o modo de teste ativo
-        $this->controller->setTestInput($data ?? []);
+        if (method_exists($this->controller, 'setTestInput')) {
+            $this->controller->setTestInput($data ?? []);
+        }
 
         $response = $this->controller->index();
 

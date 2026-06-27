@@ -26,7 +26,7 @@ class TemplateEngine extends Smarty
         $this->setConfigDir(CACHE . 'configs/');
         $this->setCacheDir(CACHE . 'cache/');
         $this->caching = $cache;
-        if(!defined('TEMPLATES_CORE')){
+        if (!defined('TEMPLATES_CORE')) {
             define('TEMPLATES_CORE', CORE . '/view/templates/');
         }
     }
@@ -46,12 +46,12 @@ class TemplateEngine extends Smarty
         $diretorio = dir($path);
 
         while ($arquivo = $diretorio->read()) {
-            if($arquivo == '.' || $arquivo == '..' || is_dir($path.$arquivo) ){
+            if ($arquivo == '.' || $arquivo == '..' || is_dir($path . $arquivo)) {
                 continue;
             }
             $name = str_replace('.php', '', $arquivo);
             $func = 'smarty_function_' . $name;
-            if(function_exists($func)){
+            if (function_exists($func)) {
                 continue;
             }
             require $path . $arquivo;
@@ -63,20 +63,23 @@ class TemplateEngine extends Smarty
 
     }
 
-    private function loadClassicFunctions(){
+    private function loadClassicFunctions()
+    {
         $this->registerPlugin('modifier', 'sizeof', 'sizeof');
         $this->registerPlugin('modifier', 'count', 'count');
-        
-        $this->registerPlugin('modifier', 'tplSelector','tplSelector');
+
+        $this->registerPlugin('modifier', 'tplSelector', 'tplSelector');
         $this->registerPlugin('modifier', '_', '__');
         $this->registerPlugin('modifier', '__', '__');
         $this->registerPlugin('modifier', 't', '__');
         $this->registerPlugin('modifier', 'date', 'date');
         $this->registerPlugin('modifier', 'explode', 'explode');
         $this->registerPlugin('modifier', 'implode', 'implode');
-        
+
         //Eny
         $this->registerPlugin('modifier', 'ds', 'ds');
+        $this->registerPlugin('modifier', 'ord', 'ord');
+        $this->registerPlugin('modifier', 'chr', 'chr');
 
     }
 
