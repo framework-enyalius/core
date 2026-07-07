@@ -43,16 +43,7 @@ class MinerModel
         $this->options['http']['headers_array'][$header] = $value;
     }
 
-    public function processOptions($data)
-    {
-        if ($this->options['http']['header'] == 'Content-type: application/json') {
-            $data = JSON::encode($data);
-        } else {
-            $data = http_build_query($data);
-        }
-        $this->options['http']['content'] = $data;
-        return $this->options;
-    }
+
 
     private function makeUrl()
     {
@@ -63,20 +54,14 @@ class MinerModel
 
     public function require($texto)
     {
-
-
-
         $data = $this->confs;
 
         $data[$this->textField] = $texto;
 
-
-        $options = $this->processOptions($data);
         $url = $this->makeUrl();
         $method = $this->options['http']['method'];
         $headers = $this->options['http']['headers_array'];
 
-        $context = stream_context_create($options);
         // Adiciona o Content-Type padrão se não foi sobrescrito
         if (!isset($headers['Content-type'])) {
             // Extrai o content-type da string de cabeçalho original
@@ -86,7 +71,6 @@ class MinerModel
             }
         }
 
-        $response = file_get_contents($this->makeUrl(), false, $context);
 
         // Delega a chamada para o ApiUtil
         $response = ApiUtil::request($url, $method, $data, $headers);

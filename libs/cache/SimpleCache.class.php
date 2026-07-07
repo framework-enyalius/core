@@ -2,7 +2,6 @@
 
 trait SimpleCache{
     private $_cacheDir = CACHE;
-    private $_fallbackCacheDirs = [];
 
     public function setCacheDir($cache){
         $this->_cacheDir = $cache;
@@ -10,14 +9,6 @@ trait SimpleCache{
 
     public function getCacheDir() {
         return $this->_cacheDir;
-    }
-
-    public function setFallbackCacheDirs(array $dirs) {
-        $this->_fallbackCacheDirs = $dirs;
-    }
-
-    public function getFallbackCacheDirs() {
-        return $this->_fallbackCacheDirs;
     }
     
     public function iniciaCache(){
@@ -34,26 +25,41 @@ trait SimpleCache{
             return file_get_contents($file);
         }
 
-        // Busca nos diretórios alternativos/fallbacks de cache em tempo de execução
-        if (!empty($this->_fallbackCacheDirs)) {
-            foreach ($this->_fallbackCacheDirs as $dir) {
-                $fileAnterior = $dir . '/' . $md5Key;
-                $keyFileAnterior = $dir . '/' . $md5Key . '_key';
-                if (file_exists($fileAnterior)) {
-                    $conteudo = file_get_contents($fileAnterior);
-                    // Salva no diretório atual de cache
-                    $this->makeCache($key, $conteudo);
-                    // Remove do local anterior (move)
-                    unlink($fileAnterior);
-                    if (file_exists($keyFileAnterior)) {
-                        unlink($keyFileAnterior);
-                    }
-                    return $conteudo;
+        // Busca em todo o diretório pai CACHE usando find
+        $output = [];
+        $cmd = "find " . escapeshellarg(CACHE) . " -type f -name " . escapeshellarg($md5Key);
+        exec($cmd, $output);
+
+        if (!empty($output)) {
+            $oldFile = trim($output[0]);
+            if (file_exists($oldFile) && realpath($oldFile) !== realpath($file)) {
+                $conteudo = file_get_contents($oldFile);
+                // Salva no diretório atual de cache
+                $this->makeCache($key, $conteudo);
+                // Remove do local anterior (move)
+                unlink($oldFile);
+                $oldKeyFile = $oldFile . '_key';
+                if (file_exists($oldKeyFile)) {
+                    unlink($oldKeyFile);
                 }
+                return $conteudo;
             }
         }
 
         return false;
+    }
+
+    public function cacheDelete($key){
+        $md5Key = md5($key);
+        $output = [];
+        $cmd = "find " . escapeshellarg(CACHE) . " -type f \( -name " . escapeshellarg($md5Key) . " -o -name " . escapeshellarg($md5Key . "_key") . " \)";
+        exec($cmd, $output);
+        foreach ($output as $file) {
+            $file = trim($file);
+            if (file_exists($file)) {
+                unlink($file);
+            }
+        }
     }
 
     public function makeCache($key, $value){

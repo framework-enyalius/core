@@ -37,7 +37,7 @@ trait MineradoresPadraoTrait
 
         $yake = new MinerModel();
         $yake->file = 'yake.txt';
-        $yake->service = 'yake/';
+        $yake->service = '';
         $yake->modifyOption('header', 'Content-type: application/json');
         $yake->addParam('language', 'pt');
         $yake->addParam('number_of_keywords', 15);
