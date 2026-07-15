@@ -178,7 +178,48 @@ abstract class Login
      */
     public static function registerRedirect()
     {
-        $_SESSION['LOGIN_REDIRECTION'] = filter_var($_SERVER['REQUEST_URI']);
+        if (self::podeRegistrarRedirecionamento()) {
+            $_SESSION['LOGIN_REDIRECTION'] = filter_var($_SERVER['REQUEST_URI']);
+            $_SESSION['LOGIN_REDIRECTION_TIME'] = time();
+        }
+    }
+
+    /**
+     * Valida se a requisição atual é elegível para ser um destino de redirecionamento pós-login.
+     * Evita salvar requisições AJAX, requisições de API (JSON) ou arquivos estáticos.
+     * 
+     * @return bool
+     */
+    private static function podeRegistrarRedirecionamento()
+    {
+        // 1. Deve ser obrigatoriamente uma requisição GET
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
+            return false;
+        }
+
+        // 2. Não deve ser requisição AJAX tradicional (XMLHttpRequest)
+        if (isset($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest') {
+            return false;
+        }
+
+        // 3. Não deve esperar resposta em JSON (comum em chamadas Fetch de SPAs como React)
+        if (isset($_SERVER['HTTP_ACCEPT']) && strpos(strtolower($_SERVER['HTTP_ACCEPT']), 'application/json') !== false) {
+            return false;
+        }
+
+        // 4. Não deve ser uma rota que explicitamente contenha "ajax" ou "api" no caminho
+        $uri = strtolower($_SERVER['REQUEST_URI'] ?? '');
+        if (strpos($uri, '/api/') !== false || strpos($uri, 'ajax') !== false) {
+            return false;
+        }
+
+        // 5. Evita salvar se for requisição de arquivo/asset estático (ex: 404 de imagem ou mapa)
+        $extension = pathinfo(parse_url($uri, PHP_URL_PATH), PATHINFO_EXTENSION);
+        if ($extension && in_array($extension, ['json', 'xml', 'png', 'jpg', 'jpeg', 'gif', 'svg', 'css', 'js', 'ico', 'map', 'woff', 'woff2', 'ttf'])) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -193,9 +234,14 @@ abstract class Login
 
         if (isset($_SESSION['LOGIN_REDIRECTION'])) {
             $r = $_SESSION['LOGIN_REDIRECTION'];
+            $time = $_SESSION['LOGIN_REDIRECTION_TIME'] ?? 0;
             unset($_SESSION['LOGIN_REDIRECTION']);//Consome o redirect
+            unset($_SESSION['LOGIN_REDIRECTION_TIME']);
             
-            $redirect = $r;
+            // Só redireciona se foi registrado nos últimos 10 minutos (600s)
+            if (time() - $time < 600) {
+                $redirect = $r;
+            }
         }
         session_write_close();        
         $c->redirect($redirect);

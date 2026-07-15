@@ -10,6 +10,9 @@ function logErro( $num, $str, $file, $line, $context = null ){
 }
 
 function logExcecao($e){
+    if (get_class($e) === 'UnwindExit') {
+        throw $e;
+    }
     $handler = new ErrorHandler();
     $handler->logarExcecao($e);
 }

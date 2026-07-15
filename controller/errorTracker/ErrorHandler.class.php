@@ -161,13 +161,14 @@ class ErrorHandler
             case E_USER_NOTICE:
             case E_NOTICE:
             case E_STRICT:
+            case E_DEPRECATED:
+            case E_USER_DEPRECATED:
                 $type = 'Notice';
                 break;
             case E_RECOVERABLE_ERROR:
                 $type = 'Catchable';
                 break;
             case E_PARSE:
-            case E_USER_DEPRECATED:
             case E_COMPILE_WARNING:
                 $type = 'Sintax Error';
                 $exit = true;

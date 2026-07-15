@@ -22,6 +22,10 @@ abstract class RestController extends AbstractController
     /** @var array|null Dados injetados para teste unitário */
     protected $testInput = null;
 
+    /** @var int|null Código HTTP de resposta (usado para testes) */
+    protected $testResponseCode = null;
+
+
     /**
      * Construtor do RestController.
      * 
@@ -45,7 +49,7 @@ abstract class RestController extends AbstractController
      * @param string $message Mensagem de erro amigável para o usuário.
      * @param int $code Código de status HTTP (padrão 500).
      * @param mixed $technicalDetails Detalhes técnicos opcionais para depuração.
-     * @return void
+     * @return mixed
      */
     protected function responseError($message, $code = 500, $technicalDetails = null)
     {
@@ -61,14 +65,13 @@ abstract class RestController extends AbstractController
 
     /**
      * Resposta de sucesso (200 OK).
+     * 
+     * @return mixed
      */
     protected function response200($content)
     {
         return $this->response($content, 200);
     }
-
-    /** @var int|null Código HTTP de resposta (usado para testes) */
-    protected $testResponseCode = null;
 
     /**
      * Resposta padronizada para API REST.
@@ -82,7 +85,7 @@ abstract class RestController extends AbstractController
     {
         $this->setRenderizado();
         $this->testResponseCode = $code;
-        
+
         if (!headers_sent()) {
             http_response_code($code);
         }
